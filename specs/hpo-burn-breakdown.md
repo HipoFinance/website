@@ -1,6 +1,6 @@
 # HPO page: a live burn breakdown, and burn copy that cannot go stale
 
-**Status:** implemented (the live checks follow the gauge deploy)
+**Status:** implemented
 
 ## Goal
 
@@ -165,16 +165,15 @@ Checked 2026-12-02 (English stage; the deploy and the other locales follow).
       the nano, an unrecorded burn as other, and no block on a missing read; the bad entries (`team=abc@…`,
       no `@`, no label, upper-case label, zero, negative, short hash, a hash twice) fail config loading.
       The mainnet test with the stack's settings read the burner (1,308,836.661) and gave other = 0.
-- [ ] Live after the gauge deploy: `/data` carries `hpo.market.burns`; `buy_and_burn` equals the
-      burner's `total_burned` (read separately with `get_burner_data`) plus 28,844.961; the parts plus
-      `other` equal `1e9 − total_supply` within 1 HPO; `other` is between −1 and 1 HPO.
+- [x] Live after the gauge deploy (sha-34c309f, 2026-12-02 12:30 UTC): `/data` carries
+      `hpo.market.burns`; `buy_and_burn` 1,337,681.621782484 equals the burner's `get_burner_data`
+      total (1,308,836.661042727) plus 28,844.960739757; `other` is 0; the parts equal `1e9 − total_supply`.
 - [ ] A burner read failure leaves `hpo.market` published and `hpo.market.burns` absent. PARTLY: the
       code path logs and leaves `Burns` nil before the publish, and `TestBurnsRoundTrip` shows the Redis
       field is deleted on a cycle without it; the wrong-address local run of the whole loop was not done.
-- [ ] On the English page against the live gauge: the breakdown shows the four sources, their sum equals
-      the Burned figure, "Other burns" is not shown. PARTLY, pending the deploy: checked on the dev
-      server with the live payload plus the breakdown injected in the browser (1,337,682 + 45,000,000 +
-      3,148,444 + 313,021 = 49,799,147 against 49,799,146, rounding of each part), no "Other burns" row.
+- [x] On the live English page (and /fa/), after the gauge deploy: the breakdown shows the four
+      sources, 1,337,681 + 45,000,000 + 3,148,444 + 313,021 = 49,799,146, the Burned figure; no
+      "Other burns" row; the buy-and-burn card shows the same live amount.
 - [x] With `burns` removed, and with the team part altered by 50 HPO, the list and the card's amount
       sentence are hidden and the Burned total stays (same injected run).
 - [x] The scarcity section names the buy-and-burn with a live amount, says the team burn is complete
