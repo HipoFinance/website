@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-02 — HPO page: where the burned HPO came from, live
+
+- Under the supply bar, a list splits the burned HPO by source: buy-and-burn (live, from the burner contract through the gauge), team tokens (45M, done 24 November 2026), Hipo Club Seasons 1–3 and the January 2025 ad revenue burn, each finished burn linked to its transactions on Tonviewer. Why: the page's burn copy was hand-written and had fallen behind; the parts are checked to add up to the live total, and the list hides rather than show parts that disagree with it.
+- The scarcity cards lead with the buy-and-burn (live amount), say the team burn is complete, and the seasonal card says only that Seasons 1–3 burned 20% of unclaimed rewards and later seasons have had none so far, replacing a sentence about Season 4 claim windows that contradicted the Club docs. Five cards in three columns; "Held, not flipped" stays.
+- Needs the gauge release that adds `hpo.market.burns` (gauge `specs/hpo-burn-breakdown.md`); until it is deployed the list stays hidden. The other locales follow the English review.
+- Spec: `specs/hpo-burn-breakdown.md`. Left open: the optional docs paragraph on "Burned So Far".
+
 ## 2026-11-28 — Stake form: a lost wallet reply no longer leaves the confirm dialog spinning
 
 - `Model.ts`: `send()` now also looks for its own queryId on chain every 5s while the wallet has not answered. A user's Keeper signed and broadcast an unstake but its bridge reply never arrived, so TonConnect's "Confirm the transaction" modal spun for good, our result dialog never opened, and after 5 minutes `guardSession` would have disconnected the wallet with "session expired". When the chain shows the transaction first, that counts as the reply: the modal is closed and `waitForCompletion` runs as for any reply. The transaction (messages, amounts, destination) and the `sendTransaction` call are unchanged; nothing is sent twice.

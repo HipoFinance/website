@@ -4171,6 +4171,18 @@
     "sourceHash": "f48b61b5be3f77e24e484e5002c69cfd6fd19f51",
     "reviewed": false
   },
+  "hpo.scarcity.buyAndBurn.amount": {
+    "sourceHash": "c2acbf80957ae16d623fda873b6e4b9ee8573b62",
+    "reviewed": false
+  },
+  "hpo.scarcity.buyAndBurn.body": {
+    "sourceHash": "3f600e832443ccdc979afa654f625eb59c7b0ca8",
+    "reviewed": false
+  },
+  "hpo.scarcity.buyAndBurn.title": {
+    "sourceHash": "715a5f1a855adbea2c6ce76d016d3359c4cd15d6",
+    "reviewed": false
+  },
   "hpo.scarcity.clubDocs": {
     "sourceHash": "b07b09d8d5e24e17b02f434228f021bf3046024d",
     "reviewed": false
@@ -4196,11 +4208,11 @@
     "reviewed": false
   },
   "hpo.scarcity.seasonal.body": {
-    "sourceHash": "bbe94331a4d7e4588f98d6de6e537d0912dadc2f",
+    "sourceHash": "6a1c72c9f35e52ee6be7ff550fa644e1cac437be",
     "reviewed": false
   },
   "hpo.scarcity.seasonal.title": {
-    "sourceHash": "f1ba3b0ea15247c0269a5b1fad6938db54c9ba59",
+    "sourceHash": "e9a83fef05c27f4aa2c7ac31ac47f6acea11584a",
     "reviewed": false
   },
   "hpo.scarcity.subtitle": {
@@ -4208,7 +4220,7 @@
     "reviewed": false
   },
   "hpo.scarcity.team.body": {
-    "sourceHash": "0039c9c7087fd1d8d45f3de666b8b4e864ed71e9",
+    "sourceHash": "7b86c6885d60df40aa80de12e223a6e6f2efbe34",
     "reviewed": false
   },
   "hpo.scarcity.team.title": {
@@ -4231,12 +4243,68 @@
     "sourceHash": "8ea9ba553605b9cf1b91792c16dc4579ce475dec",
     "reviewed": false
   },
+  "hpo.tokenomics.burnAd": {
+    "sourceHash": "bf45f79601206d6f7acf5f9f6fa59fc2285b0f29",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnAdNote": {
+    "sourceHash": "7527fa3a2ebe78e11fbcc38f3ac75ea8b1e1c0dc",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnBuy": {
+    "sourceHash": "6ae594676f5d150b64386036a84892d8e6880a53",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnBuyNote": {
+    "sourceHash": "a1547e5b52a462def255262e5bde4c26348b5467",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnClub": {
+    "sourceHash": "de7daa6601d894bf31b957c11b6d2211b5245a42",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnClubNote": {
+    "sourceHash": "bc6256f721e102267d872013003dc4ed4ee86f9b",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnOther": {
+    "sourceHash": "5ee311c045fc958432c31ef2db9b5a422e3b0c74",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnOtherNote": {
+    "sourceHash": "78c91afe40fdaf1656d29b01bf9843394f921353",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnTeam": {
+    "sourceHash": "4008cbe9a7396b5d6e47267f2dafad21a9cea032",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnTeamNote": {
+    "sourceHash": "60279ccc38ce500de1eb71d2303d85e337d85194",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnTx": {
+    "sourceHash": "29cf2ce698e8d0a9130b8278a98ce6965b853f4c",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnTxs": {
+    "sourceHash": "32d11a7e9f21ac562560b2fe1b4c8e0c51a38174",
+    "reviewed": false
+  },
   "hpo.tokenomics.burned": {
     "sourceHash": "baa29f0e8a78e7f41749d467c03a0464067479e7",
     "reviewed": false
   },
   "hpo.tokenomics.burnedNote": {
     "sourceHash": "51d73bbcd3267a6b3081d170fc9d1c370476e959",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnsLabel": {
+    "sourceHash": "d6e2c857d5fe274b266241f0faedc98ab1b99421",
+    "reviewed": false
+  },
+  "hpo.tokenomics.burnsTitle": {
+    "sourceHash": "cdb4e50fb207b5752fecdf4c744e1f49098b150b",
     "reviewed": false
   },
   "hpo.tokenomics.chartItem": {
@@ -4288,7 +4356,7 @@
     "reviewed": false
   },
   "hpo.tokenomics.live": {
-    "sourceHash": "a878feddedaf53a8cdd086dc4e958e1e01b5e1c1",
+    "sourceHash": "7efa44c14f2b325f9504d1f7ab57ca544359c3a1",
     "reviewed": false
   },
   "hpo.tokenomics.marketing": {

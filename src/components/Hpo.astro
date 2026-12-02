@@ -6,7 +6,7 @@ import { formatNumber, formatPercent, formatSignedPercent } from '../i18n/format
 import { hpoFaqAnchor } from './hpoFaq.ts'
 import AnchorLink from './AnchorLink.astro'
 import { fetchStatsSeed } from '../data/stats.ts'
-import { fetchGauge, gaugeValues, hpoSupply, HPO_MINTED, HPO_SECTION_KEYS } from '../data/gauge.ts'
+import { fetchGauge, gaugeValues, hpoBurns, hpoSupply, HPO_MINTED, HPO_SECTION_KEYS } from '../data/gauge.ts'
 
 // HPO token page content. Recreates design/HPO.dc.html in the Warm Dark tokens defined in
 // src/styles/global.css. Owned by src/pages/hpo/index.astro only. Every visible string comes from
@@ -30,6 +30,33 @@ const gauge = gaugeValues(locale, gaugeData)
 // held by Hipo, as shares of the 1B minted. Baked like the rest; hpo-data.js blanks the burned
 // count before the card is seen and counts it up when it scrolls into view.
 const supply = hpoSupply(locale, gaugeData)
+// Where the burned HPO came from (specs/hpo-burn-breakdown.md): undefined unless the gauge's
+// breakdown adds up to the burned total, and then the list stays hidden. Every row is rendered so
+// hpo-data.js can show the list at a refresh without a reload.
+const burns = hpoBurns(locale, gaugeData)
+const burnRows = (
+  [
+    { key: 'buy', id: 'hpoBurnBuy', label: 'hpo.tokenomics.burnBuy', note: 'hpo.tokenomics.burnBuyNote' },
+    { key: 'team', id: 'hpoBurnTeam', label: 'hpo.tokenomics.burnTeam', note: 'hpo.tokenomics.burnTeamNote' },
+    { key: 'club', id: 'hpoBurnClub', label: 'hpo.tokenomics.burnClub', note: 'hpo.tokenomics.burnClubNote' },
+    { key: 'ad', id: 'hpoBurnAd', label: 'hpo.tokenomics.burnAd', note: 'hpo.tokenomics.burnAdNote' },
+    { key: 'other', id: 'hpoBurnOther', label: 'hpo.tokenomics.burnOther', note: 'hpo.tokenomics.burnOtherNote' },
+  ] as const
+).map((row) => ({ ...row, source: burns?.find((b) => b.key === row.key) }))
+const burnsLabel =
+  burns === undefined
+    ? ''
+    : t('hpo.tokenomics.burnsLabel', {
+        items: burnRows
+          .filter((row) => row.source !== undefined)
+          .map((row) => `${t(row.label)} ${row.source!.amount}`)
+          .join(t('hpo.tokenomics.chartSeparator')),
+      })
+const buyAndBurnAmount = burns?.find((b) => b.key === 'buy')?.amount
+// The finished burns the cards name. They never change, so they are copy, not gauge data; the
+// breakdown above carries the exact figures and their transactions.
+const TEAM_BURNED = 45000000
+const CLUB_BURNED = 3148444
 // The hero card's figures; the ids are what hpo-data.js refreshes.
 const figures = [
   { id: 'hpoMarketCap', value: gauge.hpoMarketCap, label: 'hpo.hero.marketCap' },
@@ -164,11 +191,14 @@ const utility = [
   { icon: '/images/governance.svg', key: 'vote' },
 ]
 
+// The three burns first, in the order of how much they still matter: the buy-and-burn runs every
+// round, the team burn is finished, the seasonal burns ended with Season 3.
 const scarcity = [
-  { icon: '/images/diamond.svg', key: 'fixed' },
-  { icon: '/images/lockup.svg', key: 'team' },
-  { icon: '/images/star-shine.svg', key: 'seasonal' },
-  { icon: '/images/heart-shine.svg', key: 'held' },
+  { icon: '/images/hpo.svg', key: 'buyAndBurn', amount: undefined },
+  { icon: '/images/lockup.svg', key: 'team', amount: formatNumber(locale, TEAM_BURNED) },
+  { icon: '/images/star-shine.svg', key: 'seasonal', amount: formatNumber(locale, CLUB_BURNED) },
+  { icon: '/images/diamond.svg', key: 'fixed', amount: undefined },
+  { icon: '/images/heart-shine.svg', key: 'held', amount: undefined },
 ]
 
 const tokenomicsDocs = localizedPath('/docs/hipo-tokens/hipo-governance-token-hpo/', locale)
@@ -512,6 +542,59 @@ const hpoFaq = await Promise.all(
               ))
             }
           </ul>
+          <!-- Where the burned HPO came from (specs/hpo-burn-breakdown.md). Shown only when the gauge's
+          breakdown adds up to the burned figure above; the buy-and-burn row is live, the finished
+          burns link to their transactions. hpo-data.js refreshes the amounts and the links. -->
+          <div id='hpoBurns' class='mt-6' hidden={burns === undefined}>
+            <h4 class='font-display font-heading text-label mb-2'>{t('hpo.tokenomics.burnsTitle')}</h4>
+            <ul
+              id='hpoBurnsList'
+              class='text-label grid gap-y-2.5'
+              aria-label={burnsLabel}
+              data-template={t('hpo.tokenomics.burnsLabel')}
+              data-separator={t('hpo.tokenomics.chartSeparator')}
+              data-tx-label={t('hpo.tokenomics.burnTx')}
+              data-labels={JSON.stringify(Object.fromEntries(burnRows.map((row) => [row.key, t(row.label)])))}
+            >
+              {
+                burnRows.map((row) => (
+                  <li
+                    id={`${row.id}Row`}
+                    class='flex flex-wrap items-baseline gap-x-2'
+                    hidden={row.source === undefined}
+                  >
+                    <span class='bg-ember inline-block size-2 shrink-0 self-center rounded-full' />
+                    <span class='min-w-0'>{t(row.label)}</span>
+                    <span class='text-text-faint text-caption min-w-0'>{t(row.note)}</span>
+                    <span class='num ms-auto whitespace-nowrap'>
+                      <span id={row.id}>{row.source?.amount ?? DASH}</span>
+                    </span>
+                    <span
+                      id={`${row.id}Txs`}
+                      class='text-text-faint text-caption basis-full ps-4'
+                      hidden={!row.source?.transactions.length}
+                    >
+                      {t('hpo.tokenomics.burnTxs')}{' '}
+                      {row.source?.transactions.map((href, i) => (
+                        <>
+                          {i > 0 && ' · '}
+                          <a
+                            href={href}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            class='text-accent'
+                            aria-label={t('hpo.tokenomics.burnTx', { n: i + 1 })}
+                          >
+                            {formatNumber(locale, i + 1)}
+                          </a>
+                        </>
+                      ))}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
           <!-- The fully diluted value, price × total supply, beside the market cap it is so much larger than
           (CoinGecko shows the FDV; a reader coming from there sees $4M, then $193K here). Baked with the
           rest; hpo-data.js re-interpolates the template in data-template on each refresh. -->
@@ -543,13 +626,27 @@ const hpoFaq = await Promise.all(
       {t('hpo.scarcity.title')}<AnchorLink anchor='scarcity' />
     </h2>
     <p class='text-text-muted mb-7 text-[18px]'>{t('hpo.scarcity.subtitle')}</p>
-    <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+    <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
       {
-        scarcity.map(({ icon, key }) => (
+        scarcity.map(({ icon, key, amount }) => (
           <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
             <img src={icon} class='size-11' alt='' />
             <div class='font-display font-heading text-[19px]'>{t(`hpo.scarcity.${key}.title`)}</div>
-            <p class='text-text-muted text-body leading-[1.55]'>{t(`hpo.scarcity.${key}.body`)}</p>
+            <p class='text-text-muted text-body leading-[1.55]'>
+              {t(`hpo.scarcity.${key}.body`, amount === undefined ? undefined : { amount })}
+            </p>
+            {key === 'buyAndBurn' && (
+              <p
+                id='hpoBurnBuyCard'
+                class='text-body leading-[1.55]'
+                data-template={t('hpo.scarcity.buyAndBurn.amount')}
+                hidden={buyAndBurnAmount === undefined}
+              >
+                {buyAndBurnAmount === undefined
+                  ? ''
+                  : `🔥 ${t('hpo.scarcity.buyAndBurn.amount', { amount: buyAndBurnAmount })}`}
+              </p>
+            )}
           </div>
         ))
       }

@@ -44,6 +44,18 @@ export interface GaugeData {
       // Whole HPO held in the project wallets, by allocation label (community, liquidity, …); from
       // the gauge's specs/hpo-locked-wallet-balances.md. Absent until the gauge ships it.
       locked_supply?: Record<string, number>
+      // Where the burned HPO went, whole HPO, from the gauge's specs/hpo-burn-breakdown.md:
+      // buy_and_burn is live (the burner contract's total plus the hand-operated September 2026
+      // burns, which are also in recorded as buy_and_burn_manual); recorded are the finished burns by
+      // label; other is what no record explains. Absent until the gauge ships it, or for a cycle whose
+      // burner read failed (specs/hpo-burn-breakdown.md).
+      burns?: {
+        total?: number
+        buy_and_burn?: number
+        recorded?: Record<string, number>
+        other?: number
+        transactions?: Record<string, string[]>
+      }
       // Percent units: -4.19 means -4.19 %. Not shown on the site since 2026-10-28: the /hpo/ change
       // follows the chart's range instead (src/data/stats.ts).
       price_change_percentage_24h?: number
@@ -430,4 +442,86 @@ export function hpoSupply(locale: Locale, data: GaugeData | undefined): HpoSuppl
         }))
       : undefined,
   }
+}
+
+// The burned HPO by source (specs/hpo-burn-breakdown.md), for the list under the supply bar and the
+// buy-and-burn card. Amounts are exact whole HPO, as the burned figure is. Undefined unless the gauge
+// sent the breakdown and it adds up: its total matches 1B minus the supply, and buy-and-burn, the
+// recorded burns and other sum to it, each within 1 HPO, with other not below -1. Anything else and
+// the page shows the burned total alone rather than parts that disagree with it.
+export interface HpoBurnSource {
+  key: 'buy' | 'team' | 'club' | 'ad' | 'other'
+  amount: string
+  // Tonviewer links, one per burn transaction; empty for the live and the unexplained parts.
+  transactions: string[]
+}
+
+// The recorded labels the page names, in its order; buy_and_burn_manual is inside buy-and-burn.
+const BURN_LABELS: Record<string, HpoBurnSource['key']> = { team: 'team', club: 'club', ad_revenue: 'ad' }
+const BUY_AND_BURN_MANUAL = 'buy_and_burn_manual'
+const TX_HASH = /^[0-9a-f]{64}$/
+
+export function hpoBurns(locale: Locale, data: GaugeData | undefined): HpoBurnSource[] | undefined {
+  const burns = data?.hpo?.market?.burns
+  const supply = data?.hpo?.market?.total_supply
+  if (burns === undefined || burns === null || typeof burns !== 'object' || !positive(supply)) {
+    return undefined
+  }
+  const { total, buy_and_burn: buy, other } = burns
+  const recorded = burns.recorded ?? {}
+  if (!positive(total) || typeof buy !== 'number' || buy < 0 || typeof other !== 'number' || other < -1) {
+    return undefined
+  }
+  if (Math.abs(total - (HPO_MINTED - supply)) > 1) {
+    return undefined
+  }
+  let partsSum = buy + other
+  for (const [label, value] of Object.entries(recorded)) {
+    if (typeof value !== 'number' || value < 0) {
+      return undefined
+    }
+    if (label !== BUY_AND_BURN_MANUAL) {
+      partsSum += value
+    }
+  }
+  if (Math.abs(partsSum - total) > 1) {
+    return undefined
+  }
+  const links = (label: string) => {
+    const list = burns.transactions?.[label]
+    return (Array.isArray(list) ? list : [])
+      .filter((hash) => typeof hash === 'string' && TX_HASH.test(hash))
+      .map((hash) => `https://tonviewer.com/transaction/${hash}`)
+  }
+  const parts: { key: HpoBurnSource['key']; value: number; transactions: string[] }[] = [
+    { key: 'buy', value: buy, transactions: [] },
+  ]
+  for (const [label, key] of Object.entries(BURN_LABELS)) {
+    const value = recorded[label]
+    if (positive(value)) {
+      parts.push({ key, value, transactions: links(label) })
+    }
+  }
+  // A recorded label the page does not name is not explained by any row, so it joins other.
+  let unnamed = 0
+  for (const [label, value] of Object.entries(recorded)) {
+    if (label !== BUY_AND_BURN_MANUAL && !(label in BURN_LABELS)) {
+      unnamed += value
+    }
+  }
+  if (other + unnamed > 1) {
+    parts.push({ key: 'other', value: other + unnamed, transactions: [] })
+  }
+  // Whole HPO that add up to the burned figure the page shows (1B minus the supply, rounded): each
+  // finished burn is rounded on its own, so it matches the figure its card prints, and the live
+  // buy-and-burn row (index 0) takes the difference, at most a couple of HPO, so a reader summing the
+  // list gets the total, not one more or less.
+  const rounded = parts.map((p) => Math.round(p.value))
+  rounded[0] += Math.round(HPO_MINTED - supply) - rounded.reduce((sum, v) => sum + v, 0)
+  // The gauge's parts add up exactly, so this moves the row by a couple of HPO at most; more means a
+  // payload the checks above let through at their edges, and the list is better left out.
+  if (rounded[0] < 0 || Math.abs(rounded[0] - buy) > 3) {
+    return undefined
+  }
+  return parts.map((p, i) => ({ key: p.key, amount: formatNumber(locale, rounded[i]), transactions: p.transactions }))
 }

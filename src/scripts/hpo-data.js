@@ -10,7 +10,8 @@
 //
 // The tokenomics card's supply bar (#hpoBurned #hpoSupplyCirculating #hpoSupplyHeld, each with a
 // `Pct` and a `Bar` element) and the fully diluted value sentence (#hpoFdv) refresh from the same
-// payload through hpoSupply(). The burned
+// payload through hpoSupply(), and the list of where the burned HPO came from (#hpoBurns, with the
+// buy-and-burn card's #hpoBurnBuyCard) through hpoBurns() (specs/hpo-burn-breakdown.md). The burned
 // count is the one figure with an entrance: it is blanked to zero as soon as this script runs
 // (the card is far below the fold) and counted up to the live figure when the card scrolls into
 // view; until 2026-10-17 it came from a TON v4 run in the browser instead of the gauge
@@ -27,7 +28,7 @@
 import { LOCALES } from '../i18n/registry.mjs'
 import { formatNumber } from '../i18n/format.ts'
 import { interpolate } from '../i18n/make-t.ts'
-import { gaugeValues, hpoSupply, HPO_SECTION_KEYS } from '../data/gauge.ts'
+import { gaugeValues, hpoBurns, hpoSupply, HPO_SECTION_KEYS } from '../data/gauge.ts'
 
 let locale = 'en'
 
@@ -234,6 +235,77 @@ let updateSupply = (data) => {
   }
 }
 
+// Where the burned HPO came from. A payload whose breakdown does not add up hides the list and the
+// card's sentence rather than leave parts beside a total they no longer match.
+const BURN_ROWS = {
+  buy: 'hpoBurnBuy',
+  team: 'hpoBurnTeam',
+  club: 'hpoBurnClub',
+  ad: 'hpoBurnAd',
+  other: 'hpoBurnOther',
+}
+
+function updateBurns(data) {
+  const burns = hpoBurns(locale, data)
+  const box = document.getElementById('hpoBurns')
+  const list = document.getElementById('hpoBurnsList')
+  const card = document.getElementById('hpoBurnBuyCard')
+  if (box != null) {
+    box.hidden = burns === undefined
+  }
+  const buy = burns?.find((b) => b.key === 'buy')
+  if (card != null) {
+    card.hidden = buy === undefined
+    if (buy !== undefined) {
+      card.textContent = '🔥 ' + interpolate(card.dataset.template ?? '', { amount: buy.amount })
+    }
+  }
+  if (burns === undefined || list == null) {
+    return
+  }
+  const labels = JSON.parse(list.dataset.labels ?? '{}')
+  for (const [key, stem] of Object.entries(BURN_ROWS)) {
+    const source = burns.find((b) => b.key === key)
+    const row = document.getElementById(stem + 'Row')
+    if (row != null) {
+      row.hidden = source === undefined
+    }
+    if (source === undefined) {
+      continue
+    }
+    SetText(document.getElementById(stem), source.amount)
+    const txs = document.getElementById(stem + 'Txs')
+    if (txs != null) {
+      txs.hidden = source.transactions.length === 0
+      // The links are rebuilt only when the set changed; hpoBurns() passes 64-hex hashes only.
+      const anchors = [...txs.querySelectorAll('a')].map((a) => a.href)
+      if (anchors.join() !== source.transactions.join()) {
+        const intro = txs.firstChild?.nodeType === Node.TEXT_NODE ? txs.firstChild.textContent : ''
+        txs.replaceChildren(document.createTextNode(intro))
+        source.transactions.forEach((href, i) => {
+          if (i > 0) {
+            txs.append(' · ')
+          }
+          const a = document.createElement('a')
+          a.href = href
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+          a.className = 'text-accent'
+          a.setAttribute('aria-label', interpolate(list.dataset.txLabel ?? '', { n: i + 1 }))
+          a.textContent = formatNumber(locale, i + 1)
+          txs.append(a)
+        })
+      }
+    }
+  }
+  list.setAttribute(
+    'aria-label',
+    interpolate(list.dataset.template ?? '', {
+      items: burns.map((b) => `${labels[b.key] ?? b.key} ${b.amount}`).join(list.dataset.separator ?? ', '),
+    }),
+  )
+}
+
 function updateHpoData(id) {
   if (id !== runId) {
     return
@@ -268,6 +340,7 @@ function updateHpoData(id) {
         SetText(el, values[id])
       }
       updateSupply(res.result)
+      updateBurns(res.result)
     })
     .catch(() => {
       if (id !== runId) {
