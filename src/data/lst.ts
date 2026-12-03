@@ -301,3 +301,86 @@ export async function measuredApy(id: Protocol, days: number, toDay?: string): P
   )
   return undefined
 }
+
+// Telegram's staking pool (stGram), identified 2026-12-03: specs/compare-pages-update-telegram-pool.md.
+export const TELEGRAM_POOL = 'EQCPzr5yEMsRQXs4NJv9rOKPcTuhFHnnRIPWEbyH_2uV8r3f'
+export const TELEGRAM_JETTON = '0:59a68c9f29d93a333252dd1f6c6fbcb9ac6bc5ac975147d8ac7d662c0f30d49d'
+// Test builds only: point this at an unreachable host to check the announced fallback.
+const TONAPI_URL = process.env.COMPARE_TONAPI_URL ?? 'https://tonapi.io'
+const TONCENTER_URL = process.env.COMPARE_TONCENTER_URL ?? 'https://toncenter.com'
+
+export interface PoolEstimate {
+  /** Tonviewer's "Estimated APY", as a fraction (0.0808 = 8.08%). */
+  apy: number
+  /** UTC day it was read, YYYY-MM-DD. */
+  readOn: string
+}
+
+let pendingEstimate: Promise<PoolEstimate | undefined> | undefined
+
+/**
+ * Tonviewer's estimated APY for Telegram's pool, read once per build from tonapi (the service Tonviewer
+ * shows). Never throws: undefined when it cannot be read or is not a plausible percentage (0.5 to 100; a
+ * fraction such as 0.08 sent by mistake is refused rather than shown as 0.1%).
+ */
+export function telegramEstimate(): Promise<PoolEstimate | undefined> {
+  if (pendingEstimate === undefined) {
+    pendingEstimate = (async () => {
+      try {
+        const res = await fetch(`${TONAPI_URL}/v2/staking/pool/${TELEGRAM_POOL}`, {
+          headers: { 'user-agent': 'hipo-website-build (+https://hipo.finance)' },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        })
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+        const apy = ((await res.json()) as { pool?: { apy?: unknown } }).pool?.apy
+        if (typeof apy !== 'number' || !Number.isFinite(apy) || apy < 0.5 || apy >= 100) {
+          throw new Error(`implausible apy ${String(apy)}`)
+        }
+        return { apy: apy / 100, readOn: isoDay(Date.now()) }
+      } catch (e) {
+        console.warn(
+          '[lst] Tonviewer estimate for Telegram unavailable, showing the announced APY:',
+          (e as Error).message,
+        )
+        return undefined
+      }
+    })()
+  }
+  return pendingEstimate
+}
+
+let pendingFee: Promise<number | undefined> | undefined
+
+/**
+ * Telegram's pool governance fee as read from the contract (get_pool_full_data, stack index 11, the
+ * same pool contract as Tonstakers). Only "is it zero" is used. Never throws: undefined when unread.
+ */
+export function telegramFee(): Promise<number | undefined> {
+  if (pendingFee === undefined) {
+    pendingFee = (async () => {
+      try {
+        const res = await fetch(`${TONCENTER_URL}/api/v3/runGetMethod`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'user-agent': 'hipo-website-build (+https://hipo.finance)' },
+          body: JSON.stringify({ address: TELEGRAM_POOL, method: 'get_pool_full_data', stack: [] }),
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        })
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+        const body = (await res.json()) as { exit_code?: number; stack?: { type: string; value: unknown }[] }
+        const entry = body.stack?.[11]
+        if (body.exit_code !== 0 || entry?.type !== 'num' || typeof entry.value !== 'string') {
+          throw new Error('unexpected get_pool_full_data result')
+        }
+        return Number(BigInt(entry.value))
+      } catch (e) {
+        console.warn('[lst] Telegram pool fee unavailable:', (e as Error).message)
+        return undefined
+      }
+    })()
+  }
+  return pendingFee
+}

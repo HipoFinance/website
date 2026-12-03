@@ -9,6 +9,17 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-03 — Compare pages: Telegram's pool, bold opening line, /compare/telegram-staking/
+
+- Telegram's pool identified as `EQCPzr5y…V8r3f`: its token "Telegram Staked Gram" (stGram) has its image on telegram.org; the page names the pool and token with Tonviewer links.
+- The Telegram figure is now Tonviewer's "Estimated APY" for the pool (tonapi `staking/pool`), read at each build and labelled as an estimate with its date; the announced "about 16%" stays as a second row and is the fallback when the estimate cannot be read. The fee row reads the pool's governance fee from the contract (0% today).
+- Declined: the measured figure since the pool's launch (about 4 days, about 17% a year): too short, by Alireza's decision. It is also why the estimate is labelled as forward-looking, not as what the pool has paid.
+- Both pages open with a line built from the figures: bold "more profitable", the two APYs, the gap and the extra GRAM a year on 10,000 GRAM at today's rates. Shown only when Hipo leads in the rounded figures; otherwise a neutral line. The gap is a whole percent rounded down below 2x and "N times" rounded down to one decimal from 2x ("104% more" was declined as easy to misread); "up to" was dropped as the gap is measured, not a maximum.
+- The Telegram page moved to `/compare/telegram-staking/`; `/compare/telegram/` is a noindex redirect stub, kept out of the sitemap. `llms.txt` updated.
+- The gauge records Telegram's pool daily from its next deploy (gauge repo, same date), so a measured 30-day figure can exist from early January; switching the page to it is left open.
+- Copy of both pages edited with the humanizer skill: bold labels on the cost items removed, page-describing leads shortened, "actually" and a staged contrast dropped; the bold opening line kept as Alireza asked.
+- Spec: `specs/compare-pages-update-telegram-pool.md`. Code review: no confirmed failing case after one re-check (six display findings fixed). Not money-audited (no-go by Alireza).
+
 ## 2026-12-03 — Compare pages: Hipo vs Tonstakers and Hipo vs Telegram GRAM Staking
 
 - New English-only pages `/compare/tonstakers/` and `/compare/telegram/` (`CompareRoute.astro`, `compare/Steps.astro`, catalog `en/compare.json`): the two APYs, why move to Hipo, what moving costs and when Hipo's higher APY earns it back, a step-by-step guide, common questions (FAQPage JSON-LD with `dateModified`), and a link to `/stake/`. Why: Telegram announced staking in its wallet on 2026-12-02, and stakers already moving elsewhere find Hipo by searching (the outreach experiment). Spec: `specs/compare-pages-tonstakers-telegram.md`.

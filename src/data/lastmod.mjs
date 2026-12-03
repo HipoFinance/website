@@ -63,7 +63,7 @@ const ROUTES = {
 }
 
 // English-only pages, keyed by their first URL segment; every page under that segment dates from the
-// one input named. /compare/tonstakers/ and /compare/telegram/ share their catalog
+// one input named. /compare/tonstakers/ and /compare/telegram-staking/ share their catalog
 // (specs/compare-pages-tonstakers-telegram.md). /verify/ and /vs/ were English-only until translated
 // (2026-09-01, 2026-09-14) and moved into ROUTES above. The blog has its own branch in inputsFor().
 const ENGLISH_ONLY = { compare: 'src/i18n/en/compare.json' }

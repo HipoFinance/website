@@ -383,6 +383,8 @@ export default defineConfig({
   // while fa and ru were released. The removed locales' copies go with them: `/hi/docs/…/why-ton/`
   // and `/it/docs/…/why-ton/` were noindex stubs, so letting them 404 costs nothing.
   redirects: {
+    // The Telegram compare page moved the day it went live (specs/compare-pages-update-telegram-pool.md).
+    '/compare/telegram/': '/compare/telegram-staking/',
     ...REMOVED_LOCALE_REDIRECTS,
     ...RENAMED_LOCALE_REDIRECTS,
     ...DOCS_RENAMED_PAGE_REDIRECTS,

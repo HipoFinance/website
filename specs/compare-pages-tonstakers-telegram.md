@@ -229,7 +229,7 @@ Rejected:
 - [x] The Telegram unstake part shows the "based on Telegram's announcement" note, has no screenshots, and every statement in it can be traced to a cited announcement report; the page lists those sources.
 - [x] At 360 px and at 1440 px, in light and dark mode, the pages have no horizontal scroll and the steps and table are readable (Playwright screenshots, local preview).
 - [ ] The page source holds one FAQPage JSON-LD block, and Google's Rich Results Test accepts it.
-- [ ] The sitemap lists `https://hipo.finance/compare/tonstakers/` and `/compare/telegram/` in `sitemap-en-site-0.xml` with a `lastmod`, and no other-locale URL for them.
+- [x] The sitemap lists `https://hipo.finance/compare/tonstakers/` and `/compare/telegram/` in `sitemap-en-site-0.xml` with a `lastmod`, and no other-locale URL for them.
 - [x] `/vs/`, the header and the footer show no new link.
 - [x] Each page's `<title>` and meta description start with the protocol's search phrase, the H1 names the protocol, and the WebPage JSON-LD has `dateModified`.
 

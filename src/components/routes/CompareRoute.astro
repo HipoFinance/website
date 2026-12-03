@@ -1,10 +1,10 @@
 ---
-// The two English-only compare pages, /compare/tonstakers/ and /compare/telegram/
-// (specs/compare-pages-tonstakers-telegram.md). Every figure is computed at build time from the
-// daily exchange rates in src/data/lst.ts; nothing refreshes in the browser.
+// The two English-only compare pages, /compare/tonstakers/ and /compare/telegram-staking/
+// (specs/compare-pages-tonstakers-telegram.md, specs/compare-pages-update-telegram-pool.md). Every
+// figure is computed at build time; nothing refreshes in the browser.
 //
-// The Telegram figure is ANNOUNCED, not measured, and must never read as measured. When Telegram's
-// contract is known and 30 days of samples exist, switch TELEGRAM below to the measured source.
+// The Telegram figure is NOT measured and must never read as measured: it is Tonviewer's estimate for
+// Telegram's pool, read at build, or Telegram's announced APY when that cannot be read.
 import Layout from '../../layouts/LandingLayout.astro'
 import Banner from '../Banner.astro'
 import Header from '../SiteHeader.astro'
@@ -13,7 +13,14 @@ import Steps from '../compare/Steps.astro'
 import { faqPageJsonLd } from '../pages/jsonLd.ts'
 import { getT } from '../../i18n/t.ts'
 import { formatDate, formatNumber, formatPercent } from '../../i18n/format.ts'
-import { latestRateDay, measuredApy } from '../../data/lst.ts'
+import {
+  latestRateDay,
+  measuredApy,
+  telegramEstimate,
+  telegramFee,
+  TELEGRAM_JETTON,
+  TELEGRAM_POOL,
+} from '../../data/lst.ts'
 import rates from '../../data/lst-rates.json' with { type: 'json' }
 
 interface Props {
@@ -39,6 +46,7 @@ const TELEGRAM = {
 }
 
 const isTelegram = protocol === 'telegram'
+const SLUGS = { tonstakers: 'tonstakers', telegram: 'telegram-staking' }
 const NAMES = { tonstakers: 'Tonstakers', telegram: 'Telegram GRAM Staking' }
 const otherName = NAMES[protocol]
 const ROUND_DAYS = 65536 / 86400
@@ -56,15 +64,31 @@ const [x30, x365] = isTelegram
 const asOfDay = D ?? new Date().toISOString().slice(0, 10)
 const asOf = formatDate(locale, Date.parse(asOfDay + 'T00:00:00Z'), { dateStyle: 'long', timeZone: 'UTC' })
 
+const [tgEstimate, tgFee] = isTelegram ? await Promise.all([telegramEstimate(), telegramFee()]) : [undefined, undefined]
+const fmtDay = (day: string) =>
+  formatDate(locale, Date.parse(day + 'T00:00:00Z'), { dateStyle: 'long', timeZone: 'UTC' })
+
 const apyH = h30?.apy
-const apyX = isTelegram ? TELEGRAM.announcedApy : x30?.apy
-// Same rounding as displayed: a lead shows only when the one-decimal figures differ.
-const round1 = (v: number) => Math.round(v * 1000) / 10
+// Telegram: Tonviewer's estimate when it could be read, else the announced figure.
+const apyX = isTelegram ? (tgEstimate?.apy ?? TELEGRAM.announcedApy) : x30?.apy
+// A figure in whole tenths of a percent, exactly as displayed (Intl's rounding, not Math.round, so the
+// two can never disagree on a half-way value): 0.1656 -> 166. A lead shows only when these differ.
+const tenths = (v: number) =>
+  Math.round(
+    Number(
+      formatNumber('en', v, {
+        style: 'percent',
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+        useGrouping: false,
+      }).replace('%', ''),
+    ) * 10,
+  )
 // Test builds only: COMPARE_FORCE_NO_LEAD=1 puts the other protocol's APY above Hipo's.
 const forceNoLead = process.env.COMPARE_FORCE_NO_LEAD === '1'
 // Both figures known: only then may the page say who is ahead. A missing one says nothing.
 const measured = apyH !== undefined && apyX !== undefined
-const lead = !forceNoLead && apyH !== undefined && apyX !== undefined && round1(apyH) > round1(apyX)
+const lead = !forceNoLead && apyH !== undefined && apyX !== undefined && tenths(apyH) > tenths(apyX)
 const paybackDays = lead ? Math.ceil((apyX! * ROUND_DAYS) / (apyH! - apyX!)) : undefined
 
 const DASH = '—'
@@ -79,21 +103,67 @@ const announcedText = t('compare.table.announcedValue', {
   apy: formatPercent(locale, TELEGRAM.announcedApy, 0),
 })
 const estimate = t('compare.table.estimate')
+const tonviewerText =
+  tgEstimate === undefined
+    ? undefined
+    : t('compare.table.tonviewerValue', { apy: pct(tgEstimate.apy), date: fmtDay(tgEstimate.readOn) })
+// What the Telegram column shows as its APY now.
+const telegramNowText = tonviewerText ?? announcedText
+
+// The opening line (specs/compare-pages-update-telegram-pool.md): claims only on a lead, from the
+// figures as shown, in integer tenths so no float error moves a step. Below 2x a whole percent rounded
+// down; from 2x "N times", rounded down to one decimal. A gap under 1% or no extra GRAM gets no claim.
+let pitch: string | undefined
+if (apyH !== undefined && apyX !== undefined) {
+  const a = tenths(apyH)
+  const b = tenths(apyX)
+  const gapPct = b > 0 ? Math.floor((100 * (a - b)) / b) : 0
+  const more = Math.round(EXAMPLE * apyH) - Math.round(EXAMPLE * apyX)
+  const params = {
+    hipo: pct(apyH),
+    // The announced figure has no decimal to show.
+    other: isTelegram && tgEstimate === undefined ? formatPercent(locale, apyX, 0) : pct(apyX),
+    source: t(
+      tgEstimate === undefined ? 'compare.telegram.pitchSourceAnnounced' : 'compare.telegram.pitchSourceTonviewer',
+    ),
+  }
+  if (lead && gapPct >= 1 && more > 0) {
+    const gap =
+      a >= 2 * b
+        ? t('compare.pitch.gapTimes', {
+            n: formatNumber(locale, Math.floor((10 * a) / b) / 10, {
+              minimumFractionDigits: 1,
+              maximumFractionDigits: 1,
+            }),
+          })
+        : t('compare.pitch.gapPercent', { n: String(gapPct) })
+    pitch = tHtml(`compare.${protocol}.hero.pitch`, { ...params, gap, gram: gram(more) })
+  } else {
+    pitch = tHtml(`compare.${protocol}.hero.pitchNeutral`, params)
+  }
+}
 // The 365-day window reaches back before the ~3% months only when its start is before May 2026.
 const showWindowNote = !isTelegram && x365 !== undefined && h365 !== undefined && x365.from < '2026-05-01'
 
 type Row = { label: string; hipo: string; other: string; hipoAccent?: boolean }
 const rows: Row[] = isTelegram
   ? [
-      { label: t('compare.table.apyAnnounced'), hipo: pct(apyH), other: announcedText },
+      { label: t('compare.table.apyAnnounced'), hipo: pct(apyH), other: telegramNowText },
+      ...(tonviewerText === undefined
+        ? []
+        : [{ label: t('compare.table.apyTelegramAnnounced'), hipo: DASH, other: announcedText }]),
       // Like for like: both sides at today's rate. A 365-day Hipo figure has no Telegram counterpart
       // and still holds the ~3% months before April 2026, so it is left off this page.
       {
         label: t('compare.table.earnedAnnounced'),
         hipo: h30 === undefined ? DASH : `${gram(EXAMPLE * h30.apy)} GRAM (${estimate})`,
-        other: `${gram(EXAMPLE * TELEGRAM.announcedApy)} GRAM (${estimate})`,
+        other: `${gram(EXAMPLE * apyX!)} GRAM (${estimate})`,
       },
-      { label: t('compare.table.fee'), hipo: t('compare.table.feeHipo'), other: t('compare.table.feeUnknown') },
+      {
+        label: t('compare.table.fee'),
+        hipo: t('compare.table.feeHipo'),
+        other: t(tgFee === 0 ? 'compare.table.feeZeroToday' : 'compare.table.feeUnknown'),
+      },
     ]
   : [
       { label: t('compare.table.apy30'), hipo: pct(h30?.apy), other: pct(x30?.apy) },
@@ -138,7 +208,7 @@ const part1Steps = isTelegram
 
 const title = t(`compare.${protocol}.seoTitle`)
 const description = t(`compare.${protocol}.seoDescription`)
-const page = { path: `/compare/${protocol}/`, title, description, locale } as const
+const page = { path: `/compare/${SLUGS[protocol]}/`, title, description, locale } as const
 const jsonLd = faqPageJsonLd(faq, page)
 // The data date is when the page's figures last changed.
 const graph = (jsonLd as { '@graph'?: Record<string, unknown>[] })['@graph']
@@ -149,7 +219,9 @@ if (graph !== undefined) {
 }
 
 const heroTitle = t(`compare.${protocol}.hero.title`)
-const paybackKey = `compare.${isTelegram ? 'telegram.' : ''}cost.payback${paybackDays === 1 ? 'One' : ''}`
+// Telegram: say which rate the payback is worked out from.
+const paybackScope = !isTelegram ? '' : tgEstimate !== undefined ? 'telegram.estimate.' : 'telegram.'
+const paybackKey = `compare.${paybackScope}cost.payback${paybackDays === 1 ? 'One' : ''}`
 const prose =
   'text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover [&_strong]:text-text leading-[1.6] [&_a]:underline'
 const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
@@ -175,7 +247,16 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
         {heroTitle}
       </h1>
 
-      <p class='text-text-muted text-lead max-w-[560px] leading-[1.6] lg:text-[19px]'>
+      {
+        pitch !== undefined && (
+          <p
+            class='text-text text-lead [&_strong]:text-accent max-w-[600px] leading-[1.6] lg:text-[19px]'
+            set:html={pitch}
+          />
+        )
+      }
+
+      <p class='text-text-muted text-body max-w-[560px] leading-[1.6]'>
         {t(`compare.${protocol}.hero.lead`)}
       </p>
 
@@ -186,10 +267,17 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
         </div>
         <div class='border-border bg-surface rounded-card border px-6 py-5'>
           <dt class='text-text-muted mb-1 text-sm'>
-            {otherName} · {isTelegram ? t('compare.hero.announced') : t('compare.hero.measured')}
+            {otherName} ·{' '}
+            {
+              !isTelegram
+                ? t('compare.hero.measured')
+                : tgEstimate !== undefined
+                  ? t('compare.hero.tonviewer', { date: fmtDay(tgEstimate.readOn) })
+                  : t('compare.hero.announced')
+            }
           </dt>
           <dd class='font-display text-text num text-display-sm font-heading'>
-            {isTelegram ? announcedText : pct(x30?.apy)}
+            {isTelegram ? (tgEstimate !== undefined ? pct(tgEstimate.apy) : announcedText) : pct(x30?.apy)}
           </dd>
         </div>
       </dl>
@@ -256,7 +344,32 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
           isTelegram && (
             <div class='mt-6'>
               <h4 class='font-display text-text font-heading mb-2 text-base'>{t('compare.telegram.sourceHeading')}</h4>
-              <p class={`${prose} text-body mb-3`}>{t('compare.telegram.sourceBody')}</p>
+              <p class={`${prose} text-body mb-3`} set:html={tHtml('compare.telegram.sourceBody')} />
+              <ul class='mb-3 space-y-2'>
+                {[
+                  { name: t('compare.telegram.poolLabel'), address: TELEGRAM_POOL },
+                  { name: t('compare.telegram.tokenLabel'), address: TELEGRAM_JETTON },
+                ].map((item) => (
+                  <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
+                    <span class='text-text font-medium'>{item.name}</span>
+                    <a
+                      href={`https://tonviewer.com/${item.address}`}
+                      rel='noopener'
+                      class='text-accent hover:text-accent-hover min-w-0 font-mono break-all underline'
+                      dir='ltr'
+                    >
+                      {item.address}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p
+                class={`${prose} text-body mb-3`}
+                set:html={tHtml(
+                  tgEstimate !== undefined ? 'compare.telegram.sourceTonviewer' : 'compare.telegram.sourceFallback',
+                )}
+              />
+              <p class={`${prose} text-body mb-3`}>{t('compare.telegram.announcedReports')}</p>
               <ul class='space-y-1.5'>
                 {TELEGRAM.sources.map((source) => (
                   <li class='text-label'>
