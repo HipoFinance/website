@@ -113,7 +113,10 @@ const telegramNowText = tonviewerText ?? announcedText
 // The opening line (specs/compare-pages-update-telegram-pool.md): claims only on a lead, from the
 // figures as shown, in integer tenths so no float error moves a step. Below 2x a whole percent rounded
 // down; from 2x "N times", rounded down to one decimal. A gap under 1% or no extra GRAM gets no claim.
-let pitch: string | undefined
+type Pitch =
+  | { kind: 'lead'; question: string; answer: string; facts: { figure: string; label: string }[] }
+  | { kind: 'neutral'; text: string }
+let pitch: Pitch | undefined
 if (apyH !== undefined && apyX !== undefined) {
   const a = tenths(apyH)
   const b = tenths(apyX)
@@ -128,18 +131,27 @@ if (apyH !== undefined && apyX !== undefined) {
     ),
   }
   if (lead && gapPct >= 1 && more > 0) {
-    const gap =
-      a >= 2 * b
-        ? t('compare.pitch.gapTimes', {
-            n: formatNumber(locale, Math.floor((10 * a) / b) / 10, {
-              minimumFractionDigits: 1,
-              maximumFractionDigits: 1,
-            }),
-          })
-        : t('compare.pitch.gapPercent', { n: String(gapPct) })
-    pitch = tHtml(`compare.${protocol}.hero.pitch`, { ...params, gap, gram: gram(more) })
+    const times = a >= 2 * b
+    const gapFigure = times
+      ? t('compare.pitch.gapTimesFigure', {
+          n: formatNumber(locale, Math.floor((10 * a) / b) / 10, {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }),
+        })
+      : t('compare.pitch.gapPercentFigure', { n: String(gapPct) })
+    pitch = {
+      kind: 'lead',
+      question: tHtml(`compare.${protocol}.pitch.question`),
+      answer: tHtml(`compare.${protocol}.pitch.answer`, params),
+      facts: [
+        { figure: gapFigure, label: t(times ? 'compare.pitch.gapTimesLabel' : 'compare.pitch.gapPercentLabel') },
+        { figure: t('compare.pitch.gramFigure', { gram: gram(more) }), label: t('compare.pitch.gramLabel') },
+        { figure: t('compare.pitch.liquidFigure'), label: tHtml('compare.pitch.liquidLabel') },
+      ],
+    }
   } else {
-    pitch = tHtml(`compare.${protocol}.hero.pitchNeutral`, params)
+    pitch = { kind: 'neutral', text: tHtml(`compare.${protocol}.hero.pitchNeutral`, params) }
   }
 }
 // The 365-day window reaches back before the ~3% months only when its start is before May 2026.
@@ -247,15 +259,6 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
         {heroTitle}
       </h1>
 
-      {
-        pitch !== undefined && (
-          <p
-            class='text-text text-lead [&_strong]:text-accent max-w-[600px] leading-[1.6] lg:text-[19px]'
-            set:html={pitch}
-          />
-        )
-      }
-
       <p class='text-text-muted text-body max-w-[560px] leading-[1.6]'>
         {t(`compare.${protocol}.hero.lead`)}
       </p>
@@ -283,6 +286,46 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
       </dl>
 
       <p class='text-text-faint text-label leading-[1.6]'>{t('compare.hero.asOf', { date: asOf })}</p>
+
+      {
+        pitch?.kind === 'neutral' && (
+          <p class='text-text-muted text-lead max-w-[600px] leading-[1.6]' set:html={pitch.text} />
+        )
+      }
+      {
+        pitch?.kind === 'lead' && (
+          <div
+            class='border-border rounded-card border p-6 sm:p-8'
+            style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+          >
+            <p
+              class='font-display text-text font-heading [&_strong]:text-accent text-title-sm sm:text-section leading-[1.25]'
+              set:html={pitch.question}
+            />
+            <p
+              class='text-text-muted [&_strong]:text-text text-lead mt-3 max-w-[600px] leading-[1.6]'
+              set:html={pitch.answer}
+            />
+            <ul class='mt-6 grid gap-3 sm:grid-cols-3'>
+              {pitch.facts.map((fact) => (
+                <li class='bg-surface border-border rounded-tile flex flex-col gap-1.5 border p-5'>
+                  <span class='font-display text-accent num font-heading text-[32px] leading-none'>{fact.figure}</span>
+                  <span
+                    class='text-text-muted text-small [&_a]:text-accent leading-[1.5] [&_a]:underline'
+                    set:html={fact.label}
+                  />
+                </li>
+              ))}
+            </ul>
+            <a
+              href='/stake/'
+              class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+            >
+              {t('compare.cta.button')}
+            </a>
+          </div>
+        )
+      }
     </section>
 
     <section class='pb-14'>

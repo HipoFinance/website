@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-03 — Compare pages: the opening line becomes a block below the figure cards
+
+- The bold opening line moved below the two figure cards and split into parts, at Alireza's request: the question as a heading ("more profitable" in coral), the answer with both APYs, three fact tiles (the reward gap, the extra GRAM a year on 10,000 GRAM, hGRAM stays liquid) and a "Stake GRAM" button, on the coral wash of the closing section.
+- Same rules as before: the block shows only on a lead of at least 1% with extra GRAM; otherwise one plain line.
+- Declined: one-row tiles on phones (figure beside its line); tried and dropped, as it barely reduced the height.
+
 ## 2026-12-03 — Compare pages: Telegram's pool, bold opening line, /compare/telegram-staking/
 
 - Telegram's pool identified as `EQCPzr5y…V8r3f`: its token "Telegram Staked Gram" (stGram) has its image on telegram.org; the page names the pool and token with Tonviewer links.
