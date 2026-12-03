@@ -76,6 +76,15 @@ async function fetchTail(): Promise<Record<string, Record<string, DailySample>> 
 }
 
 let pending: Promise<GrowthSeries> | undefined
+let pendingTail: ReturnType<typeof fetchTail> | undefined
+
+/** The gauge tail, fetched once per build and shared by growthSeries() and measuredApy(). */
+function tailOnce() {
+  if (pendingTail === undefined) {
+    pendingTail = fetchTail()
+  }
+  return pendingTail
+}
 
 /** The sampled growth series, computed once per build and shared by every prerendered page. */
 export function growthSeries(): Promise<GrowthSeries> {
@@ -88,7 +97,7 @@ export function growthSeries(): Promise<GrowthSeries> {
 async function buildSeries(): Promise<GrowthSeries> {
   const baselineStart = Date.parse(rates.start + 'T00:00:00Z')
   const baselineEnd = baselineStart + (rates.days - 1) * dayMs
-  const tail = await fetchTail()
+  const tail = await tailOnce()
 
   // How far past the baseline the gauge can carry us. A tail date at or before the baseline's last
   // day is ignored outright rather than compared — see the rule in this file's header.
@@ -195,4 +204,100 @@ async function buildSeries(): Promise<GrowthSeries> {
   }
 
   return { days: indices.map((i) => days[i]), growth: sampled }
+}
+
+export interface MeasuredApy {
+  /** `(rTo / rFrom) ^ (365 / realDays) − 1`, as a fraction. */
+  apy: number
+  /** ISO day of the earlier rate: the nearest day with a rate at or before `to` − `days`. */
+  from: string
+  /** ISO day of the later rate. */
+  to: string
+  /** The real number of days between `from` and `to`. */
+  realDays: number
+  /** The exchange rate, staked / supply, on `from` and on `to`. */
+  rFrom: number
+  rTo: number
+}
+
+/** How many days before `to` − `days` measuredApy() looks for a sample before giving up. */
+const MAX_STEP_BACK = 7
+
+async function rateReader(id: Protocol) {
+  const baselineStart = Date.parse(rates.start + 'T00:00:00Z')
+  const baselineEnd = baselineStart + (rates.days - 1) * dayMs
+  const baseline = (rates.protocols as Record<string, { staked: (string | null)[]; supply: (string | null)[] }>)[id]
+  const tailSamples = (await tailOnce())?.[id] ?? {}
+
+  const rateOn = (day: string): number => {
+    const ms = Date.parse(day + 'T00:00:00Z')
+    let staked: string | null | undefined
+    let supply: string | null | undefined
+    if (ms < baselineStart) {
+      return Number.NaN
+    }
+    if (ms <= baselineEnd) {
+      const i = Math.round((ms - baselineStart) / dayMs)
+      staked = baseline.staked[i]
+      supply = baseline.supply[i]
+    } else {
+      staked = tailSamples[day]?.staked
+      supply = tailSamples[day]?.supply
+    }
+    return staked == null || supply == null ? Number.NaN : Number(staked) / Number(supply)
+  }
+
+  // Walk back from the newest day any source knows to the newest one with a rate.
+  const latestDay = (): string | undefined => {
+    let latest = baselineEnd
+    for (const date of Object.keys(tailSamples)) {
+      const ms = Date.parse(date + 'T00:00:00Z')
+      if (Number.isFinite(ms) && ms > latest) {
+        latest = ms
+      }
+    }
+    for (; latest >= baselineStart; latest -= dayMs) {
+      if (Number.isFinite(rateOn(isoDay(latest)))) {
+        return isoDay(latest)
+      }
+    }
+    return undefined
+  }
+  return { rateOn, latestDay }
+}
+
+/** The protocol's latest day with a rate, or undefined when it has none. */
+export async function latestRateDay(id: Protocol): Promise<string | undefined> {
+  return (await rateReader(id)).latestDay()
+}
+
+/**
+ * The measured APY of one protocol over about `days` days, from the same merged daily samples
+ * growthSeries() reads (the committed baseline first, the gauge tail only for later dates). `to` is
+ * `toDay`, or the latest day the protocol has a rate for; `from` is the nearest day with a rate at or
+ * before `to` − `days`, at most 7 days further back, and the APY uses the real days between them.
+ * Returns undefined, with one warning, when there is no rate on `to` or no `from` in reach.
+ */
+export async function measuredApy(id: Protocol, days: number, toDay?: string): Promise<MeasuredApy | undefined> {
+  const { rateOn, latestDay } = await rateReader(id)
+  const to = toDay ?? latestDay()
+  const rTo = to === undefined ? Number.NaN : rateOn(to)
+  if (to === undefined || !Number.isFinite(rTo)) {
+    console.warn(`lst: ${id} has no rate on ${to ?? 'any day'}, cannot measure ${days} days`)
+    return undefined
+  }
+  const toMs = Date.parse(to + 'T00:00:00Z')
+  for (let back = 0; back <= MAX_STEP_BACK; back++) {
+    const fromMs = toMs - (days + back) * dayMs
+    const from = isoDay(fromMs)
+    const rFrom = rateOn(from)
+    if (Number.isFinite(rFrom)) {
+      const realDays = days + back
+      return { apy: Math.pow(rTo / rFrom, 365 / realDays) - 1, from, to, realDays, rFrom, rTo }
+    }
+  }
+  console.warn(
+    `lst: ${id} has no rate within ${MAX_STEP_BACK} days before ${isoDay(toMs - days * dayMs)}, cannot measure ${days} days to ${to}`,
+  )
+  return undefined
 }

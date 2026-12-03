@@ -26,8 +26,21 @@ export type CatalogKey =
   | keyof typeof import('./en/app.json')
   | keyof typeof import('./en/blog.json')
   | keyof typeof import('./en/club.json')
+  | keyof typeof import('./en/compare.json')
 
-export const NAMESPACES = ['site', 'landing', 'hpo', 'faq', 'verify', 'vs', 'seo', 'app', 'blog', 'club'] as const
+export const NAMESPACES = [
+  'site',
+  'landing',
+  'hpo',
+  'faq',
+  'verify',
+  'vs',
+  'seo',
+  'app',
+  'blog',
+  'club',
+  'compare',
+] as const
 export type Namespace = (typeof NAMESPACES)[number]
 
 // All catalogs, statically imported at build time. meta.json (review sidecar) and docs-sidebar.json are
@@ -58,7 +71,9 @@ const translators = new Map<string, Translator>()
 // is always merged in as the fallback.
 export function getT(
   locale: Locale,
-  namespaces: readonly string[] = NAMESPACES.filter((n) => n !== 'app' && n !== 'blog' && n !== 'club'),
+  namespaces: readonly string[] = NAMESPACES.filter(
+    (n) => n !== 'app' && n !== 'blog' && n !== 'club' && n !== 'compare',
+  ),
 ): Translator {
   const cacheKey = locale + ':' + namespaces.join(',')
   let translator = translators.get(cacheKey)

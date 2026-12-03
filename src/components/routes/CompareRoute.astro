@@ -1,0 +1,388 @@
+---
+// The two English-only compare pages, /compare/tonstakers/ and /compare/telegram/
+// (specs/compare-pages-tonstakers-telegram.md). Every figure is computed at build time from the
+// daily exchange rates in src/data/lst.ts; nothing refreshes in the browser.
+//
+// The Telegram figure is ANNOUNCED, not measured, and must never read as measured. When Telegram's
+// contract is known and 30 days of samples exist, switch TELEGRAM below to the measured source.
+import Layout from '../../layouts/LandingLayout.astro'
+import Banner from '../Banner.astro'
+import Header from '../SiteHeader.astro'
+import Footer from '../SiteFooter.astro'
+import Steps from '../compare/Steps.astro'
+import { faqPageJsonLd } from '../pages/jsonLd.ts'
+import { getT } from '../../i18n/t.ts'
+import { formatDate, formatNumber, formatPercent } from '../../i18n/format.ts'
+import { latestRateDay, measuredApy } from '../../data/lst.ts'
+import rates from '../../data/lst-rates.json' with { type: 'json' }
+
+interface Props {
+  protocol: 'tonstakers' | 'telegram'
+}
+
+const { protocol } = Astro.props
+const locale = 'en'
+const { t, tHtml } = getT(locale, ['compare', 'site'])
+
+// What the Telegram figures rest on. Change here, not in the markup.
+const TELEGRAM = {
+  announcedApy: 0.16,
+  announcedOn: '2 December 2026',
+  sources: [
+    {
+      name: 'The Block',
+      url: 'https://www.theblock.co/news/ecosystems/2026-12-02-telegram-adds-gram-staking-backs-ton-prediction-market-new-era-overhaul-449524',
+    },
+    { name: 'ForkLog', url: 'https://forklog.com/en/telegram-unveils-major-updates-for-messenger/' },
+    { name: 'Coindoo', url: 'https://coindoo.com/telegram-adds-gram-staking-inside-its-wallet/' },
+  ],
+}
+
+const isTelegram = protocol === 'telegram'
+const NAMES = { tonstakers: 'Tonstakers', telegram: 'Telegram GRAM Staking' }
+const otherName = NAMES[protocol]
+const ROUND_DAYS = 65536 / 86400
+const EXAMPLE = 10000
+
+// One day D for both protocols: the earlier of the two latest days with a rate (Telegram: Hipo's).
+const latestDays = await Promise.all([latestRateDay('hipo'), isTelegram ? undefined : latestRateDay('tonstakers')])
+const D = latestDays.filter((d): d is string => d !== undefined).sort()[0]
+const measure = (id: 'hipo' | 'tonstakers', days: number) => (D === undefined ? undefined : measuredApy(id, days, D))
+const [h30, h365] = await Promise.all([measure('hipo', 30), measure('hipo', 365)])
+const [x30, x365] = isTelegram
+  ? [undefined, undefined]
+  : await Promise.all([measure('tonstakers', 30), measure('tonstakers', 365)])
+
+const asOfDay = D ?? new Date().toISOString().slice(0, 10)
+const asOf = formatDate(locale, Date.parse(asOfDay + 'T00:00:00Z'), { dateStyle: 'long', timeZone: 'UTC' })
+
+const apyH = h30?.apy
+const apyX = isTelegram ? TELEGRAM.announcedApy : x30?.apy
+// Same rounding as displayed: a lead shows only when the one-decimal figures differ.
+const round1 = (v: number) => Math.round(v * 1000) / 10
+// Test builds only: COMPARE_FORCE_NO_LEAD=1 puts the other protocol's APY above Hipo's.
+const forceNoLead = process.env.COMPARE_FORCE_NO_LEAD === '1'
+// Both figures known: only then may the page say who is ahead. A missing one says nothing.
+const measured = apyH !== undefined && apyX !== undefined
+const lead = !forceNoLead && apyH !== undefined && apyX !== undefined && round1(apyH) > round1(apyX)
+const paybackDays = lead ? Math.ceil((apyX! * ROUND_DAYS) / (apyH! - apyX!)) : undefined
+
+const DASH = '—'
+const pct = (v: number | undefined) =>
+  v === undefined
+    ? DASH
+    : formatNumber(locale, v, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const gram = (v: number) => formatNumber(locale, v, { maximumFractionDigits: 0 })
+const earnedGram = (m: { rTo: number; rFrom: number } | undefined) =>
+  m === undefined ? DASH : `${gram(EXAMPLE * (m.rTo / m.rFrom - 1))} GRAM`
+const announcedText = t('compare.table.announcedValue', {
+  apy: formatPercent(locale, TELEGRAM.announcedApy, 0),
+})
+const estimate = t('compare.table.estimate')
+// The 365-day window reaches back before the ~3% months only when its start is before May 2026.
+const showWindowNote = !isTelegram && x365 !== undefined && h365 !== undefined && x365.from < '2026-05-01'
+
+type Row = { label: string; hipo: string; other: string; hipoAccent?: boolean }
+const rows: Row[] = isTelegram
+  ? [
+      { label: t('compare.table.apyAnnounced'), hipo: pct(apyH), other: announcedText },
+      // Like for like: both sides at today's rate. A 365-day Hipo figure has no Telegram counterpart
+      // and still holds the ~3% months before April 2026, so it is left off this page.
+      {
+        label: t('compare.table.earnedAnnounced'),
+        hipo: h30 === undefined ? DASH : `${gram(EXAMPLE * h30.apy)} GRAM (${estimate})`,
+        other: `${gram(EXAMPLE * TELEGRAM.announcedApy)} GRAM (${estimate})`,
+      },
+      { label: t('compare.table.fee'), hipo: t('compare.table.feeHipo'), other: t('compare.table.feeUnknown') },
+    ]
+  : [
+      { label: t('compare.table.apy30'), hipo: pct(h30?.apy), other: pct(x30?.apy) },
+      { label: t('compare.table.apy365'), hipo: pct(h365?.apy), other: pct(x365?.apy) },
+      { label: t('compare.table.earned'), hipo: earnedGram(h365), other: earnedGram(x365) },
+      { label: t('compare.table.fee'), hipo: t('compare.table.feeHipo'), other: t('compare.table.feeIncluded') },
+    ]
+
+const rateInfo = rates.protocols as Record<string, { address: string; method: string }>
+const method = [
+  { name: 'Hipo', address: rateInfo.hipo.address, getter: rateInfo.hipo.method },
+  ...(isTelegram
+    ? []
+    : [{ name: 'Tonstakers', address: rateInfo.tonstakers.address, getter: rateInfo.tonstakers.method }]),
+]
+
+const why = ['fee', 'hpo', 'custody', 'open'] as const
+
+const faqKeys = [
+  ['compare.faq.lossQ', 'compare.faq.lossA'],
+  [`compare.${protocol}.faq.timeQ`, `compare.${protocol}.faq.timeA`],
+  ['compare.faq.safeQ', 'compare.faq.safeA'],
+  ['compare.faq.backQ', 'compare.faq.backA'],
+  ['compare.faq.feeQ', 'compare.faq.feeA'],
+] as const
+const faq = faqKeys.map(([q, a]) => ({ question: t(q), body: t(a), html: tHtml(a) }))
+
+const hipoSteps = (['s1', 's2', 's3', 's4'] as const).map((s, i) => {
+  const title = t(`compare.hipo.${s}Title`)
+  return { title, body: tHtml(`compare.hipo.${s}Body`), alt: t('compare.guide.stepAlt', { n: String(i + 1), title }) }
+})
+const part1Steps = isTelegram
+  ? []
+  : (['s1', 's2', 's3', 's4', 's5'] as const).map((s, i) => {
+      const title = t(`compare.tonstakers.guide.${s}Title`)
+      return {
+        title,
+        body: tHtml(`compare.tonstakers.guide.${s}Body`),
+        alt: t('compare.guide.stepAlt', { n: String(i + 1), title }),
+      }
+    })
+
+const title = t(`compare.${protocol}.seoTitle`)
+const description = t(`compare.${protocol}.seoDescription`)
+const page = { path: `/compare/${protocol}/`, title, description, locale } as const
+const jsonLd = faqPageJsonLd(faq, page)
+// The data date is when the page's figures last changed.
+const graph = (jsonLd as { '@graph'?: Record<string, unknown>[] })['@graph']
+if (graph !== undefined) {
+  graph[0].dateModified = asOfDay
+} else {
+  ;(jsonLd as Record<string, unknown>).dateModified = asOfDay
+}
+
+const heroTitle = t(`compare.${protocol}.hero.title`)
+const paybackKey = `compare.${isTelegram ? 'telegram.' : ''}cost.payback${paybackDays === 1 ? 'One' : ''}`
+const prose =
+  'text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover [&_strong]:text-text leading-[1.6] [&_a]:underline'
+const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd} localized={false}>
+  <Banner localized={false} />
+
+  <Header localized={false} />
+
+  <main class='mx-auto w-full max-w-[900px] px-6 pb-4 md:px-12'>
+    <section class='flex flex-col gap-[22px] py-12'>
+      <div
+        class='border-border bg-surface text-text-muted flex w-fit items-center gap-2 rounded-full border px-3.5 py-[7px] text-sm font-medium'
+      >
+        <span class='bg-positive inline-block size-2 rounded-full'></span>
+        {t('compare.hero.badge')}
+      </div>
+
+      <h1
+        class='font-display text-text sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08]'
+      >
+        {heroTitle}
+      </h1>
+
+      <p class='text-text-muted text-lead max-w-[560px] leading-[1.6] lg:text-[19px]'>
+        {t(`compare.${protocol}.hero.lead`)}
+      </p>
+
+      <dl class='grid grid-cols-1 gap-4 min-[480px]:grid-cols-2'>
+        <div class='border-border bg-surface rounded-card border px-6 py-5'>
+          <dt class='text-text-muted mb-1 text-sm'>Hipo · {t('compare.hero.measured')}</dt>
+          <dd class='font-display text-accent num text-display-sm font-heading'>{pct(apyH)}</dd>
+        </div>
+        <div class='border-border bg-surface rounded-card border px-6 py-5'>
+          <dt class='text-text-muted mb-1 text-sm'>
+            {otherName} · {isTelegram ? t('compare.hero.announced') : t('compare.hero.measured')}
+          </dt>
+          <dd class='font-display text-text num text-display-sm font-heading'>
+            {isTelegram ? announcedText : pct(x30?.apy)}
+          </dd>
+        </div>
+      </dl>
+
+      <p class='text-text-faint text-label leading-[1.6]'>{t('compare.hero.asOf', { date: asOf })}</p>
+    </section>
+
+    <section class='pb-14'>
+      <h2 class={h2}>{t('compare.table.heading')}</h2>
+      <div class='border-border bg-surface rounded-card overflow-x-auto border'>
+        <table class='w-full text-start'>
+          <thead>
+            <tr class='border-border bg-surface-deep border-b'>
+              <th class='text-text-faint px-3 py-3 text-xs font-medium tracking-wider uppercase sm:p-4'>
+                {t('compare.table.colMeasure')}
+              </th>
+              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
+                >Hipo</th
+              >
+              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
+                >{otherName}</th
+              >
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => (
+                <tr class='border-border border-b last:border-0'>
+                  <td class='text-text-muted px-3 py-3 sm:p-4'>{row.label}</td>
+                  <td class='text-accent num px-3 py-3 text-end font-semibold sm:p-4'>{row.hipo}</td>
+                  <td class='text-text num px-3 py-3 text-end sm:p-4'>{row.other}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class='text-text-faint text-label mt-3 leading-[1.6]'>{t('compare.table.note')}</p>
+      {
+        showWindowNote && (
+          <p class='text-text-faint text-label mt-1 leading-[1.6]'>{t('compare.tonstakers.table.windowNote')}</p>
+        )
+      }
+
+      <div class='border-border rounded-card mt-6 border p-6'>
+        <h3 class='font-display text-text font-heading mb-2 text-lg'>{t('compare.method.heading')}</h3>
+        <p class={`${prose} text-body mb-4`} set:html={tHtml('compare.method.body')} />
+        <ul class='space-y-2'>
+          {
+            method.map((item) => (
+              <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
+                <span class='text-text font-medium'>{item.name}</span>
+                <code class='min-w-0 font-mono break-all' dir='ltr'>
+                  {item.address}
+                </code>
+                <code class='text-text-faint font-mono' dir='ltr'>
+                  {item.method}
+                </code>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          isTelegram && (
+            <div class='mt-6'>
+              <h4 class='font-display text-text font-heading mb-2 text-base'>{t('compare.telegram.sourceHeading')}</h4>
+              <p class={`${prose} text-body mb-3`}>{t('compare.telegram.sourceBody')}</p>
+              <ul class='space-y-1.5'>
+                {TELEGRAM.sources.map((source) => (
+                  <li class='text-label'>
+                    <a
+                      href={source.url}
+                      rel='noopener'
+                      class='text-accent hover:text-accent-hover break-words underline'
+                    >
+                      {source.name}
+                    </a>
+                    <span class='text-text-faint'> ({TELEGRAM.announcedOn})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <section class='pb-14'>
+      <h2 class={h2}>{t('compare.why.heading')}</h2>
+      <ul class='grid gap-3 md:grid-cols-2'>
+        {
+          why.map((key) => (
+            <li class='border-border bg-surface rounded-card border p-6'>
+              <strong class='font-display text-text font-heading mb-1 block text-lg'>
+                {t(`compare.why.${key}Heading`)}
+              </strong>
+              <span class={`${prose} text-body`} set:html={tHtml(`compare.why.${key}Body`)} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class='pb-14'>
+      <h2 class={h2}>{t('compare.cost.heading')}</h2>
+      <ul class='grid gap-3'>
+        <li
+          class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
+          set:html={tHtml('compare.cost.idle')}
+        />
+        <li
+          class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
+          set:html={tHtml('compare.cost.gas')}
+        />
+        {
+          !isTelegram && (
+            <li
+              class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
+              set:html={tHtml('compare.tonstakers.cost.instant')}
+            />
+          )
+        }
+      </ul>
+      {
+        !isTelegram && (
+          <p class={`${prose} text-body mt-4 max-w-[600px]`} set:html={tHtml('compare.tonstakers.cost.advice')} />
+        )
+      }
+      {
+        paybackDays !== undefined ? (
+          <p
+            class={`${prose} text-lead mt-4 max-w-[600px]`}
+            set:html={tHtml(paybackKey, { days: formatNumber(locale, paybackDays, { maximumFractionDigits: 0 }) })}
+          />
+        ) : measured || forceNoLead ? (
+          <p class='text-text-muted text-lead mt-4 max-w-[600px] leading-[1.6]'>{t('compare.cost.noPayback')}</p>
+        ) : null
+      }
+    </section>
+
+    <section class='pb-14'>
+      <h2 class={h2}>{t(`compare.${protocol}.guide.heading`)}</h2>
+      <h3 class='font-display text-text font-heading mb-3 text-xl'>{t(`compare.${protocol}.guide.part1`)}</h3>
+      {
+        isTelegram ? (
+          <div class='space-y-3'>
+            <p class='border-border bg-surface-deep text-text-muted rounded-card text-body border p-4 leading-[1.6]'>
+              {t('compare.telegram.guide.note')}
+            </p>
+            <p class={`${prose} text-body`}>{t('compare.telegram.guide.body1')}</p>
+            <p class={`${prose} text-body`}>{t('compare.telegram.guide.body2')}</p>
+          </div>
+        ) : (
+          <Steps folder='tonstakers' steps={part1Steps} />
+        )
+      }
+      <h3 class='font-display text-text font-heading mt-8 mb-3 text-xl'>{t('compare.guide.part2')}</h3>
+      <Steps folder='hipo' steps={hipoSteps} />
+    </section>
+
+    <section class='pb-14'>
+      <h2 class={h2}>{t('compare.faq.heading')}</h2>
+      <div class='space-y-3'>
+        {
+          faq.map((item) => (
+            <details class='border-border bg-surface rounded-card border p-5'>
+              <summary class='font-display text-text font-heading cursor-pointer text-lg'>{item.question}</summary>
+              <p class={`${prose} text-body mt-2`} set:html={item.html} />
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
+      class='border-border rounded-card mb-6 border p-8 text-center'
+      style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+    >
+      <h2 class={h2}>{t('compare.cta.heading')}</h2>
+      <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('compare.cta.lead')}</p>
+      <a
+        href='/stake/'
+        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead inline-block rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+      >
+        {t('compare.cta.button')}
+      </a>
+      <p class='mt-4'>
+        <a href='/vs/' class='text-accent hover:text-accent-hover text-body underline'>{t('compare.cta.more')}</a>
+      </p>
+    </section>
+
+    <p class='text-text-faint text-label mb-14 leading-[1.6]'>{t('compare.disclaimer')}</p>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,60 @@
+---
+// Numbered steps for the compare pages: number, title, body HTML and, when a screenshot exists, an
+// image. The screenshots are taken by a person (specs/compare-pages-tonstakers-telegram.md), so they
+// arrive after the text: at build time this looks for public/images/compare/<folder>/step-<n>.webp and
+// renders the figure only if the file is there — no broken <img>, no empty box.
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+
+interface Step {
+  title: string
+  /** HTML, already translated. */
+  body: string
+  /** The image's alt text, already translated. */
+  alt: string
+}
+
+interface Props {
+  /** Folder under public/images/compare/. */
+  folder: string
+  steps: Step[]
+}
+
+const { folder, steps } = Astro.props
+const items = steps.map((step, i) => {
+  const n = i + 1
+  const file = `step-${n}.webp`
+  const image = existsSync(join(process.cwd(), 'public/images/compare', folder, file))
+    ? `/images/compare/${folder}/${file}`
+    : undefined
+  return { ...step, n, image }
+})
+---
+
+<ol class='space-y-4'>
+  {
+    items.map((step) => (
+      <li class='border-border bg-surface rounded-card flex gap-4 border p-5 sm:p-6'>
+        <span class='bg-accent-fill text-on-accent num font-heading flex size-9 shrink-0 items-center justify-center rounded-full text-lg'>
+          {step.n}
+        </span>
+        <div class='min-w-0 flex-1'>
+          <h4 class='font-display text-text font-heading mb-1 text-lg'>{step.title}</h4>
+          <p
+            class='text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover [&_strong]:text-text text-body leading-[1.6] [&_a]:underline'
+            set:html={step.body}
+          />
+          {step.image !== undefined && (
+            <img
+              src={step.image}
+              alt={step.alt}
+              loading='lazy'
+              decoding='async'
+              class='border-border rounded-card mt-4 h-auto max-w-full border'
+            />
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

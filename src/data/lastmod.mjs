@@ -62,11 +62,11 @@ const ROUTES = {
   defi: { catalogs: [], prose: ['shell/defi'] },
 }
 
-// No English-only single pages remain: /verify/ was translated on 2026-09-01 and /vs/ on 2026-09-14,
-// and both moved into ROUTES above. The blog is English-only too, but is a tree of pages and has its
-// own branch in inputsFor(). Kept as an empty map rather than deleted because the sitemap code below
-// still consults it, and the next English-only page will want it.
-const ENGLISH_ONLY = {}
+// English-only pages, keyed by their first URL segment; every page under that segment dates from the
+// one input named. /compare/tonstakers/ and /compare/telegram/ share their catalog
+// (specs/compare-pages-tonstakers-telegram.md). /verify/ and /vs/ were English-only until translated
+// (2026-09-01, 2026-09-14) and moved into ROUTES above. The blog has its own branch in inputsFor().
+const ENGLISH_ONLY = { compare: 'src/i18n/en/compare.json' }
 
 /** @type {{ files: Map<string, string>, dirs: Map<string, string> } | null | undefined} */
 let index
@@ -184,7 +184,7 @@ function inputsFor(pathname) {
     return [segments.length === 1 ? 'src/content/blog' : `src/content/blog/${segments[1]}`]
   }
 
-  if (segments.length === 1 && locale === DEFAULT_LOCALE && ENGLISH_ONLY[segments[0]]) {
+  if (segments.length >= 1 && locale === DEFAULT_LOCALE && ENGLISH_ONLY[segments[0]]) {
     return [ENGLISH_ONLY[segments[0]]]
   }
 

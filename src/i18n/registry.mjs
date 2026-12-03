@@ -51,6 +51,7 @@ export const RESERVED_SEGMENTS = [
   'verify',
   'vs',
   'blog',
+  'compare',
   'i18n',
   'og',
   'images',
