@@ -126,7 +126,7 @@ Rejected: showing the measured figure since launch (Alireza: no).
       `COMPARE_FORCE_NO_LEAD=1` both pages show the neutral line.
 - [x] The reward gap shown follows the Definitions rule from the page's own figures.
 - [x] `npm run build` and the i18n selftest pass; gauge `go build`, `go test ./...` pass.
-- [ ] The gauge's `/lst-rates` lists `telegram` after its deploy (waits for the deploy).
+- [x] The gauge's `/lst-rates` lists `telegram` after its deploy: first sample 2026-12-03 (deployed 15:31 UTC).
 
 ## Risks & rollback
 
