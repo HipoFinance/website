@@ -1,0 +1,43 @@
+---
+// A protocol's logo in place of its name, on the /compare/ pages (2026-12-04). The name stays as the
+// image's alt text and tooltip, so screen readers and search still read it. Hipo uses the site's two
+// logo files (dark and light scheme); the others are their liquid tokens' own images, copied from
+// the token metadata into public/images/protocols/: tsTON (tonstakers.com) and stGram (telegram.org).
+export type ProtocolId = 'hipo' | 'tonstakers' | 'telegram'
+
+interface Props {
+  id: ProtocolId
+  // Tailwind size class for the square mark.
+  size?: string
+  class?: string
+}
+
+const NAMES: Record<ProtocolId, string> = {
+  hipo: 'Hipo',
+  tonstakers: 'Tonstakers',
+  telegram: 'Telegram GRAM Staking',
+}
+const FILES: Record<Exclude<ProtocolId, 'hipo'>, string> = {
+  tonstakers: '/images/protocols/tonstakers.svg',
+  telegram: '/images/protocols/telegram-staking.svg',
+}
+
+const { id, size = 'size-7', class: extra = '' } = Astro.props
+const name = NAMES[id]
+---
+
+{
+  id === 'hipo' ? (
+    <span class={`inline-flex shrink-0 align-middle ${extra}`} title={name}>
+      <img src='/images/hipo.svg' alt={name} class={`logo-on-dark ${size}`} />
+      <img src='/images/hipo-light.svg' alt={name} class={`logo-on-light ${size}`} />
+    </span>
+  ) : (
+    <img
+      src={FILES[id]}
+      alt={name}
+      title={name}
+      class={`inline-block shrink-0 rounded-full align-middle ${size} ${extra}`}
+    />
+  )
+}

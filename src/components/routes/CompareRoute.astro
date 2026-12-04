@@ -10,6 +10,7 @@ import Banner from '../Banner.astro'
 import Header from '../SiteHeader.astro'
 import Footer from '../SiteFooter.astro'
 import Steps from '../compare/Steps.astro'
+import ProtocolLogo from '../ProtocolLogo.astro'
 import { faqPageJsonLd } from '../pages/jsonLd.ts'
 import { getT } from '../../i18n/t.ts'
 import { formatDate, formatNumber, formatPercent } from '../../i18n/format.ts'
@@ -47,8 +48,6 @@ const TELEGRAM = {
 
 const isTelegram = protocol === 'telegram'
 const SLUGS = { tonstakers: 'tonstakers', telegram: 'telegram-staking' }
-const NAMES = { tonstakers: 'Tonstakers', telegram: 'Telegram GRAM Staking' }
-const otherName = NAMES[protocol]
 const ROUND_DAYS = 65536 / 86400
 const EXAMPLE = 10000
 
@@ -186,10 +185,10 @@ const rows: Row[] = isTelegram
 
 const rateInfo = rates.protocols as Record<string, { address: string; method: string }>
 const method = [
-  { name: 'Hipo', address: rateInfo.hipo.address, getter: rateInfo.hipo.method },
+  { id: 'hipo' as const, address: rateInfo.hipo.address, getter: rateInfo.hipo.method },
   ...(isTelegram
     ? []
-    : [{ name: 'Tonstakers', address: rateInfo.tonstakers.address, getter: rateInfo.tonstakers.method }]),
+    : [{ id: 'tonstakers' as const, address: rateInfo.tonstakers.address, getter: rateInfo.tonstakers.method }]),
 ]
 
 const why = ['fee', 'hpo', 'custody', 'open'] as const
@@ -265,14 +264,17 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
         {t(`compare.${protocol}.hero.lead`)}
       </p>
 
-      <dl class='grid grid-cols-1 gap-4 min-[480px]:grid-cols-2'>
-        <div class='border-border bg-surface rounded-card border px-6 py-5'>
-          <dt class='text-text-muted mb-1 text-sm'>Hipo · {t('compare.hero.measured')}</dt>
+      <dl class='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+        <div class='border-border bg-surface rounded-card relative border py-5 ps-[96px] pe-6'>
+          <dt class='text-text-muted mb-1 text-sm'>
+            <ProtocolLogo id='hipo' size='size-14' class='absolute start-6 top-1/2 -translate-y-1/2' />
+            {t('compare.hero.measured')}
+          </dt>
           <dd class='font-display text-accent num text-display-sm font-heading'>{pct(apyH)}</dd>
         </div>
-        <div class='border-border bg-surface rounded-card border px-6 py-5'>
+        <div class='border-border bg-surface rounded-card relative border py-5 ps-[96px] pe-6'>
           <dt class='text-text-muted mb-1 text-sm'>
-            {otherName} ·{' '}
+            <ProtocolLogo id={protocol} size='size-14' class='absolute start-6 top-1/2 -translate-y-1/2' />
             {
               !isTelegram
                 ? t('compare.hero.measured')
@@ -340,10 +342,10 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
                 {t('compare.table.colMeasure')}
               </th>
               <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
-                >Hipo</th
+                ><ProtocolLogo id='hipo' /></th
               >
               <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
-                >{otherName}</th
+                ><ProtocolLogo id={protocol} /></th
               >
             </tr>
           </thead>
@@ -373,8 +375,8 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
         <ul class='space-y-2'>
           {
             method.map((item) => (
-              <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
-                <span class='text-text font-medium'>{item.name}</span>
+              <li class='text-text-muted text-label flex flex-wrap items-center gap-x-2'>
+                <ProtocolLogo id={item.id} size='size-5' />
                 <code class='min-w-0 font-mono break-all' dir='ltr'>
                   {item.address}
                 </code>

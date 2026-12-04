@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-04 — Logos in place of protocol names on the compare pages
+
+- The figure cards (a 56 px logo at the card's start, label and APY beside it), the table headers and the "how this is measured" lists on both compare pages show each protocol's logo instead of its name (`ProtocolLogo.astro`); the name stays as alt text and tooltip.
+- The logos are the liquid tokens' own images from their token metadata, copied into `public/images/protocols/`: tsTON (Tonstakers) and stGram (Telegram); Hipo uses the site's two logo files.
+- Footer (English): a new "Compare" column holds "Fees compared" (`/vs/`), "Hipo vs Tonstakers" and "Hipo vs Telegram staking"; other locales keep "Fees compared" under Docs until the heading is translated.
+- Left as names: headings, sentences, and Telegram's "Pool" and "stGram" source lines. `/vs/` keeps names everywhere: logos were tried there and rolled back (Alireza).
+
 ## 2026-12-04 — Compare pages: search wording and links from the rest of the site
 
 - Tonstakers page: title, H1 ("Tonstakers Staking vs Hipo"), opening line and description now say "Tonstakers staking", which the page lacked, so it can match that search.
