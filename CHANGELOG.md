@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-04 — Compare pages: search wording and links from the rest of the site
+
+- Tonstakers page: title, H1 ("Tonstakers Staking vs Hipo"), opening line and description now say "Tonstakers staking", which the page lacked, so it can match that search.
+- Both pages: the generic H2s ("The numbers", "Why move to Hipo", "What moving costs") name the protocol, e.g. "Tonstakers APY vs Hipo APY"; the shared heading keys are removed.
+- Telegram page: the description and opening line mention Telegram's wallet and stGram, and the FAQ (and its FAQPage data) gets "What is stGram?".
+- Links: the English footer links both pages; the English `/vs/` gets one line under its method box; three blog posts link the Tonstakers page. Until now no page linked them. Other locales show neither link, because the compare pages are English-only; translating the footer labels is left open.
+- The Telegram H1 becomes "Telegram GRAM Staking vs Hipo", to match the Tonstakers one.
+- Declined for now: a page-specific social image.
+
 ## 2026-12-03 — Compare pages: the opening line becomes a block below the figure cards
 
 - The bold opening line moved below the two figure cards and split into parts, at Alireza's request: the question as a heading ("more profitable" in coral), the answer with both APYs, three fact tiles (the reward gap, the extra GRAM a year on 10,000 GRAM, hGRAM stays liquid) and a "Stake GRAM" button, on the coral wash of the closing section.

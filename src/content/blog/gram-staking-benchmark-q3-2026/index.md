@@ -82,6 +82,8 @@ In relative terms, Hipo's net gain was:
 
 The differences become more meaningful as the position grows. With 10,000 GRAM, Hipo generated approximately 86 to 114 additional GRAM compared with the other tested protocols over this period.
 
+If you hold tsTON, see [how Hipo compares with Tonstakers, and how to move your GRAM](/compare/tonstakers/).
+
 ## Annualized performance (compounded)
 
 A 93-day return is useful for understanding what actually happened, but annualization allows us to compare results over different testing periods.

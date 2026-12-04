@@ -89,6 +89,8 @@ Other liquid staking tokens work the same way, so the rate shows how much reward
 
 Hipo launched later than Tonstakers, yet each hGRAM now represents more GRAM than each tsTON. That number is not a prediction or an advertised APY. It is the staking rewards each protocol has accumulated over time, and you can check both rates yourself at any time.
 
+If you stake with Tonstakers today, [this comparison](/compare/tonstakers/) shows both protocols' APY measured the same way, what moving costs, and how to do it step by step.
+
 ## What about HPO rewards?
 
 Hipo also has Hipo Club, which pays HPO rewards to stakers. Those rewards are separate from the GRAM staking APY. The APY discussed in this article is the return from staking GRAM, and it does not depend on the price of HPO. Keeping the two separate makes it easier to see what you are actually earning from staking.

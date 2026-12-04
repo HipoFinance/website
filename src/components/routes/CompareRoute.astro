@@ -194,13 +194,15 @@ const method = [
 
 const why = ['fee', 'hpo', 'custody', 'open'] as const
 
-const faqKeys = [
+const faqKeys: (readonly [string, string])[] = [
   ['compare.faq.lossQ', 'compare.faq.lossA'],
   [`compare.${protocol}.faq.timeQ`, `compare.${protocol}.faq.timeA`],
   ['compare.faq.safeQ', 'compare.faq.safeA'],
   ['compare.faq.backQ', 'compare.faq.backA'],
   ['compare.faq.feeQ', 'compare.faq.feeA'],
-] as const
+  // Telegram only: people also search for the token by name, "stGram" (SEO, 2026-12-04).
+  ...(protocol === 'telegram' ? ([['compare.telegram.faq.stgramQ', 'compare.telegram.faq.stgramA']] as const) : []),
+]
 const faq = faqKeys.map(([q, a]) => ({ question: t(q), body: t(a), html: tHtml(a) }))
 
 const hipoSteps = (['s1', 's2', 's3', 's4'] as const).map((s, i) => {
@@ -329,7 +331,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
     </section>
 
     <section class='pb-14'>
-      <h2 class={h2}>{t('compare.table.heading')}</h2>
+      <h2 class={h2}>{t(`compare.${protocol}.table.heading`)}</h2>
       <div class='border-border bg-surface rounded-card overflow-x-auto border'>
         <table class='w-full text-start'>
           <thead>
@@ -434,7 +436,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
     </section>
 
     <section class='pb-14'>
-      <h2 class={h2}>{t('compare.why.heading')}</h2>
+      <h2 class={h2}>{t(`compare.${protocol}.why.heading`)}</h2>
       <ul class='grid gap-3 md:grid-cols-2'>
         {
           why.map((key) => (
@@ -450,7 +452,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
     </section>
 
     <section class='pb-14'>
-      <h2 class={h2}>{t('compare.cost.heading')}</h2>
+      <h2 class={h2}>{t(`compare.${protocol}.cost.heading`)}</h2>
       <ul class='grid gap-3'>
         <li
           class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
