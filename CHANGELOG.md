@@ -17,7 +17,8 @@ here — `git log` remains the complete record.
 - The lead check (`tenths()`) stays on English number format: in other locales "16,9 %" or Persian digits do not parse, which hid every bold claim during the build check.
 - Fixed: the method list on both pages left the getter name blank since launch (`item.method` for `item.getter`).
 - Code review fixes: catalog links to `/blog/…` are no longer given a locale prefix (`make-t.ts`; the blog is English-only, so `/<locale>/blog/` was a 404); the compare pages' language switcher and banner now point at the same page in each locale; the news-source date is locale-formatted.
-- The payback line now takes plural forms by the locale's rules (`Intl.PluralRules`, keys `payback_one`/`_other`, plus `_two`/`_few`/`_many` in Arabic, the pattern the Club countdown uses), so Arabic reads ١ يوم, يومين, ٣–١٠ أيام, ١١–٩٩ يومًا, ١٠٠ يوم. Every `_one` text takes `{days}`: in Russian and Ukrainian "one" also covers 21, 31, 101, and the gate requires the placeholder (so Arabic 1 reads "١ يوم", not "يوم واحد").
+- The payback line now takes plural forms by the locale's rules (`Intl.PluralRules`, keys `payback_one`/`_other`, plus `_two`/`_few`/`_many` in Arabic, the pattern the Club countdown uses), so Arabic reads ١ يوم, يومين, ٣–١٠ أيام, ١١–٩٩ يومًا, ١٠٠ يوم. Every `_one` text takes `{days}`: in Russian and Ukrainian "one" also covers 21, 31, 101, and the gate requires the placeholder (Arabic `_one` excepted, see below).
+- Arabic 1 day reads "يوم واحد" (Alireza): the i18n gate now lets a `_zero`, `_one` or `_two` form leave out a placeholder only in a locale where that form means exactly one number (Arabic and German `one`; not Russian, where `one` also covers 21 and 101); it may never add one, and every other key keeps exact placeholder parity.
 
 ## 2026-12-04 — Logos in place of protocol names on the compare pages
 

@@ -77,6 +77,24 @@ function posix(p) {
   return p.split(sep).join('/')
 }
 
+// True when the locale's plural `category` is chosen for one whole number only (Arabic `one` is 1
+// alone; Russian `one` is 1, 21, 31, …), checked over 0–1000.
+const exactCache = new Map()
+function exactCategory(locale, category) {
+  const cacheKey = locale + ':' + category
+  if (!exactCache.has(cacheKey)) {
+    const rules = new Intl.PluralRules(locale)
+    let count = 0
+    for (let n = 0; n <= 1000 && count < 2; n++) {
+      if (rules.select(n) === category) {
+        count++
+      }
+    }
+    exactCache.set(cacheKey, count === 1)
+  }
+  return exactCache.get(cacheKey)
+}
+
 function placeholders(value) {
   return [...value.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort()
 }
@@ -298,7 +316,15 @@ function check() {
       if (source.kind === 'catalog' || source.kind === 'sidebar') {
         const a = placeholders(source.value).join(',')
         const b = placeholders(translation.value).join(',')
-        if (a !== b) {
+        // A plural form that means exactly one number in this locale may spell the number out, as Arabic
+        // "يوم واحد" does for 1, so it may drop a placeholder; it may never add one. Russian `_one` also
+        // covers 21, 31, 101, so there the number must stay a placeholder.
+        const category = /_(zero|one|two)$/.exec(key)?.[1]
+        const spelledOut =
+          category !== undefined &&
+          exactCategory(locale, category) &&
+          placeholders(translation.value).every((name) => placeholders(source.value).includes(name))
+        if (a !== b && !spelledOut) {
           placeholderMismatch.push(`${key} (en {${a}} vs ${locale} {${b}})`)
         }
       }
