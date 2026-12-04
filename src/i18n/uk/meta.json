@@ -3543,12 +3543,12 @@
     "sourceHash": "4c12f8c867e3707e3a7e168a4d31996943e3758f",
     "reviewed": false
   },
-  "compare.cost.payback": {
-    "sourceHash": "e4fe20d31c48b047bb5f9cf73a667511a932dce5",
+  "compare.cost.payback_one": {
+    "sourceHash": "c9dba9125be1a8ecc72189e7422f68de6c3804a8",
     "reviewed": false
   },
-  "compare.cost.paybackOne": {
-    "sourceHash": "1161194b35d8cea64de6e52255b6c0a7787fabb7",
+  "compare.cost.payback_other": {
+    "sourceHash": "e4fe20d31c48b047bb5f9cf73a667511a932dce5",
     "reviewed": false
   },
   "compare.cta.button": {
@@ -3779,20 +3779,20 @@
     "sourceHash": "8cd41853f97fd60260d79768aeed381312a13107",
     "reviewed": false
   },
-  "compare.telegram.cost.payback": {
+  "compare.telegram.cost.payback_one": {
+    "sourceHash": "c2bbcfe8a1246ead190bff72bdbb9dd4360f47fe",
+    "reviewed": false
+  },
+  "compare.telegram.cost.payback_other": {
     "sourceHash": "9846b1a2700b83db44d60444d635315ea7c57380",
     "reviewed": false
   },
-  "compare.telegram.cost.paybackOne": {
-    "sourceHash": "f13470a8b14b66a809cfff1799218b85bcb2a4bc",
+  "compare.telegram.estimate.cost.payback_one": {
+    "sourceHash": "4a0c2b01c566a1d35d5e0664ae02f0a367780aca",
     "reviewed": false
   },
-  "compare.telegram.estimate.cost.payback": {
+  "compare.telegram.estimate.cost.payback_other": {
     "sourceHash": "91c880db227319f5e5a82af3019616b06df662e8",
-    "reviewed": false
-  },
-  "compare.telegram.estimate.cost.paybackOne": {
-    "sourceHash": "cda76d884ebfd437ff90fc67e4e4f5a0f011a30e",
     "reviewed": false
   },
   "compare.telegram.faq.stgramA": {

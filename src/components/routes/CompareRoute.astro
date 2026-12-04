@@ -31,7 +31,7 @@ interface Props {
 
 const { protocol } = Astro.props
 const locale = localeOf(Astro)
-const { t, tHtml } = getT(locale, ['compare', 'site'])
+const { t, tHtml, has } = getT(locale, ['compare', 'site'])
 
 // What the Telegram figures rest on. Change here, not in the markup.
 const TELEGRAM = {
@@ -237,7 +237,13 @@ if (graph !== undefined) {
 const heroTitle = t(`compare.${protocol}.hero.title`)
 // Telegram: say which rate the payback is worked out from.
 const paybackScope = !isTelegram ? '' : tgEstimate !== undefined ? 'telegram.estimate.' : 'telegram.'
-const paybackKey = `compare.${paybackScope}cost.payback${paybackDays === 1 ? 'One' : ''}`
+// Plural forms by the locale's rules (Arabic has one, two, few, many and other; most locales one and
+// other), falling back to `_other` when a catalog has no key for the category.
+const paybackBase = `compare.${paybackScope}cost.payback`
+const paybackCategory = paybackDays === undefined ? 'other' : new Intl.PluralRules(locale).select(paybackDays)
+const paybackKey = has(`${paybackBase}_${paybackCategory}`)
+  ? `${paybackBase}_${paybackCategory}`
+  : `${paybackBase}_other`
 const prose =
   'text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover [&_strong]:text-text leading-[1.6] [&_a]:underline'
 const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
