@@ -1,0 +1,8 @@
+---
+import CompareRoute from '../../../components/routes/CompareRoute.astro'
+import { localeParams } from '../../../i18n/locale.ts'
+
+export const getStaticPaths = localeParams
+---
+
+<CompareRoute protocol='tonstakers' />

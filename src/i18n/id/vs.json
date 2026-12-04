@@ -34,6 +34,7 @@
   "vs.compare.methodHeading": "Cara pengukurannya",
   "vs.compare.methodBody": "Untuk setiap protokol, kami membagi total GRAM yang dipegangnya dengan jumlah token liquid yang diterbitkannya. Rasio itulah nilai tukar satu token, dan perubahannya seiring waktu adalah yang benar-benar dihasilkan seorang pemegang — definisi yang sama untuk semua, diambil dari kontrak, bukan dari materi pemasaran siapa pun. Berikut kontrak dan getter-nya, agar Anda bisa mengulangi pengukuran ini sendiri:",
   "vs.compare.methodNote": "Protokol yang kursnya tidak bisa dibaca dari kontrak, dan pool yang telah ditinggalkan penggunanya sendiri, tidak dimasukkan daripada ditebak-tebak. Protokol yang diluncurkan setelah {date} tidak bisa muncul di sini, karena grafik ini mengikuti sebuah stake yang ditempatkan pada tanggal itu.",
+  "vs.compare.compareLink": "Staking di Tonstakers atau Telegram? Lihat perbandingan langsung dengan <a href=\"/compare/tonstakers/\">staking Tonstakers</a> atau <a href=\"/compare/telegram-staking/\">Telegram GRAM Staking</a>, serta cara memindahkan GRAM Anda ke Hipo.",
   "vs.hpo.heading": "Ditambah imbalan HPO",
   "vs.hpo.lead": "Selain imbalan staking GRAM, staker mendapatkan HPO — token tata kelola Hipo — melalui <a href=\"/docs/giveaways-and-prizes/hipo-club/\">Hipo Club</a>. Level Club Anda melipatgandakannya, dari {low}× di Level 1 hingga {high}× di Level {top}.",
   "vs.hpo.colStake": "Anda stake",

@@ -34,6 +34,7 @@
   "vs.compare.methodHeading": "Como isso é medido",
   "vs.compare.methodBody": "Para cada protocolo, dividimos o total de GRAM que ele possui pelo número de tokens líquidos que emitiu. Essa proporção é o valor de resgate de um token, e sua variação ao longo do tempo é o que um holder realmente ganhou — a mesma definição para todos, tirada dos contratos e não do marketing de ninguém. Aqui estão os contratos e os getters, para que você possa repetir a medição por conta própria:",
   "vs.compare.methodNote": "Protocolos cuja taxa não pode ser lida de um contrato, e pools abandonados pelos próprios usuários, ficam de fora em vez de serem estimados. Um protocolo lançado depois de {date} não pode aparecer aqui, porque este gráfico acompanha um stake feito naquele dia.",
+  "vs.compare.compareLink": "Faz staking na Tonstakers ou no Telegram? Veja a comparação lado a lado com o <a href=\"/compare/tonstakers/\">staking na Tonstakers</a> ou com o <a href=\"/compare/telegram-staking/\">Telegram GRAM Staking</a>, e como levar seus GRAM para o Hipo.",
   "vs.hpo.heading": "Mais recompensas em HPO",
   "vs.hpo.lead": "Além da recompensa de staking em GRAM, os stakers ganham HPO — o token de governança do Hipo — pelo <a href=\"/docs/giveaways-and-prizes/hipo-club/\">Hipo Club</a>. Seu nível no Club multiplica isso, de {low}× no Nível 1 até {high}× no Nível {top}.",
   "vs.hpo.colStake": "Você faz staking de",

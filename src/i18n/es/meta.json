@@ -3531,6 +3531,514 @@
     "sourceHash": "faba6220720e8f64a5490efe9c2865e2e34f7641",
     "reviewed": false
   },
+  "compare.cost.gas": {
+    "sourceHash": "69dd17f273ac485f644f9bfd2295f035ad49bf40",
+    "reviewed": false
+  },
+  "compare.cost.idle": {
+    "sourceHash": "786fa09e782933a61235589c8e5f7bd851400eb3",
+    "reviewed": false
+  },
+  "compare.cost.noPayback": {
+    "sourceHash": "4c12f8c867e3707e3a7e168a4d31996943e3758f",
+    "reviewed": false
+  },
+  "compare.cost.payback": {
+    "sourceHash": "e4fe20d31c48b047bb5f9cf73a667511a932dce5",
+    "reviewed": false
+  },
+  "compare.cost.paybackOne": {
+    "sourceHash": "1161194b35d8cea64de6e52255b6c0a7787fabb7",
+    "reviewed": false
+  },
+  "compare.cta.button": {
+    "sourceHash": "7d4f2770acdfb158ad705cd22a5b2cd52485d47b",
+    "reviewed": false
+  },
+  "compare.cta.heading": {
+    "sourceHash": "ca213cf6c62a84f02e93c2ea5fc710c9a844737c",
+    "reviewed": false
+  },
+  "compare.cta.lead": {
+    "sourceHash": "feb4c508b49e129f695a43cf8a7d95129addd93a",
+    "reviewed": false
+  },
+  "compare.cta.more": {
+    "sourceHash": "be760d6452ea9cbae04768a5b18662f1777527ab",
+    "reviewed": false
+  },
+  "compare.disclaimer": {
+    "sourceHash": "25d22d9f8161648d556f703ebe7bd42d87537e6f",
+    "reviewed": false
+  },
+  "compare.faq.backA": {
+    "sourceHash": "abfc0103c6f875c3c74014528766ce33877ff203",
+    "reviewed": false
+  },
+  "compare.faq.backQ": {
+    "sourceHash": "f11c87f3341236c61fb40f1672f8c6c4d91a4999",
+    "reviewed": false
+  },
+  "compare.faq.feeA": {
+    "sourceHash": "588077b18fdb1101bddeebcb089b4231eaa2fbce",
+    "reviewed": false
+  },
+  "compare.faq.feeQ": {
+    "sourceHash": "2aee6b5dca99ae34d508a4e7b1f723c0dec73370",
+    "reviewed": false
+  },
+  "compare.faq.heading": {
+    "sourceHash": "f07ac22a9e938c6666a19f6f6ddb015f1dbbaa47",
+    "reviewed": false
+  },
+  "compare.faq.lossA": {
+    "sourceHash": "0e341e3e2dc30c52963e384b688f5c4125e10a96",
+    "reviewed": false
+  },
+  "compare.faq.lossQ": {
+    "sourceHash": "23c3af7f323353147ee9487d833b55805d831f96",
+    "reviewed": false
+  },
+  "compare.faq.safeA": {
+    "sourceHash": "8dcc08de9f75914d4246ef4cb8dd287face784a8",
+    "reviewed": false
+  },
+  "compare.faq.safeQ": {
+    "sourceHash": "02095f8955b4a6d70eb11df3677e39466a39bde3",
+    "reviewed": false
+  },
+  "compare.guide.part2": {
+    "sourceHash": "0402ae521b882881e175c67515838f5984b12a70",
+    "reviewed": false
+  },
+  "compare.guide.stepAlt": {
+    "sourceHash": "87b48eaf5b3630b046524072e2269de2fd444934",
+    "reviewed": false
+  },
+  "compare.hero.announced": {
+    "sourceHash": "769efe8536007e8affff6e8a420d2e6530c398b1",
+    "reviewed": false
+  },
+  "compare.hero.asOf": {
+    "sourceHash": "2d600b84b71a18d8e2e7f584e5042749fd06d963",
+    "reviewed": false
+  },
+  "compare.hero.badge": {
+    "sourceHash": "6358e65403a0a37c43707e877364faa2da4755a7",
+    "reviewed": false
+  },
+  "compare.hero.measured": {
+    "sourceHash": "10a6379b4bfa1a93af543658bb10ec45be713c56",
+    "reviewed": false
+  },
+  "compare.hero.tonviewer": {
+    "sourceHash": "6378421a46a93bbf01d6c781950044c99e53b990",
+    "reviewed": false
+  },
+  "compare.hipo.s1Body": {
+    "sourceHash": "197dad6771a95a9c9e9100eafa5c5af01746cdaa",
+    "reviewed": false
+  },
+  "compare.hipo.s1Title": {
+    "sourceHash": "251f11b19ce4b2823f22c940b25517d7eb73335d",
+    "reviewed": false
+  },
+  "compare.hipo.s2Body": {
+    "sourceHash": "e76bd70e2f3bab535d3bf1c2df2c4b5755d79add",
+    "reviewed": false
+  },
+  "compare.hipo.s2Title": {
+    "sourceHash": "001ca97c19051e235b7c85eb513a83482e2f1fb3",
+    "reviewed": false
+  },
+  "compare.hipo.s3Body": {
+    "sourceHash": "bd5b12d189daa3b36dcc50763567fec3c764344c",
+    "reviewed": false
+  },
+  "compare.hipo.s3Title": {
+    "sourceHash": "9eafe39cee6b0157f2aba6820d1a7769687e149b",
+    "reviewed": false
+  },
+  "compare.hipo.s4Body": {
+    "sourceHash": "49df9f3126e8522239766d10b98fa951c841b35d",
+    "reviewed": false
+  },
+  "compare.hipo.s4Title": {
+    "sourceHash": "98359271d1e4cffbfae538e734a0d06817b7dae9",
+    "reviewed": false
+  },
+  "compare.method.body": {
+    "sourceHash": "024d74a8eb45dbcae64af74f81ee334ecceb162d",
+    "reviewed": false
+  },
+  "compare.method.heading": {
+    "sourceHash": "ca8c206c19d8ef171947665038425178c8e86c4b",
+    "reviewed": false
+  },
+  "compare.pitch.gapPercentFigure": {
+    "sourceHash": "ee822646a15bd62febe64583f504e8a9ec024e03",
+    "reviewed": false
+  },
+  "compare.pitch.gapPercentLabel": {
+    "sourceHash": "5c455869f6aebdb01229157bbe9eb2f497d56e5a",
+    "reviewed": false
+  },
+  "compare.pitch.gapTimesFigure": {
+    "sourceHash": "f6ec6dfe5d34c9811b212ab88953502478dbd40a",
+    "reviewed": false
+  },
+  "compare.pitch.gapTimesLabel": {
+    "sourceHash": "fa2bf11b99b41119aa5fba32c6ff9d61e4b773ae",
+    "reviewed": false
+  },
+  "compare.pitch.gramFigure": {
+    "sourceHash": "61bc86947b94d570b4fd85fe2df158608d32da3e",
+    "reviewed": false
+  },
+  "compare.pitch.gramLabel": {
+    "sourceHash": "a7706e68d639a126b91f6d67ef42c930001bf99d",
+    "reviewed": false
+  },
+  "compare.pitch.liquidFigure": {
+    "sourceHash": "4ad3e2141b2afe3691f32c2af3fc5cc3653cd453",
+    "reviewed": false
+  },
+  "compare.pitch.liquidLabel": {
+    "sourceHash": "a17dc4b8b8710abf7299d5cc7fe9e2af6b5691b8",
+    "reviewed": false
+  },
+  "compare.table.announcedValue": {
+    "sourceHash": "2d1a008aef86cf32d5549f056944ad2f6fe94f6f",
+    "reviewed": false
+  },
+  "compare.table.apy30": {
+    "sourceHash": "39a3824095fe6a16bacf467af6cd4bc415fc448e",
+    "reviewed": false
+  },
+  "compare.table.apy365": {
+    "sourceHash": "bcddd13bffc5545c02d54f8151f4a47a00ad49c0",
+    "reviewed": false
+  },
+  "compare.table.apyAnnounced": {
+    "sourceHash": "14a4449015edbfd316ee5a2e7c129a391c83c852",
+    "reviewed": false
+  },
+  "compare.table.apyTelegramAnnounced": {
+    "sourceHash": "5af3c9e2b31c67217e902397a34a399d365a2ed9",
+    "reviewed": false
+  },
+  "compare.table.colMeasure": {
+    "sourceHash": "d4fd0a232ee5c998e8392a526fe61ebecb52fc64",
+    "reviewed": false
+  },
+  "compare.table.earned": {
+    "sourceHash": "87864cca477cabb65c1020be99e0d65911e71479",
+    "reviewed": false
+  },
+  "compare.table.earnedAnnounced": {
+    "sourceHash": "78f6e04fe69063f50486398747deb237ef4eceb8",
+    "reviewed": false
+  },
+  "compare.table.estimate": {
+    "sourceHash": "cb3fca157fd00bf7cbdee2410c6b27ca5e2e0752",
+    "reviewed": false
+  },
+  "compare.table.fee": {
+    "sourceHash": "f651621fa3706d2d77cadc3b093eca890ffd6a25",
+    "reviewed": false
+  },
+  "compare.table.feeHipo": {
+    "sourceHash": "433bdb131b39ba99e3be2f0167024b2a56b4bf10",
+    "reviewed": false
+  },
+  "compare.table.feeIncluded": {
+    "sourceHash": "2f96e36fcf3b813f818778b8c9e8e725434c4052",
+    "reviewed": false
+  },
+  "compare.table.feeUnknown": {
+    "sourceHash": "4008163b8c0d6a45264d79efe98769d9003dde0e",
+    "reviewed": false
+  },
+  "compare.table.feeZeroToday": {
+    "sourceHash": "01c4bbfaa9891bb3b4b02be30098b43a67c446cf",
+    "reviewed": false
+  },
+  "compare.table.note": {
+    "sourceHash": "b76b7a9789461eb60f1dc10ab2dbab666e5a1ea5",
+    "reviewed": false
+  },
+  "compare.table.tonviewerValue": {
+    "sourceHash": "047eb52b388db635ac4a317e77074ddb0d456d12",
+    "reviewed": false
+  },
+  "compare.telegram.announcedReports": {
+    "sourceHash": "cf0292145adf82e501714165543077b5a5e7bd2c",
+    "reviewed": false
+  },
+  "compare.telegram.cost.heading": {
+    "sourceHash": "8cd41853f97fd60260d79768aeed381312a13107",
+    "reviewed": false
+  },
+  "compare.telegram.cost.payback": {
+    "sourceHash": "9846b1a2700b83db44d60444d635315ea7c57380",
+    "reviewed": false
+  },
+  "compare.telegram.cost.paybackOne": {
+    "sourceHash": "f13470a8b14b66a809cfff1799218b85bcb2a4bc",
+    "reviewed": false
+  },
+  "compare.telegram.estimate.cost.payback": {
+    "sourceHash": "91c880db227319f5e5a82af3019616b06df662e8",
+    "reviewed": false
+  },
+  "compare.telegram.estimate.cost.paybackOne": {
+    "sourceHash": "cda76d884ebfd437ff90fc67e4e4f5a0f011a30e",
+    "reviewed": false
+  },
+  "compare.telegram.faq.stgramA": {
+    "sourceHash": "f2d65f15d81c02458779c554c2c70acca181af16",
+    "reviewed": false
+  },
+  "compare.telegram.faq.stgramQ": {
+    "sourceHash": "0ea6adf1aaff216f66dfa9c9981dafcfadfc5668",
+    "reviewed": false
+  },
+  "compare.telegram.faq.timeA": {
+    "sourceHash": "fab3ddde847caec1bab88081172ffef3725808f8",
+    "reviewed": false
+  },
+  "compare.telegram.faq.timeQ": {
+    "sourceHash": "039045de8000d77bb8e2debd27f4132bdf1b9baf",
+    "reviewed": false
+  },
+  "compare.telegram.guide.body1": {
+    "sourceHash": "fedc622d8da6645ca95198f8a81c010f13698319",
+    "reviewed": false
+  },
+  "compare.telegram.guide.body2": {
+    "sourceHash": "1e108c461e9ee063b5dfc5750f947da2b1edf003",
+    "reviewed": false
+  },
+  "compare.telegram.guide.heading": {
+    "sourceHash": "9df5b94ff8256e3bf7f11339b6c517c77cb14e70",
+    "reviewed": false
+  },
+  "compare.telegram.guide.note": {
+    "sourceHash": "5b6251c29f4fbf486b53d885125f95a56aff9ff1",
+    "reviewed": false
+  },
+  "compare.telegram.guide.part1": {
+    "sourceHash": "08d734355c5651ea9d29ceef9e5b657d7ee68de6",
+    "reviewed": false
+  },
+  "compare.telegram.hero.lead": {
+    "sourceHash": "7d27eb0c3b386cfcea0be3e6b1499407ccb911a3",
+    "reviewed": false
+  },
+  "compare.telegram.hero.pitchNeutral": {
+    "sourceHash": "708623c169f4ba1bce34192e006af8f1a4d284a8",
+    "reviewed": false
+  },
+  "compare.telegram.hero.title": {
+    "sourceHash": "30026d8072a5ea19b70226cb9118773d48b4168d",
+    "reviewed": false
+  },
+  "compare.telegram.pitch.answer": {
+    "sourceHash": "b444cd1cd7577d0fea69620d51627fad7398d298",
+    "reviewed": false
+  },
+  "compare.telegram.pitch.question": {
+    "sourceHash": "71e55038d2c9e6ad220b1a6355cd620796a622a7",
+    "reviewed": false
+  },
+  "compare.telegram.pitchSourceAnnounced": {
+    "sourceHash": "5e968ceadc391b2b01f270e1b3ad092ea96d0cc6",
+    "reviewed": false
+  },
+  "compare.telegram.pitchSourceTonviewer": {
+    "sourceHash": "e17e6e2ecbb989ece076777062896a476da709a1",
+    "reviewed": false
+  },
+  "compare.telegram.poolLabel": {
+    "sourceHash": "778627418cb4b30cdfe47281afdbf30f1a173700",
+    "reviewed": false
+  },
+  "compare.telegram.seoDescription": {
+    "sourceHash": "9e2d06845806be6e9c5fff7cb9e03f2a95f00079",
+    "reviewed": false
+  },
+  "compare.telegram.seoTitle": {
+    "sourceHash": "03decaa673fa68a3edf1a93ca36b895895bce536",
+    "reviewed": false
+  },
+  "compare.telegram.sourceBody": {
+    "sourceHash": "d19364e78ded0bbbfd932b370d37cc25b8f6b3a8",
+    "reviewed": false
+  },
+  "compare.telegram.sourceFallback": {
+    "sourceHash": "fd8dbe4e797a5b4a39f62f3dc07703b3ebf988c0",
+    "reviewed": false
+  },
+  "compare.telegram.sourceHeading": {
+    "sourceHash": "4ef2fa69393c8d9d74ab64f645f4683f60af84b5",
+    "reviewed": false
+  },
+  "compare.telegram.sourceTonviewer": {
+    "sourceHash": "61a425cc72033ee9c67db6eb8d3261a9e92f2720",
+    "reviewed": false
+  },
+  "compare.telegram.table.heading": {
+    "sourceHash": "f5978adeb368917b7966d7e8eb12737579aa1ad7",
+    "reviewed": false
+  },
+  "compare.telegram.tokenLabel": {
+    "sourceHash": "c13d55b96aa32f25aa8f8fa72fe2634c10a5fa23",
+    "reviewed": false
+  },
+  "compare.telegram.why.heading": {
+    "sourceHash": "1cc5c7c5dbd21d22783258e974da0da949541af8",
+    "reviewed": false
+  },
+  "compare.tonstakers.cost.advice": {
+    "sourceHash": "8aa72d69ba32be16cd34c41d8d7febb7fc9c619b",
+    "reviewed": false
+  },
+  "compare.tonstakers.cost.heading": {
+    "sourceHash": "2f3a0ef70234e775a548d157453be493f69682a7",
+    "reviewed": false
+  },
+  "compare.tonstakers.cost.instant": {
+    "sourceHash": "45d230cd4fd00a4683f23bc0186d4087efaa7b06",
+    "reviewed": false
+  },
+  "compare.tonstakers.faq.timeA": {
+    "sourceHash": "fdfa22bd4a6972bfb5822627bb2fe78aa77c1031",
+    "reviewed": false
+  },
+  "compare.tonstakers.faq.timeQ": {
+    "sourceHash": "039045de8000d77bb8e2debd27f4132bdf1b9baf",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.heading": {
+    "sourceHash": "32141d61fa5131bc4a5ffba41013d80738680c7b",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.part1": {
+    "sourceHash": "e127f8a9945897d92b355d947d5f36699d083561",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s1Body": {
+    "sourceHash": "721b3097d5cece91f5c3fe3f37fcae30f7d478f1",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s1Title": {
+    "sourceHash": "6f91fc237fb9bceb8e27cb01952c1a11f037993e",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s2Body": {
+    "sourceHash": "0a30d85b2bd5c2c2346825ebe30c5efc08b7e575",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s2Title": {
+    "sourceHash": "d7b42b324b539add71137cd92914a9c882e91b23",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s3Body": {
+    "sourceHash": "92b9aba51693c2da4637dcaba18fda2c1d37e663",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s3Title": {
+    "sourceHash": "f15ed79fcc9a874d68c004b0f30593ef8cca3608",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s4Body": {
+    "sourceHash": "ce6e129d1f8d882ecf89c859cc7c23bfcef1394b",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s4Title": {
+    "sourceHash": "47c1c243fac4ef06aab91bce0dfbf365cf62e292",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s5Body": {
+    "sourceHash": "dddfdb9299d017cd4d9d4030e7fe33d143933a0e",
+    "reviewed": false
+  },
+  "compare.tonstakers.guide.s5Title": {
+    "sourceHash": "c4fa5323be30bb75f888cf0bc8e627a20ddaa3ae",
+    "reviewed": false
+  },
+  "compare.tonstakers.hero.lead": {
+    "sourceHash": "e99e60854f003ebe791bb29c6cf3012eb3fc4588",
+    "reviewed": false
+  },
+  "compare.tonstakers.hero.pitchNeutral": {
+    "sourceHash": "2e82bd0cb45b05e88741771dfd0d163f447bf18e",
+    "reviewed": false
+  },
+  "compare.tonstakers.hero.title": {
+    "sourceHash": "3a50af22d47c586db1b01350f6d8a7d8b83d01cd",
+    "reviewed": false
+  },
+  "compare.tonstakers.pitch.answer": {
+    "sourceHash": "38637fa97012604863d9a26c3a8ad7f50c5d1c8a",
+    "reviewed": false
+  },
+  "compare.tonstakers.pitch.question": {
+    "sourceHash": "84a06a0d14b362a3871aa5b3fa69ca8bb20b23cb",
+    "reviewed": false
+  },
+  "compare.tonstakers.seoDescription": {
+    "sourceHash": "d33f5864f6a73cea3492e711983c0fa97d798536",
+    "reviewed": false
+  },
+  "compare.tonstakers.seoTitle": {
+    "sourceHash": "aaf4229701b44b9ee9384d356e30e9aa5c9a923e",
+    "reviewed": false
+  },
+  "compare.tonstakers.table.heading": {
+    "sourceHash": "397de4856c030616d03da6aedbb3f8e2c8527627",
+    "reviewed": false
+  },
+  "compare.tonstakers.table.windowNote": {
+    "sourceHash": "286aff9e3deded469e386108b740d8ead4f83913",
+    "reviewed": false
+  },
+  "compare.tonstakers.why.heading": {
+    "sourceHash": "b0970c9cfa9faf766e2d1f9e03f0293c21600336",
+    "reviewed": false
+  },
+  "compare.why.custodyBody": {
+    "sourceHash": "6d18e5370580f3e109331b571f1afc42fad0f570",
+    "reviewed": false
+  },
+  "compare.why.custodyHeading": {
+    "sourceHash": "4a56cf6e0a82c492a684db8313ad502d087ed54c",
+    "reviewed": false
+  },
+  "compare.why.feeBody": {
+    "sourceHash": "df8cfb5b355916267791b65b7a15bcb3e00c7f8d",
+    "reviewed": false
+  },
+  "compare.why.feeHeading": {
+    "sourceHash": "7dae2755f58d2115fe10634474e93a8c50c65c93",
+    "reviewed": false
+  },
+  "compare.why.hpoBody": {
+    "sourceHash": "137adfc4dca9e7ae7be7519ba7c17e6e877a3097",
+    "reviewed": false
+  },
+  "compare.why.hpoHeading": {
+    "sourceHash": "6a4c389e754274e038dfb92b34c718e95fe7e282",
+    "reviewed": false
+  },
+  "compare.why.openBody": {
+    "sourceHash": "9b6c3d7d610fda161adbd46901a8cedb70660ef4",
+    "reviewed": false
+  },
+  "compare.why.openHeading": {
+    "sourceHash": "4c93e420a8edbb38204bc2f635e126761d7f357d",
+    "reviewed": false
+  },
   "docs-sidebar//docs/": {
     "sourceHash": "1955def46bd436a192fff3d186062c30bfda8341",
     "reviewed": false
@@ -5167,6 +5675,18 @@
     "sourceHash": "eb612bab607490fef4296dfaeb59c86fbb32a734",
     "reviewed": false
   },
+  "site.footer.compareHeading": {
+    "sourceHash": "8d105cf44d3926289e65c1c83d8e37cb23fd049e",
+    "reviewed": false
+  },
+  "site.footer.compareTelegram": {
+    "sourceHash": "8d42c3a30b33a31f65adf25df68d40e6556c5740",
+    "reviewed": false
+  },
+  "site.footer.compareTonstakers": {
+    "sourceHash": "db2e6960524f73bdbdfadb6c7110be3a758b119b",
+    "reviewed": false
+  },
   "site.footer.ctaBody": {
     "sourceHash": "c13c60fa14d15b6b9d2495c5452e4c8320df2834",
     "reviewed": false
@@ -5469,6 +5989,10 @@
   },
   "vs.compare.colProtocol": {
     "sourceHash": "1ed77c3f7ffc41a33eadccef5727dc7c97079235",
+    "reviewed": false
+  },
+  "vs.compare.compareLink": {
+    "sourceHash": "e9d8e8b375884d47ced4313386a3653ac36ee241",
     "reviewed": false
   },
   "vs.compare.extra": {

@@ -62,11 +62,12 @@ const ROUTES = {
   defi: { catalogs: [], prose: ['shell/defi'] },
 }
 
-// English-only pages, keyed by their first URL segment; every page under that segment dates from the
-// one input named. /compare/tonstakers/ and /compare/telegram-staking/ share their catalog
-// (specs/compare-pages-tonstakers-telegram.md). /verify/ and /vs/ were English-only until translated
-// (2026-09-01, 2026-09-14) and moved into ROUTES above. The blog has its own branch in inputsFor().
-const ENGLISH_ONLY = { compare: 'src/i18n/en/compare.json' }
+// Sections whose pages sit one level down, keyed by their first URL segment; every page under it
+// dates from the one catalog named, in its own locale. /compare/tonstakers/ and
+// /compare/telegram-staking/ share theirs (specs/compare-pages-locales.md; English-only until
+// 2026-12-04). /verify/ and /vs/ were English-only until translated (2026-09-01, 2026-09-14) and moved
+// into ROUTES above. The blog has its own branch in inputsFor().
+const SECTIONS = { compare: 'compare.json' }
 
 /** @type {{ files: Map<string, string>, dirs: Map<string, string> } | null | undefined} */
 let index
@@ -184,8 +185,8 @@ function inputsFor(pathname) {
     return [segments.length === 1 ? 'src/content/blog' : `src/content/blog/${segments[1]}`]
   }
 
-  if (segments.length >= 1 && locale === DEFAULT_LOCALE && ENGLISH_ONLY[segments[0]]) {
-    return [ENGLISH_ONLY[segments[0]]]
+  if (segments.length >= 1 && SECTIONS[segments[0]]) {
+    return [`src/i18n/${locale}/${SECTIONS[segments[0]]}`]
   }
 
   const route = segments.length === 0 ? ROUTES[''] : segments.length === 1 ? ROUTES[segments[0]] : undefined

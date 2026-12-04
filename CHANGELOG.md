@@ -9,6 +9,16 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-04 — Compare pages and the footer's Compare column in every locale
+
+- Both compare pages now exist in the ten other released locales (`/<locale>/compare/tonstakers/`, `/<locale>/compare/telegram-staking/`), with hreflang to all eleven and per-locale sitemap dates; `compare` is no longer an English-only namespace. Spec: `specs/compare-pages-locales.md`.
+- The footer's Compare column (fees compared and the two pages) and the `/vs/` line linking both pages show in every locale; their strings moved to `site.json` and `vs.json`.
+- Translations by one agent per locale following `src/i18n/GLOSSARY.md`, marked unreviewed; Alireza to check the Persian. Blog links stay English, and `/compare/telegram/` redirects in English only.
+- The lead check (`tenths()`) stays on English number format: in other locales "16,9 %" or Persian digits do not parse, which hid every bold claim during the build check.
+- Fixed: the method list on both pages left the getter name blank since launch (`item.method` for `item.getter`).
+- Code review fixes: catalog links to `/blog/…` are no longer given a locale prefix (`make-t.ts`; the blog is English-only, so `/<locale>/blog/` was a 404); the compare pages' language switcher and banner now point at the same page in each locale; the news-source date is locale-formatted.
+- Left open: the Arabic payback line uses one form of "days" for every count (Arabic plurals differ for 3 to 10); a native reviewer's call.
+
 ## 2026-12-04 — Logos in place of protocol names on the compare pages
 
 - The figure cards (a 56 px logo at the card's start, label and APY beside it), the table headers and the "how this is measured" lists on both compare pages show each protocol's logo instead of its name (`ProtocolLogo.astro`); the name stays as alt text and tooltip.

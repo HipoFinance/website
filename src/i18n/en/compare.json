@@ -125,9 +125,5 @@
   "compare.cta.lead": "Connect any TON wallet. You receive hGRAM straight away, and it grows in value against GRAM every validation round.",
   "compare.cta.button": "Stake GRAM",
   "compare.cta.more": "See how Hipo compares with other protocols",
-  "compare.footer.heading": "Compare",
-  "compare.footer.tonstakers": "Hipo vs Tonstakers",
-  "compare.footer.telegram": "Hipo vs Telegram staking",
-  "compare.vsLink": "Staking with Tonstakers or with Telegram? See the side-by-side comparison with <a href=\"/compare/tonstakers/\">Tonstakers staking</a> or with <a href=\"/compare/telegram-staking/\">Telegram GRAM Staking</a>, and how to move your GRAM to Hipo.",
   "compare.disclaimer": "Not financial advice. APYs change every validation round, and past returns do not guarantee future ones."
 }

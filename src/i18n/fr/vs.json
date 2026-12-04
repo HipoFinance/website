@@ -34,6 +34,7 @@
   "vs.compare.methodHeading": "Comment c’est mesuré",
   "vs.compare.methodBody": "Pour chaque protocole, nous divisons le total des GRAM qu’il détient par le nombre de tokens liquides qu’il a émis. Ce ratio indique ce que vaut un token au rachat, et son évolution dans le temps correspond à ce qu’un détenteur a réellement gagné — la même définition pour tout le monde, tirée des contrats plutôt que du marketing de qui que ce soit. Voici les contrats et les getters, pour que tu puisses refaire la mesure toi-même :",
   "vs.compare.methodNote": "Les protocoles dont le taux ne peut pas être lu dans un contrat, ainsi que les pools délaissés par leurs propres utilisateurs, sont écartés plutôt qu’estimés. Un protocole lancé après le {date} ne peut pas figurer ici, car ce graphique suit un stake placé ce jour-là.",
+  "vs.compare.compareLink": "Tu stakes chez Tonstakers ou avec Telegram ? Vois le comparatif détaillé avec <a href=\"/compare/tonstakers/\">le staking Tonstakers</a> ou avec <a href=\"/compare/telegram-staking/\">Telegram GRAM Staking</a>, et comment déplacer tes GRAM vers Hipo.",
   "vs.hpo.heading": "Plus les récompenses HPO",
   "vs.hpo.lead": "En plus de la récompense de staking en GRAM, les stakers gagnent des HPO — le token de gouvernance de Hipo — via le <a href=\"/docs/giveaways-and-prizes/hipo-club/\">Hipo Club</a>. Ton niveau de Club les multiplie, de {low}× au niveau 1 jusqu’à {high}× au niveau {top}.",
   "vs.hpo.colStake": "Tu stakes",

@@ -16,21 +16,13 @@ interface Props {
 const { app = false, cta = true } = Astro.props
 const locale = localeOf(Astro)
 const { t } = getT(locale, ['site'])
-// The compare pages are English-only (the `compare` namespace has no translations), so only the
-// English footer links them; these are their only links from every page, for search (2026-12-04).
-// English gets a "Compare" column holding them and /vs/; until its heading is translated, the other
-// locales keep /vs/ in the Docs column as before.
-const isEnglish = locale === DEFAULT_LOCALE
-const tCompare = getT(DEFAULT_LOCALE, ['compare']).t
-// /vs/ had no static link anywhere before this (specs/search-console-coverage-sitemaps.md).
-const vsLink = { href: localizedPath('/vs/', locale), label: t('site.footer.compare'), external: false }
-const compareLinks = isEnglish
-  ? [
-      vsLink,
-      { href: '/compare/tonstakers/', label: tCompare('compare.footer.tonstakers'), external: false },
-      { href: '/compare/telegram-staking/', label: tCompare('compare.footer.telegram'), external: false },
-    ]
-  : []
+// The Compare column: /vs/ and the two compare pages, in every locale (specs/compare-pages-locales.md).
+// /vs/ had no static link anywhere before 2026-09 (specs/search-console-coverage-sitemaps.md).
+const compareLinks = [
+  { href: localizedPath('/vs/', locale), label: t('site.footer.compare') },
+  { href: localizedPath('/compare/tonstakers/', locale), label: t('site.footer.compareTonstakers') },
+  { href: localizedPath('/compare/telegram-staking/', locale), label: t('site.footer.compareTelegram') },
+]
 
 const socialLinks = [
   { href: 'https://t.me/HipoFinance', label: t('site.footer.telegramChannel') },
@@ -53,7 +45,6 @@ const docsLinks = [
   // Stats and HPO are main menu items on every page (header and phone tab bar), so the footer
   // links DeFi, which the menu keeps only behind ☰.
   { href: localizedPath('/defi/', locale), label: t('site.nav.defi'), external: false },
-  ...(isEnglish ? [] : [vsLink]),
   { href: localizedPath('/faq/', locale), label: t('site.footer.faq'), external: false },
   // The link has to be on every page — /verify/ only helps someone who was just sent a suspicious
   // message, and they reach it by navigating, not by already having a link. Localized since
@@ -136,18 +127,16 @@ const docsLinks = [
           }
         </div>
 
-        {
-          compareLinks.length > 0 && (
-            <div>
-              <h3 class='text-text-muted text-sm font-medium'>{tCompare('compare.footer.heading')}</h3>
-              {compareLinks.map(({ href, label }) => (
-                <a class='hover:text-accent mt-3 block text-sm' href={href}>
-                  {label}
-                </a>
-              ))}
-            </div>
-          )
-        }
+        <div>
+          <h3 class='text-text-muted text-sm font-medium'>{t('site.footer.compareHeading')}</h3>
+          {
+            compareLinks.map(({ href, label }) => (
+              <a class='hover:text-accent mt-3 block text-sm' href={href}>
+                {label}
+              </a>
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>

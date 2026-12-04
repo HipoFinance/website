@@ -29,7 +29,6 @@ import { stakeOutcome, STAKE_PRESETS, DEFAULT_STAKE, COMPARED } from '../../data
 
 const locale = localeOf(Astro)
 const { t, tHtml } = getT(locale, ['seo', 'site', 'vs'])
-const tCompareHtml = getT('en', ['compare']).tHtml
 
 const [gauge, club] = await Promise.all([fetchGauge(), fetchClubRewards()])
 
@@ -368,11 +367,11 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
         </p>
       </div>
       {
-        /* The compare pages are English-only, so only the English /vs/ links them (SEO, 2026-12-04). */
-        locale === 'en' && (
+        (
+          /* Links the two compare pages (SEO, 2026-12-04; every locale since specs/compare-pages-locales.md). */
           <p
             class='text-text-muted text-body [&_a]:text-accent [&_a:hover]:text-accent-hover mt-6 leading-[1.6] [&_a]:underline'
-            set:html={tCompareHtml('compare.vsLink')}
+            set:html={tHtml('vs.compare.compareLink')}
           />
         )
       }

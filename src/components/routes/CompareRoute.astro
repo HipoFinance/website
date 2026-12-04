@@ -1,5 +1,5 @@
 ---
-// The two English-only compare pages, /compare/tonstakers/ and /compare/telegram-staking/
+// The two compare pages, /compare/tonstakers/ and /compare/telegram-staking/
 // (specs/compare-pages-tonstakers-telegram.md, specs/compare-pages-update-telegram-pool.md). Every
 // figure is computed at build time; nothing refreshes in the browser.
 //
@@ -13,6 +13,7 @@ import Steps from '../compare/Steps.astro'
 import ProtocolLogo from '../ProtocolLogo.astro'
 import { faqPageJsonLd } from '../pages/jsonLd.ts'
 import { getT } from '../../i18n/t.ts'
+import { localeOf, localizedPath } from '../../i18n/locale.ts'
 import { formatDate, formatNumber, formatPercent } from '../../i18n/format.ts'
 import {
   latestRateDay,
@@ -29,13 +30,13 @@ interface Props {
 }
 
 const { protocol } = Astro.props
-const locale = 'en'
+const locale = localeOf(Astro)
 const { t, tHtml } = getT(locale, ['compare', 'site'])
 
 // What the Telegram figures rest on. Change here, not in the markup.
 const TELEGRAM = {
   announcedApy: 0.16,
-  announcedOn: '2 December 2026',
+  announcedOn: '2026-12-02',
   sources: [
     {
       name: 'The Block',
@@ -72,6 +73,8 @@ const apyH = h30?.apy
 const apyX = isTelegram ? (tgEstimate?.apy ?? TELEGRAM.announcedApy) : x30?.apy
 // A figure in whole tenths of a percent, exactly as displayed (Intl's rounding, not Math.round, so the
 // two can never disagree on a half-way value): 0.1656 -> 166. A lead shows only when these differ.
+// Always read in English: Intl rounds the same in every locale, and only the English form ("16.6%")
+// parses back as a number; "16,6 %" or "۱۶٫۶٪" would give NaN and silently hide every claim.
 const tenths = (v: number) =>
   Math.round(
     Number(
@@ -138,7 +141,7 @@ if (apyH !== undefined && apyX !== undefined) {
             maximumFractionDigits: 1,
           }),
         })
-      : t('compare.pitch.gapPercentFigure', { n: String(gapPct) })
+      : t('compare.pitch.gapPercentFigure', { n: formatNumber(locale, gapPct, { maximumFractionDigits: 0 }) })
     pitch = {
       kind: 'lead',
       question: tHtml(`compare.${protocol}.pitch.question`),
@@ -240,10 +243,10 @@ const prose =
 const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
 ---
 
-<Layout title={title} description={description} jsonLd={jsonLd} localized={false}>
-  <Banner localized={false} />
+<Layout title={title} description={description} jsonLd={jsonLd} localized>
+  <Banner />
 
-  <Header localized={false} />
+  <Header />
 
   <main class='mx-auto w-full max-w-[900px] px-6 pb-4 md:px-12'>
     <section class='flex flex-col gap-[22px] py-12'>
@@ -322,7 +325,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
               ))}
             </ul>
             <a
-              href='/stake/'
+              href={localizedPath('/stake/', locale)}
               class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
             >
               {t('compare.cta.button')}
@@ -381,7 +384,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
                   {item.address}
                 </code>
                 <code class='text-text-faint font-mono' dir='ltr'>
-                  {item.method}
+                  {item.getter}
                 </code>
               </li>
             ))
@@ -427,7 +430,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
                     >
                       {source.name}
                     </a>
-                    <span class='text-text-faint'> ({TELEGRAM.announcedOn})</span>
+                    <span class='text-text-faint'> ({fmtDay(TELEGRAM.announcedOn)})</span>
                   </li>
                 ))}
               </ul>
@@ -531,13 +534,15 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
       <h2 class={h2}>{t('compare.cta.heading')}</h2>
       <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('compare.cta.lead')}</p>
       <a
-        href='/stake/'
+        href={localizedPath('/stake/', locale)}
         class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead inline-block rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
       >
         {t('compare.cta.button')}
       </a>
       <p class='mt-4'>
-        <a href='/vs/' class='text-accent hover:text-accent-hover text-body underline'>{t('compare.cta.more')}</a>
+        <a href={localizedPath('/vs/', locale)} class='text-accent hover:text-accent-hover text-body underline'
+          >{t('compare.cta.more')}</a
+        >
       </p>
     </section>
 

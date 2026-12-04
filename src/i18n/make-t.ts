@@ -40,7 +40,8 @@ export function interpolate(template: string, params?: Params): string {
 }
 
 // Rewrites root-relative href="/…" (double or single quotes, not protocol-relative) through localizedPath.
-const HREF = /(href\s*=\s*)(["'])(\/(?!\/)[^"']*)\2/g
+// /blog/… is left alone: the blog is English-only (specs/blog-migration.md), so /<locale>/blog/ is a 404.
+const HREF = /(href\s*=\s*)(["'])(\/(?!\/|blog(?:[/?#]|$))[^"']*)\2/g
 export function localizeHrefs(html: string, locale: Locale): string {
   if (locale === DEFAULT_LOCALE) {
     return html

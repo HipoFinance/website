@@ -34,6 +34,7 @@
   "vs.compare.methodHeading": "Bu nasıl ölçülüyor",
   "vs.compare.methodBody": "Her protokol için, elinde tuttuğu toplam GRAM'ı ihraç ettiği likit token sayısına bölüyoruz. Bu oran bir tokenin karşılığında ne alınabileceğini gösterir, ve zaman içindeki değişimi bir sahibin gerçekte ne kazandığını gösterir — herkes için aynı tanım, kimsenin pazarlamasından değil sözleşmelerden alınmıştır. Ölçümü kendiniz tekrarlayabilmeniz için sözleşmeler ve getter'lar şunlardır:",
   "vs.compare.methodNote": "Oranı bir sözleşmeden okunamayan protokoller ve kendi kullanıcıları tarafından terk edilmiş havuzlar, tahmin edilmek yerine dışarıda bırakılmıştır. {date} tarihinden sonra başlayan bir protokol burada görünemez, çünkü bu grafik o gün yapılan bir stake'i takip eder.",
+  "vs.compare.compareLink": "Tonstakers ya da Telegram ile mi stake ediyorsunuz? <a href=\"/compare/tonstakers/\">Tonstakers staking</a> veya <a href=\"/compare/telegram-staking/\">Telegram GRAM Staking</a> ile yan yana karşılaştırmaya ve GRAM'ınızı Hipo'ya nasıl taşıyacağınıza bakın.",
   "vs.hpo.heading": "Ayrıca HPO ödülleri",
   "vs.hpo.lead": "GRAM staking ödülüne ek olarak, stakerlar <a href=\"/docs/giveaways-and-prizes/hipo-club/\">Hipo Club</a> aracılığıyla HPO — Hipo'nun yönetişim tokeni — de kazanır. Club seviyeniz bunu çarpar: Level 1'de {low}×'ten Level {top}'te {high}×'e kadar.",
   "vs.hpo.colStake": "Stake ettiğiniz",
