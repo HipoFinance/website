@@ -219,8 +219,17 @@ const StatsPage = observer(({ model }: Props) => {
     { key: 'hgram', name: 'hGRAM', color: accentColor, points: deriveHgramPrice(gramPricePoints, ratePoints) },
     { key: 'gram', name: 'GRAM', color: inkColor, points: gramPricePoints },
   ]
+  // Green when the range ended at or above where it started, coral when below: the rule of the
+  // /hpo/ page's chart (hpo-sparkline.ts), and the same first-to-last delta this card shows beside
+  // the title, so the line and the figure never disagree (Behrang, 2026-12-05).
+  const hpoDirection = computeDelta(chartsStore.hpoPoints, '%')?.direction
   const hpoSeries: ChartSeriesInput[] = [
-    { key: 'hpo', name: 'HPO', color: positiveColor, points: chartsStore.hpoPoints },
+    {
+      key: 'hpo',
+      name: 'HPO',
+      color: hpoDirection === 'down' ? accentColor : positiveColor,
+      points: chartsStore.hpoPoints,
+    },
   ]
 
   const tvlLabel =

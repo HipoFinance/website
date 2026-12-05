@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-05 — /stats/ HPO price line follows the trend colour
+
+- The HPO price chart on `/stats/` was always green; it is now coral when the range's last point is below its first and green otherwise, the rule of the `/hpo/` chart, taken from the same first-to-last delta the card shows so line and figure agree (`StatsPage.tsx`).
+- The other `/stats/` charts keep their fixed colours: they are not prices.
+
 ## 2026-12-04 — Compare pages and the footer's Compare column in every locale
 
 - Both compare pages now exist in the ten other released locales (`/<locale>/compare/tonstakers/`, `/<locale>/compare/telegram-staking/`), with hreflang to all eleven and per-locale sitemap dates; `compare` is no longer an English-only namespace. Spec: `specs/compare-pages-locales.md`.
