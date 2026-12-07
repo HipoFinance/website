@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-07 — Hipo Fund snapshot script reads TON, Ethereum, Base and Bitcoin at one time
+
+- `scripts/hipo-fund-snapshot.mjs` now values the whole fund from on-chain data at one UTC time T (`--time`, `--at`, default now − 2 h): each chain uses its last block at or before T, with pins `--seqno`, `--eth-block`, `--base-block`, `--btc-height` so a run can be repeated exactly. Before, it read TON only, and the December report would have left out the BTC and Aave holdings (about $26k). Spec v2 (approved; Milad accepted every proposal), kept outside the repo in `tmp/hipo-fund/hipo-fund-snapshot-spec-v2.md`.
+- Ethereum and Base are read over JSON-RPC from `ETH_RPC_URL` / `BASE_RPC_URL` (env only, masked in all output), including the Aave position and its debt; Bitcoin from mempool.space with 6 confirmations; prices from CoinGecko's whole-hour point nearest T, stablecoins at 1.0000.
+- It prints IPS §6 sleeves and §7 limits with PASS/BREACH; a breach does not change the exit code. Missing data is reported as UNAVAILABLE with exit 1, never as 0. Markdown and JSON output.
+- Review (team:risk-review, tier 1): three rounds; fixed a key leak for scheme-less URLs, over-masking that broke the JSON, a dead BTC cross-check, unrepeatable prices, half-cent and float-noise rounding at limits, and impossible dates accepted.
+- Left open: CoinGecko has no HPO price for 22–24 Nov 2026; Base Blockscout refuses scripted requests, so the Base coverage scan shows "not checked"; the Bitcoin coverage scan prints the same output more than once; return since inception and the benchmark are still computed outside the script. Not in the build, so nothing on the site changes.
+
 ## 2026-12-05 — /stats/ HPO price line follows the trend colour
 
 - The HPO price chart on `/stats/` was always green; it is now coral when the range's last point is below its first and green otherwise, the rule of the `/hpo/` chart, taken from the same first-to-last delta the card shows so line and figure agree (`StatsPage.tsx`).
