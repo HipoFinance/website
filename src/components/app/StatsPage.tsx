@@ -153,6 +153,7 @@ const StatsPage = observer(({ model }: Props) => {
 
   const stakedPoints: ChartPoint[] = chartsStore.series?.hipo_treasury_total_coins ?? []
   const holdersPoints: ChartPoint[] = chartsStore.series?.hipo_hton_holders_count ?? []
+  const hpoHoldersPoints: ChartPoint[] = chartsStore.series?.hipo_hpo_holders_count ?? []
   const ratePoints: ChartPoint[] = chartsStore.series?.hipo_treasury_hton_rate ?? []
   const hasHistory = chartsStore.status === 'done' || chartsStore.status === 'refreshing'
 
@@ -206,6 +207,9 @@ const StatsPage = observer(({ model }: Props) => {
   ]
   const holdersSeries: ChartSeriesInput[] = [
     { key: 'holders', name: t('app.statsPage.seriesHolders'), color: inkColor, points: holdersPoints },
+  ]
+  const hpoHoldersSeries: ChartSeriesInput[] = [
+    { key: 'hpoHolders', name: t('app.statsPage.seriesHpoHolders'), color: inkColor, points: hpoHoldersPoints },
   ]
   const rateSeries: ChartSeriesInput[] = [
     { key: 'rate', name: t('app.statsPage.seriesRate'), color: accentColor, points: ratePoints },
@@ -373,6 +377,14 @@ const StatsPage = observer(({ model }: Props) => {
           deltaUnit='%'
           {...chartCommon}
           domainEnd={chartsStore.hpoDomainEnd}
+        />
+        <LineChart
+          title={t('app.statsPage.chartHpoHolders')}
+          series={hpoHoldersSeries}
+          valueFormat={formatCount}
+          axisFormat={formatCompactAxis}
+          deltaUnit='%'
+          {...chartCommon}
         />
       </div>
 

@@ -25,6 +25,8 @@ export type MetricName =
   | 'hipo_treasury_hton_rate'
   | 'hipo_treasury_protocol_fee'
   | 'hipo_hton_holders_count'
+  // HPO holders, from the same gauge exporter function as the hGRAM count.
+  | 'hipo_hpo_holders_count'
   | 'hipo_hton_current_price'
   | 'hipo_ton_current_price'
   | 'hipo_hpo_current_price'

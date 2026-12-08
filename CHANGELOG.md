@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-08 — Stats: an HPO holders chart
+
+- `/stats/` has a new last chart, HPO holders, after HPO price, which Behrang asked for. On wide screens it fills the empty slot beside HPO price. It is drawn like the hGRAM holders chart, with a count, the axis in compact form and a % delta over the range. Labels are in all eleven locales.
+- The data is `hipo_hpo_holders_count`, which the gauge already exported. It is appended to the end of `PROM_QUERY`, so the nginx allowlist in the nginx repo gains a matching second entry. nginx is deployed before this site, because the site sending a query nginx does not allow would 403 every chart. The old entry is removed once a browser shows hipo.finance sending the new query.
+- `specs/metrics-proxy-nginx.conf`, the website's copy of the allowlist, was out of date already. It now matches the live map.
+- Review (team:risk-review): website tier 1, nginx tier 2 because that repo has no money map. No confirmed failing case. The nginx change was not money-audited (no-go by Behrang).
+- nginx `sha-32e7071` was deployed first, on Behrang's word. Through Cloudflare the new query answers 200, with a full year of HPO holders history (364 daily points from 2025-12-08). Left open: removing the old allowlist entry, once a browser shows hipo.finance sending the new query.
+
 ## 2026-12-08 — Search descriptions for every English docs page, two unstaking titles, a build check
 
 - The 30 English docs pages without a `description:` now have one each (135–154 characters, facts from their own page), because all of them showed Starlight's single docs-wide sentence in search results; `fees-and-gas.md` was shortened from 170 to 144 characters. Spec: `specs/seo-descriptions-and-titles.md`.

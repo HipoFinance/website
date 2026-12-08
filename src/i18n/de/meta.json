@@ -711,6 +711,10 @@
     "sourceHash": "da00f59335979a88e31c1457bedf5cd1adcbd43f",
     "reviewed": false
   },
+  "app.statsPage.chartHpoHolders": {
+    "sourceHash": "3f9d1d8f53516811c8d4c4406ce29d743b45677e",
+    "reviewed": false
+  },
   "app.statsPage.chartHpoPrice": {
     "sourceHash": "26d5adac40d3a2d3f4e178842b5a6f5bb0170a2e",
     "reviewed": false
@@ -785,6 +789,10 @@
   },
   "app.statsPage.seriesHolders": {
     "sourceHash": "c573a6254042dd7b5c211b69abefce33d093c724",
+    "reviewed": false
+  },
+  "app.statsPage.seriesHpoHolders": {
+    "sourceHash": "3f9d1d8f53516811c8d4c4406ce29d743b45677e",
     "reviewed": false
   },
   "app.statsPage.seriesLatestApy": {
