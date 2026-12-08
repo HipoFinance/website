@@ -76,6 +76,26 @@ const BTC_ADDRESSES = [
 const TONCENTER_V2 = 'https://toncenter.com/api/v2'
 const TONCENTER_V3 = 'https://toncenter.com/api/v3'
 const MEMPOOL = 'https://mempool.space'
+
+// Unsolicited airdrops from marketing groups; the fund confirmed none is a holding (Dec 2026).
+// Jetton master addresses (raw form), the same field the coverage scan compares with the allowlist.
+const IGNORED_TON_JETTONS = new Set(
+  [
+    '0:0648f50201de988b1f76590a311b989b147951eb1f62f4407ee13f841eefd24c', // STAR
+    '0:e7c93fca6935c376869a5166a97c9326e60b9e140c906285bce76fa60b94d748', // GRAM Unlock (legacy)
+    '0:015e29e20bbd44b016ec5bea1bcff8366e6c66ca7b0ec7e9c9074a582293313a', // VlSlT
+    '0:45c1798c9cfa555bcef3c65edc2ad88e4454b18df643542bb5aa8cfe2b5a0abf', // TONRAGE
+    '0:96ac7227c26684b175761b7330264794ebbd322f63c22d6c1f92d7c24e93bf20', // GRAM AT GRAMEVENT.ORG
+    '0:a776f942109e008ade67edcb08d0523844d1ff64393715aa2547f14285923b66', // PLAGUE
+    '0:ca74d5d1dfed4681ebc04bf572e062c7de3a526e09ad1d5adbff7f3db195de9f', // GRAM Unlock (multisig)
+  ].map((address) => address.toLowerCase()),
+)
+
+// Bitcoin txs whose outputs to unlisted addresses are understood, with the reason.
+const EXPLAINED_BTC_TXS = new Map([
+  ['d1eeb81325f09b9a55005b75ba4723a54db1106c5fcff6328eaf47f6ef7ed2d4', 'Sparrow wallet set-up, abandoned (Sep 2026)'],
+  ['7859453d520140d70418ee87d4a4938326c50701613366f1b0a4c79a85887522', 'Sparrow wallet set-up, abandoned (Sep 2026)'],
+])
 const COINGECKO = 'https://api.coingecko.com/api/v3'
 const CG_IDS = { gram: 'the-open-network', hpo: 'hipo-governance-token', btc: 'bitcoin', eth: 'ethereum' }
 
@@ -711,9 +731,15 @@ async function btcAddress(entry, block) {
       }
     }
     if (spends && set.has(address)) {
-      for (const vout of tx.vout) {
+      for (const [index, vout] of tx.vout.entries()) {
         if (vout.scriptpubkey_address && !set.has(vout.scriptpubkey_address)) {
-          outgoing.push({ txid: tx.txid, to: vout.scriptpubkey_address, sats: BigInt(vout.value) })
+          outgoing.push({
+            txid: tx.txid,
+            index,
+            to: vout.scriptpubkey_address,
+            sats: BigInt(vout.value),
+            explained: EXPLAINED_BTC_TXS.get(tx.txid),
+          })
         }
       }
     }
@@ -794,6 +820,7 @@ async function coverageTon() {
 async function coverageTonScan() {
   const known = new Set(ASSETS.map((asset) => Address.parse(asset.master).toRawString()))
   const seen = []
+  const ignored = new Set()
   for (const wallet of WALLETS) {
     let listed
     const tonapi = `https://tonapi.io/v2/accounts/${wallet.address}/jettons`
@@ -821,12 +848,17 @@ async function coverageTonScan() {
     }
     for (const entry of listed) {
       if (!known.has(entry.master) && BigInt(entry.raw) > 0n) {
+        if (IGNORED_TON_JETTONS.has(entry.master.toLowerCase())) {
+          ignored.add(`${wallet.name}|${entry.master}`)
+          continue
+        }
         seen.push({ wallet: wallet.name, symbol: entry.symbol, master: entry.master })
       }
     }
   }
   // tonapi returns jettons in no stable order; sort so two runs of the same block diff clean.
-  return seen.sort((a, b) => a.wallet.localeCompare(b.wallet) || a.master.localeCompare(b.master))
+  seen.sort((a, b) => a.wallet.localeCompare(b.wallet) || a.master.localeCompare(b.master))
+  return { list: seen, ignored: ignored.size }
 }
 
 // ERC-20s the Safe holds outside the allowlist, from Blockscout (current balances, a flag and not a value).
@@ -847,6 +879,42 @@ async function coverageEvm(host, allow) {
     )
     .map((entry) => ({ symbol: entry.token.symbol, address: entry.token.address_hash ?? entry.token.address }))
     .sort((a, b) => a.address.localeCompare(b.address))
+}
+
+// ------------------------------------------------------------------------------------------------ hpo market cap
+
+// Read at run time, not at T. Soft: a failed or malformed source is UNAVAILABLE (warning, exit code unchanged).
+const positive = (value) => typeof value === 'number' && Number.isFinite(value) && value > 0
+
+async function marketSource(url, what, pick) {
+  const body = await fetchJson(url, what, true)
+  if (body === undefined) {
+    return undefined
+  }
+  const figures = pick(body)
+  if (!Object.values(figures).every(positive)) {
+    console.error(`(soft) ${what} has a missing or non-positive figure — ${url}`)
+    return undefined
+  }
+  record(url, `${what} → market cap $${figures.marketCap}, circulating ${figures.circulating}, price $${figures.price}`)
+  return figures
+}
+
+async function readHpoMarketCap() {
+  const readAt = Math.floor(Date.now() / 1000)
+  const hipo = await marketSource('https://gauge.hipo.finance/data', 'HPO market data (Hipo gauge)', (body) => {
+    const m = body?.result?.hpo?.market
+    return { marketCap: m?.market_cap?.usd, circulating: m?.circulating_supply, price: m?.current_price?.usd }
+  })
+  const coingecko = await marketSource(
+    `${COINGECKO}/coins/${CG_IDS.hpo}?localization=false&tickers=false&community_data=false&developer_data=false`,
+    'HPO market data (CoinGecko)',
+    (body) => {
+      const m = body?.market_data
+      return { marketCap: m?.market_cap?.usd, circulating: m?.circulating_supply, price: m?.current_price?.usd }
+    },
+  )
+  return { readAt, hipo, coingecko }
 }
 
 // ------------------------------------------------------------------------------------------------ ips
@@ -962,6 +1030,8 @@ async function snapshot(T, pins) {
     eth: await price(CG_IDS.eth, T, 'ETH/USD'),
     usdt: { value: 1.0, at: T },
   }
+
+  const hpoMarketCap = await readHpoMarketCap()
 
   // TON wallets. A missing read makes the holding missing: there is no `?? 0n`.
   const holdings = new Map()
@@ -1084,11 +1154,15 @@ async function snapshot(T, pins) {
     total,
     totalGram: total === undefined || prices.gram === undefined ? undefined : total / prices.gram.value,
     ips,
+    hpoMarketCap,
     coverage: {
       ton: await coverageTon(),
       ethereum: await coverageEvm('eth.blockscout.com', Object.values(ETH_TOKENS)),
       base: await coverageEvm('base.blockscout.com', [BASE_USDC]),
-      bitcoin: btcRead && btcRead.flatMap((a) => a.outgoing),
+      // A tx spending from several listed addresses is in each address's history: one entry per (txid, output).
+      bitcoin: btcRead && [
+        ...new Map(btcRead.flatMap((a) => a.outgoing).map((o) => [`${o.txid}:${o.index}`, o])).values(),
+      ],
     },
   }
 }
@@ -1253,6 +1327,37 @@ function renderIps(snap) {
   return out.join('\n')
 }
 
+function renderHpoMarketCap(snap) {
+  const m = snap.hpoMarketCap
+  const hpoRow = snap.rows.find((row) => row.id === 'HPO')
+  const hpoAmount = hpoRow?.raw === undefined ? undefined : asNumber(hpoRow.raw, hpoRow.decimals)
+  const out = ['### HPO market cap (read at run time, not at T)', '', `Read at: ${iso(m.readAt)}`, '']
+  const cell = (figures, f) => (figures === undefined ? 'UNAVAILABLE' : f(figures))
+  const ofFund = (x) => (snap.total === undefined ? 'UNAVAILABLE' : pct((snap.total / x.marketCap) * 100))
+  const ofSupply = (x) => (hpoAmount === undefined ? 'UNAVAILABLE' : pct((hpoAmount / x.circulating) * 100))
+  out.push(
+    table(
+      ['Source', 'Market cap', 'Circulating supply', 'Price', 'Fund total / market cap', 'Fund HPO / circulating'],
+      [
+        ['Hipo', m.hipo],
+        ['CoinGecko', m.coingecko],
+      ].map(([name, f]) => [
+        name,
+        cell(f, (x) => usd(x.marketCap)),
+        cell(f, (x) => group(x.circulating, 2)),
+        cell(f, (x) => '$' + x.price.toPrecision(4)),
+        cell(f, ofFund),
+        cell(f, ofSupply),
+      ]),
+    ),
+  )
+  out.push('')
+  out.push(
+    "Hipo's figure is computed from the chain (hipo.finance/hpo); CoinGecko's circulating supply was reported at listing and is not updated.",
+  )
+  return out.join('\n')
+}
+
 function renderSources(snap) {
   const out = ['### Sources', '']
   const chainLabel = { ton: 'TON masterchain', ethereum: 'Ethereum', base: 'Base', bitcoin: 'Bitcoin' }
@@ -1292,12 +1397,17 @@ function renderSources(snap) {
   out.push(
     c.ton === undefined
       ? 'TON coverage scan: not checked (tonapi and toncenter failed); verify holdings at tonviewer.com'
-      : c.ton.length === 0
-        ? 'TON coverage scan: no jettons outside the allowlist hold a non-zero balance.'
+      : c.ton.list.length === 0
+        ? c.ton.ignored > 0
+          ? `TON coverage scan: no jettons outside the allowlist hold a non-zero balance, other than ${c.ton.ignored} known airdrop holdings left out (IGNORED_TON_JETTONS).`
+          : 'TON coverage scan: no jettons outside the allowlist hold a non-zero balance.'
         : 'TON coverage scan — held but NOT valued (outside the allowlist):',
   )
-  for (const entry of c.ton ?? []) {
+  for (const entry of c.ton?.list ?? []) {
     out.push(`  ${entry.wallet}: ${entry.symbol} (${entry.master})`)
+  }
+  if (c.ton?.list.length > 0 && c.ton.ignored > 0) {
+    out.push(`  (and ${c.ton.ignored} known airdrop holdings left out, IGNORED_TON_JETTONS)`)
   }
   for (const [key, label] of [
     ['ethereum', 'Ethereum'],
@@ -1318,13 +1428,21 @@ function renderSources(snap) {
   if (c.bitcoin === undefined) {
     out.push('Bitcoin coverage scan: not checked')
   } else {
+    const flagged = c.bitcoin.filter((o) => o.explained === undefined)
+    const explained = c.bitcoin.filter((o) => o.explained !== undefined)
     out.push(
-      c.bitcoin.length === 0
-        ? 'Bitcoin coverage scan: no tx spending from a listed address pays an unlisted address.'
+      flagged.length === 0
+        ? 'Bitcoin coverage scan: no unexplained tx spending from a listed address pays an unlisted address.'
         : 'Bitcoin coverage scan — outputs of txs spending from a listed address to addresses not in BTC_ADDRESSES:',
     )
-    for (const entry of c.bitcoin) {
+    for (const entry of flagged) {
       out.push(`  ${entry.txid} → ${entry.to}: ${entry.sats} sats`)
+    }
+    if (explained.length > 0) {
+      out.push('Explained outputs to unlisted addresses:')
+      for (const entry of explained) {
+        out.push(`  ${entry.txid} → ${entry.to}: ${entry.sats} sats (${entry.explained})`)
+      }
     }
     out.push('  A fresh receive address cannot be detected without the wallet xpub.')
   }
@@ -1384,8 +1502,15 @@ function jsonSnapshot(snap, label) {
     total: snap.total,
     totalGram: snap.totalGram,
     ips: snap.ips,
+    hpoMarketCap: {
+      readAt: snap.hpoMarketCap.readAt,
+      readAtIso: iso(snap.hpoMarketCap.readAt),
+      hipo: snap.hpoMarketCap.hipo ?? null,
+      coingecko: snap.hpoMarketCap.coingecko ?? null,
+    },
     coverage: {
-      ton: snap.coverage.ton,
+      ton: snap.coverage.ton && snap.coverage.ton.list,
+      tonIgnored: snap.coverage.ton && snap.coverage.ton.ignored,
       ethereum: snap.coverage.ethereum ?? 'not checked',
       base: snap.coverage.base ?? 'not checked',
       bitcoin: snap.coverage.bitcoin && snap.coverage.bitcoin.map((o) => ({ ...o, sats: big(o.sats) })),
@@ -1492,6 +1617,8 @@ if (asJson) {
   }
   console.log('')
   console.log(renderIps(snap))
+  console.log('')
+  console.log(renderHpoMarketCap(snap))
   console.log('')
   console.log(renderSources(snap))
 }

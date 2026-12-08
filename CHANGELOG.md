@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-08 — Hipo Fund snapshot: airdrops left out, Bitcoin repeats fixed, HPO market cap added
+
+- The TON coverage scan leaves out seven known airdrop jettons (`IGNORED_TON_JETTONS`, matched by master address), because Milad confirmed marketing groups sent them and they are not holdings. Sources prints only their count; any other unknown jetton is still flagged.
+- The Bitcoin coverage scan printed an output once per listed address its transaction spent from; outputs are now deduped by txid and index. The two September payments of an abandoned Sparrow wallet set-up (`EXPLAINED_BTC_TXS`) print under "Explained outputs" instead of being flagged.
+- New section "HPO market cap (read at run time, not at T)": Hipo's figure from gauge.hipo.finance and CoinGecko's, with the fund's total as a share of each and its HPO as a share of circulating supply, because IPS §11 asks for the fund's share of HPO's market cap and the two sources differ about 15 times (CoinGecko's circulating supply is stale). A failed fetch prints UNAVAILABLE and does not change the exit code.
+- Review (team:risk-review, tier 1): one finding, a Sources line that said no unknown jettons were held while ignored airdrops were; fixed and re-checked. Test run at 2026-12-08T05:53:25Z exited 0, total $95,145.93.
+- Left open: toncenter no longer serves TON state about two days after a block, so the 6 Dec pinned run can't be repeated and the 14 Dec run must start soon after 12:00 UTC that day. Not in the build, so nothing on the site changes.
+
 ## 2026-12-07 — Hipo Fund snapshot script reads TON, Ethereum, Base and Bitcoin at one time
 
 - `scripts/hipo-fund-snapshot.mjs` now values the whole fund from on-chain data at one UTC time T (`--time`, `--at`, default now − 2 h): each chain uses its last block at or before T, with pins `--seqno`, `--eth-block`, `--base-block`, `--btc-height` so a run can be repeated exactly. Before, it read TON only, and the December report would have left out the BTC and Aave holdings (about $26k). Spec v2 (approved; Milad accepted every proposal), kept outside the repo in `tmp/hipo-fund/hipo-fund-snapshot-spec-v2.md`.
