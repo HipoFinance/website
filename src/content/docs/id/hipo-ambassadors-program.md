@@ -1,5 +1,6 @@
 ---
 title: 'Program Hipo Ambassadors'
+description: "Program Hipo Ambassadors: cara berkontribusi lewat konten, acara, dan dukungan komunitas, imbalan hGRAM dan NFT, serta alasan program dijeda."
 ---
 
 :::caution

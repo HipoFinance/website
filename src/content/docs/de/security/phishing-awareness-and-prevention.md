@@ -1,5 +1,6 @@
 ---
 title: 'Phishing-Aufklärung und -Prävention'
+description: "Phishing-Betrug erkennen und vermeiden, der Hipo- und TON-Nutzer ins Visier nimmt: was Phishing ist, seine drei Phasen und Tipps zum Schutz von Wallet und Seed-Phrase."
 ---
 
 ## Was ist Phishing?

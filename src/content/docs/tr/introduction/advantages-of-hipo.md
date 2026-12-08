@@ -1,5 +1,6 @@
 ---
 title: "Hipo'nun Avantajları"
+description: "Hipo ile GRAM stake etmenin faydaları: açık kaynak kod, minimum stake yok, HPO ödülleri, izinsiz validatör seçimi ve rekabetçi APY."
 ---
 
 GRAM'ınızı Hipo ile stake etmenin avantajları şunlardır:

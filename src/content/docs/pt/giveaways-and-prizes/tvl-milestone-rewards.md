@@ -1,5 +1,6 @@
 ---
 title: 'Recompensas por marcos de TVL'
+description: "O airdrop de staking por marcos de TVL da Hipo: como 1 % do fornecimento de HPO foi reservado por marco, os marcos de 500K e 1M de GRAM atingidos e o seu fim."
 ---
 
 :::note

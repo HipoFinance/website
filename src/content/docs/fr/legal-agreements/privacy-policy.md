@@ -1,5 +1,6 @@
 ---
 title: 'Politique de confidentialité'
+description: "Politique de confidentialité de Hipo : quelles données sont collectées et comment elles sont utilisées, cookies et suivi, liens vers des sites tiers et durée de conservation des données."
 ---
 
 Dernière mise à jour : 28 juin 2023

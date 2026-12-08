@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Staked GRAM (hGRAM)'
+description: "Ce qu’est hGRAM : le token liquide que tu reçois en stakant des GRAM avec Hipo, comment les récompenses font monter sa valeur face au GRAM et où suivre tes gains."
 ---
 
 ## Qu’est-ce que hGRAM ?

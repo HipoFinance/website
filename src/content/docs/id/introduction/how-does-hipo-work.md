@@ -1,5 +1,6 @@
 ---
 title: 'Bagaimana Cara Kerja Hipo?'
+description: "Cara kerja liquid staking Hipo: stake GRAM, dapatkan hGRAM, unstake dengan Penuh atau Instan, dengan staking langkah demi langkah dan cara GRAM dipinjamkan ke validator."
 ---
 
 1. **Stake GRAM**\

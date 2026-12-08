@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang: Season 1'
+description: "Ergebnisse von Hipo Gang Season 1: Juli 2024 bis Februar 2025, DAO-Airdrop von 13.800.000 HPO, Nutzerzahlen, Zahlen zu beanspruchten HPO und der Wechsel zu Hipo Club."
 ---
 
 :::note

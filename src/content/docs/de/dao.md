@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "Wie HPO-Inhaber über Hipo-Governance-Vorschläge abstimmen, von der Tokenomics bis zu Ökosystem-Initiativen, und wo Sie frühere DAO-Entscheidungen auf ton.vote sehen."
 ---
 
 ## Hipo DAO: Community-getriebene Governance

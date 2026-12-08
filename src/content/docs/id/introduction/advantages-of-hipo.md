@@ -1,5 +1,6 @@
 ---
 title: 'Keunggulan Hipo'
+description: "Manfaat staking GRAM dengan Hipo: kode open source, tanpa stake minimum, imbalan HPO, pemilihan validator tanpa izin, dan APY yang kompetitif."
 ---
 
 Berikut manfaat men-stake GRAM Anda dengan Hipo:

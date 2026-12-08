@@ -1,5 +1,6 @@
 ---
 title: 'Staking'
+description: "Step-by-step tutorial to stake GRAM with Hipo through the web app, Telegram Mini App or Hipo Club, with the balance, exchange rate and APY shown."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="How to Stake GRAM with Hipo | Step-by-Step Staking and Unstaking Guide" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

@@ -1,5 +1,6 @@
 ---
 title: 'Política de privacidad'
+description: "Política de privacidad de Hipo: qué datos se recogen y cómo se usan, cookies y seguimiento, enlaces a sitios de terceros y cuánto tiempo se conservan los datos."
 ---
 
 Última actualización: 28 de junio de 2023

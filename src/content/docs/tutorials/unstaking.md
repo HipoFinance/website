@@ -1,5 +1,6 @@
 ---
-title: 'Unstaking'
+title: "How to Unstake hGRAM"
+description: "Tutorial to unstake hGRAM into GRAM: use the Hipo app with Full or Instant processing, or swap on a DEX, with the fee and timing trade-offs."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="How to Stake GRAM with Hipo | Step-by-Step Staking and Unstaking Guide" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

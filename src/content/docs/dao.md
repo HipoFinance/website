@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "How HPO holders vote on Hipo governance proposals, from tokenomics to ecosystem initiatives, and where to see past DAO decisions on ton.vote."
 ---
 
 ## Hipo DAO: Community-Driven Governance

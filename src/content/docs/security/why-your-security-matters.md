@@ -1,5 +1,6 @@
 ---
 title: 'Why Your Security Matters?'
+description: "Why security matters at Hipo: open source code, four independent audits, pre-deployment testing and other steps that protect staked GRAM on TON."
 ---
 
 At Hipo, safeguarding the security of our users' assets and maintaining the integrity of the TON ecosystem are paramount. Here's how we prioritize security:

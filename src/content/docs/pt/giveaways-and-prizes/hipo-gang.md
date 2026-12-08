@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang'
+description: "O que foi a Hipo Gang: um jogo tap-to-earn na TON que distribuiu HPO por airdrop. Veja como funcionava e por que terminou em fevereiro de 2025 em favor do Hipo Club."
 ---
 
 :::note

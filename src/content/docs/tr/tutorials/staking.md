@@ -1,5 +1,6 @@
 ---
 title: 'Staking'
+description: "Hipo ile GRAM stake etmek için adım adım rehber: web uygulaması, Telegram Mini App veya Hipo Club üzerinden; bakiye, dönüşüm oranı ve APY gösterimiyle."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Hipo ile GRAM nasıl stake edilir | Adım adım staking ve unstake rehberi" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

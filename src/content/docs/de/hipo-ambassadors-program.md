@@ -1,5 +1,6 @@
 ---
 title: 'Hipo-Ambassador-Programm'
+description: "Das Hipo-Ambassador-Programm: Möglichkeiten, mit Inhalten, Events und Community-Support beizutragen, die Rewards in hGRAM und NFTs und warum es pausiert ist."
 ---
 
 :::caution

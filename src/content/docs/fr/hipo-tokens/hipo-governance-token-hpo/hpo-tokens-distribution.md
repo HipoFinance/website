@@ -1,5 +1,6 @@
 ---
 title: 'Répartition des tokens HPO'
+description: "Distribution du token HPO : la répartition de l’offre entre communauté, liquidité, équipe, marketing, trésorerie et conseillers, avec les adresses des portefeuilles multisig."
 ---
 
 :::note

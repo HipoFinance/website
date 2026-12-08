@@ -1,5 +1,6 @@
 ---
 title: 'Programme de récompenses Hipo de 1 000 000 $'
+description: "Le programme de récompenses de liquidité Hipo de 1 M$ : quels pools hGRAM et HPO ont gagné des récompenses, comment participer, le lancement en décembre 2024 et pourquoi il est suspendu."
 ---
 
 :::note

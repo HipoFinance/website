@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang'
+description: "Hipo Gang neydi: TON üzerinde HPO airdrop'u yapan dokun-kazan oyunu. Nasıl çalıştığını ve Şubat 2025'te neden Hipo Club lehine sona erdiğini görün."
 ---
 
 :::note

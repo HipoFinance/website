@@ -1,5 +1,6 @@
 ---
 title: 'Liquid Staking'
+description: "What liquid staking is on TON and how it keeps your staked GRAM usable in DeFi through a liquid token such as hGRAM while it still earns rewards."
 ---
 
 ## What is Liquid Staking?

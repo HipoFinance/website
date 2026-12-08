@@ -1,6 +1,6 @@
 ---
 title: 'Fees & Gas'
-description: 'What staking and unstaking with Hipo actually cost: no protocol cut of your stake, a governance fee currently at 0%, and a gas prepayment whose unused part is refunded.'
+description: "What staking and unstaking with Hipo cost: no cut of your stake, a governance fee now at 0%, and a gas prepayment with the unused part refunded."
 ---
 
 ## Hipo takes no cut of your stake

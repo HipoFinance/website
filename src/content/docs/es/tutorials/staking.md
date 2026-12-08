@@ -1,5 +1,6 @@
 ---
 title: 'Hacer staking'
+description: "Tutorial paso a paso para hacer staking de GRAM con Hipo desde la app web, la Telegram Mini App o Hipo Club, con el saldo, la tasa de cambio y el APY a la vista."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Cómo hacer staking de GRAM con Hipo | Guía paso a paso de staking y unstaking" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

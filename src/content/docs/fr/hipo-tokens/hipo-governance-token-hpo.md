@@ -1,5 +1,6 @@
 ---
 title: 'Token de gouvernance Hipo (HPO)'
+description: "Ce qu’est le token de gouvernance HPO : le jetton TON de Hipo avec une offre totale de 1 000 000 000, son adresse de contrat, son utilité et la répartition de l’offre."
 ---
 
 :::note

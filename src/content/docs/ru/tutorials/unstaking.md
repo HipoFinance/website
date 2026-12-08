@@ -1,5 +1,6 @@
 ---
-title: 'Вывод из стейкинга'
+title: 'Как вывести hGRAM'
+description: "Руководство по выводу hGRAM в GRAM: через приложение Hipo в режиме «Полный» или «Мгновенный» либо свопом на DEX, с компромиссами по комиссии и срокам."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Как застейкать GRAM в Hipo | Пошаговое руководство по стейкингу и выводу из стейкинга" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

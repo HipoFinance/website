@@ -1,5 +1,6 @@
 ---
 title: 'الستاكينغ'
+description: "دليل خطوة بخطوة لستاكينغ GRAM مع Hipo عبر تطبيق الويب أو تطبيق Telegram المصغّر أو Hipo Club، مع عرض الرصيد وسعر الصرف و APY."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="كيف تودِع GRAM في الستاكينغ عبر Hipo | دليل خطوة بخطوة للستاكينغ وإلغاء الستاكينغ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

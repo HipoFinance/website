@@ -1,5 +1,6 @@
 ---
 title: 'NFT Hipo'
+description: "Ce que sont les NFT Hipo, qui les a reçus, comment les acheter sur GetGems et les avantages de leur détention, dont l’airdrop de HPO de décembre 2024."
 ---
 
 :::tip

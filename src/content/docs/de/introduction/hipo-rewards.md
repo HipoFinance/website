@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Rewards'
+description: "Wie Staking von GRAM mit Hipo auszahlt: Basis-Rewards im hGRAM-Wechselkurs, nach Club-Level erhöhte HPO und HPO-Gewinnbeteiligung, jeweils mit Zeitangaben."
 ---
 
 Unser Ziel ist es, Hipo als ein wirklich von der Community getragenes Protokoll aufzubauen, in dem Wert und Entscheidungen zur Community wandern.

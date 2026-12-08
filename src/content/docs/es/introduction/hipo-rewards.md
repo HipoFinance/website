@@ -1,5 +1,6 @@
 ---
 title: 'Recompensas de Hipo'
+description: "Cómo paga el staking de GRAM con Hipo: recompensas base en la tasa de cambio de hGRAM, HPO reforzado según el nivel de Club y reparto de beneficios en HPO, con los plazos de cada uno."
 ---
 
 Nuestro objetivo es construir Hipo como un protocolo realmente impulsado por la comunidad, donde el valor y las decisiones pasen a manos de la comunidad.

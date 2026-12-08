@@ -1,5 +1,6 @@
 ---
 title: 'Validadores'
+description: "Cómo presta Hipo los GRAM en staking a los validadores: la subasta sin permisos, la selección automática de la mejor oferta, las salvaguardas de los contratos inteligentes y la garantía de los validadores."
 ---
 
 ## Prestar tokens GRAM a los validadores

@@ -1,5 +1,6 @@
 ---
 title: 'hGRAM Use Cases'
+description: "hGRAM use cases in DeFi on TON: provide liquidity, trade it on DEXs, hold it in supported wallets, and which other uses need third-party support."
 ---
 
 hGRAM tokens offer versatile applications within the DeFi ecosystem, providing users with numerous opportunities to leverage their assets effectively. Here are some ways users can utilize their hGRAM:

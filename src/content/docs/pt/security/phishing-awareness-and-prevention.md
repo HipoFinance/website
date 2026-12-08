@@ -1,5 +1,6 @@
 ---
 title: 'Consciência e prevenção de phishing'
+description: "Identifique e evite golpes de phishing contra usuários da Hipo e da TON: o que é phishing, suas três etapas e dicas para proteger sua carteira e sua frase-semente."
 ---
 
 ## O que é phishing?

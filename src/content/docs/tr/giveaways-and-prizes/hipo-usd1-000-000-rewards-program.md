@@ -1,5 +1,6 @@
 ---
 title: 'Hipo 1.000.000 $ Ödül Programı'
+description: "Hipo 1 milyon dolarlık likidite ödül programı: hangi hGRAM ve HPO havuzları ödül kazandı, nasıl katılınır, Aralık 2024 başlangıcı ve neden duraklatıldığı."
 ---
 
 :::note

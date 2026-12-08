@@ -1,5 +1,6 @@
 ---
 title: 'Wie funktioniert Hipo?'
+description: "Wie Hipo Liquid Staking funktioniert: GRAM staken, hGRAM erhalten, mit Vollständig oder Sofort unstaken, mit Staking Schritt für Schritt und wie GRAM an Validatoren verliehen wird."
 ---
 
 1. **GRAM staken**\

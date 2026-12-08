@@ -1,6 +1,6 @@
 ---
 title: 'Gebühren & Gas'
-description: 'Was Staking und Unstaking mit Hipo tatsächlich kosten: kein Protokollanteil an Ihrem Stake, eine Governance-Gebühr, die derzeit bei 0 % liegt, und eine Gas-Vorauszahlung, deren ungenutzter Teil erstattet wird.'
+description: "Was Staking und Unstaking mit Hipo kosten: kein Abzug von Ihrem Stake, eine Governance-Gebühr, die derzeit bei 0 % liegt, und eine Gas-Vorauszahlung, deren ungenutzter Teil erstattet wird."
 ---
 
 ## Hipo nimmt keinen Anteil an Ihrem Stake

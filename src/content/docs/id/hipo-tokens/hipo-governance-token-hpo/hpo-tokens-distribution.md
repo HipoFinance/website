@@ -1,5 +1,6 @@
 ---
 title: 'Distribusi Token HPO'
+description: "Distribusi token HPO: pembagian pasokan untuk komunitas, likuiditas, tim, pemasaran, treasury, dan penasihat, beserta alamat dompet multisig."
 ---
 
 :::note

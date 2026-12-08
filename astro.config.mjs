@@ -3,7 +3,7 @@ import tailwind from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, readdirSync } from 'node:fs'
 import { lastmodFor } from './src/data/lastmod.mjs'
 import { loadEnv } from 'vite'
 import { clubBuildProblems, clubBuilt } from './src/data/club-flag.mjs'
@@ -85,6 +85,83 @@ function assertSitemapWritten() {
         if (missing.length > 0) {
           throw new Error(`sitemap-index.xml lists sitemaps that were not written: ${missing.join(', ')}`)
         }
+        // GitHub Pages cannot redirect, and some tools only try /sitemap.xml; serve the index there too.
+        copyFileSync(index, new URL('sitemap.xml', dir))
+      },
+    },
+  }
+}
+
+// Starlight's site-wide description, which it uses on a docs page that has no `description:` of its own.
+// warnSeoDescriptions() counts it as missing.
+const DOCS_FALLBACK_DESCRIPTION =
+  'Documentation for Hipo, the liquid staking protocol on TON. Stake GRAM, receive hGRAM.'
+const DESCRIPTION_MAX_EN = 160
+
+// After the build, warns about indexable pages (the URLs in the sitemap chunks) whose meta description
+// is missing or Starlight's fallback, is shared with another page of the same locale, or, in English,
+// is over DESCRIPTION_MAX_EN characters. Only warns: translations catch up after the English is
+// approved (specs/seo-descriptions-and-titles.md).
+function warnSeoDescriptions() {
+  const decode = (text) =>
+    text
+      .replace(/&quot;/g, '"')
+      .replace(/&#0?39;|&apos;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+  return {
+    name: 'hipo:warn-seo-descriptions',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const index = readFileSync(new URL('sitemap-index.xml', dir), 'utf8')
+        const chunks = [...index.matchAll(/<loc>https:\/\/hipo\.finance\/([^<]+)<\/loc>/g)].map((m) => m[1])
+        const urls = chunks.flatMap((chunk) =>
+          [...readFileSync(new URL(chunk, dir), 'utf8').matchAll(/<loc>https:\/\/hipo\.finance\/([^<]*)<\/loc>/g)].map(
+            (m) => m[1],
+          ),
+        )
+        const locales = new Set(indexableLocales())
+        const missing = []
+        const long = []
+        const byText = new Map()
+        const unbuilt = []
+        for (const path of urls) {
+          const file = new URL(`${path}index.html`, dir)
+          if (!existsSync(file)) {
+            unbuilt.push(`/${path}`)
+            continue
+          }
+          const html = readFileSync(file, 'utf8')
+          const tag = html.match(/<meta\s[^>]*name=["']description["'][^>]*>/i)?.[0]
+          const text = tag ? decode(tag.match(/content=(["'])(.*?)\1/is)?.[2] ?? '').trim() : ''
+          const first = path.split('/')[0]
+          const locale = first !== DEFAULT_LOCALE && locales.has(first) ? first : DEFAULT_LOCALE
+          if (!text || text === DOCS_FALLBACK_DESCRIPTION) {
+            missing.push(`/${path}`)
+            continue
+          }
+          if (locale === DEFAULT_LOCALE && text.length > DESCRIPTION_MAX_EN) long.push(`/${path} (${text.length})`)
+          const key = `${locale}\u0000${text}`
+          byText.set(key, [...(byText.get(key) ?? []), `/${path}`])
+        }
+        const duplicates = [...byText.values()].filter((paths) => paths.length > 1).map((paths) => paths.join(', '))
+        const report = (label, items) => {
+          if (items.length === 0) return
+          const shown = items
+            .slice(0, 15)
+            .map((item) => `\n    ${item}`)
+            .join('')
+          const more = items.length > 15 ? `\n    … and ${items.length - 15} more` : ''
+          logger.warn(`${label}: ${items.length}${shown}${more}`)
+        }
+        report('pages with no meta description (or the docs fallback)', missing)
+        report('meta descriptions shared by pages of one locale', duplicates)
+        report(`English meta descriptions over ${DESCRIPTION_MAX_EN} characters`, long)
+        report('sitemap URLs with no built page (not checked)', unbuilt)
+        if (urls.length === 0) logger.warn('meta descriptions: the sitemap lists no URLs, nothing was checked')
+        else if (missing.length + duplicates.length + long.length + unbuilt.length === 0)
+          logger.info(`meta descriptions: ok (${urls.length} pages)`)
       },
     },
   }
@@ -486,16 +563,25 @@ export default defineConfig({
       ),
     }),
     assertSitemapWritten(),
+    warnSeoDescriptions(),
     starlight({
       // Starlight's site title and logo are no longer rendered on docs pages (the site header replaces
       // them); `title` still feeds the <title> suffix, and `logo` is unused visually.
       title: 'Hipo Docs',
-      description: 'Documentation for Hipo, the liquid staking protocol on TON. Stake GRAM, receive hGRAM.',
+      description: DOCS_FALLBACK_DESCRIPTION,
       // Two marks, one per scheme: the cream-bodied hippo on the dark page, the warm-dark
       // line-art one on the light page. Starlight renders both and hides one via data-theme,
       // which src/components/starlight/ThemeProvider.astro sets from prefers-color-scheme.
       logo: { dark: './public/images/hipo.svg', light: './public/images/hipo-light.svg', alt: 'Hipo' },
       favicon: '/favicon.ico',
+      // Starlight sets twitter:card=summary_large_image but no image; this gives docs pages the same
+      // shared card as the rest of the site (one OG image for all locales: specs/multi-language-site.md
+      // decision 8), plus the touch icon the other layouts link.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://hipo.finance/og/default.png' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://hipo.finance/og/default.png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+      ],
       // src/pages/404.astro already serves the whole site.
       disable404Route: true,
       defaultLocale: 'root',

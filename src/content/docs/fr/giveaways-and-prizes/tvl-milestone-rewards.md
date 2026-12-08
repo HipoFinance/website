@@ -1,5 +1,6 @@
 ---
 title: 'Récompenses de paliers TVL'
+description: "L’airdrop de staking par palier de TVL de Hipo : comment 1 % de l’offre de HPO a été mis de côté par palier, les paliers de 500 000 et 1 M de GRAM atteints, et sa fin."
 ---
 
 :::note

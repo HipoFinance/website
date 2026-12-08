@@ -1,5 +1,6 @@
 ---
-title: 'Unstake'
+title: 'Cara unstake hGRAM'
+description: "Tutorial untuk unstake hGRAM menjadi GRAM: pakai aplikasi Hipo dengan pemrosesan Penuh atau Instan, atau swap di DEX, dengan pertimbangan biaya dan waktu."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Cara men-stake GRAM dengan Hipo | Panduan staking dan unstake langkah demi langkah" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

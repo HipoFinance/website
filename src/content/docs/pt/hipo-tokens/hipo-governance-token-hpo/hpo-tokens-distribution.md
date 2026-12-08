@@ -1,5 +1,6 @@
 ---
 title: 'Distribuição dos tokens HPO'
+description: "Distribuição do token HPO: a divisão do fornecimento entre comunidade, liquidez, equipe, marketing, tesouraria e conselheiros, com os endereços das carteiras multisig."
 ---
 
 :::note

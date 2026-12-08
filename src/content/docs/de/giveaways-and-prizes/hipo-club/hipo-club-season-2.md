@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Season 2'
+description: "Ergebnisse von Hipo Club Season 2: Termine von März bis Juni 2025, die DAO-Zuteilung von 7.000.000 HPO, die Aufteilung der Rewards auf XP und NFTs und die endgültigen Zahlen zu beanspruchten Rewards."
 ---
 
 ## 🎯 Die wichtigsten Eckdaten

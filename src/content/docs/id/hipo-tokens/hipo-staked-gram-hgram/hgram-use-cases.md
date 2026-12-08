@@ -1,5 +1,6 @@
 ---
 title: 'Kegunaan hGRAM'
+description: "Kegunaan hGRAM di DeFi pada TON: menyediakan likuiditas, memperdagangkannya di DEX, menyimpannya di dompet yang didukung, dan kegunaan lain yang butuh dukungan pihak ketiga."
 ---
 
 Token hGRAM menawarkan penerapan yang beragam di dalam ekosistem DeFi, memberi pengguna banyak peluang untuk memanfaatkan asetnya secara efektif. Berikut beberapa cara pengguna dapat memanfaatkan hGRAM mereka:

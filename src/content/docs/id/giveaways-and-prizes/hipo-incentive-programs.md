@@ -1,5 +1,6 @@
 ---
 title: 'Program insentif Hipo'
+description: "Ringkasan program insentif Hipo: airdrop staking milestone TVL, imbalan penyedia likuiditas, dan airdrop NFT, serta mana yang dijeda atau sudah berakhir."
 ---
 
 Program insentif Hipo disusun untuk mendorong partisipasi aktif dan komitmen jangka panjang dari komunitas.

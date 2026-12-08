@@ -1,5 +1,6 @@
 ---
 title: 'Program imbalan Hipo $1.000.000'
+description: "Program imbalan likuiditas Hipo $1M: pool hGRAM dan HPO mana yang mendapat imbalan, cara ikut serta, awal program pada Desember 2024, dan alasan program dijeda."
 ---
 
 :::note

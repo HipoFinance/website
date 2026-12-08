@@ -1,5 +1,6 @@
 ---
 title: 'Recompensas por hitos de TVL'
+description: "El airdrop de staking por hitos de TVL de Hipo: cómo se reservó el 1 % del suministro de HPO por hito, los hitos de 500 K y 1 M de GRAM alcanzados y su fin."
 ---
 
 :::note

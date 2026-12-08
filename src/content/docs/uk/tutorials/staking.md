@@ -1,5 +1,6 @@
 ---
 title: 'Стейкінг'
+description: "Покроковий посібник зі стейкінгу GRAM у Hipo через вебзастосунок, Telegram Mini App або Hipo Club, із показаним балансом, курсом обміну та APY."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Як застейкати GRAM у Hipo | Покрокова інструкція зі стейкінгу та анстейку" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

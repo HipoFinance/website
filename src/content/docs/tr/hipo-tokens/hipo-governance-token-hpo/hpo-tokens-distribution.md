@@ -1,5 +1,6 @@
 ---
 title: 'HPO Token Dağılımı'
+description: "HPO token dağılımı: arzın topluluk, likidite, ekip, pazarlama, hazine ve danışmanlar arasındaki paylaşımı, multisig cüzdan adresleriyle."
 ---
 
 :::note

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Stats'
+description: "Apa yang ditampilkan Hipo Stats: harga hGRAM dalam USD dan GRAM, TVL Hipo, TVL hGRAM di DEX, pemegang hGRAM dan APY, serta di mana menemukan grafik riwayat."
 ---
 
 ## Apa itu Hipo Stats?

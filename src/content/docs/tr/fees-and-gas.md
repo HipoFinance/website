@@ -1,6 +1,6 @@
 ---
 title: 'Komisyonlar ve Gas'
-description: "Hipo ile stake etmenin ve unstake etmenin gerçek maliyeti: stake ettiğinizden protokol payı alınmaz, yönetişim komisyonu şu anda %0'dır ve gas ön ödemesinin kullanılmayan kısmı iade edilir."
+description: "Hipo ile stake etmenin ve unstake etmenin maliyeti: stake'inizden kesinti yok, şu an %0 olan bir yönetişim komisyonu ve kullanılmayan kısmı iade edilen bir gas ön ödemesi."
 ---
 
 ## Hipo, stake ettiğinizden pay almaz

@@ -1,5 +1,6 @@
 ---
 title: 'Datenschutzerklärung'
+description: "Die Hipo-Datenschutzerklärung: welche Daten erhoben und wie sie verwendet werden, Cookies und Tracking, Links zu Drittseiten und wie lange Daten gespeichert werden."
 ---
 
 Zuletzt aktualisiert: 28. Juni 2023

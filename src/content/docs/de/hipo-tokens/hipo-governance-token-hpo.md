@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Governance Token (HPO)'
+description: "Was der Governance-Token HPO ist: der TON-Jetton von Hipo mit 1.000.000.000 Gesamtangebot, seine Vertragsadresse, sein Nutzen und die Aufteilung des Angebots."
 ---
 
 :::note

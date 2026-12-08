@@ -1,5 +1,6 @@
 ---
 title: 'HPO Tokens Distribution'
+description: "HPO token distribution: the supply split across community, liquidity, team, marketing, treasury and advisers, with the multisig wallet addresses."
 ---
 
 :::note

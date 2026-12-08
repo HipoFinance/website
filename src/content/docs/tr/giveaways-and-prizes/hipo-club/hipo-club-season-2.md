@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Sezon 2'
+description: "Hipo Club Sezon 2 sonuçları: Mart-Haziran 2025 tarihleri, 7.000.000 HPO'luk DAO tahsisi, XP ve NFT ödül dağılımı ve nihai talep edilen HPO istatistikleri."
 ---
 
 ## 🎯 Öne çıkanlar

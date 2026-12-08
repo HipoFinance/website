@@ -1,5 +1,6 @@
 ---
 title: 'Anwendungsfälle für hGRAM'
+description: "hGRAM-Anwendungsfälle in DeFi auf TON: Liquidität bereitstellen, auf DEXs handeln, in unterstützten Wallets halten und welche weiteren Nutzungen Unterstützung durch Dritte brauchen."
 ---
 
 hGRAM-Token lassen sich im DeFi-Ökosystem vielseitig einsetzen und bieten Nutzern zahlreiche Möglichkeiten, ihre Assets sinnvoll zu nutzen. Hier sind einige Wege, hGRAM einzusetzen:

@@ -1,5 +1,6 @@
 ---
-title: 'Unstake'
+title: 'Como funciona o unstake'
+description: "Como funciona o unstake na Hipo: o que acontece com seus hGRAM, a diferença entre Completo e Instantâneo e quando chegam seus GRAM e recompensas."
 ---
 
 ## Fazendo unstake de tokens GRAM no Hipo

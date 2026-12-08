@@ -1,5 +1,6 @@
 ---
 title: 'Mengapa keamanan Anda penting?'
+description: "Mengapa keamanan penting di Hipo: kode open source, empat audit independen, pengujian sebelum deployment, dan langkah lain yang melindungi GRAM yang di-stake di TON."
 ---
 
 Di Hipo, menjaga keamanan aset pengguna kami dan memelihara integritas ekosistem TON adalah hal yang utama. Berikut cara kami memprioritaskan keamanan:

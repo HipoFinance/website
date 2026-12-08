@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Stats'
+description: "Hipo Stats neyi gösterir: USD ve GRAM cinsinden hGRAM fiyatı, Hipo TVL'si, DEX'lerdeki hGRAM TVL'si, hGRAM holder'ları ve APY, ve geçmiş grafiklerini nerede bulacağınız."
 ---
 
 ## Hipo Stats nedir?

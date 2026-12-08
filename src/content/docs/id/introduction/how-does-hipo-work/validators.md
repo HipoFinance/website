@@ -1,5 +1,6 @@
 ---
 title: 'Validator'
+description: "Cara Hipo meminjamkan GRAM yang di-stake ke validator: lelang tanpa izin, pemilihan penawaran terbaik otomatis, pengaman smart contract, dan jaminan validator."
 ---
 
 ## Meminjamkan token GRAM ke validator

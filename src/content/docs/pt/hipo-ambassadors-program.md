@@ -1,5 +1,6 @@
 ---
 title: 'Programa de embaixadores da Hipo'
+description: "O Programa de Embaixadores da Hipo: formas de contribuir com conteúdo, eventos e apoio à comunidade, as recompensas em hGRAM e NFT e por que está pausado."
 ---
 
 :::caution

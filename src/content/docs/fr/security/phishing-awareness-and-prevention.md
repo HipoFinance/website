@@ -1,5 +1,6 @@
 ---
 title: 'Sensibilisation au phishing et prévention'
+description: "Repère et évite les arnaques par phishing visant les utilisateurs de Hipo et de TON : ce qu’est le phishing, ses trois étapes et des conseils pour protéger ton portefeuille et ta phrase secrète."
 ---
 
 ## Qu’est-ce que le phishing ?

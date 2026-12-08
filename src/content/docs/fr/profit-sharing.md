@@ -1,5 +1,6 @@
 ---
 title: 'Partage des profits'
+description: "Comment fonctionne le partage des profits HPO : les revenus versés aux détenteurs de HPO après chaque cycle de validation, pourquoi il est suspendu avec des frais à 0 % et comment retirer les revenus antérieurs."
 ---
 
 ## Partage des profits : la redistribution des revenus aux détenteurs de HPO

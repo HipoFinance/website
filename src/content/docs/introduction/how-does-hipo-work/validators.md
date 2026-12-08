@@ -1,5 +1,6 @@
 ---
 title: 'Validators'
+description: "How Hipo lends staked GRAM to validators: the permissionless auction, automatic best-bid selection, smart contract safeguards and validator collateral."
 ---
 
 ## Lending GRAM Tokens to Validators

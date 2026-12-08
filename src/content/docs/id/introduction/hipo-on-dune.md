@@ -1,5 +1,6 @@
 ---
 title: 'Hipo di Dune'
+description: "Gunakan dasbor Dune Hipo yang publik untuk melihat aktivitas staking on-chain, tren pemegang, dan arus token, serta apa bedanya dengan Hipo Stats."
 ---
 
 ## Apa itu dashboard Hipo Dune?

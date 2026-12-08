@@ -1,5 +1,6 @@
 ---
 title: "Dune'da Hipo"
+description: "Zincir üzerindeki stake etkinliğini, holder trendlerini ve token akışlarını görmek için herkese açık Hipo Dune panosunu kullanın ve Hipo Stats'tan farkını öğrenin."
 ---
 
 ## Hipo Dune paneli nedir?

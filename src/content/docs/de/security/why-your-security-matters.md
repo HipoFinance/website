@@ -1,5 +1,6 @@
 ---
 title: 'Warum Ihre Sicherheit zählt'
+description: "Warum Sicherheit bei Hipo zählt: quelloffener Code, vier unabhängige Audits, Tests vor dem Deployment und weitere Maßnahmen, die gestaktes GRAM auf TON schützen."
 ---
 
 Bei Hipo haben der Schutz der Assets unserer Nutzer und die Integrität des TON-Ökosystems höchste Priorität. So gehen wir dabei vor:

@@ -1,5 +1,6 @@
 ---
 title: 'TVL Kilometre Taşı Ödülleri'
+description: "Hipo TVL kilometre taşı stake airdrop'u: her kilometre taşı için HPO arzının %1'i nasıl ayrıldı, ulaşılan 500 bin ve 1 milyon GRAM kilometre taşları ve sona erişi."
 ---
 
 :::note

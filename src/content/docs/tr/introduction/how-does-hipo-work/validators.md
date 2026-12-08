@@ -1,5 +1,6 @@
 ---
 title: 'Validatörler'
+description: "Hipo stake edilen GRAM'i validatörlere nasıl ödünç verir: izinsiz açık artırma, otomatik en iyi teklif seçimi, akıllı sözleşme güvenceleri ve validatör teminatı."
 ---
 
 ## GRAM tokenlerinin validatörlere ödünç verilmesi

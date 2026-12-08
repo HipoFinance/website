@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Anreizprogramme'
+description: "Überblick über die Hipo-Anreizprogramme: der Staking-Airdrop für TVL-Meilensteine, Rewards für Liquiditätsanbieter und NFT-Airdrops sowie welche pausiert oder beendet sind."
 ---
 
 Die Anreizprogramme von Hipo sind so aufgebaut, dass sie zu aktiver Teilnahme und langfristigem Engagement der Community anregen.

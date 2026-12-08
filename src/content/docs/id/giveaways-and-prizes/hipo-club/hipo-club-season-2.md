@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Musim 2'
+description: "Hasil Hipo Club Musim 2: tanggal Maret hingga Juni 2025, alokasi DAO sebesar 7.000.000 HPO, pembagian imbalan XP dan NFT, serta statistik klaim akhir."
 ---
 
 ## 🎯 Sorotan utama

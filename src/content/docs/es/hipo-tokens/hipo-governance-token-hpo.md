@@ -1,5 +1,6 @@
 ---
 title: 'Token de gobernanza de Hipo (HPO)'
+description: "Qué es el token de gobernanza HPO: el jetton de Hipo en TON con un suministro total de 1.000.000.000, su dirección de contrato, la utilidad del token y la asignación del suministro."
 ---
 
 :::note

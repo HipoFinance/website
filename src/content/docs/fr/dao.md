@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "Comment les détenteurs de HPO votent les propositions de gouvernance de Hipo, de la tokenomics aux initiatives de l’écosystème, et où voir les décisions passées de la DAO sur ton.vote."
 ---
 
 ## Hipo DAO : une gouvernance portée par la communauté

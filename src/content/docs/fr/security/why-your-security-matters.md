@@ -1,5 +1,6 @@
 ---
 title: 'Pourquoi ta sécurité compte'
+description: "Pourquoi la sécurité compte chez Hipo : code open source, quatre audits indépendants, tests avant déploiement et autres mesures qui protègent les GRAM stakés sur TON."
 ---
 
 Chez Hipo, protéger la sécurité des actifs de nos utilisateurs et préserver l’intégrité de l’écosystème TON sont des priorités absolues. Voici comment nous faisons passer la sécurité en premier :

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Rewards'
+description: "How staking GRAM with Hipo pays out: base rewards in the hGRAM exchange rate, boosted HPO by Club level, and HPO profit sharing, with timing for each."
 ---
 
 Our goal is to build Hipo as a truly community-driven protocol, where value and decision-making move to the community.

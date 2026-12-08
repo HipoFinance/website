@@ -1,5 +1,6 @@
 ---
 title: 'TVL Milestone Rewards'
+description: "The Hipo TVL milestone staking airdrop: how 1% of HPO supply was set aside per milestone, the 500K and 1M GRAM milestones reached, and its end."
 ---
 
 :::note

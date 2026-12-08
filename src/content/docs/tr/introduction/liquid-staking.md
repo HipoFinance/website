@@ -1,5 +1,6 @@
 ---
 title: 'Likit staking'
+description: "TON'da likit staking nedir ve hGRAM gibi likit bir token sayesinde stake edilen GRAM'inizi ödül kazanırken DeFi'de kullanılabilir tutması."
 ---
 
 ## Likit staking nedir?

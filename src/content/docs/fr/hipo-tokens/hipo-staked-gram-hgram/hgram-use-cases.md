@@ -1,5 +1,6 @@
 ---
 title: 'Cas d’usage du hGRAM'
+description: "Cas d’usage de hGRAM dans la DeFi sur TON : fournir de la liquidité, l’échanger sur des DEX, le détenir dans les portefeuilles compatibles, et quels autres usages demandent le soutien d’un tiers."
 ---
 
 Les tokens hGRAM se prêtent à de nombreux usages dans l’écosystème DeFi et offrent aux utilisateurs de multiples occasions de faire travailler leurs actifs. Voici quelques façons d’utiliser tes hGRAM :

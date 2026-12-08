@@ -1,5 +1,6 @@
 ---
 title: 'Gewinnbeteiligung'
+description: "Wie die HPO-Gewinnbeteiligung funktioniert: Einnahmen, die nach jeder Validierungsrunde an HPO-Inhaber gehen, warum sie bei 0 % Gebühr pausiert ist und wie Sie frühere Einnahmen abheben."
 ---
 
 ## Gewinnbeteiligung: Erlösverteilung an HPO-Inhaber

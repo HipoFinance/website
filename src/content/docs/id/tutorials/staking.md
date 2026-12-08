@@ -1,5 +1,6 @@
 ---
 title: 'Staking'
+description: "Tutorial langkah demi langkah untuk stake GRAM dengan Hipo lewat aplikasi web, Telegram Mini App, atau Hipo Club, dengan saldo, kurs, dan APY yang ditampilkan."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Cara men-stake GRAM dengan Hipo | Panduan staking dan unstaking langkah demi langkah" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

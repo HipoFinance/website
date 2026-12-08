@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Governance Token (HPO)'
+description: "What the HPO governance token is: Hipo's TON jetton with 1,000,000,000 total supply, its contract address, token utility and supply allocation."
 ---
 
 :::note

@@ -1,5 +1,6 @@
 ---
-title: 'Unstake'
+title: 'Unstake Nasıl Çalışır'
+description: "Hipo'da unstake nasıl çalışır: hGRAM'inize ne olur, Tam ile Anında arasındaki fark ve GRAM'inizin ve ödüllerinizin ne zaman ulaştığı."
 ---
 
 ## Hipo'da GRAM tokenlerini stake'ten çıkarma

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo auf Dune'
+description: "Nutzen Sie das öffentliche Hipo-Dune-Dashboard für On-Chain-Staking-Aktivität, Holder-Trends und Token-Flüsse und sehen Sie, wie es sich von Hipo Stats unterscheidet."
 ---
 
 ## Was ist das Hipo-Dune-Dashboard?

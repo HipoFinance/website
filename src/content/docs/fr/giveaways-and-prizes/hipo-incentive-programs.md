@@ -1,5 +1,6 @@
 ---
 title: 'Programmes d’incitation Hipo'
+description: "Aperçu des programmes d’incitation de Hipo : l’airdrop de staking par palier de TVL, les récompenses des fournisseurs de liquidité et les airdrops de NFT, et lesquels sont suspendus ou terminés."
 ---
 
 Les programmes d’incitation de Hipo sont conçus pour encourager une participation active et un engagement de long terme de la communauté.

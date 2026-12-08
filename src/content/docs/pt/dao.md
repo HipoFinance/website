@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "Como os holders de HPO votam as propostas de governança da Hipo, da tokenomics às iniciativas do ecossistema, e onde ver as decisões passadas da DAO no ton.vote."
 ---
 
 ## Hipo DAO: governança conduzida pela comunidade

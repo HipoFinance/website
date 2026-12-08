@@ -1,5 +1,6 @@
 ---
 title: 'Hipo no Dune'
+description: "Use o painel público da Hipo no Dune para ver a atividade de staking on-chain, as tendências dos holders e os fluxos de tokens, e como ele difere do Hipo Stats."
 ---
 
 ## O que é o dashboard do Hipo no Dune?

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Season 3'
+description: "Hipo Club Season 3 results: July to November 2025 dates, the 3,774,659 HPO reward pool, the XP and NFT split, burned unclaimed HPO and final claim stats."
 ---
 
 ## 🎯 Key Highlights

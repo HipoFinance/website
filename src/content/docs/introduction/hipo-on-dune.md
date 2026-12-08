@@ -1,5 +1,6 @@
 ---
 title: 'Hipo on Dune'
+description: "Use the public Hipo Dune dashboard to see on-chain staking activity, holder trends and token flows, and how it differs from Hipo Stats."
 ---
 
 ## What is the Hipo Dune Dashboard?

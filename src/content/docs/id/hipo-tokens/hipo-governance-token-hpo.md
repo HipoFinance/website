@@ -1,5 +1,6 @@
 ---
 title: 'Token tata kelola Hipo (HPO)'
+description: "Apa itu token tata kelola HPO: jetton TON milik Hipo dengan total pasokan 1.000.000.000, alamat kontraknya, kegunaan token, dan alokasi pasokan."
 ---
 
 :::note

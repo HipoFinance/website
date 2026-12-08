@@ -1,5 +1,6 @@
 ---
-title: 'Fazer unstake'
+title: 'Como fazer unstake de hGRAM'
+description: "Tutorial para fazer unstake de hGRAM em GRAM: use o app da Hipo com processamento Completo ou Instantâneo, ou faça swap em uma DEX, com as vantagens e desvantagens de taxa e prazo."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Como fazer staking de GRAM com a Hipo | Guia passo a passo de staking e unstake" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

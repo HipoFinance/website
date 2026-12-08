@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Sezon 3'
+description: "Hipo Club Sezon 3 sonuçları: Temmuz-Kasım 2025 tarihleri, 3.774.659 HPO ödül havuzu, XP ve NFT dağılımı, yakılan talep edilmemiş HPO ve nihai talep edilen HPO istatistikleri."
 ---
 
 ## 🎯 Öne çıkanlar

@@ -1,5 +1,6 @@
 ---
 title: 'Terms of Use'
+description: "Hipo terms of use: user conduct, intellectual property, limits of liability, indemnification, governing law and how disputes are resolved."
 ---
 
 Last updated: August 17, 2023

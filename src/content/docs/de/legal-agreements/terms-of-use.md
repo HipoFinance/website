@@ -1,5 +1,6 @@
 ---
 title: 'Nutzungsbedingungen'
+description: "Die Hipo-Nutzungsbedingungen: Nutzerverhalten, geistiges Eigentum, Haftungsbeschränkungen, Freistellung, anwendbares Recht und die Beilegung von Streitigkeiten."
 ---
 
 Zuletzt aktualisiert: 17. August 2023

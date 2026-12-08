@@ -1,5 +1,6 @@
 ---
 title: 'Profit Sharing'
+description: "How HPO profit sharing works: revenue paid to HPO holders after each validation round, why it is paused at a 0% fee and how to withdraw earlier revenue."
 ---
 
 ## Profit Sharing: Revenue Distribution to HPO Holders

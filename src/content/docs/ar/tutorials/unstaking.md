@@ -1,5 +1,6 @@
 ---
-title: 'إلغاء الستاكينغ'
+title: 'كيفية إلغاء ستاكينغ hGRAM'
+description: "دليل إلغاء ستاكينغ hGRAM إلى GRAM: استخدم تطبيق Hipo بمعالجة كاملة أو فورية، أو بدّل عبر DEX، مع المفاضلة بين الرسوم والتوقيت."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="كيف تودِع GRAM في الستاكينغ عبر Hipo | دليل خطوة بخطوة للستاكينغ وإلغاء الستاكينغ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

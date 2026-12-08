@@ -1,5 +1,6 @@
 ---
 title: 'Imbalan milestone TVL'
+description: "Airdrop staking milestone TVL Hipo: bagaimana 1% pasokan HPO disisihkan per milestone, milestone 500K dan 1M GRAM yang tercapai, dan berakhirnya program."
 ---
 
 :::note

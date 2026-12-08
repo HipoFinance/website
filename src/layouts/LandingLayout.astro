@@ -29,10 +29,13 @@ const {
     publisher: {
       '@type': 'Organization',
       name: 'Hipo',
+      url: 'https://hipo.finance/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://hipo.finance/hipo.svg',
+        url: 'https://hipo.finance/images/logo-512.png',
       },
+      // The same three accounts as the docs' Starlight `social` links in astro.config.mjs.
+      sameAs: ['https://t.me/HipoFinance', 'https://x.com/hipofinance', 'https://github.com/HipoFinance'],
     },
   },
 } = Astro.props
@@ -46,6 +49,7 @@ const {
     <SEO title={title} description={description} jsonLd={jsonLd} localized={localized} />
 
     <link rel='icon' href={`${import.meta.env.BASE_URL}favicon.ico`} />
+    <link rel='apple-touch-icon' href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
   </head>
 
   <body class='bg-bg font-body text-text'>

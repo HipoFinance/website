@@ -1,5 +1,6 @@
 ---
 title: 'Participação nos lucros'
+description: "Como funciona a divisão de lucros do HPO: receita paga aos holders de HPO após cada rodada de validação, por que está pausada com taxa de 0 % e como sacar receita anterior."
 ---
 
 ## Participação nos lucros: distribuição da receita aos holders de HPO

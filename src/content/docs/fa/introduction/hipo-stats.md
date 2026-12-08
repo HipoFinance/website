@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Stats'
+description: "Hipo Stats چه نشان می‌دهد: قیمت hGRAM به USD و GRAM، TVL شبکهٔ Hipo، TVL ‏hGRAM روی DEXها، دارندگان hGRAM و APY، و محل نمودارهای تاریخچه."
 ---
 
 ## Hipo Stats چیست؟

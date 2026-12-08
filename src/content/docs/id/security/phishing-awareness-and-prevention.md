@@ -1,5 +1,6 @@
 ---
 title: 'Kesadaran dan Pencegahan Phishing'
+description: "Kenali dan hindari penipuan phishing yang menyasar pengguna Hipo dan TON: apa itu phishing, tiga tahapannya, dan tips melindungi dompet dan seed phrase Anda."
 ---
 
 ## Apa itu phishing?

@@ -1,5 +1,6 @@
 ---
-title: 'Retirar del staking'
+title: 'Cómo retirar hGRAM del staking'
+description: "Tutorial para hacer unstaking de hGRAM a GRAM: usa la app de Hipo con procesamiento Completo o Instantáneo, o haz un swap en un DEX, con las ventajas e inconvenientes en comisión y plazos."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Cómo hacer staking de GRAM con Hipo | Guía paso a paso de staking y unstaking" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

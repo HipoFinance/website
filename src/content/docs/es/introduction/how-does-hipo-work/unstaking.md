@@ -1,5 +1,6 @@
 ---
-title: 'Unstaking'
+title: 'Cómo funciona el unstaking'
+description: "Cómo funciona el unstaking en Hipo: qué pasa con tus hGRAM, la diferencia entre Completo e Instantáneo y cuándo llegan tus GRAM y recompensas."
 ---
 
 ## Retirar tokens GRAM del staking en Hipo

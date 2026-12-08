@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang: Temporada 1'
+description: "Resultados de la Temporada 1 de Hipo Gang: de julio de 2024 a febrero de 2025, airdrop de la DAO de 13.800.000 HPO, cifras de usuarios, estadísticas de reclamación y el paso a Hipo Club."
 ---
 
 :::note

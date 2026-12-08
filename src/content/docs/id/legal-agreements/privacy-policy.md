@@ -1,5 +1,6 @@
 ---
 title: 'Kebijakan privasi'
+description: "Kebijakan privasi Hipo: data apa yang dikumpulkan dan bagaimana digunakan, cookie dan pelacakan, tautan ke situs pihak ketiga, dan berapa lama data disimpan."
 ---
 
 Terakhir diperbarui: 28 Juni 2023

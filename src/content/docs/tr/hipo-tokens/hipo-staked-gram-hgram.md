@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Staked GRAM (hGRAM)'
+description: "hGRAM nedir: Hipo ile GRAM stake edince aldığınız likit token, ödüllerin değerini GRAM karşısında nasıl artırdığı ve kazancınızı nereden izleyeceğiniz."
 ---
 
 ## hGRAM nedir?

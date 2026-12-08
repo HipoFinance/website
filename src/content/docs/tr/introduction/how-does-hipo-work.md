@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Nasıl Çalışır?'
+description: "Hipo likit staking nasıl çalışır: GRAM stake edin, hGRAM alın, Tam veya Anında seçeneğiyle unstake edin; adım adım stake etme ve GRAM'in validatörlere nasıl ödünç verildiği."
 ---
 
 1. **GRAM stake edin**\

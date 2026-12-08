@@ -9,6 +9,26 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-08 — Search descriptions for every English docs page, two unstaking titles, a build check
+
+- The 30 English docs pages without a `description:` now have one each (135–154 characters, facts from their own page), because all of them showed Starlight's single docs-wide sentence in search results; `fees-and-gas.md` was shortened from 170 to 144 characters. Spec: `specs/seo-descriptions-and-titles.md`.
+- The two docs pages both titled "Unstaking" are now "How Unstaking Works" (`introduction/how-does-hipo-work/unstaking.md`) and "How to Unstake hGRAM" (`tutorials/unstaking.md`), the sidebar's own labels; URLs and labels are unchanged.
+- `seo.faq.description` was the homepage's word for word and now describes the FAQ; `seo.verify.description` went from 189 to 154 characters.
+- New `warnSeoDescriptions()` in `astro.config.mjs`: after the build it reads the sitemap's URLs and warns about pages with no description or Starlight's fallback, a description shared within one locale, and English descriptions over 160 characters. It warns and does not fail, like the blog's title check; English is clean.
+- Declined: a length check on translations, because 49 translated descriptions run long only because those languages run longer, and the start of each still shows.
+- Translated after the English was approved: the 31 descriptions, the two titles (each locale's `/docs/introduction/how-does-hipo-work/unstaking/` sidebar label, and a "how to unstake hGRAM" form) and the two `seo.json` keys, in all 10 released locales, hashes updated; the build's check now reports all 676 sitemap pages clean. Review (team:risk-review, tier 1): the code review found glossary breaks in every locale (Full/Instant left in English, wrong terms, register, Arabic digits, Persian dates and separators) and grammar slips from the first fixes; fixed over two re-checks, final verdict no confirmed failing case. Not read by native speakers. Making it fail the build instead of warning is a possible follow-up.
+
+## 2026-12-08 — SEO quick fixes: logo in JSON-LD, docs share image, one h1, touch icon
+
+- The WebSite JSON-LD in `LandingLayout` and `AppLayout` named `https://hipo.finance/hipo.svg` as Hipo's logo, which is a 404; it now names `/images/logo-512.png`, the blog's logo, and the Organization gets `url` and `sameAs` (Telegram, X, GitHub, the docs' social links) so search engines can tie the accounts to the site.
+- Docs pages asked for a large share card but had no image; Starlight's `head` now adds `og:image` and `twitter:image` (`/og/default.png`, the one shared image of decision 8 in `specs/multi-language-site.md`).
+- `/stake/`, `/unstake/` and `/stats/` (all locales) had two `<h1>`s, the shell form's and the explainer section's; `ShellPage.astro` takes `headingLevel`, and those three pages render the section heading as `<h2>` and its cards as `<h3>`, with the same classes so nothing looks different.
+- New `public/apple-touch-icon.png` (180×180 from `logo-512.png` on `#faf6ef`), linked from the Landing, Blog and App layouts and the docs head.
+- The build copies `sitemap-index.xml` to `sitemap.xml`, because GitHub Pages cannot redirect and some tools only try `/sitemap.xml`; robots.txt and Search Console keep using the index.
+- Recompressed in place, same names: `images/partners/stonfi.png` 823 → 23 KB (3000 → 512 px; nothing references it now), `docs/images/introduction-hipo-rewards-1.jpg` 405 → 174 KB, `docs/images/tutorials-unstaking-1.png` 326 → 69 KB.
+- Review (team:risk-review, tier 1): one code review, no confirmed failing case. Not money code.
+- Left open, from the same SEO review: 330 docs pages (about 30 English pages × 11 locales) share Starlight's fallback description, two docs pages are both titled "Unstaking", and 51 descriptions run over 165 characters; these need a spec, English first. The `/defi/` island (`Defi.tsx`) renders its own `<h1>` next to the section's, so the hydrated page probably has two; not checked in a browser, not changed.
+
 ## 2026-12-08 — Hipo Fund snapshot: airdrops left out, Bitcoin repeats fixed, HPO market cap added
 
 - The TON coverage scan leaves out seven known airdrop jettons (`IGNORED_TON_JETTONS`, matched by master address), because Milad confirmed marketing groups sent them and they are not holdings. Sources prints only their count; any other unknown jetton is still flagged.

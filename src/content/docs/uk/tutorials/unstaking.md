@@ -1,5 +1,6 @@
 ---
-title: 'Анстейк'
+title: 'Як анстейкнути hGRAM'
+description: "Посібник з анстейку hGRAM у GRAM: застосунок Hipo з обробкою Повний або Миттєвий чи обмін на DEX, з компромісами щодо комісії та часу."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Як застейкати GRAM у Hipo | Покрокова інструкція зі стейкінгу та анстейку" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

@@ -1,5 +1,6 @@
 ---
 title: 'HPO-Token-Verteilung'
+description: "HPO-Token-Verteilung: die Aufteilung des Angebots auf Community, Liquidität, Team, Marketing, Treasury und Berater, mit den Adressen der Multisig-Wallets."
 ---
 
 :::note

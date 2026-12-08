@@ -1,5 +1,6 @@
 ---
 title: 'TVL-Meilenstein-Rewards'
+description: "Der Hipo-Staking-Airdrop für TVL-Meilensteine: wie pro Meilenstein 1 % des HPO-Angebots reserviert wurde, die erreichten Meilensteine bei 500.000 und 1 Mio. GRAM und sein Ende."
 ---
 
 :::note

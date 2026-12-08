@@ -1,5 +1,6 @@
 ---
 title: 'Phishing Awareness and Prevention'
+description: "Spot and avoid phishing scams that target Hipo and TON users: what phishing is, its three stages, and tips to protect your wallet and seed phrase."
 ---
 
 ## What is Phishing?

@@ -1,5 +1,6 @@
 ---
 title: 'Phishing Farkındalığı ve Önleme'
+description: "Hipo ve TON kullanıcılarını hedef alan phishing dolandırıcılıklarını fark edin ve önleyin: phishing nedir, üç aşaması ve cüzdanınızı ve seed phrase'inizi koruma ipuçları."
 ---
 
 ## Phishing Nedir?

@@ -1,5 +1,6 @@
 ---
 title: 'Récompenses Hipo'
+description: "Comment le staking de GRAM avec Hipo rapporte : récompenses de base dans le taux de conversion de hGRAM, HPO boostés selon le niveau Club et partage des profits HPO, avec le calendrier de chacun."
 ---
 
 Notre objectif est de faire de Hipo un protocole réellement porté par sa communauté, où la valeur et les décisions reviennent à la communauté.

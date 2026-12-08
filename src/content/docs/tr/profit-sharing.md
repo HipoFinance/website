@@ -1,5 +1,6 @@
 ---
 title: 'Kâr paylaşımı'
+description: "HPO kâr paylaşımı nasıl çalışır: her doğrulama turundan sonra HPO sahiplerine ödenen gelir, %0 ücrette neden duraklatıldığı ve önceki gelirin nasıl çekileceği."
 ---
 
 ## Kâr paylaşımı: HPO sahiplerine gelir dağıtımı

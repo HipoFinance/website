@@ -1,5 +1,6 @@
 ---
 title: 'Hipo NFT’leri'
+description: "Hipo NFT'leri nedir, kimler aldı, GetGems'ten nasıl satın alınır ve sahip olmanın avantajları, Aralık 2024 HPO airdrop'u dahil."
 ---
 
 :::tip

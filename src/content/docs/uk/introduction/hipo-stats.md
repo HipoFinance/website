@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Stats'
+description: "Що показує Hipo Stats: ціна hGRAM у USD і GRAM, TVL Hipo, TVL hGRAM на DEX, власники hGRAM і APY, а також де знайти історичні графіки."
 ---
 
 ## Що таке Hipo Stats?

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo $1,000,000 Rewards Program'
+description: "The Hipo $1M liquidity rewards program: which hGRAM and HPO pools earned rewards, how to take part, the December 2024 start and why it is paused."
 ---
 
 :::note

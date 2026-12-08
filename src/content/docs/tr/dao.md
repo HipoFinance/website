@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "HPO sahiplerinin Hipo yönetişim tekliflerine nasıl oy verdiği, tokenomics'ten ekosistem girişimlerine kadar, ve geçmiş DAO kararlarını ton.vote'ta nerede göreceğiniz."
 ---
 
 ## Hipo DAO: Toplulukla yönetilen yönetişim

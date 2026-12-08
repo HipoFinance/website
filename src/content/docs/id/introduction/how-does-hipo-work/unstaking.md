@@ -1,5 +1,6 @@
 ---
-title: 'Unstaking'
+title: 'Cara kerja unstaking'
+description: "Cara kerja unstaking di Hipo: apa yang terjadi pada hGRAM Anda, perbedaan Penuh dan Instan, serta kapan GRAM dan imbalan Anda tiba."
 ---
 
 ## Meng-unstake token GRAM di Hipo

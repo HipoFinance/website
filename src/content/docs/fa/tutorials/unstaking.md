@@ -1,5 +1,6 @@
 ---
-title: 'آن‌استیک کردن'
+title: 'چگونه hGRAM را آن‌استیک کنیم'
+description: "آموزش آن‌استیک کردن hGRAM به GRAM: با اپ Hipo و پردازش کامل یا آنی، یا سواپ در یک DEX، همراه با بده‌بستان کارمزد و زمان."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="How to Stake GRAM with Hipo | Step-by-Step Staking and Unstaking Guide" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

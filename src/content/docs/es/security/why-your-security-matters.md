@@ -1,5 +1,6 @@
 ---
 title: '¿Por qué importa tu seguridad?'
+description: "Por qué importa la seguridad en Hipo: código abierto, cuatro auditorías independientes, pruebas previas al despliegue y otras medidas que protegen los GRAM en staking en TON."
 ---
 
 En Hipo, proteger la seguridad de los activos de nuestros usuarios y mantener la integridad del ecosistema de TON son prioridades absolutas. Así es como damos prioridad a la seguridad:

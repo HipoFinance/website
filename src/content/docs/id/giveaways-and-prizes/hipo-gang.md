@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang'
+description: "Apa itu Hipo Gang: game tap-to-earn di TON yang membagikan HPO lewat airdrop. Lihat cara kerjanya dan mengapa berakhir pada Februari 2025 demi Hipo Club."
 ---
 
 :::note

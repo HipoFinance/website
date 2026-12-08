@@ -1,6 +1,6 @@
 ---
 title: 'Biaya & Gas'
-description: 'Berapa sebenarnya biaya men-stake dan meng-unstake dengan Hipo: tidak ada potongan protokol dari stake Anda, biaya tata kelola yang saat ini 0%, dan prabayar gas yang bagian tak terpakainya dikembalikan.'
+description: "Biaya staking dan unstaking dengan Hipo: tanpa potongan dari stake Anda, biaya tata kelola yang kini 0%, dan prabayar gas dengan bagian yang tidak terpakai dikembalikan."
 ---
 
 ## Hipo tidak mengambil potongan dari stake Anda

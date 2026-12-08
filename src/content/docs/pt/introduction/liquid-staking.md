@@ -1,5 +1,6 @@
 ---
 title: 'Staking líquido'
+description: "O que é staking líquido na TON e como ele mantém seus GRAM em staking utilizáveis em DeFi por meio de um token líquido como o hGRAM, enquanto continuam rendendo recompensas."
 ---
 
 ## O que é staking líquido?

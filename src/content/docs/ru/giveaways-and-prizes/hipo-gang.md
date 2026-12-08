@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Gang'
+description: "Чем была Hipo Gang: tap-to-earn игра на TON, раздававшая HPO. Как она работала и почему закрылась в феврале 2025 в пользу Hipo Club."
 ---
 
 :::note

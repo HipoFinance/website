@@ -1,5 +1,6 @@
 ---
 title: 'Conditions d’utilisation'
+description: "Conditions d’utilisation de Hipo : conduite de l’utilisateur, propriété intellectuelle, limites de responsabilité, indemnisation, droit applicable et règlement des litiges."
 ---
 
 Dernière mise à jour : 17 août 2023

@@ -1,6 +1,6 @@
 ---
 title: 'Frais et gas'
-description: 'Ce que staker et unstaker avec Hipo coûte réellement : aucune part prélevée sur ton stake, des frais de gouvernance actuellement à 0 %, et une avance de gas dont la part non utilisée est remboursée.'
+description: "Ce que coûtent le staking et l’unstaking avec Hipo : aucun prélèvement sur ton stake, des frais de gouvernance à 0 % actuellement et une avance de gas dont la part inutilisée est remboursée."
 ---
 
 ## Hipo ne prélève rien sur ton stake

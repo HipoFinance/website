@@ -1,6 +1,6 @@
 ---
 title: 'Comisiones y gas'
-description: 'Cuánto cuesta realmente hacer staking y retirar del staking con Hipo: el protocolo no se queda con nada de tu staking, la comisión de gobernanza está actualmente en 0 % y la parte no usada del prepago de gas se reembolsa.'
+description: "Qué cuesta hacer staking y unstaking con Hipo: sin comisión sobre tu stake, una comisión de gobernanza ahora en 0 % y un prepago de gas cuya parte no usada se reembolsa."
 ---
 
 ## Hipo no se queda con nada de tu staking

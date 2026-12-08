@@ -1,5 +1,6 @@
 ---
 title: 'Staken'
+description: "Schritt-für-Schritt-Anleitung zum Staking von GRAM mit Hipo über die Web-App, die Telegram Mini App oder Hipo Club, mit Anzeige von Guthaben, Wechselkurs und APY."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="So staken Sie GRAM mit Hipo | Schritt-für-Schritt-Anleitung zum Staken und Unstaken" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

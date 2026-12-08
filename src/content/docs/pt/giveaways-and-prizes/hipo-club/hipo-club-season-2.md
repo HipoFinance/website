@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Temporada 2'
+description: "Resultados da Temporada 2 do Hipo Club: datas de março a junho de 2025, a alocação da DAO de 7.000.000 HPO, a divisão das recompensas entre XP e NFT e as estatísticas finais de resgate."
 ---
 
 ## 🎯 Destaques principais

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Musim 3'
+description: "Hasil Hipo Club Musim 3: tanggal Juli hingga November 2025, kumpulan imbalan 3.774.659 HPO, pembagian XP dan NFT, HPO yang tidak diklaim dibakar, dan statistik klaim akhir."
 ---
 
 ## 🎯 Sorotan utama

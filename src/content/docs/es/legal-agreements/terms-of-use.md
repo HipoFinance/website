@@ -1,5 +1,6 @@
 ---
 title: 'Términos de uso'
+description: "Términos de uso de Hipo: conducta del usuario, propiedad intelectual, límites de responsabilidad, indemnización, ley aplicable y cómo se resuelven las disputas."
 ---
 
 Última actualización: 17 de agosto de 2023

@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Incentive Programs'
+description: "Overview of Hipo incentive programs: the TVL milestone staking airdrop, liquidity provider rewards and NFT airdrops, and which are paused or ended."
 ---
 
 Hipo’s incentive programs are structured to encourage active participation and long-term commitment from the community.

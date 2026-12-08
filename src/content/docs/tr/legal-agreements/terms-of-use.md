@@ -1,5 +1,6 @@
 ---
 title: 'Kullanım koşulları'
+description: "Hipo kullanım şartları: kullanıcı davranışı, fikri mülkiyet, sorumluluk sınırları, tazminat, uygulanacak hukuk ve uyuşmazlıkların çözümü."
 ---
 
 Son güncelleme: 17 Ağustos 2023

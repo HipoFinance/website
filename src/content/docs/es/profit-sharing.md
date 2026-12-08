@@ -1,5 +1,6 @@
 ---
 title: 'Reparto de beneficios'
+description: "Cómo funciona el reparto de beneficios de HPO: ingresos pagados a los holders de HPO tras cada ronda de validación, por qué está en pausa con una comisión del 0 % y cómo retirar ingresos anteriores."
 ---
 
 ## Reparto de beneficios: distribución de ingresos a los holders de HPO

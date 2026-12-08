@@ -1,5 +1,6 @@
 ---
 title: 'DAO'
+description: "Cara pemegang HPO memberi suara pada proposal tata kelola Hipo, dari tokenomics hingga inisiatif ekosistem, dan di mana melihat keputusan DAO sebelumnya di ton.vote."
 ---
 
 ## Hipo DAO: tata kelola yang digerakkan komunitas

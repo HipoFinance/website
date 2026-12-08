@@ -1,5 +1,6 @@
 ---
 title: 'Gizlilik politikası'
+description: "Hipo gizlilik politikası: hangi verilerin toplandığı ve nasıl kullanıldığı, çerezler ve izleme, üçüncü taraf sitelere bağlantılar ve verilerin ne kadar saklandığı."
 ---
 
 Son güncelleme: 28 Haziran 2023

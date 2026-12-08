@@ -1,5 +1,6 @@
 ---
 title: 'Privacy Policy'
+description: "Hipo privacy policy: what data is collected and how it is used, cookies and tracking, links to third-party sites, and how long data is kept."
 ---
 
 Last updated: June 28, 2023

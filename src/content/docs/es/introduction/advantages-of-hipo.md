@@ -1,5 +1,6 @@
 ---
 title: 'Ventajas de Hipo'
+description: "Ventajas de hacer staking de GRAM con Hipo: código abierto, sin stake mínimo, recompensas en HPO, selección de validadores sin permisos y un APY competitivo."
 ---
 
 Estas son las ventajas de hacer staking de tu GRAM con Hipo:

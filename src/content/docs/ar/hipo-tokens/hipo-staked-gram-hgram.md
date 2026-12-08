@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Staked GRAM (hGRAM)'
+description: "ما هو hGRAM: الرمز السائل الذي تحصل عليه عند ستاكينغ GRAM في Hipo، وكيف ترفع المكافآت قيمته مقابل GRAM، وأين تتابع أرباحك."
 ---
 
 ## ما هو hGRAM؟

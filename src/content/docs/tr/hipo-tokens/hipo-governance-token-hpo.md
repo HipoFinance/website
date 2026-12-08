@@ -1,5 +1,6 @@
 ---
 title: 'Hipo yönetişim tokeni (HPO)'
+description: "HPO yönetişim tokeni nedir: Hipo'nun toplam arzı 1.000.000.000 olan TON jetton'ı, sözleşme adresi, token kullanımı ve arz dağılımı."
 ---
 
 :::note

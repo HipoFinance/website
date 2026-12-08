@@ -1,5 +1,6 @@
 ---
 title: 'Concienciación y prevención del phishing'
+description: "Detecta y evita las estafas de phishing dirigidas a usuarios de Hipo y TON: qué es el phishing, sus tres etapas y consejos para proteger tu billetera y tu frase semilla."
 ---
 
 ## ¿Qué es el phishing?

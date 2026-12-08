@@ -1,5 +1,6 @@
 ---
 title: 'NFT Hipo'
+description: "Apa itu NFT Hipo, siapa yang menerimanya, cara membelinya di GetGems, dan manfaat memilikinya, termasuk airdrop HPO Desember 2024."
 ---
 
 :::tip

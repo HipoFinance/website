@@ -6,9 +6,14 @@ import { localeOf } from '../../i18n/locale.ts'
 interface Props {
   page: ShellPage
   heading: string
+  // 2 where the page's static form or stats shell already carries the page's <h1> (stake, unstake,
+  // stats), so the page has one <h1>; the cards step down to <h3> under it.
+  headingLevel?: 1 | 2
 }
 
-const { page, heading } = Astro.props
+const { page, heading, headingLevel = 1 } = Astro.props
+const Heading = headingLevel === 1 ? 'h1' : 'h2'
+const CardHeading = headingLevel === 1 ? 'h2' : 'h3'
 const locale = localeOf(Astro)
 
 // Explainer cards under the dApp island: src/content/prose/<locale>/shell/<page>/cards/<nn>-<slug>.md,
@@ -21,12 +26,12 @@ const rendered = await Promise.all(cards.map(async (entry) => ({ entry, Content:
 ---
 
 <section class='font-body text-text mx-auto w-full max-w-3xl px-4 pt-8 pb-24'>
-  <h1 class='font-display font-heading mb-6 text-center text-3xl'>{heading}</h1>
+  <Heading class='font-display font-heading mb-6 text-center text-3xl'>{heading}</Heading>
 
   {
     rendered.map(({ entry, Content }, i) => (
       <div class:list={['border-border bg-surface rounded-card border p-6', i < rendered.length - 1 && 'mb-6']}>
-        <h2 class='font-display font-heading mb-2 text-xl'>{entry.data.title}</h2>
+        <CardHeading class='font-display font-heading mb-2 text-xl'>{entry.data.title}</CardHeading>
         <div class='shell-card-body'>
           <Content />
         </div>

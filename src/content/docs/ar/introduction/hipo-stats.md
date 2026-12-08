@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Stats'
+description: "ما تعرضه Hipo Stats: سعر hGRAM بالدولار الأمريكي وبعملة GRAM، وإجمالي TVL في Hipo، و TVL لـ hGRAM على DEX، وحاملو hGRAM و APY، وأين تجد مخططات السجل."
 ---
 
 ## ما هو Hipo Stats؟

@@ -1,5 +1,6 @@
 ---
 title: 'How Does Hipo Work?'
+description: "How Hipo liquid staking works: stake GRAM, get hGRAM, unstake with Full or Instant, with step-by-step staking and how GRAM is lent to validators."
 ---
 
 1. **Stake GRAM**\

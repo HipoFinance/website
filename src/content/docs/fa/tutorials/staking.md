@@ -1,5 +1,6 @@
 ---
 title: 'استیک کردن'
+description: "آموزش گام‌به‌گام استیک کردن GRAM با Hipo از طریق اپ وب، مینی‌اپ تلگرام یا Hipo Club، با نمایش موجودی، نرخ تبدیل و APY."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="How to Stake GRAM with Hipo | Step-by-Step Staking and Unstaking Guide" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

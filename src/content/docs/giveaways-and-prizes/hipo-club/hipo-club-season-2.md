@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Season 2'
+description: "Hipo Club Season 2 results: March to June 2025 dates, the 7,000,000 HPO DAO allocation, the XP and NFT reward split, and final claim stats."
 ---
 
 ## 🎯 Key Highlights

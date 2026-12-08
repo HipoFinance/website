@@ -1,5 +1,6 @@
 ---
 title: '¿Cómo funciona Hipo?'
+description: "Cómo funciona el staking líquido de Hipo: haz staking de GRAM, recibe hGRAM, haz unstaking en modo Completo o Instantáneo, con el staking paso a paso y cómo se prestan los GRAM a los validadores."
 ---
 
 1. **Haz staking de GRAM**\

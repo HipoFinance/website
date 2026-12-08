@@ -1,5 +1,6 @@
 ---
 title: 'hGRAM Kullanım Alanları'
+description: "TON'da DeFi'de hGRAM kullanım alanları: likidite sağlama, DEX'lerde alım satım, desteklenen cüzdanlarda tutma ve üçüncü taraf desteği gerektiren diğer kullanımlar."
 ---
 
 hGRAM tokenleri DeFi ekosisteminde çok yönlü kullanım imkânları sunar ve kullanıcılara varlıklarını etkin biçimde değerlendirmek için pek çok fırsat verir. Kullanıcıların hGRAM'ını değerlendirebileceği bazı yollar şunlardır:

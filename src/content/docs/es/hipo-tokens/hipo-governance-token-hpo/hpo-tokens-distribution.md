@@ -1,5 +1,6 @@
 ---
 title: 'Distribución de tokens HPO'
+description: "Distribución del token HPO: el reparto del suministro entre comunidad, liquidez, equipo, marketing, tesorería y asesores, con las direcciones de las billeteras multifirma."
 ---
 
 :::note

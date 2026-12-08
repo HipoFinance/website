@@ -1,5 +1,6 @@
 ---
-title: 'Unstake'
+title: 'hGRAM Nasıl Unstake Edilir'
+description: "hGRAM'i GRAM'e unstake etme rehberi: Hipo uygulamasında Tam veya Anında işlemeyle ya da bir DEX'te takasla; ücret ve süre dengeleriyle."
 ---
 
 <iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/X2efM5RuDow" title="Hipo ile GRAM nasıl stake edilir | Adım adım staking ve unstake rehberi" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

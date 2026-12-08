@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Staked GRAM (hGRAM)'
+description: "Apa itu hGRAM: token likuid yang Anda dapat dari staking GRAM dengan Hipo, bagaimana imbalan menaikkan nilainya terhadap GRAM, dan di mana melacak penghasilan Anda."
 ---
 
 ## Apa itu hGRAM?

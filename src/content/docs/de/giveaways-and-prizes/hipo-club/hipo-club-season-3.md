@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Season 3'
+description: "Ergebnisse von Hipo Club Season 3: Termine von Juli bis November 2025, der Reward-Pool von 3.774.659 HPO, die Aufteilung auf XP und NFTs, verbrannte nicht beanspruchte HPO und die endgültigen Zahlen zu beanspruchten Rewards."
 ---
 
 ## 🎯 Die wichtigsten Punkte

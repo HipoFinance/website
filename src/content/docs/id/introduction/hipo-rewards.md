@@ -1,5 +1,6 @@
 ---
 title: 'Imbalan Hipo'
+description: "Cara staking GRAM dengan Hipo membayar: imbalan dasar lewat kurs hGRAM, HPO tambahan menurut level Club, dan bagi hasil HPO, beserta waktu pencairan masing-masing."
 ---
 
 Tujuan kami adalah membangun Hipo sebagai protokol yang benar-benar digerakkan komunitas, tempat nilai dan pengambilan keputusan berpindah ke komunitas.

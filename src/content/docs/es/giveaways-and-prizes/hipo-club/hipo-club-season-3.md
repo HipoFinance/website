@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Club: Temporada 3'
+description: "Resultados de la Temporada 3 de Hipo Club: fechas de julio a noviembre de 2025, el fondo de recompensas de 3.774.659 HPO, el reparto entre XP y NFT, los HPO no reclamados quemados y las estadísticas finales de reclamación."
 ---
 
 ## 🎯 Datos clave

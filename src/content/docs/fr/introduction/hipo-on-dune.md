@@ -1,5 +1,6 @@
 ---
 title: 'Hipo sur Dune'
+description: "Utilise le tableau de bord public Hipo sur Dune pour suivre l’activité de staking on-chain, les tendances des détenteurs et les flux de tokens, et vois en quoi il diffère de Hipo Stats."
 ---
 
 ## Qu’est-ce que le tableau de bord Hipo sur Dune ?

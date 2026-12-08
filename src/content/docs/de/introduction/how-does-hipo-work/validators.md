@@ -1,5 +1,6 @@
 ---
 title: 'Validatoren'
+description: "Wie Hipo gestaktes GRAM an Validatoren verleiht: die erlaubnisfreie Auktion, die automatische Auswahl des besten Gebots, Schutzmaßnahmen im Smart Contract und die Sicherheit der Validatoren."
 ---
 
 ## GRAM-Token an Validatoren verleihen

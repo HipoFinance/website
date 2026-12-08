@@ -1,5 +1,6 @@
 ---
 title: 'Programa de recompensas de 1.000.000 USD de Hipo'
+description: "El programa de recompensas de liquidez de 1 M USD de Hipo: qué pools de hGRAM y HPO ganaron recompensas, cómo participar, el inicio en diciembre de 2024 y por qué está en pausa."
 ---
 
 :::note

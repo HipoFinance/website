@@ -1,5 +1,6 @@
 ---
 title: 'Bagi hasil'
+description: "Cara kerja bagi hasil HPO: pendapatan dibayarkan kepada pemegang HPO setelah setiap ronde validasi, mengapa dijeda pada biaya 0%, dan cara menarik pendapatan sebelumnya."
 ---
 
 ## Bagi hasil: distribusi pendapatan kepada pemegang HPO

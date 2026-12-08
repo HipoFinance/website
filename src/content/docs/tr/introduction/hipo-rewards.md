@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Ödülleri'
+description: "Hipo ile GRAM stake etmek nasıl ödeme yapar: hGRAM dönüşüm oranında temel ödüller, Club seviyesine göre artırılmış HPO ve HPO kâr paylaşımı, her birinin zamanlamasıyla."
 ---
 
 Amacımız Hipo'yu, değerin ve karar alma gücünün topluluğa geçtiği gerçek anlamda toplulukla yönetilen bir protokol olarak inşa etmektir.

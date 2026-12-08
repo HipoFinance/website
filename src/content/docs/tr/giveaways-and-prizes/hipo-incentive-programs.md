@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Teşvik Programları'
+description: "Hipo teşvik programlarına genel bakış: TVL kilometre taşı stake airdrop'u, likidite sağlayıcı ödülleri ve NFT airdrop'ları, ve hangilerinin duraklatıldığı veya sona erdiği."
 ---
 
 Hipo'nun teşvik programları, topluluktan aktif katılımı ve uzun vadeli bağlılığı teşvik edecek şekilde yapılandırılmıştır.

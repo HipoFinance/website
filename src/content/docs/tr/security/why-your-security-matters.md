@@ -1,5 +1,6 @@
 ---
 title: 'Güvenliğiniz neden önemli?'
+description: "Hipo'da güvenlik neden önemli: açık kaynak kod, dört bağımsız denetim, dağıtım öncesi testler ve TON'da stake edilen GRAM'i koruyan diğer adımlar."
 ---
 
 Hipo'da kullanıcılarımızın varlıklarının güvenliğini korumak ve TON ekosisteminin bütünlüğünü sürdürmek her şeyden önemlidir. Güvenliğe nasıl öncelik verdiğimizi aşağıda bulabilirsiniz:

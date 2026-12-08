@@ -4256,7 +4256,7 @@
     "reviewed": false
   },
   "docs/brand-kit.md": {
-    "sourceHash": "f6ab597025b6e6f2ab9f3b763b9827833a2bbd2f",
+    "sourceHash": "497e2b21098b1f296766a895fd4075514955dcf8",
     "reviewed": false
   },
   "docs/contracts-and-audits.md": {
@@ -4264,11 +4264,11 @@
     "reviewed": false
   },
   "docs/dao.md": {
-    "sourceHash": "d77e9f591ab2a40b62818dd80564f1713ff48ff7",
+    "sourceHash": "769e7cc81144d944ffee6723c8b99011ae0dcafe",
     "reviewed": false
   },
   "docs/fees-and-gas.md": {
-    "sourceHash": "d0c7eb315bfdd848397576a4dee4fe1e20e23baf",
+    "sourceHash": "dc48d92ea0814cc0d37e253412033dc4ca07c64a",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-club.md": {
@@ -4276,35 +4276,35 @@
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-club/hipo-club-season-2.md": {
-    "sourceHash": "ca656e5ded79802fd156ba34dbd7e547bb1de9a5",
+    "sourceHash": "4bbba17ee7346e5e89b95774da104363302c09f1",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-club/hipo-club-season-3.md": {
-    "sourceHash": "1a07a5ce537a38483483d26660696d985a2ad359",
+    "sourceHash": "93e12ce256e38c3d05384424b9aa01311a62f665",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-gang.md": {
-    "sourceHash": "53d8a9933097ebd743b21b708d2c817f96b67ff9",
+    "sourceHash": "d481fe1bd279e5992b57c7d3fe683d7ba8db9855",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-gang/hipo-gang-season-1.md": {
-    "sourceHash": "ea082a9da6063b46a03fd88b921bb3066a635df6",
+    "sourceHash": "75debac95ccdbd373f3f7653165a3444b3c714da",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-incentive-programs.md": {
-    "sourceHash": "b2d39fe6a7efe4152f9cbcf4fce19adb5cb2cf1b",
+    "sourceHash": "c68a1584187fbbb62196fa1686620a94796310e3",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-nfts.md": {
-    "sourceHash": "87daa555101ad3d7066383c9360201c6e01d481c",
+    "sourceHash": "71c80f17ec000602c6168d273b489c89fba2912c",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-usd1-000-000-rewards-program.md": {
-    "sourceHash": "02a61473f1476a0fc93e22e460090525e74ef9d0",
+    "sourceHash": "d10762078b43d34da81b46b85c0b559110a0f3b0",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/tvl-milestone-rewards.md": {
-    "sourceHash": "bd7ea55efc9c4c8b9099c8103a5394b8b04fac9f",
+    "sourceHash": "c1650db9d815ad804450ca85441a4e92dac60b9f",
     "reviewed": false
   },
   "docs/glossary.md": {
@@ -4312,7 +4312,7 @@
     "reviewed": false
   },
   "docs/hipo-ambassadors-program.md": {
-    "sourceHash": "26f0c96b39e5722a445c0698e449e925c5884947",
+    "sourceHash": "4948ed9f2780a47d067cfb385d9dc07b998a1c52",
     "reviewed": false
   },
   "docs/hipo-fund.md": {
@@ -4340,19 +4340,19 @@
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-governance-token-hpo.md": {
-    "sourceHash": "3325a5109cb339e41824081b16b146a56db05c7e",
+    "sourceHash": "09dd582ad368c2fec1df2bd6298715da60184cca",
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-governance-token-hpo/hpo-tokens-distribution.md": {
-    "sourceHash": "c86b644631853ad00b37adfab63708475dc2345c",
+    "sourceHash": "8c1675f28c051be2e77659e0ef34df0ec3c377fc",
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-staked-gram-hgram.md": {
-    "sourceHash": "5b04735121fe1f616158439a3dcdc36830da6c33",
+    "sourceHash": "d02c3a3fcf1b9845cdd99babb2fb7a853b1f2766",
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-staked-gram-hgram/hgram-use-cases.md": {
-    "sourceHash": "8567bad72510c78247feb345179f39debbec8fd7",
+    "sourceHash": "8ce18601764a2ec9e6a717f9f57877ece820b2ed",
     "reviewed": false
   },
   "docs/index.md": {
@@ -4360,47 +4360,47 @@
     "reviewed": false
   },
   "docs/introduction/advantages-of-hipo.md": {
-    "sourceHash": "642ecab518073d4e971a9e0276d21bc52a3656a9",
+    "sourceHash": "2a2492dc16b716683719250e23ec013affddb0b5",
     "reviewed": false
   },
   "docs/introduction/hipo-on-dune.md": {
-    "sourceHash": "09a18e55a9d1cb05e0a0732e362f85127049ce67",
+    "sourceHash": "0c2f8ede05d3d427759c746c8bdcac70d721c642",
     "reviewed": false
   },
   "docs/introduction/hipo-rewards.md": {
-    "sourceHash": "5234e39bcb47dba6d5ef74dc68a2d192e64a9b45",
+    "sourceHash": "ac30156d8f5705eaa4026c3e7aa5bb40da729991",
     "reviewed": false
   },
   "docs/introduction/hipo-stats.md": {
-    "sourceHash": "fad198af027c2806c89e8ecfdd8396c873925580",
+    "sourceHash": "26f174d9565d647910e268a0a7465680f5112b32",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work.md": {
-    "sourceHash": "7c9fca3abb952ed0b1b0d5052b7367170e2623df",
+    "sourceHash": "9d31ffe6c2978f9f396b60eea56daea1a27328b1",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/unstaking.md": {
-    "sourceHash": "b4b609014928f4ba03159545b3fb93609cad1560",
+    "sourceHash": "c6dc1ec882de436488d72e4cea79e50088c4e83e",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/validators.md": {
-    "sourceHash": "c48377c6d1ffda6e53caa02c78fad6d10ee53c2a",
+    "sourceHash": "aef62e088fe43292cfc6349cccfed2645ccaa4a2",
     "reviewed": false
   },
   "docs/introduction/liquid-staking.md": {
-    "sourceHash": "6852462372a767d6fe137408f8e9115fd1a44dcc",
+    "sourceHash": "c97081cc041d5087817eb930230f58313bfda8ca",
     "reviewed": false
   },
   "docs/legal-agreements/privacy-policy.md": {
-    "sourceHash": "2223b8b362444d5ce4126ec11d79b1ee63827ffa",
+    "sourceHash": "b80de637fa2ab963b3f073def3ab71a2a9b71157",
     "reviewed": false
   },
   "docs/legal-agreements/terms-of-use.md": {
-    "sourceHash": "edb8c98c4a181c899049378cccf0fbc52b5c0aaa",
+    "sourceHash": "1786759966201579be4fd701f48c52b862621fc2",
     "reviewed": false
   },
   "docs/profit-sharing.md": {
-    "sourceHash": "b42f0d1f0ac2e51107f9e5a3ab4725a99750d375",
+    "sourceHash": "c2816e8ead4813293823db02a0f7084db4bb86b1",
     "reviewed": false
   },
   "docs/risks.md": {
@@ -4408,11 +4408,11 @@
     "reviewed": false
   },
   "docs/security/phishing-awareness-and-prevention.md": {
-    "sourceHash": "95b3837fb7c6fb3fcf327e7c02df4f85321cac31",
+    "sourceHash": "5bc77e9ad20cc7e80a44be51b54e0a0da6dcded4",
     "reviewed": false
   },
   "docs/security/why-your-security-matters.md": {
-    "sourceHash": "3201f5a8736cd7df13099520eab2cfe3d89f3050",
+    "sourceHash": "e9378c8f55fc947583aa23103a79836dffb046d8",
     "reviewed": false
   },
   "docs/staking-without-the-app.md": {
@@ -4420,11 +4420,11 @@
     "reviewed": false
   },
   "docs/tutorials/staking.md": {
-    "sourceHash": "01626c0a6977057b66079a01750ca949aa9805fc",
+    "sourceHash": "a14f5761def38c2002d5e0e3cd36f35e7a842119",
     "reviewed": false
   },
   "docs/tutorials/unstaking.md": {
-    "sourceHash": "c50a5b1170cbde4b0cdfc25a3a296ce12a3430fd",
+    "sourceHash": "47e6a66e45f9f2d8b56de7e0ff6a4a3b1403f50c",
     "reviewed": false
   },
   "docs/wallets-and-rewards.md": {
@@ -5552,7 +5552,7 @@
     "reviewed": false
   },
   "seo.faq.description": {
-    "sourceHash": "49668f2e2d4e65b8440fcd4f14eb9773bd90bef1",
+    "sourceHash": "48815ad16ba6a8ed72b93bd06ac8c262ad71e909",
     "reviewed": false
   },
   "seo.faq.title": {
@@ -5608,7 +5608,7 @@
     "reviewed": false
   },
   "seo.verify.description": {
-    "sourceHash": "fc6d5f95b2e82c2aae262730512f848870b1cc2d",
+    "sourceHash": "5295cf8ff0b2af6ed1fca0cfc6b1e034d0bd22ba",
     "reviewed": false
   },
   "seo.verify.title": {

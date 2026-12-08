@@ -1,5 +1,6 @@
 ---
 title: 'Programas de incentivo da Hipo'
+description: "Visão geral dos programas de incentivo da Hipo: o airdrop de staking por marcos de TVL, as recompensas para provedores de liquidez e os airdrops de NFT, e quais estão pausados ou encerrados."
 ---
 
 Os programas de incentivo da Hipo são estruturados para estimular a participação ativa e o compromisso de longo prazo da comunidade.

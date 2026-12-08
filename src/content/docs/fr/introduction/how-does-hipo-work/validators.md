@@ -1,5 +1,6 @@
 ---
 title: 'Validateurs'
+description: "Comment Hipo prête les GRAM stakés aux validateurs : l’enchère sans permission, la sélection automatique de la meilleure offre, les garanties du smart contract et la garantie des validateurs."
 ---
 
 ## Prêter des tokens GRAM aux validateurs

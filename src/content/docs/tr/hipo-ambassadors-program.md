@@ -1,5 +1,6 @@
 ---
 title: 'Hipo Elçi Programı'
+description: "Hipo Elçi Programı: içerik, etkinlik ve topluluk desteğiyle katkı yolları, hGRAM ve NFT ödülleri ve neden duraklatıldığı."
 ---
 
 :::caution

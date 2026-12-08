@@ -1,6 +1,6 @@
 ---
 title: 'Taxas e gas'
-description: 'Quanto realmente custa fazer staking e unstake com o Hipo: nenhuma parte do seu staking fica com o protocolo, uma taxa de governança hoje em 0 %, e um adiantamento de gas cuja parte não usada é devolvida.'
+description: "Quanto custa fazer staking e unstake com a Hipo: sem taxa sobre o seu stake, uma taxa de governança agora em 0 % e um pré-pagamento de gas cuja parte não usada é reembolsada."
 ---
 
 ## O Hipo não fica com nenhuma parte do seu staking

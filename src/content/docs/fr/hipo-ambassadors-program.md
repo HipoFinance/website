@@ -1,5 +1,6 @@
 ---
 title: 'Programme d’ambassadeurs Hipo'
+description: "Le programme d’ambassadeurs Hipo : façons de contribuer par du contenu, des événements et le soutien à la communauté, récompenses en hGRAM et NFT, et raison de sa suspension."
 ---
 
 :::caution

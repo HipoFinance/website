@@ -1,5 +1,6 @@
 ---
 title: 'Ketentuan Penggunaan'
+description: "Ketentuan penggunaan Hipo: perilaku pengguna, kekayaan intelektual, batasan tanggung jawab, ganti rugi, hukum yang berlaku, dan cara penyelesaian sengketa."
 ---
 
 Terakhir diperbarui: 17 Agustus 2023
