@@ -19,6 +19,8 @@ interface Props {
   description: string
   page: ShellPage | 'hpo'
   jsonLd?: Record<string, any>
+  // Passed to SEO: the locale-free path search engines should index instead (the Club's tab pages).
+  canonicalPath?: string
 }
 
 const locale = localeOf(Astro)
@@ -32,6 +34,7 @@ const {
   title,
   description,
   page,
+  canonicalPath,
   jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -202,7 +205,7 @@ const Wrapper = isHpo ? 'div' : 'main'
       })()
     </script>
 
-    <SEO title={title} description={description} jsonLd={jsonLd} />
+    <SEO title={title} description={description} jsonLd={jsonLd} canonicalPath={canonicalPath} />
 
     <ClientRouter />
 

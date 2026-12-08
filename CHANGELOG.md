@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-08 — Club tab pages point search engines at /club/
+
+- `/club/rewards/`, `/club/friends/` and `/club/community/`, in all 11 locales (33 URLs), now name `/club/` in their locale as the canonical page. Their `og:url`, JSON-LD `url`, hreflang alternates and `x-default` follow it, and they are out of the sitemap (676 URLs to 643). Their static HTML is the same 302 words as `/club/`, and Search Console had 16 of them "Discovered, currently not indexed".
+- Visitors see no change: the tab URLs, titles, descriptions and in-app navigation stay as they were. `SEO.astro` gains an optional `canonicalPath` prop; unset, a page is unchanged, which a diff of every built page's head links confirmed.
+- Search Console Performance on 2026-12-08: the tab pages had impressions but no clicks; the clicks went to `/club/` (3) and `/id/club/` (1). Declined: noindex (Google advises a canonical for duplicates, and noindex drops their links) and separate static text for each tab (33 pages of copy for dashboards nobody searches for). Follow-up: `/club/` impressions per locale should not fall in the following weeks.
+- Spec: `specs/club-tabs-canonical.md`.
+
 ## 2026-12-08 — Stats: an HPO holders chart
 
 - `/stats/` has a new last chart, HPO holders, after HPO price, which Behrang asked for. On wide screens it fills the empty slot beside HPO price. It is drawn like the hGRAM holders chart, with a count, the axis in compact form and a % delta over the range. Labels are in all eleven locales.

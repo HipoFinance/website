@@ -34,11 +34,14 @@ const { t } = getT(locale, ['seo'])
 const seoKey = page === 'club' ? `seo.club.${clubTab}` : `seo.${page}`
 const title = t(`${seoKey}.title`)
 const description = t(`${seoKey}.description`)
-const path = page === 'club' ? (clubTab === 'overview' ? '/club/' : `/club/${clubTab}/`) : undefined
+// The tab pages carry the same static body as /club/, so they name /club/ as their canonical page and
+// leave the sitemap (specs/club-tabs-canonical.md); the JSON-LD url follows the canonical.
+const path = page === 'club' ? '/club/' : undefined
+const canonicalPath = page === 'club' && clubTab !== 'overview' ? '/club/' : undefined
 
 const jsonLd = await shellJsonLd({ page, title, description, locale, path })
 ---
 
-<Layout title={title} description={description} page={page} jsonLd={jsonLd}>
+<Layout title={title} description={description} page={page} jsonLd={jsonLd} canonicalPath={canonicalPath}>
   <Page />
 </Layout>

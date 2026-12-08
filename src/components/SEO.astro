@@ -29,6 +29,10 @@ interface Props {
   // translation it does not have. The blog (BlogLayout.astro) is the one user today; /vs/ used to be
   // one, and gained its twin in src/pages/[locale]/vs.astro.
   localized?: boolean
+  // A bare, locale-free path (`/club/`) naming the page search engines should index instead of this
+  // one: the canonical, og:url, hreflang alternates and x-default are built from it, in this page's
+  // locale. The Club's tab pages set it (specs/club-tabs-canonical.md). Unset, they follow the request.
+  canonicalPath?: string
 }
 
 const {
@@ -42,15 +46,19 @@ const {
   author,
   jsonLd,
   localized = true,
+  canonicalPath,
 } = Astro.props
 
 const locale = localeOf(Astro)
-const url = Astro.url.href
+// `path` is the locale-free path the canonical and the alternates name: the request's own, unless
+// the page points at another one.
+const { path: requestPath } = stripLocale(Astro.url.pathname)
+const path = canonicalPath ?? requestPath
+const url = canonicalPath === undefined ? Astro.url.href : new URL(localizedPath(path, locale), Astro.site).href
 const imageUrl = new URL(image, Astro.site).href
 
 // The same page in every indexable locale, for hreflang and og:locale:alternate — draft locales
 // (built only when I18N_INCLUDE_DRAFTS=1) are never linked, even in a drafts build.
-const { path } = stripLocale(Astro.url.pathname)
 const alternates = (localized ? indexableLocales() : []).map((l) => ({
   locale: l,
   lang: langOf(l),

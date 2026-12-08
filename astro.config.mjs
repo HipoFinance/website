@@ -45,6 +45,8 @@ function noindexBlogPaths() {
   return new Set(paths)
 }
 const NOINDEX_BLOG_PATHS = noindexBlogPaths()
+// The Club's tab pages (src/pages/club/[...tab].astro), kept out of the sitemap below.
+const CLUB_TABS = new Set(['rewards', 'friends', 'community'])
 
 /**
  * The sitemap chunk a URL belongs to, `<locale>-<group>` (`en-site`, `fa-app`, `pt-docs`, `en-blog`).
@@ -527,6 +529,10 @@ export default defineConfig({
             parts.shift()
           }
           if (parts.length === 1 && parts[0] === 'rewards') {
+            return false
+          }
+          // The Club's tab pages name /club/ as their canonical page (specs/club-tabs-canonical.md).
+          if (parts.length === 2 && parts[0] === 'club' && CLUB_TABS.has(parts[1])) {
             return false
           }
         }
