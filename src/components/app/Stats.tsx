@@ -17,7 +17,7 @@ interface TileProps {
 // tooltips live on the Stats page.
 const Tile = ({ label, tooltip, value, accent }: TileProps) => (
   <div className='border-border bg-surface rounded-card border px-5 py-4'>
-    <p className={'font-display num font-heading text-2xl ' + (accent === true ? 'text-accent' : 'text-text')}>
+    <p className={'font-display num font-heading text-2xl ' + (accent === true ? 'text-positive' : 'text-text')}>
       {value ?? '—'}
     </p>
     <p className='text-text-muted text-sm' title={tooltip}>

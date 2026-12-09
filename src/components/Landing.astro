@@ -167,7 +167,11 @@ const why = [
       href={localizedPath('/stats/', locale)}
       class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform hover:scale-[1.02]'
     >
-      <div id='statApy' class='font-display text-accent text-display-sm font-heading' set:text={gauge.statApy ?? '—'} />
+      <div
+        id='statApy'
+        class='font-display text-positive text-display-sm font-heading'
+        set:text={gauge.statApy ?? '—'}
+      />
       <div class='text-text-muted text-sm'>{t('landing.stats.apyCaption')}</div>
     </a>
     <a

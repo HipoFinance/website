@@ -207,7 +207,9 @@
     /* --color-accent-fill, its hover, --color-accent-shadow and --color-on-accent are brand
        constants and deliberately not re-declared. */
 
-    --color-positive: #16a34a;
+    /* The same green as tone-success-fg: 4.7:1 or more on bg, surface and surface-raised
+       (#16a34a, used until 2026-12-09, was 3.3:1 on white). */
+    --color-positive: #1d7a3c;
     --color-scrim: rgba(0, 0, 0, 0.6);
 
     /* The coin's own purple holds its contrast on cream. */

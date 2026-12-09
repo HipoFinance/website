@@ -3872,7 +3872,7 @@ export class Model {
               primary: '#291f20', // browser extension icon
               secondary: '#6f6058', // dialog close
               tertiary: '#291f20', // loading indicator
-              success: '#16a34a', // success notification color
+              success: '#1d7a3c', // success notification color
               error: '#e0574b', // error notification color
             },
             constant: {

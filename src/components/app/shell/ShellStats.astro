@@ -31,7 +31,7 @@ const tiles: { label: string; tooltip: string; value?: string; accent?: boolean 
         tiles.map(({ label, tooltip, value, accent }) => (
           <div class='border-border bg-surface rounded-card border px-5 py-4'>
             <p
-              class={'font-display num font-heading text-2xl ' + (accent === true ? 'text-accent' : 'text-text')}
+              class={'font-display num font-heading text-2xl ' + (accent === true ? 'text-positive' : 'text-text')}
               set:text={value ?? '—'}
             />
             <p class='text-text-muted text-sm' title={tooltip} set:text={label} />

@@ -41,7 +41,9 @@ interface StatCardProps {
 // headline, there to be copied.
 const StatCard = ({ value, label, caption, accent, delta, exact }: StatCardProps) => (
   <div className='border-border bg-surface rounded-card border px-6 py-5'>
-    <div className={'font-display num text-display-sm font-heading ' + (accent === true ? 'text-accent' : 'text-text')}>
+    <div
+      className={'font-display num text-display-sm font-heading ' + (accent === true ? 'text-positive' : 'text-text')}
+    >
       {value ?? '—'}
     </div>
     <div className='text-text-muted text-sm'>{label}</div>

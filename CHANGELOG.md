@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-09 — A darker light-mode green; the APY stat in green on home, /stats/ and /stake/
+
+- Light-mode `--color-positive` is now `#1d7a3c`, the same green as `tone-success-fg`, which holds 4.7:1 or more on bg, surface and surface-raised. `#16a34a` was 3.3:1 on white, the gap the entry below left open. The TonConnect light `success` colour in `Model.ts`, a hand copy of the token, changes with it. Dark mode keeps `#4ade80`.
+- The APY stat on the home page, the `/stats/` APY card and the stats strip under the stake form are now `text-positive` instead of coral, in the React island and in the static shell. The stake form already showed the APY in green, and coral means "down" on Stats.
+- Every other green figure on the site (stake form APY, Stats up-deltas, the HPO price line when it rises, `/vs/` and the compare pages) darkens with the token in light mode.
+- Unchanged: the `/stats/` APY chart line stays coral, because it is Hipo's series colour and not a figure.
+
 ## 2026-12-09 — Compare pages: Hipo's figures in green, not coral
 
 - `/compare/telegram-staking/`, `/compare/tonstakers/` and `/vs/` showed Hipo's APY, earnings and HPO-reward figures in coral (`text-accent`). They are now `text-positive`, because a reader took the red Hipo APY beside a rival's figure for the weaker option, and the site already uses coral for "down" on Stats and green for the APY in the stake form.
