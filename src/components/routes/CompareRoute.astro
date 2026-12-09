@@ -279,7 +279,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
             <ProtocolLogo id='hipo' size='size-14' class='absolute start-6 top-1/2 -translate-y-1/2' />
             {t('compare.hero.measured')}
           </dt>
-          <dd class='font-display text-accent num text-display-sm font-heading'>{pct(apyH)}</dd>
+          <dd class='font-display text-positive num text-display-sm font-heading'>{pct(apyH)}</dd>
         </div>
         <div class='border-border bg-surface rounded-card relative border py-5 ps-[96px] pe-6'>
           <dt class='text-text-muted mb-1 text-sm'>
@@ -322,7 +322,9 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
             <ul class='mt-6 grid gap-3 sm:grid-cols-3'>
               {pitch.facts.map((fact) => (
                 <li class='bg-surface border-border rounded-tile flex flex-col gap-1.5 border p-5'>
-                  <span class='font-display text-accent num font-heading text-[32px] leading-none'>{fact.figure}</span>
+                  <span class='font-display text-positive num font-heading text-[32px] leading-none'>
+                    {fact.figure}
+                  </span>
                   <span
                     class='text-text-muted text-small [&_a]:text-accent leading-[1.5] [&_a]:underline'
                     set:html={fact.label}
@@ -363,7 +365,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
               rows.map((row) => (
                 <tr class='border-border border-b last:border-0'>
                   <td class='text-text-muted px-3 py-3 sm:p-4'>{row.label}</td>
-                  <td class='text-accent num px-3 py-3 text-end font-semibold sm:p-4'>{row.hipo}</td>
+                  <td class='text-positive num px-3 py-3 text-end font-semibold sm:p-4'>{row.hipo}</td>
                   <td class='text-text num px-3 py-3 text-end sm:p-4'>{row.other}</td>
                 </tr>
               ))

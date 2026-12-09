@@ -132,7 +132,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
       <dl class='grid grid-cols-2 gap-4 sm:grid-cols-3'>
         <div class='border-border bg-surface rounded-card border px-6 py-5'>
           <dt class='text-text-muted mb-1 text-sm'>{t('vs.hero.statApy')}</dt>
-          <dd class='font-display text-accent num text-display-sm font-heading' data-vs-live='apy'>
+          <dd class='font-display text-positive num text-display-sm font-heading' data-vs-live='apy'>
             {apyText ?? '—'}
           </dd>
         </div>
@@ -176,7 +176,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
               VS_EXAMPLES.map((amount) => (
                 <tr class='border-border border-b last:border-0'>
                   <td class='text-text num p-4'>{gram(amount)} GRAM</td>
-                  <td class='text-accent num p-4 text-end font-semibold' data-vs-live={`earn:${amount}`}>
+                  <td class='text-positive num p-4 text-end font-semibold' data-vs-live={`earn:${amount}`}>
                     {live[`earn:${amount}`] ?? '—'}
                   </td>
                   <td class='text-positive num p-4 text-end' data-vs-live='fee'>
@@ -242,7 +242,12 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
         {
           outcome.others.map((other) => (
             <div>
-              <div class='font-display text-accent num font-heading text-[38px] leading-none'>
+              <div
+                class:list={[
+                  'font-display num font-heading text-[38px] leading-none',
+                  other.extra >= 0 ? 'text-positive' : 'text-text',
+                ]}
+              >
                 <span data-vs-cell={`extra:${other.id}`}>{gram(other.extra)}</span>
                 <span class='text-title-sm'> GRAM</span>
               </div>
@@ -318,7 +323,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
                 </span>
               </td>
               <td class='text-text num p-4 text-end'><span data-vs-cell='end:hipo'>{gram(outcome.hipoEnd)}</span></td>
-              <td class='text-accent num p-4 text-end font-semibold'>
+              <td class='text-positive num p-4 text-end font-semibold'>
                 <span data-vs-cell='earned:hipo'>{gram(outcome.hipoEarned)}</span>
               </td>
               <td class='text-text-faint num p-4 text-end'>—</td>
@@ -408,7 +413,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
                 <tr class='border-border border-b last:border-0'>
                   <td class='text-text num p-4'>{gram(amount)} GRAM</td>
                   <td class='text-text-muted num p-4 text-end'>≈ {gram(hpoPerYear(club, amount, 1))}</td>
-                  <td class='text-accent num p-4 text-end font-semibold'>
+                  <td class='text-positive num p-4 text-end font-semibold'>
                     ≈ {gram(hpoPerYear(club, amount, topLevel))}
                   </td>
                 </tr>

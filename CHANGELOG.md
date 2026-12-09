@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-09 — Compare pages: Hipo's figures in green, not coral
+
+- `/compare/telegram-staking/`, `/compare/tonstakers/` and `/vs/` showed Hipo's APY, earnings and HPO-reward figures in coral (`text-accent`). They are now `text-positive`, because a reader took the red Hipo APY beside a rival's figure for the weaker option, and the site already uses coral for "down" on Stats and green for the APY in the stake form.
+- The "+X GRAM more than …" figures on `/vs/` are green only while Hipo leads that protocol; if it trails they fall back to plain text, since that figure can be negative.
+- Coral stays on links, the headline highlights and "more profitable"; those are the brand accent, not figures.
+- Left open: light-mode `--color-positive` (`#16a34a`) is 3.3:1 on white, under the 4.5:1 that small text needs (the coral was 3.7:1). Darkening the token would change every green figure on the site, so it is a separate decision.
+
 ## 2026-12-09 — Community setup card shows the date a new member starts earning
 
 - The Community tab's setup card for a new member now names the Monday their chat activity starts earning ("starts earning on Mon, Dec 14") in place of "{days} of 7 days". That counter is the server's days from joining to the start of the current week, so it stays frozen all week, and a member read it as stuck.
