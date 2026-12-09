@@ -9,6 +9,10 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-09 — Light-mode green set halfway, at #1a8e43
+
+- `#1d7a3c` from the entry below read too dark, so light-mode `--color-positive` (and the TonConnect `success` copy in `Model.ts`) is now `#1a8e43`, halfway to the old `#16a34a`. It is 4.2:1 on surface and 3.9:1 on bg: fine for the large figures, a little under the 4.5:1 that small text needs. Behrang chose the look over full AA.
+
 ## 2026-12-09 — A darker light-mode green; the APY stat in green on home, /stats/ and /stake/
 
 - Light-mode `--color-positive` is now `#1d7a3c`, the same green as `tone-success-fg`, which holds 4.7:1 or more on bg, surface and surface-raised. `#16a34a` was 3.3:1 on white, the gap the entry below left open. The TonConnect light `success` colour in `Model.ts`, a hand copy of the token, changes with it. Dark mode keeps `#4ade80`.
