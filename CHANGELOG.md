@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-09 — /stats/: the APY chart's figure in green
+
+- The "APY, 2-round average" chart's figure above the plot was neutral ink; it is now `text-positive`, matching its green line and the APY card. `ChartSeriesInput` gains an optional `valueClass` for the readout figure, and only the APY series sets it, so the other charts keep neutral figures (a near-zero liquidity figure must not read as an alarm). The "Last round" figure stays neutral too, like its grey line.
+- Corrected: the entry below "A darker light-mode green" said that chart's line was coral. It was already green; that bullet is removed.
+
 ## 2026-12-09 — Light-mode green set halfway, at #1a8e43
 
 - `#1d7a3c` from the entry below read too dark, so light-mode `--color-positive` (and the TonConnect `success` copy in `Model.ts`) is now `#1a8e43`, halfway to the old `#16a34a`. It is 4.2:1 on surface and 3.9:1 on bg: fine for the large figures, a little under the 4.5:1 that small text needs. Behrang chose the look over full AA.
@@ -18,7 +23,6 @@ here — `git log` remains the complete record.
 - Light-mode `--color-positive` is now `#1d7a3c`, the same green as `tone-success-fg`, which holds 4.7:1 or more on bg, surface and surface-raised. `#16a34a` was 3.3:1 on white, the gap the entry below left open. The TonConnect light `success` colour in `Model.ts`, a hand copy of the token, changes with it. Dark mode keeps `#4ade80`.
 - The APY stat on the home page, the `/stats/` APY card and the stats strip under the stake form are now `text-positive` instead of coral, in the React island and in the static shell. The stake form already showed the APY in green, and coral means "down" on Stats.
 - Every other green figure on the site (stake form APY, Stats up-deltas, the HPO price line when it rises, `/vs/` and the compare pages) darkens with the token in light mode.
-- Unchanged: the `/stats/` APY chart line stays coral, because it is Hipo's series colour and not a figure.
 
 ## 2026-12-09 — Compare pages: Hipo's figures in green, not coral
 

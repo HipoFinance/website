@@ -12,6 +12,9 @@ export interface ChartSeriesInput {
   name: string
   color: string
   points: ChartPoint[]
+  // Colour class for this series' value in the readout row. Neutral ink by default (see the note on
+  // the readout row); only a figure that is always a gain, the APY, opts into text-positive.
+  valueClass?: string
 }
 
 export type ChartStatus = 'loading' | 'refreshing' | 'error' | 'empty' | 'done'
@@ -458,6 +461,7 @@ const LineChart = ({
           key: s.key,
           name: s.name,
           color: s.color,
+          valueClass: s.valueClass ?? 'text-text',
           // A missing series reads as nothing to show (the \u00a0 placeholder below); a series that
           // HAS samples but none fresh enough reads as a dash, same as a hovered gap -- the two
           // cases look different to the code but must not look different to the reader.
@@ -513,9 +517,9 @@ const LineChart = ({
 
           The caption sits ABOVE this row on purpose. Only the liquidity and price charts have one, and in
           both it qualifies how to read the number -- "near zero once the next round is funded" has to be
-          read before the figure it explains, not after. The value is never coloured for the same reason:
+          read before the figure it explains, not after. The value is neutral by default for the same reason:
           a near-zero liquidity figure in neutral ink under that caption is a fact, the same figure in
-          text-accent is an alarm. */}
+          text-accent is an alarm. A series opts in with valueClass; only the APY does (2026-12-09). */}
       {/* The padding is cancelled by equal negative margins so hovering only ever changes a colour,
           never the box: mt-0.5 (2px) + pt-1 (4px) reproduces the 6px mt-1.5 gave under the title,
           -mb-1 + pb-1 nets 0 so the plot's own mt-3 still gives 12px down to the chart, and -mx-2
@@ -534,7 +538,7 @@ const LineChart = ({
               {series.length > 1 && (
                 <span className='size-2 shrink-0 self-center rounded-full' style={{ backgroundColor: r.color }} />
               )}
-              <span className='font-display num text-text text-title font-heading'>{value ?? '\u00a0'}</span>
+              <span className={'font-display num text-title font-heading ' + r.valueClass}>{value ?? '\u00a0'}</span>
               {series.length > 1 && <span className='text-text-muted text-label'>{r.name}</span>}
               {/* The delta is first-to-last over the whole range, and the only thing on the card that said
                   so -- the range label -- has just been replaced by the hovered timestamp. Left visible

@@ -177,6 +177,7 @@ const StatsPage = observer(({ model }: Props) => {
       key: 'apy',
       name: t('app.statsPage.seriesApy'),
       color: positiveColor,
+      valueClass: 'text-positive',
       points: chartsStore.series?.hipo_treasury_apy ?? [],
     },
     ...(latestApyPoints.length > 1
