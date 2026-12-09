@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-09 — Community setup card shows the date a new member starts earning
+
+- The Community tab's setup card for a new member now names the Monday their chat activity starts earning ("starts earning on Mon, Dec 14") in place of "{days} of 7 days". That counter is the server's days from joining to the start of the current week, so it stays frozen all week, and a member read it as stuck.
+- `days_in_chat` from 1 to 6 always means next Monday, so the date is worked out in the page (`countsFrom` in `CommunityTab.tsx`). A value of 0 cannot tell "joined just before this Monday" from "joined this week", so it reads "within two weeks".
+- The setup text now gives the rule: a week (Monday to Sunday, UTC) counts once the member has been in Hipo Chat for 7 days before it starts. `setupDays` was replaced by `setupFrom`, `setupSoon` and `setupTitleSoon`, in English and the ten other released locales.
+- Left open: an exact `counts_from` date from club-server for the 0 case, and showing a new member's running estimate as "not counted yet" while they wait.
+
 ## 2026-12-08 — Club tab pages point search engines at /club/
 
 - `/club/rewards/`, `/club/friends/` and `/club/community/`, in all 11 locales (33 URLs), now name `/club/` in their locale as the canonical page. Their `og:url`, JSON-LD `url`, hreflang alternates and `x-default` follow it, and they are out of the sitemap (676 URLs to 643). Their static HTML is the same 302 words as `/club/`, and Search Console had 16 of them "Discovered, currently not indexed".

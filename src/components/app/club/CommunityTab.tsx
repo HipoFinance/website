@@ -85,6 +85,21 @@ function range(club: ClubModel, start: string, end: string): string {
   return club.t('club.community.weekRange', { start: day(club, s), end: day(club, e, !sameMonth) })
 }
 
+// The Monday a new member's chat activity starts earning, as "Mon, Dec 14", or undefined when it is
+// not known. A week counts once the member joined at least 7 days before it began, and daysInChat is
+// the whole days from joining to the current week's start: 1..6 means they joined before this week,
+// so the next week is the first to count. 0 also covers joining this week (then the week after), so
+// it gives no date.
+function countsFrom(club: ClubModel, weekStart: string, daysInChat: number | undefined): string | undefined {
+  if (daysInChat === undefined || daysInChat < 1 || daysInChat > 6) return undefined
+  return fmt.formatDate(club.model.locale, new Date(Date.parse(weekStart + 'T00:00:00Z') + 7 * DAY_MS), {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
 // The Thursday after a week: its end (a Sunday) plus four days.
 function thursday(club: ClubModel, end: string): string {
   return day(club, Date.parse(end + 'T00:00:00Z') + 4 * DAY_MS)
@@ -356,6 +371,7 @@ const CommunityTab = observer(({ club }: Props) => {
   // Community HPO credited this season: shown only when the server pays (`pay`), else a dash.
   const seasonHpo: string | undefined = c.pay ? (c.seasonHpo ?? '0') : undefined
   const isNew = c.nowWhy === 'new' || e?.why === 'new'
+  const startsOn = isNew ? countsFrom(club, weekStart, c.daysInChat) : undefined
   const { weights: w, targets: g } = c.params
   const n = (v: number) => club.amount(v, 0)
   const unseen = (v: number | undefined) => (v === undefined ? DASH : n(v))
@@ -419,7 +435,11 @@ const CommunityTab = observer(({ club }: Props) => {
       {isNew ? (
         <section className={noticeBox}>
           <Notice
-            title={t('club.community.setupTitle')}
+            title={
+              startsOn === undefined
+                ? t('club.community.setupTitleSoon')
+                : t('club.community.setupTitle', { date: startsOn })
+            }
             body={t('club.community.setupBody')}
             action={
               <a className={primaryLook} href={HIPO_CHAT_URL} target='_blank' rel='noopener noreferrer'>
@@ -441,7 +461,10 @@ const CommunityTab = observer(({ club }: Props) => {
               },
               {
                 tone: 'text-tone-warn-fg',
-                label: t('club.community.setupDays', { days: c.daysInChat === undefined ? DASH : n(c.daysInChat) }),
+                label:
+                  startsOn === undefined
+                    ? t('club.community.setupSoon')
+                    : t('club.community.setupFrom', { date: startsOn }),
                 text: t('club.community.setupMember'),
               },
             ].map((item) => (

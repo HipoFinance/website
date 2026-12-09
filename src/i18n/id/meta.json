@@ -1628,15 +1628,15 @@
     "reviewed": false
   },
   "club.community.setupBody": {
-    "sourceHash": "64c214fc4f80e3e50575e533b57f3a66ed9cd4e3",
-    "reviewed": false
-  },
-  "club.community.setupDays": {
-    "sourceHash": "4a440dbc186cdf8e682330618cbf322817a24a87",
+    "sourceHash": "06e69b500798ab1647c7c97f164f3826c04eccb3",
     "reviewed": false
   },
   "club.community.setupDone": {
     "sourceHash": "e9b450d14bc2363d292c84f17cfad5cfbd58a458",
+    "reviewed": false
+  },
+  "club.community.setupFrom": {
+    "sourceHash": "1162248344eed5fb8e45d22fc1cbedb9922ec69b",
     "reviewed": false
   },
   "club.community.setupJoined": {
@@ -1648,11 +1648,19 @@
     "reviewed": false
   },
   "club.community.setupMember": {
-    "sourceHash": "063e3ce2bd0ad1d1a2205c4ee56335ac357acddb",
+    "sourceHash": "09a0adb7a0a600822dfcce646381964ee90481bb",
+    "reviewed": false
+  },
+  "club.community.setupSoon": {
+    "sourceHash": "4ae2c7827a49504f7ab770a7a453bf73992e6b49",
     "reviewed": false
   },
   "club.community.setupTitle": {
-    "sourceHash": "3e6ba29b98920ce79330e185e4f858e3620a2ea2",
+    "sourceHash": "7bddb47abca641ef2df48d5890e85181b9b42872",
+    "reviewed": false
+  },
+  "club.community.setupTitleSoon": {
+    "sourceHash": "c9775e755265c64aca609cdd65a0bfb9e77b9462",
     "reviewed": false
   },
   "club.community.sharePct": {

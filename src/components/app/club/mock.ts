@@ -935,9 +935,10 @@ export class ClubMock implements ClubTransport {
   }
 
   // ?clubCommunity=points shows the Community tab's earning state (the wireframe's sample data),
-  // ?clubCommunity=new its "almost set up" state (3 of 7 days in the chat); anything else answers
-  // 'off'. The not-linked state is ?clubState=A (no session). Weeks are the current UTC week and the
-  // ones before it, so "day N of 7" and the review Thursday follow the real date.
+  // ?clubCommunity=new its setup state (3 days in the chat before this week, so it counts from next
+  // Monday); anything else answers 'off'. The not-linked state is ?clubState=A (no session). Weeks are
+  // the current UTC week and the ones before it, so "day N of 7" and the review Thursday follow the
+  // real date.
   private communityBody(head: Record<string, unknown>) {
     const mode = sticky('clubCommunity') ?? this.communityMode
     if (mode !== 'points' && mode !== 'new' && mode !== 'pay' && mode !== 'team' && mode !== 'muted') {
