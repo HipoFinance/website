@@ -13,7 +13,8 @@ export interface ChartSeriesInput {
   color: string
   points: ChartPoint[]
   // Colour class for this series' value in the readout row. Neutral ink by default (see the note on
-  // the readout row); only a figure that is always a gain, the APY, opts into text-positive.
+  // the readout row); the APY chart opts in: text-positive for the APY, text-text-faint for
+  // the last round, each matching its line.
   valueClass?: string
 }
 

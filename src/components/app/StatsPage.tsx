@@ -186,6 +186,7 @@ const StatsPage = observer(({ model }: Props) => {
             key: 'latestApy',
             name: t('app.statsPage.seriesLatestApy'),
             color: mutedColor,
+            valueClass: 'text-text-faint',
             points: latestApyPoints,
           },
         ]

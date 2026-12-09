@@ -11,7 +11,7 @@ here — `git log` remains the complete record.
 
 ## 2026-12-09 — /stats/: the APY chart's figure in green
 
-- The "APY, 2-round average" chart's figure above the plot was neutral ink; it is now `text-positive`, matching its green line and the APY card. `ChartSeriesInput` gains an optional `valueClass` for the readout figure, and only the APY series sets it, so the other charts keep neutral figures (a near-zero liquidity figure must not read as an alarm). The "Last round" figure stays neutral too, like its grey line.
+- The "APY, 2-round average" chart's figure above the plot was neutral ink; it is now `text-positive`, matching its green line and the APY card. `ChartSeriesInput` gains an optional `valueClass` for the readout figure, and only the APY series sets it, so the other charts keep neutral figures (a near-zero liquidity figure must not read as an alarm). The "Last round" figure is `text-text-faint`, the same grey as its line.
 - Corrected: the entry below "A darker light-mode green" said that chart's line was coral. It was already green; that bullet is removed.
 
 ## 2026-12-09 — Light-mode green set halfway, at #1a8e43
