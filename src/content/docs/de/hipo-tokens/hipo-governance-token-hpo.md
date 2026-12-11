@@ -24,7 +24,7 @@ Sehen Sie sich die [HPO-Seite](/hpo/) an.
 
 ### Nutzen des Tokens
 
-- **Gewinnbeteiligung:** HPO-Inhaber erhalten einen Anteil an den Protokollerlösen von Hipo, berechnet nach jeder Validierungsrunde und im Hipo Club abgehoben; pausiert, solange die Protokollgebühr 0 % beträgt.
+- **Gewinnbeteiligung:** Bald gehen 50 % der Seat-Gebühren, die Kreditnehmer an Hipo zahlen, per Buy-and-Burn von HPO an HPO-Inhaber: Hipo kauft HPO am Markt und verbrennt es. Gewinnanteile aus früheren Seasons werden im Hipo Club abgehoben.
 - **Hipo Club:** Ein Mitglied behält seine [Hipo Club](/docs/giveaways-and-prizes/hipo-club/)-Stufe, indem es das geclaimte HPO (sein Level-Minimum) in seiner Club-Wallet hält, und eine höhere Stufe bringt in jeder Validierungsrunde mehr HPO auf das gehaltene hGRAM; die Stufen steigen durch das saisonale Upgrade oder ein Sofort-Upgrade.
 - **Governance:** Inhaber können an Governance-Abstimmungen teilnehmen und so über Protokoll-Upgrades, strategische Entscheidungen und andere wichtige Fragen mitentscheiden.
 

@@ -4,6 +4,6 @@ section: 'validators-and-staking-marketplace'
 question: 'Por que a Hipo consegue oferecer recompensas de staking competitivas?'
 ---
 
-Porque os validadores competem entre si pelo stake. A cada rodada, o GRAM agrupado vai para os validadores que prometem a melhor taxa de recompensa, e eles pagam a taxa prometida, respaldada pela própria garantia.
+Porque os stakers ficam com quase toda a recompensa de validação. Cada empréstimo paga aos stakers a parcela da recompensa definida pelo protocolo e nunca menos que um piso do pool por GRAM emprestado, que o governador define. A Hipo não cobra taxa sobre as recompensas dos stakers (a taxa de governança está atualmente em 0 %). Em vez disso, os tomadores pagam à Hipo uma taxa de assento por GRAM emprestado para vencer empréstimos, então a competição entre validadores não tira nada dos stakers.
 
-A taxa resultante varia com o mercado; o número em tempo real e seu histórico estão na [página de Estatísticas](/stats/).
+A taxa resultante segue a recompensa da rede, a parcela da recompensa e o piso do pool; o número em tempo real e seu histórico estão na [página de Estatísticas](/stats/).

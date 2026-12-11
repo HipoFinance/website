@@ -133,7 +133,7 @@ Der Club läuft in Seasons. Die Club-Seite zeigt die aktuelle Season, ihr Enddat
 
 Manchmal gibt es zwischen zwei Seasons eine Pause. Während einer Pause zeigt die Club-Seite, wann die nächste Season beginnt. Sie können in der Hipo-App weiterhin staken und unstaken und Ihre Einnahmen auszahlen; Claims, Upgrades und Wallet-Wechsel öffnen wieder, wenn die nächste Season beginnt.
 
-Die Gewinnbeteiligung für HPO-Inhaber ist ein separater Strom, pausiert, solange die Protokollgebühr 0 % beträgt; siehe [Gewinnbeteiligung](/docs/profit-sharing/).
+Die Gewinnbeteiligung für HPO-Inhaber ist ein separater Strom: Bald gehen 50 % der Seat-Gebühren, die Kreditnehmer an Hipo zahlen, per Buy-and-Burn von HPO an HPO-Inhaber; siehe [Gewinnbeteiligung](/docs/profit-sharing/).
 
 :::note
 

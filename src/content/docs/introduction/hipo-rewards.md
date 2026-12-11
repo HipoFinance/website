@@ -12,7 +12,7 @@ Staking GRAM with Hipo pays you in three separate streams, on three different cl
 - **Boosted rewards**\
   Extra HPO on the GRAM value of your stake, boosted by your [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) level — accrues **every validation round**, claimable once you have the claim minimum (currently 100 HPO; the Club shows the minimum in force), for a 1 GRAM fee
 - **Extra rewards**\
-  Hold HPO → receive a share of protocol revenue — **paused** while the protocol fee is 0%
+  Hold HPO → soon, 50% of the seat fees borrowers pay Hipo go to HPO holders through a **buy and burn** of HPO
 
 All three are trackable in [Hipo Club](/club/), on the website or in the [Hipo app](https://t.me/HipoApp) on Telegram.
 
@@ -88,10 +88,10 @@ Two rules matter:
 
 ## Extra rewards: profit sharing
 
-HPO is Hipo's governance token. Holding it gives you a vote in the [DAO](/docs/dao/) and a share of protocol revenue, paused while the protocol fee is 0% — see [Profit Sharing](/docs/profit-sharing/).
+HPO is Hipo's governance token. Holding it gives you a vote in the [DAO](/docs/dao/) and a share of protocol revenue: soon, 50% of the seat fees borrowers pay Hipo, through a buy and burn of HPO — see [Profit Sharing](/docs/profit-sharing/).
 
 :::note
-While the [governance fee](/docs/fees-and-gas/) is **0%**, the protocol collects no revenue, so there is nothing to distribute in this stream. Profit sharing resumes when the fee does. The 0% fee is what makes the base rewards as high as they are.
+Borrowers pay Hipo a seat fee per GRAM lent. Soon, 50% of it will go to HPO holders through a buy and burn: Hipo buys HPO on the market and burns it. The [governance fee](/docs/fees-and-gas/) on stakers' rewards stays at **0%**, which is what makes the base rewards as high as they are.
 :::
 
 The more you participate, the more you earn, and the bigger your role in shaping Hipo's future.

@@ -133,7 +133,7 @@ El Club funciona por temporadas. La página del Club muestra la temporada actual
 
 A veces hay una pausa entre dos temporadas. Durante una pausa, la página del Club muestra cuándo empieza la siguiente temporada. Puedes seguir haciendo staking y retirando del staking en la app de Hipo, y retirar tus ingresos; las reclamaciones, las subidas y los cambios de billetera se reabren cuando empieza la siguiente temporada.
 
-El reparto de beneficios para los holders de HPO es un flujo aparte, en pausa mientras la comisión del protocolo sea 0 %; consulta [Reparto de beneficios](/docs/profit-sharing/).
+El reparto de beneficios para los holders de HPO es un flujo aparte: próximamente, el 50 % de las comisiones de asiento que los prestatarios pagan a Hipo irá a los holders de HPO mediante una recompra y quema de HPO; consulta [Reparto de beneficios](/docs/profit-sharing/).
 
 :::note
 

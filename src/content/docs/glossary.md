@@ -7,8 +7,8 @@ The terms used across the Hipo docs, app and FAQ, each linking the page that exp
 
 - **APY** — the annualised reward rate on staked GRAM; it varies over time — see the live figure on the [Stats page](/stats/) and [Rewards & APY](/docs/introduction/hipo-rewards/).
 - **Bill (SBT)** — a non-transferable NFT the protocol issues when an operation cannot complete instantly, for example an unstake while funds are in a validation round; see [Contracts & Audits](/docs/contracts-and-audits/).
-- **Borrower** — a validator that borrows staked GRAM from Hipo for a validation round, posting collateral and paying the reward rate it bid; see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/).
-- **Collateral** — the GRAM a borrowing validator locks, covering the maximum slashing penalty for the round plus the reward it promised; see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+- **Borrower** — a validator that borrows staked GRAM from Hipo for a validation round, posting collateral and paying Hipo the seat fee per GRAM lent it bid; see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+- **Collateral** — the GRAM a borrowing validator locks, covering the pool floor, the borrower fee burn, the seat fee and the maximum slashing penalty for the round; see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/).
 - **DAO** — the [Hipo DAO](/docs/dao/): HPO holders voting on protocol decisions at ton.vote.
 - **Exchange rate** — how much GRAM one hGRAM redeems for; it rises as staking rewards settle — see [hGRAM](/docs/hipo-tokens/hipo-staked-gram-hgram/).
 - **Full / Instant unstake** — Full settles after the current validation round at the better rate and always goes through; Instant pays out immediately at a slightly lower rate when the protocol holds enough free GRAM — see [How Unstaking Works](/docs/introduction/how-does-hipo-work/unstaking/).

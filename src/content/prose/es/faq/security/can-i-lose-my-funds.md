@@ -8,7 +8,7 @@ Sí. Ningún protocolo de staking o DeFi está libre de riesgo, y Hipo no garant
 
 - **Riesgo de contrato inteligente** — un fallo podría afectar a los fondos, por muchas auditorías que haya.
 - **Riesgo de la red TON** — Hipo depende de que la blockchain de TON funcione con normalidad.
-- **Bajo rendimiento de un validador** — las penalizaciones salen de la garantía del propio validador (dimensionada para cubrir la penalización máxima más la recompensa prometida), no de tu stake.
+- **Bajo rendimiento de un validador** — las penalizaciones salen de la garantía del propio validador (dimensionada para cubrir la penalización máxima, el mínimo del pool, la quema de comisión y la comisión de asiento), no de tu stake.
 - **Poca liquidez instantánea** — el unstaking Instantáneo solo tira del GRAM libre de Hipo y no siempre está disponible; el unstaking Completo siempre se liquida después de la ronda en curso.
 - **Variabilidad del APY** — las recompensas cambian y nunca son fijas.
 

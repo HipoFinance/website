@@ -8,7 +8,7 @@ Evet. Hiçbir staking veya DeFi protokolü risksiz değildir ve Hipo getiri gara
 
 - **Akıllı sözleşme riski** — denetimlere rağmen bir hata fonları etkileyebilir.
 - **TON ağ riski** — Hipo, TON blok zincirinin normal şekilde çalışmasına bağlıdır.
-- **Validatör düşük performansı** — cezalar sizin stake'inizden değil, validatörün kendi teminatından (maksimum ceza artı vaat edilen ödülü karşılayacak büyüklükte) karşılanır.
+- **Validatör düşük performansı** — cezalar sizin stake'inizden değil, validatörün kendi teminatından (maksimum cezayı, havuz tabanını, komisyon yakımını ve koltuk ücretini karşılayacak büyüklükte) karşılanır.
 - **Sınırlı anında likidite** — Anında unstake yalnızca Hipo'nun serbest GRAM'ından karşılanır ve her zaman kullanılamayabilir; Tam unstake ise her zaman mevcut turdan sonra sonuçlanır.
 - **APY değişkenliği** — ödüller değişir ve asla sabit değildir.
 

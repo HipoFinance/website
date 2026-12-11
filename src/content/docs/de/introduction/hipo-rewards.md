@@ -12,7 +12,7 @@ Wenn Sie GRAM mit Hipo staken, werden Sie über drei getrennte Ströme in drei v
 - **Zusätzliche Rewards**\
   Extra HPO auf den GRAM-Wert Ihres Stakes, geboostet durch Ihr [Hipo-Club](/docs/giveaways-and-prizes/hipo-club/)-Level — fällt **in jeder Validierungsrunde** an und ist claimbar, sobald Sie das Claim-Minimum erreichen (derzeit 100 HPO; der Club zeigt das jeweils gültige Minimum an), gegen eine Gebühr von 1 GRAM
 - **Weitere Rewards**\
-  HPO halten → einen Anteil an den Einnahmen des Protokolls erhalten — **pausiert**, solange die Protokollgebühr 0 % beträgt
+  HPO halten → bald gehen 50 % der Seat-Gebühren, die Kreditnehmer an Hipo zahlen, per **Buy-and-Burn** von HPO an HPO-Inhaber
 
 Alle drei lassen sich im [Hipo Club](/club/) verfolgen, auf der Website oder in der [Hipo-App](https://t.me/HipoApp) auf Telegram.
 
@@ -88,10 +88,10 @@ Zwei Regeln sind wichtig:
 
 ## Weitere Rewards: Gewinnbeteiligung
 
-HPO ist der Governance-Token von Hipo. Wer ihn hält, hat eine Stimme in der [DAO](/docs/dao/) und einen Anteil an den Einnahmen des Protokolls, der pausiert, solange die Protokollgebühr 0 % beträgt — siehe [Gewinnbeteiligung](/docs/profit-sharing/).
+HPO ist der Governance-Token von Hipo. Wer ihn hält, hat eine Stimme in der [DAO](/docs/dao/) und einen Anteil an den Einnahmen des Protokolls: bald 50 % der Seat-Gebühren, die Kreditnehmer an Hipo zahlen, per Buy-and-Burn von HPO — siehe [Gewinnbeteiligung](/docs/profit-sharing/).
 
 :::note
-Solange die [Governance-Gebühr](/docs/fees-and-gas/) bei **0 %** liegt, nimmt das Protokoll keine Einnahmen ein, sodass es in diesem Strom nichts zu verteilen gibt. Die Gewinnbeteiligung setzt wieder ein, sobald die Gebühr das tut. Die Gebühr von 0 % ist auch der Grund, warum die Basis-Rewards so hoch sind.
+Kreditnehmer zahlen Hipo eine Seat-Gebühr pro verliehenem GRAM. Bald gehen 50 % davon per Buy-and-Burn an HPO-Inhaber: Hipo kauft HPO am Markt und verbrennt es. Die [Governance-Gebühr](/docs/fees-and-gas/) auf die Rewards der Staker bleibt bei **0 %**, und das ist der Grund, warum die Basis-Rewards so hoch sind.
 :::
 
 Je mehr Sie sich beteiligen, desto mehr verdienen Sie — und desto größer ist Ihre Rolle bei der Gestaltung der Zukunft von Hipo.

@@ -24,7 +24,7 @@ Explore the [HPO page](/hpo/).
 
 ### Token Utility
 
-- **Profit Sharing:** HPO holders receive a share of Hipo's protocol revenue, calculated after every validation round and withdrawn in Hipo Club; paused while the protocol fee is 0%.
+- **Profit Sharing:** soon, 50% of the seat fees borrowers pay Hipo will go to HPO holders through a buy and burn: Hipo buys HPO on the market and burns it. Profit shares from earlier seasons are withdrawn in Hipo Club.
 - **Hipo Club:** a member keeps their [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) level by holding the HPO they claimed (their Level minimum) in their Club wallet, and a higher level earns more HPO on their hGRAM each validation round; levels rise through the seasonal upgrade or an instant upgrade.
 - **Governance:** Holders can participate in governance voting, helping decide on protocol upgrades, strategic decisions, and other vital matters.
 

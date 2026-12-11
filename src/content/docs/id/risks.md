@@ -11,7 +11,7 @@ Bug atau kerentanan pada smart contract dapat memengaruhi dana. Kontrak Hipo ber
 
 ## Risiko validator dan staking
 
-Imbalan staking bergantung pada validator yang berpartisipasi dengan benar dalam putaran validasi TON. Sebelum sebuah validator dapat meminjam GRAM yang di-stake, ia harus mengunci jaminan yang menutupi denda slashing maksimum untuk putaran tersebut ditambah imbalan yang dijanjikannya, sehingga denda diambil dari jaminan itu, bukan dari GRAM yang di-stake. Kinerja yang buruk tetap dapat terlihat sebagai imbalan yang lebih rendah untuk putaran tersebut — lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/) dan [Apa yang terjadi jika kinerja validator buruk?](/faq/#what-happens-if-a-validator-underperforms)
+Imbalan staking bergantung pada validator yang berpartisipasi dengan benar dalam putaran validasi TON. Sebelum sebuah validator dapat meminjam GRAM yang di-stake, ia harus mengunci jaminan yang menutupi batas bawah pool, burn biaya peminjam, biaya kursi, dan denda slashing maksimum untuk putaran tersebut, sehingga denda diambil dari jaminan itu, bukan dari GRAM yang di-stake. Kinerja yang buruk tetap dapat terlihat sebagai imbalan yang lebih rendah untuk putaran tersebut — lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/) dan [Apa yang terjadi jika kinerja validator buruk?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Risiko likuiditas
 
@@ -19,7 +19,7 @@ Unstake Instan hanya berhasil jika protokol memiliki cukup GRAM bebas untuk menu
 
 ## Variasi imbalan
 
-Tingkat imbalan berubah dari waktu ke waktu mengikuti penawaran validator dan kondisi jaringan, dan tidak ada imbal hasil tetap yang dijanjikan. Angka terkini dan historis ada di [halaman Stats](/stats/), bukan di halaman ini.
+Tingkat imbalan berubah dari waktu ke waktu mengikuti imbalan jaringan, porsi imbalan, dan batas bawah pool, dan tidak ada imbal hasil tetap yang dijanjikan. Angka terkini dan historis ada di [halaman Stats](/stats/), bukan di halaman ini.
 
 ## Risiko phishing
 

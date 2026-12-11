@@ -133,7 +133,7 @@ Club berjalan dalam musim. Halaman Club menampilkan musim saat ini, tanggal bera
 
 Kadang ada jeda di antara dua musim. Selama jeda, halaman Club menampilkan kapan musim berikutnya dimulai. Anda masih bisa stake dan unstake di aplikasi Hipo serta menarik pendapatan Anda; klaim, upgrade, dan perubahan dompet dibuka kembali saat musim berikutnya dimulai.
 
-Bagi hasil untuk pemegang HPO adalah aliran terpisah, dijeda selama biaya protokol 0%; lihat [Bagi Hasil](/docs/profit-sharing/).
+Bagi hasil untuk pemegang HPO adalah aliran terpisah: segera, 50% biaya kursi yang dibayar peminjam kepada Hipo akan mengalir ke pemegang HPO lewat buyback dan burn HPO; lihat [Bagi Hasil](/docs/profit-sharing/).
 
 :::note
 

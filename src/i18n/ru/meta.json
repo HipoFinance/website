@@ -3008,7 +3008,7 @@
     "reviewed": false
   },
   "club.revenue.body": {
-    "sourceHash": "d35366e111bb19d0cf8453dd0951dcbcdf04dd7d",
+    "sourceHash": "a1d70f7214e5ffcfe18362d3f870efe900e07ec8",
     "reviewed": false
   },
   "club.revenue.button": {
@@ -3060,7 +3060,7 @@
     "reviewed": false
   },
   "club.revenue.title": {
-    "sourceHash": "b1957b05fcb6ab3e55962edfce5f5cecccfc166a",
+    "sourceHash": "50398148d6ed887295ae59f7384dac8e13b261d4",
     "reviewed": false
   },
   "club.revenue.withdrawable": {
@@ -3524,11 +3524,11 @@
     "reviewed": false
   },
   "club.teaser.revenueBody": {
-    "sourceHash": "21981f21e9a7c0ea9e228f9e2b36254e8dde0003",
+    "sourceHash": "572d0474ddd1174438c0db4a2bd480461b4a5f26",
     "reviewed": false
   },
   "club.teaser.revenueNone": {
-    "sourceHash": "c7dfb6f1d9c58a41a7c5eec76e7ed6dbd3750804",
+    "sourceHash": "62b5d7552441a0d8152fe28bf76cfbc674ee3582",
     "reviewed": false
   },
   "club.teaser.revenueTitle": {
@@ -4288,7 +4288,7 @@
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-club.md": {
-    "sourceHash": "9b3460718c0be8d71d8284646406d89fc8d69703",
+    "sourceHash": "80be5b26a52933eda484e258e1d0c352ccf06dde",
     "reviewed": false
   },
   "docs/giveaways-and-prizes/hipo-club/hipo-club-season-2.md": {
@@ -4324,7 +4324,7 @@
     "reviewed": false
   },
   "docs/glossary.md": {
-    "sourceHash": "1658dae88ef0dfdef1bdc4d06af6ca0703e6354c",
+    "sourceHash": "bebaddd62f754d493c09a4357142f3c5acbdd6b1",
     "reviewed": false
   },
   "docs/hipo-ambassadors-program.md": {
@@ -4356,7 +4356,7 @@
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-governance-token-hpo.md": {
-    "sourceHash": "09dd582ad368c2fec1df2bd6298715da60184cca",
+    "sourceHash": "12e2a6356b97dcd056e56d4509c40a5f0b374585",
     "reviewed": false
   },
   "docs/hipo-tokens/hipo-governance-token-hpo/hpo-tokens-distribution.md": {
@@ -4376,7 +4376,7 @@
     "reviewed": false
   },
   "docs/introduction/advantages-of-hipo.md": {
-    "sourceHash": "2a2492dc16b716683719250e23ec013affddb0b5",
+    "sourceHash": "feb37e0adbc09f816e2a89306a3f954feec17630",
     "reviewed": false
   },
   "docs/introduction/hipo-on-dune.md": {
@@ -4384,7 +4384,7 @@
     "reviewed": false
   },
   "docs/introduction/hipo-rewards.md": {
-    "sourceHash": "ac30156d8f5705eaa4026c3e7aa5bb40da729991",
+    "sourceHash": "f88240359aa02e15f0660dc4c5584c48e6dffd23",
     "reviewed": false
   },
   "docs/introduction/hipo-stats.md": {
@@ -4400,7 +4400,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/validators.md": {
-    "sourceHash": "aef62e088fe43292cfc6349cccfed2645ccaa4a2",
+    "sourceHash": "a26df8925bb76be771c23b855e1a41b41108b745",
     "reviewed": false
   },
   "docs/introduction/liquid-staking.md": {
@@ -4416,11 +4416,11 @@
     "reviewed": false
   },
   "docs/profit-sharing.md": {
-    "sourceHash": "c2816e8ead4813293823db02a0f7084db4bb86b1",
+    "sourceHash": "58774ce9d2ff30b830a0b5e584889d069ac652de",
     "reviewed": false
   },
   "docs/risks.md": {
-    "sourceHash": "c2d666b6679dac1ccb3a72e455b7ea5177c0fa8f",
+    "sourceHash": "33a176aea03eb3624e5670617f1e3ede6676fc49",
     "reviewed": false
   },
   "docs/security/phishing-awareness-and-prevention.md": {
@@ -4936,11 +4936,11 @@
     "reviewed": false
   },
   "hpo.utility.profit.body": {
-    "sourceHash": "26f06caf0981f8dcc8c242cdfdb58190ad17d6ba",
+    "sourceHash": "d563f55fa4b653e23b6eea6d5e4aa2fbe021b43c",
     "reviewed": false
   },
   "hpo.utility.profit.title": {
-    "sourceHash": "5acb7533617bcb4b8bb4a3ccc2dfa58225dcd1ff",
+    "sourceHash": "2515069bb7f4f231177c3ceb7d5fa1dc1f41fc77",
     "reviewed": false
   },
   "hpo.utility.title": {
@@ -5256,7 +5256,7 @@
     "reviewed": false
   },
   "prose/faq/hpo-token/what-benefits-do-hpo-holders-receive.md": {
-    "sourceHash": "2504ae1b283797e44f055298adeb86895802a8c5",
+    "sourceHash": "9e57fb4b12df55d9e6232f46524cceea79bd909c",
     "reviewed": false
   },
   "prose/faq/hpo-token/what-is-hipo-club.md": {
@@ -5276,11 +5276,11 @@
     "reviewed": false
   },
   "prose/faq/rewards/how-are-staking-rewards-distributed.md": {
-    "sourceHash": "5d7da0a1746e41970dcd2767481760083ef52dea",
+    "sourceHash": "8b9111e63ad043a53417721cc715f00f6b1b21b3",
     "reviewed": false
   },
   "prose/faq/rewards/what-apy-does-hipo-offer.md": {
-    "sourceHash": "8f0b5cfe127db22a766ae5365e33429d20776d6f",
+    "sourceHash": "af46209738527b49a92180b08f0facd9e944885c",
     "reviewed": false
   },
   "prose/faq/rewards/when-do-my-rewards-start.md": {
@@ -5288,7 +5288,7 @@
     "reviewed": false
   },
   "prose/faq/security/can-i-lose-my-funds.md": {
-    "sourceHash": "00f78bec60adb5354d20a8834b76a2d70a6c6f16",
+    "sourceHash": "0cf90c16e1c75c3e978ddf78128798388feff8fe",
     "reviewed": false
   },
   "prose/faq/security/has-hipo-been-audited.md": {
@@ -5360,15 +5360,15 @@
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/how-does-hipo-select-validators.md": {
-    "sourceHash": "90e526676c2701777e3246101eab7ac291a87676",
+    "sourceHash": "014eb1d3397b85cbb8f27e111fe89deac62357fe",
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/what-happens-if-a-validator-underperforms.md": {
-    "sourceHash": "1fe28b1c8ae7b628b3638db6a6c7c72982473db2",
+    "sourceHash": "e47eeea733ef8f87dcd610dcf5ff7a484874e504",
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/why-can-hipo-offer-competitive-staking-rewards.md": {
-    "sourceHash": "83aab23710262cc4e2f735c6c90561d4be379ad5",
+    "sourceHash": "806c862c43bc98ca4edff265df3b2ff7ec71c1af",
     "reviewed": false
   },
   "prose/hpo-faq/01-what-is-hpo.md": {
@@ -5376,7 +5376,7 @@
     "reviewed": false
   },
   "prose/hpo-faq/02-what-makes-hpo-valuable.md": {
-    "sourceHash": "e69224db901a9df9b3603454095447d2895d7ffb",
+    "sourceHash": "b5fc5ee01a65a0f2822d8d5b0aca1a89c3f339f2",
     "reviewed": false
   },
   "prose/hpo-faq/03-how-many-hpo-exist-and-how-many-are-burned.md": {
@@ -5392,7 +5392,7 @@
     "reviewed": false
   },
   "prose/hpo-faq/06-how-do-i-earn-hpo-and-get-paid.md": {
-    "sourceHash": "cc63868802fccd995a2406518e59c0831c9de9b3",
+    "sourceHash": "5c39ced56e30522057b3bfaac79411b06b83ef2d",
     "reviewed": false
   },
   "prose/hpo-faq/07-how-do-i-vote-on-hipo-proposals.md": {
@@ -5448,7 +5448,7 @@
     "reviewed": false
   },
   "prose/shell/rewards/cards/03-base-and-boosted-rewards.md": {
-    "sourceHash": "894a3b82dc15a4d1fb8b871f043f46534fc0b4d4",
+    "sourceHash": "3aec8790458143b9f0c1d874b4103547b7904d27",
     "reviewed": false
   },
   "prose/shell/rewards/cards/04-learn-more.md": {

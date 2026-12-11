@@ -133,7 +133,7 @@ O Club funciona em temporadas. A página do Club mostra a temporada atual, a dat
 
 Às vezes há uma pausa entre duas temporadas. Durante a pausa, a página do Club mostra quando a próxima temporada começa. Você ainda pode fazer staking e unstake no app da Hipo e sacar a sua receita; resgates, upgrades e trocas de carteira reabrem quando a próxima temporada começa.
 
-A participação nos lucros para holders de HPO é um fluxo separado, em pausa enquanto a taxa do protocolo for 0 %; veja [Participação nos lucros](/docs/profit-sharing/).
+A participação nos lucros para holders de HPO é um fluxo separado: em breve, 50 % das taxas de assento que os tomadores pagam à Hipo irão para os holders de HPO por meio de uma recompra e queima de HPO; veja [Participação nos lucros](/docs/profit-sharing/).
 
 :::note
 

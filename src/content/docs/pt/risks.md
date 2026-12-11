@@ -11,7 +11,7 @@ Bugs ou vulnerabilidades em contratos inteligentes podem afetar os fundos. Os co
 
 ## Risco de validador e de staking
 
-As recompensas de staking dependem de os validadores participarem corretamente das rodadas de validação da TON. Antes de poder tomar emprestado o GRAM em staking, um validador precisa bloquear uma garantia que cubra a penalidade máxima de slashing da rodada mais a recompensa que prometeu, de modo que uma penalidade sai dessa garantia, e não do GRAM em staking. Um desempenho abaixo do esperado ainda pode aparecer como uma recompensa menor naquela rodada — veja [Validadores e o marketplace](/docs/introduction/how-does-hipo-work/validators/) e [O que acontece se um validador tiver desempenho abaixo do esperado?](/faq/#what-happens-if-a-validator-underperforms)
+As recompensas de staking dependem de os validadores participarem corretamente das rodadas de validação da TON. Antes de poder tomar emprestado o GRAM em staking, um validador precisa bloquear uma garantia que cubra o piso do pool, a queima da taxa do tomador, a taxa de assento e a penalidade máxima de slashing da rodada, de modo que uma penalidade sai dessa garantia, e não do GRAM em staking. Um desempenho abaixo do esperado ainda pode aparecer como uma recompensa menor naquela rodada — veja [Validadores e o marketplace](/docs/introduction/how-does-hipo-work/validators/) e [O que acontece se um validador tiver desempenho abaixo do esperado?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Risco de liquidez
 
@@ -19,7 +19,7 @@ Um unstake Instantâneo só é concluído quando o protocolo tem GRAM livre sufi
 
 ## Variação das recompensas
 
-A taxa de recompensas muda ao longo do tempo conforme as ofertas dos validadores e as condições da rede, e nenhum retorno fixo é prometido. Os números ao vivo e o histórico estão na [página Stats](/stats/), nunca nesta página.
+A taxa de recompensas muda ao longo do tempo conforme a recompensa da rede, a parcela da recompensa e o piso do pool, e nenhum retorno fixo é prometido. Os números ao vivo e o histórico estão na [página Stats](/stats/), nunca nesta página.
 
 ## Risco de phishing
 

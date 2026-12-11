@@ -12,6 +12,8 @@ related:
   - ton-validator-penalties
   - what-is-liquid-staking
 ---
+> _Update, December 11, 2026: since the seat fee auction, borrowers bid a seat fee paid to Hipo instead of the reward rate paid to stakers. The parts of this post about bidding describe how Hipo worked when it was written. See [Validators](/docs/introduction/how-does-hipo-work/validators/) for how it works now._
+
 We hear it in the Hipo chat every week. "It is so high that it is even suspicious." "Why is the APY higher than Tonstakers? Is this safe?"
 
 It is a reasonable question. If two protocols stake the same GRAM on the same network, why would one of them consistently return more? In early October 2026, Hipo's APY was about 16.6%.

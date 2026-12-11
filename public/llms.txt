@@ -105,6 +105,7 @@ Hipo Stats is the public dashboard for protocol data. It should be used for live
 3. Hipo issues hGRAM to the user.
 4. The staked GRAM is delegated through Hipo smart contracts to validators / borrowers that participate in TON validation rounds.
 5. Validators generate staking rewards.
+   Borrowers bid a seat fee per GRAM lent, paid to Hipo, and the highest seat fee per GRAM lent wins the loans. Stakers get the protocol-set reward share of each loan's reward, and never less than a pool floor per GRAM lent set by the governor (about 586 GRAM per million GRAM lent at the start), so stakers' APY does not rise when borrowers outbid each other.
 6. Rewards are reflected in the hGRAM exchange rate / value against GRAM.
 7. User can keep hGRAM, use it in DeFi, swap it on available DEX liquidity, or unstake it through Hipo.
 
@@ -188,7 +189,7 @@ Important risks to disclose:
 - APY variability: staking rewards can change over time.
 - Phishing risk: users should only use official Hipo links and verify wallet prompts. The canonical list of Hipo's wallets, contracts, Telegram channels and bot, and social accounts is https://hipo.finance/verify/; anything not on it is not Hipo.
 
-Hipo docs state that validators bear slashing risk in Hipo's design because validators / borrowers must provide penalty and reward amounts for validation rounds, but users should still be told that staking and DeFi involve risk.
+Hipo docs state that validators bear slashing risk in Hipo's design because validators / borrowers must lock collateral covering the pool floor, the borrower fee burn, the seat fee and the maximum penalty for validation rounds, but users should still be told that staking and DeFi involve risk.
 
 Never claim that Hipo is risk-free.
 

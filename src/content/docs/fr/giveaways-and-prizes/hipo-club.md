@@ -133,7 +133,7 @@ Le Club fonctionne par saisons. La page du Club affiche la saison en cours, sa d
 
 Il y a parfois une pause entre deux saisons. Pendant une pause, la page du Club affiche la date de début de la saison suivante. Tu peux toujours staker et unstaker dans l’app Hipo et retirer tes revenus ; les réclamations, les montées et les changements de portefeuille rouvrent au début de la saison suivante.
 
-Le partage des profits pour les détenteurs de HPO est un flux distinct, en pause tant que les frais du protocole sont à 0 % ; voir [Partage des profits](/docs/profit-sharing/).
+Le partage des profits pour les détenteurs de HPO est un flux distinct : bientôt, 50 % des frais de seat que les emprunteurs paient à Hipo iront aux détenteurs de HPO via un buy and burn de HPO ; voir [Partage des profits](/docs/profit-sharing/).
 
 :::note
 

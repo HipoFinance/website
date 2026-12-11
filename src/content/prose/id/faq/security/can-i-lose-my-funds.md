@@ -8,7 +8,7 @@ Ya. Tidak ada protokol staking atau DeFi yang bebas risiko, dan Hipo tidak menja
 
 - **Risiko smart contract** — bug bisa memengaruhi dana, meski sudah diaudit.
 - **Risiko jaringan TON** — Hipo bergantung pada blockchain TON yang berjalan normal.
-- **Validator berkinerja buruk** — penalti diambil dari kolateral milik validator sendiri (yang besarnya mencakup penalti maksimum ditambah imbalan yang dijanjikan), bukan dari stake Anda.
+- **Validator berkinerja buruk** — penalti diambil dari kolateral milik validator sendiri (yang besarnya mencakup penalti maksimum, batas bawah pool, burn biaya, dan biaya kursi), bukan dari stake Anda.
 - **Likuiditas instan yang tipis** — Unstake Instan hanya menggunakan GRAM bebas milik Hipo dan tidak selalu tersedia; unstake Penuh selalu selesai setelah putaran saat ini.
 - **Variabilitas APY** — imbalan berubah-ubah dan tidak pernah tetap.
 

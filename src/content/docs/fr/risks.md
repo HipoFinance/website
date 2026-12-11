@@ -11,7 +11,7 @@ Des bugs ou des failles dans les smart contracts peuvent affecter les fonds. Les
 
 ## Risque lié aux validateurs et au staking
 
-Les récompenses de staking dépendent de la participation correcte des validateurs aux cycles de validation de TON. Avant de pouvoir emprunter des GRAM en staking, un validateur doit immobiliser une garantie couvrant la pénalité de slashing maximale du cycle plus la récompense qu’il a promise : une pénalité est donc prélevée sur cette garantie, pas sur les GRAM en staking. Une contre-performance peut malgré tout se traduire par une récompense plus faible pour ce cycle — voir [Validateurs et place de marché](/docs/introduction/how-does-hipo-work/validators/) et [Que se passe-t-il si un validateur sous-performe ?](/faq/#what-happens-if-a-validator-underperforms)
+Les récompenses de staking dépendent de la participation correcte des validateurs aux cycles de validation de TON. Avant de pouvoir emprunter des GRAM en staking, un validateur doit immobiliser une garantie couvrant le plancher du pool, le burn des frais de l’emprunteur, les frais de seat et la pénalité de slashing maximale du cycle : une pénalité est donc prélevée sur cette garantie, pas sur les GRAM en staking. Une contre-performance peut malgré tout se traduire par une récompense plus faible pour ce cycle — voir [Validateurs et place de marché](/docs/introduction/how-does-hipo-work/validators/) et [Que se passe-t-il si un validateur sous-performe ?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Risque de liquidité
 
@@ -19,7 +19,7 @@ Un unstake Instantané n’aboutit que si le protocole détient assez de GRAM li
 
 ## Variabilité des récompenses
 
-Le taux de récompense évolue dans le temps avec les offres des validateurs et les conditions du réseau, et aucun rendement fixe n’est promis. Les chiffres en direct et historiques sont sur la [page Stats](/stats/), jamais sur cette page.
+Le taux de récompense évolue dans le temps avec la récompense du réseau, la part de récompense et le plancher du pool, et aucun rendement fixe n’est promis. Les chiffres en direct et historiques sont sur la [page Stats](/stats/), jamais sur cette page.
 
 ## Risque de phishing
 

@@ -11,7 +11,7 @@ Los errores o las vulnerabilidades en los contratos inteligentes pueden afectar 
 
 ## Riesgo de validador y de staking
 
-Las recompensas de staking dependen de que los validadores participen correctamente en las rondas de validación de TON. Antes de que un validador pueda tomar prestado GRAM en staking, debe bloquear un colateral que cubra la penalización máxima por slashing de la ronda más la recompensa que prometió, de modo que una penalización sale de ese colateral y no del GRAM en staking. Un rendimiento bajo puede reflejarse igualmente en una recompensa menor para esa ronda: consulta [Validadores y Marketplace](/docs/introduction/how-does-hipo-work/validators/) y [¿Qué pasa si un validador rinde por debajo de lo esperado?](/faq/#what-happens-if-a-validator-underperforms)
+Las recompensas de staking dependen de que los validadores participen correctamente en las rondas de validación de TON. Antes de que un validador pueda tomar prestado GRAM en staking, debe bloquear un colateral que cubra el mínimo del pool, la quema de comisión del prestatario, la comisión de asiento y la penalización máxima por slashing de la ronda, de modo que una penalización sale de ese colateral y no del GRAM en staking. Un rendimiento bajo puede reflejarse igualmente en una recompensa menor para esa ronda: consulta [Validadores y Marketplace](/docs/introduction/how-does-hipo-work/validators/) y [¿Qué pasa si un validador rinde por debajo de lo esperado?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Riesgo de liquidez
 
@@ -19,7 +19,7 @@ Un unstaking Instantáneo solo funciona cuando el protocolo tiene suficiente GRA
 
 ## Variabilidad de las recompensas
 
-La tasa de recompensa cambia con el tiempo según las ofertas de los validadores y las condiciones de la red, y no se promete ningún rendimiento fijo. Las cifras en vivo e históricas están en la [página de Stats](/stats/), nunca en esta página.
+La tasa de recompensa cambia con el tiempo según la recompensa de la red, la parte de recompensa y el mínimo del pool, y no se promete ningún rendimiento fijo. Las cifras en vivo e históricas están en la [página de Stats](/stats/), nunca en esta página.
 
 ## Riesgo de phishing
 

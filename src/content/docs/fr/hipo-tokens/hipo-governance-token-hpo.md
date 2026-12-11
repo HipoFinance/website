@@ -24,7 +24,7 @@ Découvre la [page HPO](/hpo/).
 
 ### Utilité du token
 
-- **Partage des profits :** les détenteurs de HPO reçoivent une part des revenus du protocole Hipo, calculée après chaque cycle de validation et retirée dans le Hipo Club ; en pause tant que les frais du protocole sont à 0 %.
+- **Partage des profits :** bientôt, 50 % des frais de seat que les emprunteurs paient à Hipo iront aux détenteurs de HPO via un buy and burn : Hipo achète des HPO sur le marché et les brûle. Les parts de profit des saisons précédentes se retirent dans le Hipo Club.
 - **Hipo Club :** un membre garde son niveau [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) en détenant dans son portefeuille Club les HPO qu’il a réclamés (son minimum de niveau), et un niveau plus élevé rapporte davantage de HPO sur ses hGRAM à chaque cycle de validation ; les niveaux montent grâce à la montée saisonnière ou à une montée instantanée.
 - **Gouvernance :** les détenteurs peuvent participer aux votes de gouvernance et contribuer à décider des mises à jour du protocole, des orientations stratégiques et des autres sujets importants.
 

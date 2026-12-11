@@ -24,7 +24,7 @@ Explora la [página de HPO](/hpo/).
 
 ### Utilidad del token
 
-- **Reparto de beneficios:** los holders de HPO reciben una parte de los ingresos del protocolo de Hipo, calculada después de cada ronda de validación y retirada en Hipo Club; en pausa mientras la comisión del protocolo sea 0 %.
+- **Reparto de beneficios:** próximamente, el 50 % de las comisiones de asiento que los prestatarios pagan a Hipo irá a los holders de HPO mediante una recompra y quema: Hipo compra HPO en el mercado y lo quema. El reparto de beneficios de temporadas anteriores se retira en Hipo Club.
 - **Hipo Club:** un miembro conserva su nivel de [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) manteniendo en su billetera del Club el HPO que reclamó (su mínimo de nivel), y un nivel más alto genera más HPO sobre su hGRAM en cada ronda de validación; los niveles suben con la subida de temporada o con una subida instantánea.
 - **Gobernanza:** los holders pueden participar en las votaciones de gobernanza y ayudar a decidir sobre actualizaciones del protocolo, decisiones estratégicas y otros asuntos importantes.
 

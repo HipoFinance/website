@@ -12,7 +12,7 @@ Staker des GRAM avec Hipo te rémunère via trois flux distincts, sur trois ryth
 - **Récompenses bonus**\
   Des HPO supplémentaires sur la valeur en GRAM de ta mise, boostés par ton niveau [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) — accumulés **à chaque cycle de validation**, réclamables dès que tu atteins le minimum de réclamation (actuellement 100 HPO ; le Club affiche le minimum en vigueur), pour 1 GRAM de frais
 - **Récompenses supplémentaires**\
-  Détiens des HPO → reçois une part des revenus du protocole — **en pause** tant que les frais du protocole sont à 0 %
+  Détiens des HPO → bientôt, 50 % des frais de seat que les emprunteurs paient à Hipo vont aux détenteurs de HPO via un **buy and burn** de HPO
 
 Les trois se suivent dans le [Hipo Club](/club/), sur le site ou dans l’[app Hipo](https://t.me/HipoApp) sur Telegram.
 
@@ -88,10 +88,10 @@ Deux règles comptent :
 
 ## Récompenses supplémentaires : le partage des profits
 
-HPO est le token de gouvernance de Hipo. Le détenir te donne une voix dans la [DAO](/docs/dao/) et une part des revenus du protocole, en pause tant que les frais du protocole sont à 0 % — voir [Partage des profits](/docs/profit-sharing/).
+HPO est le token de gouvernance de Hipo. Le détenir te donne une voix dans la [DAO](/docs/dao/) et une part des revenus du protocole : bientôt 50 % des frais de seat que les emprunteurs paient à Hipo, via un buy and burn de HPO — voir [Partage des profits](/docs/profit-sharing/).
 
 :::note
-Tant que les [frais de gouvernance](/docs/fees-and-gas/) sont à **0 %**, le protocole ne perçoit aucun revenu : il n’y a donc rien à distribuer dans ce flux. Le partage des profits reprendra en même temps que les frais. Ces frais à 0 % sont précisément ce qui rend les récompenses de base aussi élevées.
+Les emprunteurs paient à Hipo des frais de seat par GRAM prêté. Bientôt, 50 % de ces frais iront aux détenteurs de HPO via un buy and burn : Hipo achète des HPO sur le marché et les brûle. Les [frais de gouvernance](/docs/fees-and-gas/) sur les récompenses des stakers restent à **0 %**, ce qui rend les récompenses de base aussi élevées.
 :::
 
 Plus tu participes, plus tu gagnes, et plus ton rôle dans la construction de l’avenir de Hipo est grand.

@@ -7,8 +7,8 @@ Istilah-istilah yang dipakai di seluruh dokumen, aplikasi, dan FAQ Hipo, masing-
 
 - **APY** — tingkat imbalan tahunan atas GRAM yang di-stake; nilainya berubah dari waktu ke waktu — lihat angka terkini di [halaman Statistik](/stats/) dan [Imbalan & APY](/docs/introduction/hipo-rewards/).
 - **Bill (SBT)** — NFT yang tidak dapat dipindahtangankan yang diterbitkan protokol ketika sebuah operasi tidak dapat selesai seketika, misalnya unstake saat dana sedang berada dalam putaran validasi; lihat [Kontrak & Audit](/docs/contracts-and-audits/).
-- **Peminjam** — validator yang meminjam GRAM yang di-stake dari Hipo untuk satu putaran validasi, menyetorkan jaminan dan membayar tingkat imbalan yang ia tawarkan; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
-- **Jaminan** — GRAM yang dikunci oleh validator peminjam, menutupi penalti slashing maksimum untuk putaran tersebut ditambah imbalan yang ia janjikan; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+- **Peminjam** — validator yang meminjam GRAM yang di-stake dari Hipo untuk satu putaran validasi, menyetorkan jaminan dan membayar kepada Hipo biaya kursi per GRAM yang dipinjam sesuai tawarannya; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+- **Jaminan** — GRAM yang dikunci oleh validator peminjam, menutupi batas bawah pool, burn biaya peminjam, biaya kursi, dan penalti slashing maksimum untuk putaran tersebut; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
 - **DAO** — [Hipo DAO](/docs/dao/): pemegang HPO yang memilih atas keputusan protokol di ton.vote.
 - **Nilai tukar** — berapa GRAM yang bisa ditebus dengan satu hGRAM; nilainya naik seiring imbalan staking diselesaikan — lihat [hGRAM](/docs/hipo-tokens/hipo-staked-gram-hgram/).
 - **Unstake Penuh / Instan** — Penuh diselesaikan setelah putaran validasi berjalan dengan kurs yang lebih baik dan selalu berhasil; Instan membayar seketika dengan kurs sedikit lebih rendah bila protokol memegang cukup GRAM bebas — lihat [Cara kerja unstake](/docs/introduction/how-does-hipo-work/unstaking/).

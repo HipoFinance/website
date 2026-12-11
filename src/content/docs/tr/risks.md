@@ -11,7 +11,7 @@ Akıllı sözleşmelerdeki hatalar veya güvenlik açıkları fonları etkileyeb
 
 ## Validatör ve staking riski
 
-Staking ödülleri, validatörlerin TON doğrulama turlarına doğru şekilde katılmasına bağlıdır. Bir validatör stake edilmiş GRAM'ı ödünç alabilmek için önce, o turun azami ceza tutarını ve vaat ettiği ödülü karşılayan bir teminat kilitlemek zorundadır; böylece ceza, stake edilmiş GRAM'dan değil bu teminattan düşülür. Yine de düşük performans, o tur için daha düşük bir ödül olarak yansıyabilir — bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/) ve [Bir validatör düşük performans gösterirse ne olur?](/faq/#what-happens-if-a-validator-underperforms)
+Staking ödülleri, validatörlerin TON doğrulama turlarına doğru şekilde katılmasına bağlıdır. Bir validatör stake edilmiş GRAM'ı ödünç alabilmek için önce, havuz tabanını, borç alanın komisyon yakımını, koltuk ücretini ve o turun azami ceza tutarını karşılayan bir teminat kilitlemek zorundadır; böylece ceza, stake edilmiş GRAM'dan değil bu teminattan düşülür. Yine de düşük performans, o tur için daha düşük bir ödül olarak yansıyabilir — bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/) ve [Bir validatör düşük performans gösterirse ne olur?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Likidite riski
 
@@ -19,7 +19,7 @@ Anında unstake yalnızca protokol bu miktarı karşılayacak kadar serbest GRAM
 
 ## Ödül değişkenliği
 
-Ödül oranı, validatör tekliflerine ve ağ koşullarına göre zaman içinde değişir; sabit bir getiri vaat edilmez. Güncel ve geçmiş rakamlar bu sayfada değil, [İstatistikler sayfasındadır](/stats/).
+Ödül oranı, ağ ödülüne, ödül payına ve havuz tabanına göre zaman içinde değişir; sabit bir getiri vaat edilmez. Güncel ve geçmiş rakamlar bu sayfada değil, [İstatistikler sayfasındadır](/stats/).
 
 ## Phishing riski
 

@@ -133,7 +133,7 @@ Club sezonlar hâlinde işler. Club sayfası mevcut sezonu, bitiş tarihini ve g
 
 Bazen iki sezon arasında bir ara olur. Ara sırasında Club sayfası bir sonraki sezonun ne zaman başlayacağını gösterir. Hipo uygulamasında yine stake ve unstake edebilir, gelirinizi çekebilirsiniz; talepler, yükseltmeler ve cüzdan değişiklikleri bir sonraki sezon başlayınca yeniden açılır.
 
-HPO sahipleri için kâr paylaşımı ayrı bir akıştır ve protokol ücreti %0 olduğu sürece duraklatılmıştır; bkz. [Kâr paylaşımı](/docs/profit-sharing/).
+HPO sahipleri için kâr paylaşımı ayrı bir akıştır: yakında, borç alanların Hipo'ya ödediği koltuk ücretlerinin %50'si HPO'nun alım ve yakımı yoluyla HPO sahiplerine gidecek; bkz. [Kâr paylaşımı](/docs/profit-sharing/).
 
 :::note
 

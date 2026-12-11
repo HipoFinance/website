@@ -9,6 +9,8 @@ hero: "./ton-validator-penalties-1.jpeg"
 heroAlt: "TON Blockchain"
 mediumUrl: "https://medium.com/@hipofinance/ton-validator-penalties-are-coming-what-it-means-for-hipo-stakers-3a1213ec5095"
 ---
+> _Update, December 11, 2026: since the seat fee auction, borrowers bid a seat fee paid to Hipo instead of the reward rate paid to stakers. The parts of this post about bidding describe how Hipo worked when it was written. See [Validators](/docs/introduction/how-does-hipo-work/validators/) for how it works now._
+
 > _Update, September 2026: TON’s validator penalties have been live since September 9, 2024. We’ve updated this post to describe exactly how Hipo’s collateral model handles them._
 
 Starting on **Monday, September 9**, a significant change is coming to [TON blockchain](/blog/ton-blockchain-features/): validators who underperform will face penalties. This new system is designed to boost the overall security and reliability of the TON network by encouraging validators to operate with greater diligence and efficiency.

@@ -133,7 +133,7 @@ The Club runs in seasons. The Club page shows the current season, its end date a
 
 Sometimes there is a break between two seasons. During a break the Club page shows when the next season starts. You can still stake and unstake in the Hipo app and withdraw your revenue; claims, upgrades and wallet changes reopen when the next season starts.
 
-Profit sharing for HPO holders is a separate stream, paused while the protocol fee is 0%; see [Profit Sharing](/docs/profit-sharing/).
+Profit sharing for HPO holders is a separate stream: soon, 50% of the seat fees borrowers pay Hipo will go to HPO holders through a buy and burn of HPO; see [Profit Sharing](/docs/profit-sharing/).
 
 :::note
 

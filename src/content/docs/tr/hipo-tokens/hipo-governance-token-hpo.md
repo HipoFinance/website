@@ -24,7 +24,7 @@ description: "HPO yönetişim tokeni nedir: Hipo'nun toplam arzı 1.000.000.000 
 
 ### Tokenin kullanım alanları
 
-- **Kâr paylaşımı:** HPO sahipleri, Hipo'nun protokol gelirinden pay alır; bu pay her doğrulama turundan sonra hesaplanır ve Hipo Club'da çekilir; protokol ücreti %0 olduğu sürece duraklatılmıştır.
+- **Kâr paylaşımı:** HPO sahipleri, Hipo'nun protokol gelirinden pay alır: yakında, borç alanların Hipo'ya ödediği koltuk ücretlerinin %50'si, HPO'nun alım ve yakımı yoluyla.
 - **Hipo Club:** üye, talep ettiği HPO'yu (Seviye minimumunu) Club cüzdanında tutarak [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) seviyesini korur ve daha yüksek bir seviye, her doğrulama turunda hGRAM üzerinden daha çok HPO kazandırır; seviyeler sezonluk yükseltme veya anında yükseltme ile yükselir.
 - **Yönetişim:** Sahipler yönetişim oylamalarına katılarak protokol yükseltmelerine, stratejik kararlara ve diğer hayati konulara karar verilmesine yardımcı olabilir.
 

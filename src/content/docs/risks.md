@@ -11,7 +11,7 @@ Bugs or vulnerabilities in smart contracts may affect funds. Hipo’s contracts 
 
 ## Validator and staking risk
 
-Staking rewards depend on validators participating correctly in TON validation rounds. Before a validator can borrow staked GRAM, it must lock collateral covering the maximum slashing penalty for the round plus the reward it promised, so a penalty comes out of that collateral, not out of staked GRAM. Underperformance can still show up as a lower reward for that round — see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/) and [What happens if a validator underperforms?](/faq/#what-happens-if-a-validator-underperforms)
+Staking rewards depend on validators participating correctly in TON validation rounds. Before a validator can borrow staked GRAM, it must lock collateral covering the pool floor, the borrower fee burn, the seat fee and the maximum slashing penalty for the round, so a penalty comes out of that collateral, not out of staked GRAM. Underperformance can still show up as a lower reward for that round — see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/) and [What happens if a validator underperforms?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Liquidity risk
 
@@ -19,7 +19,7 @@ An Instant unstake succeeds only when the protocol is holding enough free GRAM t
 
 ## Reward variability
 
-The reward rate changes over time with validator bids and network conditions, and no fixed return is promised. Live and historical figures are on the [Stats page](/stats/), never in this page.
+The reward rate changes over time with the network reward, the reward share and the pool floor, and no fixed return is promised. Live and historical figures are on the [Stats page](/stats/), never in this page.
 
 ## Phishing risk
 

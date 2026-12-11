@@ -24,7 +24,7 @@ O **HPO** é o token de governança e participação nos lucros do Hipo, que per
 
 ### Utilidade do token
 
-- **Participação nos lucros:** os holders de HPO recebem uma parte da receita do protocolo Hipo, calculada após cada rodada de validação e resgatada no Hipo Club; em pausa enquanto a taxa do protocolo for 0 %.
+- **Participação nos lucros:** em breve, 50 % das taxas de assento que os tomadores pagam à Hipo irão para os holders de HPO por meio de uma recompra e queima: a Hipo compra HPO no mercado e o queima. As participações nos lucros de temporadas anteriores são sacadas no Hipo Club.
 - **Hipo Club:** o membro mantém o seu nível no [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) guardando na carteira do Club o HPO que resgatou (o mínimo do nível), e um nível mais alto rende mais HPO sobre o hGRAM a cada rodada de validação; os níveis sobem com o upgrade sazonal ou com um upgrade instantâneo.
 - **Governança:** os holders podem participar das votações de governança, ajudando a decidir sobre atualizações do protocolo, decisões estratégicas e outros assuntos essenciais.
 

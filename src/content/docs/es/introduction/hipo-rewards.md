@@ -12,7 +12,7 @@ Hacer staking de GRAM con Hipo te paga en tres flujos separados, con tres ritmos
 - **Recompensas potenciadas**\
   HPO adicional sobre el valor en GRAM de tu staking, potenciado por tu nivel de [Hipo Club](/docs/giveaways-and-prizes/hipo-club/): se acumula **en cada ronda de validación** y se puede reclamar cuando llegas al mínimo de reclamación (actualmente 100 HPO; el Club muestra el mínimo vigente), con una comisión de 1 GRAM
 - **Recompensas extra**\
-  Ten HPO → recibe una parte de los ingresos del protocolo: **en pausa** mientras la comisión del protocolo sea 0 %
+  Ten HPO → próximamente, el 50 % de las comisiones de asiento que los prestatarios pagan a Hipo irá a los holders de HPO mediante una **recompra y quema** de HPO
 
 Los tres se pueden seguir en [Hipo Club](/club/), en la web o en la [app de Hipo](https://t.me/HipoApp) en Telegram.
 
@@ -88,10 +88,10 @@ Hay dos reglas que importan:
 
 ## Recompensas extra: reparto de beneficios
 
-HPO es el token de gobernanza de Hipo. Tenerlo te da voto en la [DAO](/docs/dao/) y una parte de los ingresos del protocolo, en pausa mientras la comisión del protocolo sea 0 %. Consulta [Reparto de beneficios](/docs/profit-sharing/).
+HPO es el token de gobernanza de Hipo. Tenerlo te da voto en la [DAO](/docs/dao/) y una parte de los ingresos del protocolo: próximamente, el 50 % de las comisiones de asiento que los prestatarios pagan a Hipo, mediante una recompra y quema de HPO. Consulta [Reparto de beneficios](/docs/profit-sharing/).
 
 :::note
-Mientras la [comisión de gobernanza](/docs/fees-and-gas/) esté en **0 %**, el protocolo no recauda ingresos, así que no hay nada que distribuir en este flujo. El reparto de beneficios se reanuda cuando lo haga la comisión. Esa comisión del 0 % es lo que hace que las recompensas base sean tan altas como son.
+Los prestatarios pagan a Hipo una comisión de asiento por GRAM prestado. Próximamente, el 50 % de ella irá a los holders de HPO mediante una recompra y quema: Hipo compra HPO en el mercado y lo quema. La [comisión de gobernanza](/docs/fees-and-gas/) sobre las recompensas de los stakers sigue en **0 %**, y eso es lo que hace que las recompensas base sean tan altas como son.
 :::
 
 Cuanto más participes, más ganas, y mayor es tu papel a la hora de dar forma al futuro de Hipo.

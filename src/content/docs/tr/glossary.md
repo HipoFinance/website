@@ -7,8 +7,8 @@ Hipo dokümanlarında, uygulamasında ve SSS'de kullanılan terimler; her biri, 
 
 - **APY** — stake edilmiş GRAM üzerindeki yıllıklandırılmış ödül oranı; zamanla değişir — canlı rakamı [İstatistikler sayfasında](/stats/) ve [Ödüller ve APY](/docs/introduction/hipo-rewards/) sayfasında görün.
 - **Bill (SBT)** — protokolün, bir işlem anında tamamlanamadığında verdiği devredilemez bir NFT; örneğin fonlar bir doğrulama turundayken yapılan bir unstake; bkz. [Sözleşmeler ve Denetimler](/docs/contracts-and-audits/).
-- **Borç alan** — bir doğrulama turu için Hipo'dan stake edilmiş GRAM ödünç alan, teminat yatıran ve teklif ettiği ödül oranını ödeyen bir validatör; bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
-- **Teminat** — borç alan bir validatörün kilitlediği, tur için maksimum slashing cezasını ve vaat ettiği ödülü karşılayan GRAM; bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
+- **Borç alan** — bir doğrulama turu için Hipo'dan stake edilmiş GRAM ödünç alan, teminat yatıran ve teklif ettiği, ödünç verilen GRAM başına koltuk ücretini Hipo'ya ödeyen bir validatör; bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
+- **Teminat** — borç alan bir validatörün kilitlediği, havuz tabanını, borç alanın komisyon yakımını, koltuk ücretini ve tur için maksimum slashing cezasını karşılayan GRAM; bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
 - **DAO** — [Hipo DAO](/docs/dao/): protokol kararları üzerinde ton.vote'ta oy kullanan HPO sahipleri.
 - **Dönüşüm oranı** — bir hGRAM'ın karşılığında ne kadar GRAM alınabileceği; staking ödülleri hesaba geçtikçe yükselir — bkz. [hGRAM](/docs/hipo-tokens/hipo-staked-gram-hgram/).
 - **Tam / Anında unstake** — Tam, mevcut doğrulama turundan sonra daha iyi bir oranla hesaplaşır ve her zaman gerçekleşir; Anında, protokol yeterli serbest GRAM tuttuğunda biraz daha düşük bir oranla hemen ödeme yapar — bkz. [Unstake Nasıl Çalışır](/docs/introduction/how-does-hipo-work/unstaking/).

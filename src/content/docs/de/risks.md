@@ -11,7 +11,7 @@ Fehler oder Schwachstellen in Smart Contracts können Gelder beeinträchtigen. H
 
 ## Validator- und Staking-Risiko
 
-Staking-Rewards hängen davon ab, dass Validatoren korrekt an den TON-Validierungsrunden teilnehmen. Bevor ein Validator gestaktes GRAM leihen kann, muss er Sicherheiten hinterlegen, die die maximale Slashing-Strafe für die Runde zuzüglich des zugesagten Rewards abdecken — eine Strafe wird also aus diesen Sicherheiten beglichen, nicht aus gestaktem GRAM. Unterdurchschnittliche Leistung kann sich dennoch in einem niedrigeren Reward für diese Runde niederschlagen — siehe [Validatoren & der Marktplatz](/docs/introduction/how-does-hipo-work/validators/) und [Was passiert, wenn ein Validator unterdurchschnittlich abschneidet?](/faq/#what-happens-if-a-validator-underperforms)
+Staking-Rewards hängen davon ab, dass Validatoren korrekt an den TON-Validierungsrunden teilnehmen. Bevor ein Validator gestaktes GRAM leihen kann, muss er Sicherheiten hinterlegen, die die Pool-Untergrenze, den Burn der Kreditnehmer-Gebühr, die Seat-Gebühr und die maximale Slashing-Strafe für die Runde abdecken — eine Strafe wird also aus diesen Sicherheiten beglichen, nicht aus gestaktem GRAM. Unterdurchschnittliche Leistung kann sich dennoch in einem niedrigeren Reward für diese Runde niederschlagen — siehe [Validatoren & der Marktplatz](/docs/introduction/how-does-hipo-work/validators/) und [Was passiert, wenn ein Validator unterdurchschnittlich abschneidet?](/faq/#what-happens-if-a-validator-underperforms)
 
 ## Liquiditätsrisiko
 
@@ -19,7 +19,7 @@ Ein Sofort-Unstake gelingt nur, wenn das Protokoll genügend freies GRAM hält, 
 
 ## Reward-Schwankungen
 
-Die Reward-Rate ändert sich im Zeitverlauf mit den Geboten der Validatoren und den Netzwerkbedingungen, und es wird keine feste Rendite versprochen. Aktuelle und historische Zahlen finden Sie auf der [Stats-Seite](/stats/), niemals auf dieser Seite.
+Die Reward-Rate ändert sich im Zeitverlauf mit dem Netzwerk-Reward, dem Reward-Anteil und der Pool-Untergrenze, und es wird keine feste Rendite versprochen. Aktuelle und historische Zahlen finden Sie auf der [Stats-Seite](/stats/), niemals auf dieser Seite.
 
 ## Phishing-Risiko
 

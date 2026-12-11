@@ -12,7 +12,7 @@ Men-stake GRAM di Hipo memberi Anda imbalan lewat tiga aliran terpisah, dengan t
 - **Imbalan tambahan**\
   HPO ekstra atas nilai GRAM dari stake Anda, di-boost oleh level [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) Anda — terkumpul **setiap putaran validasi**, dapat diklaim setelah Anda mencapai minimal klaim (saat ini 100 HPO; Club menampilkan minimal yang berlaku), dengan biaya 1 GRAM
 - **Imbalan ekstra**\
-  Pegang HPO → terima bagi hasil dari pendapatan protokol — **dijeda** selama biaya protokol 0%
+  Pegang HPO → segera, 50% biaya kursi yang dibayar peminjam kepada Hipo akan mengalir ke pemegang HPO lewat **buyback dan burn** HPO
 
 Ketiganya dapat dilacak di [Hipo Club](/club/), di situs web atau di [aplikasi Hipo](https://t.me/HipoApp) di Telegram.
 
@@ -88,10 +88,10 @@ Ada dua aturan yang penting:
 
 ## Imbalan ekstra: bagi hasil
 
-HPO adalah token tata kelola milik Hipo. Memegangnya memberi Anda hak suara di [DAO](/docs/dao/) dan bagian dari pendapatan protokol, yang dijeda selama biaya protokol 0% — lihat [Bagi Hasil](/docs/profit-sharing/).
+HPO adalah token tata kelola milik Hipo. Memegangnya memberi Anda hak suara di [DAO](/docs/dao/) dan bagian dari pendapatan protokol: segera, 50% biaya kursi yang dibayar peminjam kepada Hipo, lewat buyback dan burn HPO — lihat [Bagi Hasil](/docs/profit-sharing/).
 
 :::note
-Selama [biaya tata kelola](/docs/fees-and-gas/) masih **0%**, protokol tidak mengumpulkan pendapatan, sehingga tidak ada yang bisa dibagikan di aliran ini. Bagi hasil berjalan kembali begitu biaya itu berlaku lagi. Biaya 0% inilah yang membuat imbalan dasar setinggi sekarang.
+Peminjam membayar Hipo biaya kursi per GRAM yang dipinjamkan. Segera, 50% darinya akan mengalir ke pemegang HPO lewat buyback dan burn: Hipo membeli HPO di pasar lalu mem-burn-nya. [Biaya tata kelola](/docs/fees-and-gas/) atas imbalan staker tetap **0%**, dan itulah yang membuat imbalan dasar setinggi sekarang.
 :::
 
 Semakin banyak Anda berpartisipasi, semakin banyak yang Anda peroleh, dan semakin besar peran Anda dalam membentuk masa depan Hipo.

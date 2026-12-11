@@ -12,7 +12,7 @@ Fazer staking de GRAM com o Hipo paga você em três fluxos separados, em três 
 - **Recompensas turbinadas**\
   HPO extra sobre o valor em GRAM do que você tem em staking, com boost segundo o seu nível no [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) — acumulado **a cada rodada de validação**, resgatável quando você atingir o mínimo de resgate (atualmente 100 HPO; o Club mostra o mínimo em vigor), com uma taxa de 1 GRAM
 - **Recompensas adicionais**\
-  Manter HPO → receber uma parte da receita do protocolo — **em pausa** enquanto a taxa do protocolo for 0 %
+  Manter HPO → em breve, 50 % das taxas de assento que os tomadores pagam à Hipo vão para os holders de HPO por meio de uma **recompra e queima** de HPO
 
 Dá para acompanhar as três no [Hipo Club](/club/), no site ou no [app do Hipo](https://t.me/HipoApp) no Telegram.
 
@@ -88,10 +88,10 @@ Duas regras importam:
 
 ## Recompensas adicionais: participação nos lucros
 
-O HPO é o token de governança do Hipo. Mantê-lo dá a você voto na [DAO](/docs/dao/) e uma parte da receita do protocolo, em pausa enquanto a taxa do protocolo for 0 % — veja [Participação nos lucros](/docs/profit-sharing/).
+O HPO é o token de governança do Hipo. Mantê-lo dá a você voto na [DAO](/docs/dao/) e uma parte da receita do protocolo: em breve, 50 % das taxas de assento que os tomadores pagam à Hipo, por meio de uma recompra e queima de HPO — veja [Participação nos lucros](/docs/profit-sharing/).
 
 :::note
-Enquanto a [taxa de governança](/docs/fees-and-gas/) for de **0 %**, o protocolo não arrecada receita, então não há nada a distribuir nesse fluxo. A participação nos lucros volta quando a taxa voltar. É a taxa de 0 % que faz as recompensas base serem tão altas quanto são.
+Os tomadores pagam à Hipo uma taxa de assento por GRAM emprestado. Em breve, 50 % dela irão para os holders de HPO por meio de uma recompra e queima: a Hipo compra HPO no mercado e o queima. A [taxa de governança](/docs/fees-and-gas/) sobre as recompensas dos stakers continua em **0 %**, e é isso que faz as recompensas base serem tão altas quanto são.
 :::
 
 Quanto mais você participa, mais você recebe — e maior é o seu papel na construção do futuro do Hipo.

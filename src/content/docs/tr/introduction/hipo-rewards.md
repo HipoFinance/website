@@ -12,7 +12,7 @@ Hipo ile GRAM stake etmek size üç ayrı akıştan, üç farklı zamanlamayla �
 - **Artırılmış ödüller**\
   Stake'inizin GRAM cinsinden değeri üzerinden, [Hipo Club](/docs/giveaways-and-prizes/hipo-club/) seviyenizle güçlendirilmiş ek HPO — **her doğrulama turunda** birikir, talep alt sınırına (şu anda 100 HPO; Club geçerli alt sınırı gösterir) ulaştığınızda 1 GRAM ücretle talep edilebilir
 - **Ekstra ödüller**\
-  HPO tutun → protokol gelirinden pay alın — protokol ücreti %0 olduğu sürece **duraklatılmıştır**
+  HPO tutun → yakında, borç alanların Hipo'ya ödediği koltuk ücretlerinin %50'si HPO'nun **alım ve yakımı** yoluyla HPO sahiplerine gidecek
 
 Üçü de [Hipo Club](/club/) üzerinden, web sitesinde veya Telegram'daki [Hipo uygulamasında](https://t.me/HipoApp) takip edilebilir.
 
@@ -88,10 +88,10 @@ Seviye atlamanın iki yolu vardır:
 
 ## Ekstra ödüller: kâr paylaşımı
 
-HPO, Hipo'nun yönetişim tokenidir. Onu tutmak size [DAO'da](/docs/dao/) oy hakkı ve protokol ücreti %0 olduğu sürece duraklatılmış olan protokol gelirinden bir pay verir — bkz. [Kâr paylaşımı](/docs/profit-sharing/).
+HPO, Hipo'nun yönetişim tokenidir. Onu tutmak size [DAO'da](/docs/dao/) oy hakkı ve protokol gelirinden bir pay verir: yakında, borç alanların Hipo'ya ödediği koltuk ücretlerinin %50'si, HPO'nun alım ve yakımı yoluyla — bkz. [Kâr paylaşımı](/docs/profit-sharing/).
 
 :::note
-[Yönetişim komisyonu](/docs/fees-and-gas/) **%0** olduğu sürece protokol gelir toplamaz, dolayısıyla bu akışta dağıtılacak bir şey de olmaz. Komisyon geri geldiğinde kâr paylaşımı da geri gelir. Temel ödülleri bu kadar yüksek yapan şey, %0'lık komisyondur.
+Borç alanlar Hipo'ya ödünç verilen GRAM başına bir koltuk ücreti öder. Yakında bunun %50'si alım ve yakım yoluyla HPO sahiplerine gidecek: Hipo piyasadan HPO satın alır ve yakar. Stakerların ödülleri üzerindeki [yönetişim komisyonu](/docs/fees-and-gas/) **%0** olarak kalır ve temel ödülleri bu kadar yüksek yapan şey budur.
 :::
 
 Ne kadar çok katılırsanız o kadar çok kazanır ve Hipo'nun geleceğini şekillendirmede o kadar büyük rol oynarsınız.
