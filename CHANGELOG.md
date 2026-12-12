@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-12 — Brand kit: the text coral on light follows the site
+
+- The brand kit's "Coral (on light)" is now #c03930, the site's text coral since accessibility round 3 (4.5:1 on white); #e0574b stays in the palette as "Coral headline (on light)" for large headlines, and the kit's README says the same. Rebuilt with `npm run brand-kit`.
+- Removed `public/images/app/question-dark.svg`, unused since round 3 replaced the fee "?" with the lucide icon.
+
 ## 2026-12-12 — Accessibility round 3: contrast on the light scheme
 
 - A scan of 15 pages (axe, light and dark, 1280 and 390) found about 750 light-scheme texts under WCAG AA and none on dark; after the change it finds no `color-contrast` and no `link-in-text-block` violation in either scheme.

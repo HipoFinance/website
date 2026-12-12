@@ -56,7 +56,7 @@ on the `i` disappears and you are better off with the mark alone.
 ## Please don't
 
 - Recolor the mark, or fill the mascot body with anything but cream.
-- Use the coral fill `#FF7E73` as text or an icon on a cream or white ground — use `#E0574B`.
+- Use the coral fill `#FF7E73` as text or an icon on a cream or white ground — use `#C03930`.
 - Stretch, rotate, add effects to, or crop the marks.
 - Set "Hipo" in another typeface and pass it off as the logotype.
 - Put the dark-background logo on a light ground, or the reverse.
@@ -67,8 +67,9 @@ on the `i` disappears and you are better off with the mark alone.
 The palette sheet in `Colors/` has the full list. The two that matter most:
 
 - **Coral `#FF7E73`** — the brand accent, and the color of any solid coral fill on any ground.
-- **Coral on light `#E0574B`** — the same coral as a foreground on cream or white, darkened so
-  it keeps its contrast. Using `#FF7E73` there is the one color mistake we see most often.
+- **Coral on light `#C03930`** — the same coral as a foreground on cream or white, darkened so
+  it keeps its contrast (4.5:1, the accessibility minimum for text). Large headlines may use the
+  lighter `#E0574B`. Using `#FF7E73` there is the one color mistake we see most often.
 
 ## Typography
 

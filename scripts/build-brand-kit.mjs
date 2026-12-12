@@ -34,7 +34,8 @@ const zipPath = join(root, 'public/docs/images/brand-kit-file-1.zip')
  *  partner the wrong fill for the one thing the README tells them not to get wrong. */
 const PALETTE = [
   ['Coral', '#ff7e73', 'The brand accent. Buttons, highlights, the logotype.'],
-  ['Coral (on light)', '#e0574b', 'Coral as text or an icon on a light ground, where #ff7e73 loses contrast.'],
+  ['Coral (on light)', '#c03930', 'Coral as text or an icon on a light ground, where #ff7e73 loses contrast.'],
+  ['Coral headline (on light)', '#e0574b', 'Large coral headlines (24 px and up) on a light ground.'],
   ['Coral shadow', '#c1544a', 'The hard offset shadow under coral buttons.'],
   ['Logo cream', '#efebe5', "The mascot's body in the dark-background logo."],
   ['Text cream', '#f3ede8', 'Body text on dark grounds.'],
@@ -246,7 +247,7 @@ const colorsTxt = () =>
   `Hipo brand colors\n\n` +
   PALETTE.map(([name, hex, use]) => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-    return `${name.padEnd(20)} ${hex.toUpperCase()}   rgb(${r}, ${g}, ${b})\n${' '.repeat(20)} ${use}`
+    return `${name.padEnd(26)} ${hex.toUpperCase()}   rgb(${r}, ${g}, ${b})\n${' '.repeat(26)} ${use}`
   }).join('\n\n') +
   '\n'
 
@@ -305,7 +306,11 @@ function writeZip() {
   const built = join(staging, 'kit.zip')
   // Build beside the staging tree and move it into place only on success: `zip` missing or
   // failing partway must not leave the tracked artifact deleted.
-  execFileSync('zip', ['-9', '-X', '-q', '-@', built], { cwd: staging, input: list, env: { ...process.env, TZ: 'UTC' } })
+  execFileSync('zip', ['-9', '-X', '-q', '-@', built], {
+    cwd: staging,
+    input: list,
+    env: { ...process.env, TZ: 'UTC' },
+  })
   renameSync(built, zipPath)
 
   // Read the artifact back before claiming success. `zip` exiting 0 is not proof the file is on
