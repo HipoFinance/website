@@ -67,6 +67,18 @@ const { t } = getT(localeOf(Astro), ['site'])
       opacity 150ms ease,
       color 150ms ease;
   }
+  /* A 24px hit area centred on the icon (WCAG 2.5.8), without moving it or the heading. Physical
+     left/top on purpose: centring is the same in both directions, and a [dir] selector here would be
+     scoped by Astro and never match. */
+  .anchor-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: 24px;
+    block-size: 24px;
+    transform: translate(-50%, -50%);
+  }
   .anchor-link svg {
     inline-size: 100%;
     block-size: 100%;

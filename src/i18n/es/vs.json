@@ -23,6 +23,7 @@
   "vs.compare.hipoEndLabel": "tus {stake} GRAM con Hipo hoy",
   "vs.compare.chartHeading": "Lo que habrías dejado de ganar, día a día",
   "vs.compare.chartLead": "El acumulado de lo que ese mismo stake habría dejado de ganar en cada protocolo. Hipo es la línea de arriba; cada uno se aleja de ella por los GRAM que dejó sobre la mesa. Nada está proyectado: cada punto se lee de un contrato en un bloque real.",
+  "vs.compare.summary": "Con {stake} GRAM en staking, Hipo termina en {end} GRAM y ganas {earned} GRAM.",
   "vs.compare.chartLabel": "GRAM de más ganados con Hipo frente a otros protocolos de staking líquido, en dos años",
   "vs.compare.tableHeading": "Dónde acabó tu stake",
   "vs.compare.colProtocol": "Protocolo",

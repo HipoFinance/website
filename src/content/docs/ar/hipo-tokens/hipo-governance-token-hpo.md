@@ -11,7 +11,7 @@ description: "ما هو رمز الحوكمة HPO: جيتون Hipo على TON ب
 
 **HPO** هو توكن الحوكمة وتقاسم الأرباح الخاص بـ Hipo، يتيح لحائزيه التصويت على قرارات البروتوكول والحصول على حصة من أرباح البروتوكول.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/QYU-TWJK1yg" title="What is the HPO token?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/QYU-TWJK1yg" title="ما هو توكن HPO؟" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## توكنوميكس
 

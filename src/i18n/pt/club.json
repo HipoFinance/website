@@ -503,6 +503,7 @@
   "club.status.d2Title": "Resgatado · mas você ainda está abaixo do mínimo do nível",
   "club.status.dBody": "Faltam {short} HPO. Nada mudou ainda. Volte a ficar acima de {minimum} HPO até {date} para manter o Nível {level} com boost total.",
   "club.status.dTitle": "Seu HPO está abaixo do mínimo do nível · {left} para corrigir",
+  "club.status.dTitleSr": "Seu HPO está abaixo do mínimo do nível · corrija até {date}",
   "club.status.eBody": "Você está {short} HPO abaixo do mínimo do nível, então rende a 1,0× por enquanto. Volte a ficar acima dele e o Nível {level} retorna imediatamente.",
   "club.status.eTitle": "Nível {level} suspenso · restaure até {date}",
   "club.status.errorBody": "Verifique sua conexão e tente novamente.",

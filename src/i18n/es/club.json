@@ -503,6 +503,7 @@
   "club.status.d2Title": "Reclamado · pero sigues por debajo del mínimo de tu nivel",
   "club.status.dBody": "Te faltan {short} HPO. Todavía no ha cambiado nada. Vuelve a superar {minimum} HPO antes del {date} para conservar el Nivel {level} con el multiplicador completo.",
   "club.status.dTitle": "Tu HPO está por debajo del mínimo de tu nivel · {left} para arreglarlo",
+  "club.status.dTitleSr": "Tu HPO está por debajo del mínimo de tu nivel · arréglalo antes del {date}",
   "club.status.eBody": "Estás {short} HPO por debajo del mínimo de tu nivel, así que por ahora ganas a 1.0×. Vuelve a superarlo y el Nivel {level} regresa de inmediato.",
   "club.status.eTitle": "Nivel {level} suspendido · restablece antes del {date}",
   "club.status.errorBody": "Revisa tu conexión e inténtalo de nuevo.",

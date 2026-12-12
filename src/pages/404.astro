@@ -43,7 +43,7 @@ const locales = Object.fromEntries(
   </head>
 
   <body class='bg-bg font-body text-text flex min-h-screen items-center justify-center px-6 py-16'>
-    <div class='flex w-full max-w-[520px] flex-col items-center text-center'>
+    <main class='flex w-full max-w-[520px] flex-col items-center text-center'>
       <!-- Same glow-behind-artwork treatment as the home page hero, at a smaller size. -->
       <div class='relative flex justify-center'>
         <div
@@ -86,7 +86,7 @@ const locales = Object.fromEntries(
           {t('site.notFound.askChat')}
         </a>
       </div>
-    </div>
+    </main>
 
     <script is:inline define:vars={{ locales }}>
       var key = location.pathname.split('/')[1]

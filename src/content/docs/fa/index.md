@@ -7,7 +7,7 @@ next: false
 hero:
   tagline: 'Hipo یک پروتکل استیکینگ نقدشوندهٔ متن‌باز روی TON است. با آن می‌توانید GRAM استیک کنید و hGRAM بگیرید؛ توکنی نقدشونده که نمایندهٔ GRAM استیک‌شدهٔ شماست و می‌توان آن را در سراسر TON DeFi به کار برد، در حالی که پاداش‌ها انباشته می‌شوند.'
   image:
-    html: '<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/hig4MBlddSg" title="Hipo Liquid Staking on TON, How It Works!" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
+    html: '<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/hig4MBlddSg" title="استیکینگ نقدشونده Hipo روی TON؛ چگونه کار می‌کند!" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
 ---
 
 Hipo بازده ثابتی وعده نمی‌دهد، بدون ریسک نیست و برداشت آنی GRAM را در همهٔ حالت‌ها تضمین نمی‌کند — [ریسک‌ها](/docs/risks/) هر ریسک و کاری که پروتکل در برابر آن انجام می‌دهد را توضیح می‌دهد.

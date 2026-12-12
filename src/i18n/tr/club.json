@@ -503,6 +503,7 @@
   "club.status.d2Title": "Talep edildi · ama hâlâ Seviye minimumunuzun altındasınız",
   "club.status.dBody": "{short} HPO eksiğiniz var. Henüz hiçbir şey değişmedi. Seviye {level}'i tam güçlendirmeyle korumak için {date} tarihine kadar {minimum} HPO'nun üzerine dönün.",
   "club.status.dTitle": "HPO'nuz Seviye minimumunuzun altında · düzeltmek için {left}",
+  "club.status.dTitleSr": "HPO'nuz Seviye minimumunuzun altında · {date} tarihine kadar düzeltin",
   "club.status.eBody": "Seviye minimumunuzun {short} HPO altındasınız, bu yüzden şimdilik 1.0× ile kazanıyorsunuz. Üzerine döndüğünüzde Seviye {level} hemen geri gelir.",
   "club.status.eTitle": "Seviye {level} askıda · {date} tarihine kadar geri kazanın",
   "club.status.errorBody": "Bağlantınızı kontrol edip tekrar deneyin.",

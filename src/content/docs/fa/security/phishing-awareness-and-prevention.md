@@ -11,7 +11,7 @@ description: "کلاهبرداری‌های فیشینگ علیه کاربران
 
 ما در Hipo متعهدیم جامعهٔ خود را آموزش دهیم تا از خود در برابر کلاهبرداری‌های فیشینگ محافظت کنند. این صفحه نکات و نمونه‌هایی ویژهٔ تلاش‌های فیشینگ مرتبط با Hipo ارائه می‌دهد. با کشف روش‌های جدید و مهم کلاهبرداری، آن را به‌روز خواهیم کرد.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/rmCOz1UmV4c" title="How to spot a phishing attempt" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/rmCOz1UmV4c" title="چگونه تلاش فیشینگ را تشخیص دهیم" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## شناخت فیشینگ در ۳ گام
 

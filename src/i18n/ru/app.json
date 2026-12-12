@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}, {range}, нет данных",
   "app.chart.ariaSummary": "{title}, {range}, первое {first}, последнее {last}, мин. {min}, макс. {max}",
   "app.chart.deltaPp": "{value} п. п.",
+  "app.chart.keysHint": "Используйте стрелки влево и вправо, чтобы прочитать значения",
   "app.chart.loadError": "Не удалось загрузить историю",
   "app.chart.noData": "Нет данных за этот период",
   "app.chart.range1m": "1M",

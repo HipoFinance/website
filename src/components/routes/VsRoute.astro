@@ -92,6 +92,9 @@ const vsCurrent = t('vs.compare.vsCurrent', { apy: apyCell })
 const hipoEndLabel = t('vs.compare.hipoEndLabel', {
   stake: `<span data-vs-cell="stake" class="num">${gram(DEFAULT_STAKE)}</span>`,
 })
+// The sentence vs-stake.js speaks after the stake changes, with its three figures left as {…}
+// placeholders for the script to fill in the page's digits.
+const summaryTemplate = t('vs.compare.summary', { stake: '{stake}', end: '{end}', earned: '{earned}' })
 const windowStart = formatDate(locale, Date.parse(outcome.startDay + 'T00:00:00Z'), {
   dateStyle: 'long',
   timeZone: 'UTC',
@@ -155,10 +158,17 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- What the fee is worth. Hipo's own numbers only in this section. -->
     <section class='pb-14'>
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.worth.heading')}</h2>
+      <h2 id='vsWorthHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>
+        {t('vs.worth.heading')}
+      </h2>
       <p class='text-text-muted text-lead mb-6 max-w-[560px] leading-[1.6]' set:html={worthLead} />
 
-      <div class='border-border bg-surface rounded-card overflow-x-auto border'>
+      <div
+        tabindex='0'
+        role='region'
+        aria-labelledby='vsWorthHeading'
+        class='border-border bg-surface rounded-card focus-visible:outline-accent overflow-x-auto border focus-visible:outline-2'
+      >
         <table class='w-full min-w-[420px] text-start'>
           <thead>
             <tr class='border-border bg-surface-deep border-b'>
@@ -210,6 +220,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
            rather than leaving one chip stranded below the other three. -->
       <div class='mb-6 flex flex-wrap items-center gap-x-4 gap-y-3'>
         <div class='flex flex-wrap items-center gap-2.5'>
+          <p id='vsStakeStatus' role='status' class='sr-only' data-template={summaryTemplate}></p>
           <label class='text-text-muted text-body' for='vsStakeInput'>{t('vs.compare.stakeLabel')}</label>
           <input
             id='vsStakeInput'
@@ -295,8 +306,15 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
         />
       </div>
 
-      <h3 class='font-display text-text font-heading mt-8 mb-3 text-xl'>{t('vs.compare.tableHeading')}</h3>
-      <div class='border-border bg-surface rounded-card overflow-x-auto border'>
+      <h3 id='vsTableHeading' class='font-display text-text font-heading mt-8 mb-3 text-xl'>
+        {t('vs.compare.tableHeading')}
+      </h3>
+      <div
+        tabindex='0'
+        role='region'
+        aria-labelledby='vsTableHeading'
+        class='border-border bg-surface rounded-card focus-visible:outline-accent overflow-x-auto border focus-visible:outline-2'
+      >
         <table class='w-full min-w-[480px] text-start'>
           <thead>
             <tr class='border-border bg-surface-deep border-b'>
@@ -386,7 +404,9 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- The HPO boost, valued honestly: a big token count means nothing without its price. -->
     <section class='pb-14'>
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.hpo.heading')}</h2>
+      <h2 id='vsHpoHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>
+        {t('vs.hpo.heading')}
+      </h2>
       <p
         class='text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover text-lead mb-6 max-w-[560px] leading-[1.6] [&_a]:underline'
         set:html={tHtml('vs.hpo.lead', {
@@ -396,7 +416,12 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
         })}
       />
 
-      <div class='border-border bg-surface rounded-card overflow-x-auto border'>
+      <div
+        tabindex='0'
+        role='region'
+        aria-labelledby='vsHpoHeading'
+        class='border-border bg-surface rounded-card focus-visible:outline-accent overflow-x-auto border focus-visible:outline-2'
+      >
         <table class='w-full min-w-[420px] text-start'>
           <thead>
             <tr class='border-border bg-surface-deep border-b'>

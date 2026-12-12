@@ -20,9 +20,11 @@ const { hasSidebar } = Astro.locals.starlightRoute
 ---
 
 <div class='hipo-docs-bar print:hidden'>
-  <a href={localizedPath('/docs/', locale)} class='hipo-docs-title font-display font-heading text-text text-title'>
-    {t('site.footer.documentation')}
-  </a>
+  <nav aria-label={t('site.footer.documentation')} class='contents'>
+    <a href={localizedPath('/docs/', locale)} class='hipo-docs-title font-display font-heading text-text text-title'>
+      {t('site.footer.documentation')}
+    </a>
+  </nav>
   <div class='hipo-docs-tools'>
     {
       hasSidebar && (

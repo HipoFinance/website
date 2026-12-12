@@ -11,7 +11,7 @@ description: "Как распознать и избежать фишинговы
 
 В Hipo мы стремимся обучать наше сообщество защищаться от фишинговых мошенничеств. Эта страница содержит советы и примеры, специфичные для попыток фишинга, связанных с Hipo. Мы будем продолжать обновлять её по мере обнаружения новых значимых методов мошенничества.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/rmCOz1UmV4c" title="How to spot a phishing attempt" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/rmCOz1UmV4c" title="Как распознать попытку фишинга" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Понимание фишинга в 3 шага
 

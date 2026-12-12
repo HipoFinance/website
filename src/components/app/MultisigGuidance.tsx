@@ -18,7 +18,7 @@ const CopyField = observer(({ model, label, value }: { model: Model; label: stri
         <p className='num min-w-0 flex-1 text-sm break-all'>{value}</p>
         <button
           className='bg-border text-text-muted hover:bg-border-strong ms-2 shrink-0 cursor-pointer rounded-lg p-2'
-          aria-label={copied ? model.t('app.multisig.copied') : model.t('app.multisig.copy')}
+          aria-label={model.t('app.multisig.copy')}
           onClick={() => {
             // A payload is far too long to retype, so a silently failed copy is a dead end. The
             // text stays selectable either way; this at least keeps the icon honest.
@@ -35,6 +35,9 @@ const CopyField = observer(({ model, label, value }: { model: Model; label: stri
         >
           {copied ? <Check className='size-4' /> : <Copy className='size-4' />}
         </button>
+        <span role='status' className='sr-only'>
+          {copied ? model.t('app.multisig.copied') : ''}
+        </span>
       </div>
     </div>
   )

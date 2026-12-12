@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}، بازه {range}، بدون داده",
   "app.chart.ariaSummary": "{title}، بازه {range}، اولین {first}، آخرین {last}، کمینه {min}، بیشینه {max}",
   "app.chart.deltaPp": "{value} واحد درصد",
+  "app.chart.keysHint": "برای خواندن مقادیر از کلیدهای جهت‌نمای چپ و راست استفاده کنید",
   "app.chart.loadError": "تاریخچه بارگذاری نشد",
   "app.chart.noData": "داده‌ای برای این بازه نیست",
   "app.chart.range1m": "1M",

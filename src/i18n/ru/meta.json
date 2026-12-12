@@ -31,6 +31,10 @@
     "sourceHash": "9b79d281d37a7e16bfc609994b9b911a8aa87541",
     "reviewed": false
   },
+  "app.chart.keysHint": {
+    "sourceHash": "31386889426fc5565825acb2221d390f9a71ac96",
+    "reviewed": false
+  },
   "app.chart.loadError": {
     "sourceHash": "658fae20a1745d42888b5d35fdf1f7d775440571",
     "reviewed": false
@@ -3379,6 +3383,10 @@
     "sourceHash": "a7c54399fa78df8f992ff3037d72972373ae5ac7",
     "reviewed": false
   },
+  "club.status.dTitleSr": {
+    "sourceHash": "9bfc253294837cbbd2189ca4f720ddf51c675e13",
+    "reviewed": false
+  },
   "club.status.eBody": {
     "sourceHash": "098f6dd93b43c286837906a2ec121ac12dfcdf17",
     "reviewed": false
@@ -4967,8 +4975,12 @@
     "sourceHash": "203e6c0d9809ed8ae8b55f4ca67f5c407b7dec46",
     "reviewed": false
   },
-  "hpo.watch.videoTitle": {
-    "sourceHash": "ec42b6ca83810798e066e98b848cd1d44f57442a",
+  "hpo.watch.videoHowToBuy": {
+    "sourceHash": "1fb4a04a39f9abc8d91a953b8c59743560a724f2",
+    "reviewed": false
+  },
+  "hpo.watch.videoWhatIs": {
+    "sourceHash": "ca2de65a25bb5e8f89cf937d0835e394c9ccaedc",
     "reviewed": false
   },
   "landing.audits.allReports": {
@@ -6069,6 +6081,10 @@
   },
   "vs.compare.stakeOn": {
     "sourceHash": "b191e9f544408a5e4174f588195939d2cc7d4d0b",
+    "reviewed": false
+  },
+  "vs.compare.summary": {
+    "sourceHash": "7a2de0c96224f384d90010e636b9f5fc95f654e7",
     "reviewed": false
   },
   "vs.compare.tableHeading": {

@@ -100,7 +100,7 @@ const Header = observer(({ model }: Props) => {
         <a href={model.localizedPath('/')} className='flex flex-none items-center gap-2.5'>
           <img src='/images/hipo.svg' alt='' className='logo-on-dark size-9' />
           <img src='/images/hipo-light.svg' alt='' className='logo-on-light size-9' />
-          <span className='font-wordmark text-2xl font-semibold max-sm:hidden'>Hipo</span>
+          <span className='font-wordmark text-2xl font-semibold max-sm:sr-only'>Hipo</span>
         </a>
 
         <nav

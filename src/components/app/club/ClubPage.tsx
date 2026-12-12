@@ -254,7 +254,8 @@ const BreakCard = observer(({ club }: { club: ClubModel }) => {
             kind='secondary'
             size='sm'
             className='self-start'
-            disabled={block !== undefined}
+            // While the request runs the block is 'in flight': busy, not disabled, keeps the button focusable.
+            disabled={block !== undefined && !club.withdrawing}
             busy={club.withdrawing}
             onClick={() => void club.withdraw()}
           >
@@ -262,7 +263,9 @@ const BreakCard = observer(({ club }: { club: ClubModel }) => {
               ? t('club.revenue.button', { amount: club.amount2(rewards) })
               : t(block.key, block.params)}
           </Button>
-          {club.withdrawResult === 'done' && <p className='text-tone-success-fg text-sm'>{t('club.revenue.done')}</p>}
+          <div role='status'>
+            {club.withdrawResult === 'done' && <p className='text-tone-success-fg text-sm'>{t('club.revenue.done')}</p>}
+          </div>
           {club.withdrawResult === 'failed' && <ErrorLine>{t('club.revenue.failed')}</ErrorLine>}
         </div>
       )}

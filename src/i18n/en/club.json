@@ -503,6 +503,7 @@
   "club.status.d2Title": "Claimed · but you are still below your Level minimum",
   "club.status.dBody": "You’re {short} HPO short. Nothing has changed yet. Get back above {minimum} HPO by {date} to keep Level {level} at full boost.",
   "club.status.dTitle": "Your HPO is below your Level minimum · {left} to fix it",
+  "club.status.dTitleSr": "Your HPO is below your Level minimum · fix it by {date}",
   "club.status.eBody": "You’re {short} HPO below your Level minimum, so you earn at 1.0× for now. Get back above it and Level {level} returns immediately.",
   "club.status.eTitle": "Level {level} suspended · restore by {date}",
   "club.status.errorBody": "Check your connection and try again.",

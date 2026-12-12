@@ -314,10 +314,13 @@ const hpoFaq = await Promise.all(
             role='img'
             aria-label={t('app.chart.ariaNoData', { title: t('hpo.hero.pair'), range: t('app.chart.range1m') })}
             data-title={t('hpo.hero.pair')}
+            aria-describedby='hpoSparklineHint'
             data-aria={t('app.chart.ariaSummary')}
             data-aria-empty={t('app.chart.ariaNoData')}
             data-error={t('app.chart.loadError')}
             data-empty={t('app.chart.noData')}></svg>
+          <p id='hpoSparklineHint' class='sr-only'>{t('app.chart.keysHint')}</p>
+          <p id='hpoSparklineKeys' class='sr-only' role='status'></p>
           <p
             id='hpoSparklineNote'
             class='text-text-muted absolute inset-0 flex items-center justify-center text-sm'
@@ -344,6 +347,24 @@ const hpoFaq = await Promise.all(
             ))
           }
         </div>
+
+        <!-- The same "Show table" as the Stats charts: one row per point the chart draws, filled by
+        hpo-sparkline.ts. The chart has no server-side series, so it stays hidden until the history
+        arrives, and hides again when a range has no points. -->
+        <details hidden class='text-text-muted text-xs'>
+          <summary class='text-text-faint hover:text-accent cursor-pointer'>{t('app.chart.showTable')}</summary>
+          <div dir='ltr' tabindex='0' class='mt-2 max-h-64 overflow-auto'>
+            <table class='w-full text-start tabular-nums'>
+              <thead>
+                <tr>
+                  <th class='pe-4'>{t('app.chart.time')}</th>
+                  <th class='pe-4'>{t('hpo.hero.pair')}</th>
+                </tr>
+              </thead>
+              <tbody id='hpoSparklineTable'></tbody>
+            </table>
+          </div>
+        </details>
 
         <!-- Below sm the three figures stack as a list: label at the start, value at the end, and the
         value takes a line of its own when the two don't fit. Most locales' figures and labels don't fit
@@ -729,7 +750,7 @@ const hpoFaq = await Promise.all(
         <iframe
           class='rounded-input aspect-video w-full'
           src='https://www.youtube.com/embed/QYU-TWJK1yg'
-          title={t('hpo.watch.videoTitle')}
+          title={t('hpo.watch.videoWhatIs')}
           allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
           allowfullscreen></iframe>
       </div>
@@ -737,7 +758,7 @@ const hpoFaq = await Promise.all(
         <iframe
           class='rounded-input aspect-video w-full'
           src='https://youtube.com/embed/ZHAlS4wystU?feature=share'
-          title={t('hpo.watch.videoTitle')}
+          title={t('hpo.watch.videoHowToBuy')}
           allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
           allowfullscreen></iframe>
       </div>

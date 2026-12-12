@@ -98,7 +98,7 @@ const Section = observer(({ model, title, stats, showSupply, showHolders }: Sect
   const t = model.t
   return (
     <div className='border-border bg-surface text-text-muted rounded-card flex flex-col gap-2.5 border p-6 text-sm'>
-      <p className='font-display text-text font-heading pb-1 text-[18px]'>{title}</p>
+      <h2 className='font-display text-text font-heading pb-1 text-[18px]'>{title}</h2>
       <Row label={t('app.statsPage.price')} value={stats.price} />
       <Row
         label={t('app.statsPage.change24h')}

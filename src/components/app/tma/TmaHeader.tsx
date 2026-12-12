@@ -26,13 +26,21 @@ const TmaHeader = observer(({ model }: Props) => {
     title = t('app.nav.hpo')
   }
 
+  // Stake leaves its own <h1> out in the Mini App (StakeUnstake.tsx), and the Club's <h1> lives in its desktop
+  // header, which the Mini App doesn't render (ClubPage.tsx), so on those two the header's name is the page's <h1>.
+  const hasOwnH1 = model.activePage !== 'stake' && model.activePage !== 'club'
+
   return (
     <header className='flex shrink-0 flex-row items-center gap-2.5 px-4 pt-3.5 pb-2'>
       <img src='/images/hipo.svg' alt='Hipo' className='logo-on-dark h-[34px] w-[34px] shrink-0' />
       <img src='/images/hipo-light.svg' alt='Hipo' className='logo-on-light h-[34px] w-[34px] shrink-0' />
 
       <div className='min-w-0'>
-        <div className='font-display text-lead font-heading truncate leading-tight'>{title}</div>
+        {hasOwnH1 ? (
+          <div className='font-display text-lead font-heading truncate leading-tight'>{title}</div>
+        ) : (
+          <h1 className='font-display text-lead font-heading truncate leading-tight'>{title}</h1>
+        )}
         {/* statsApyFormatted falls back to the gauge while the slower on-chain treasury state
             (which protocolFee still needs) is loading, so the subline fills fast either way. */}
         <div className='text-text-muted truncate text-xs'>

@@ -1,5 +1,5 @@
 import { RefreshCw } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, TouchEvent } from 'react'
 import type { ChartPoint } from './prometheus'
 import { computeDelta, type DeltaFormat, type DeltaUnit } from './delta'
@@ -238,6 +238,9 @@ const LineChart = ({
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const touchStateRef = useRef<{ x: number; y: number; decided: boolean; horizontal: boolean } | null>(null)
   const touchDismissTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const hintId = useId()
+  // The spoken readout for keyboard moves only: pointer hover must not make a screen reader chatter.
+  const [keyReadout, setKeyReadout] = useState('')
 
   useEffect(() => {
     const el = containerRef.current
@@ -379,18 +382,28 @@ const LineChart = ({
     touchDismissTimer.current = setTimeout(() => onHover(null), 2000)
   }
 
+  const keyMoveTo = (ts: number) => {
+    onHover(ts)
+    const values = series.map((s) => {
+      const near = nearestPoint(s.points, ts)
+      const text = near == null || Math.abs(near.t - ts) > maxGapSeconds ? '—' : valueFormat(near.v)
+      return series.length > 1 ? `${s.name} ${text}` : text
+    })
+    setKeyReadout(`${hoverTimeFormat(ts)}, ${values.join(', ')}`)
+  }
+
   const handleKeyDown = (e: KeyboardEvent<SVGSVGElement>) => {
     if (finitePrimary.length === 0) {
       return
     }
     if (e.key === 'Home') {
       e.preventDefault()
-      onHover(finitePrimary[0].t)
+      keyMoveTo(finitePrimary[0].t)
       return
     }
     if (e.key === 'End') {
       e.preventDefault()
-      onHover(finitePrimary[finitePrimary.length - 1].t)
+      keyMoveTo(finitePrimary[finitePrimary.length - 1].t)
       return
     }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
@@ -407,7 +420,7 @@ const LineChart = ({
     } else {
       index = Math.min(finitePrimary.length - 1, index + 1)
     }
-    onHover(finitePrimary[index].t)
+    keyMoveTo(finitePrimary[index].t)
   }
 
   const showHairline = hoveredTs != null && hoveredTs >= domainStart && hoveredTs <= domainEnd
@@ -491,7 +504,7 @@ const LineChart = ({
     // pointer-derived tooltip position below stay physical regardless of page direction.
     <div dir='ltr' className='border-border bg-surface text-text rounded-card border p-6'>
       <div className='flex flex-row items-baseline'>
-        <p className='font-display font-heading text-[18px]'>{title}</p>
+        <h2 className='font-display font-heading text-[18px]'>{title}</h2>
         {status === 'refreshing' && <RefreshCw className='text-text-faint ms-2 size-4 animate-spin' />}
         {/* Both labels share ONE grid cell, so the slot is always as wide as the wider of the two and the
             title's wrap never changes when a pointer enters a chart. Reserving that width is not fussiness:
@@ -563,7 +576,9 @@ const LineChart = ({
       </div>
 
       <div ref={containerRef} className='relative mt-3 h-[200px] sm:h-[220px]'>
-        {status === 'loading' && <div className='bg-surface-deep absolute inset-0 animate-pulse rounded-xl' />}
+        {status === 'loading' && (
+          <div className='bg-surface-deep absolute inset-0 rounded-xl motion-safe:animate-pulse' />
+        )}
 
         {status === 'error' && (
           <div className='text-text-muted flex h-full flex-col items-center justify-center gap-2 text-sm'>
@@ -594,6 +609,7 @@ const LineChart = ({
             tabIndex={0}
             role='img'
             aria-label={ariaLabel}
+            aria-describedby={hintId}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
             onTouchStart={handleTouchStart}
@@ -603,7 +619,10 @@ const LineChart = ({
             // Load-bearing: a keyboard user who arrows to a point and then tabs away has no pointer
             // on screen to clear the hover. Without this, all seven readouts would stay frozen on
             // that historical sample.
-            onBlur={() => onHover(null)}
+            onBlur={() => {
+              onHover(null)
+              setKeyReadout('')
+            }}
           >
             {ticks.map((tick, i) => {
               const y = yScale(tick)
@@ -727,9 +746,16 @@ const LineChart = ({
         )}
       </div>
 
+      <p id={hintId} className='sr-only'>
+        {t('app.chart.keysHint')}
+      </p>
+      <p className='sr-only' role='status'>
+        {keyReadout}
+      </p>
+
       <details className='text-text-muted mt-2 text-xs'>
         <summary className='text-text-faint hover:text-accent cursor-pointer'>{t('app.chart.showTable')}</summary>
-        <div className='mt-2 max-h-64 overflow-auto'>
+        <div tabIndex={0} className='mt-2 max-h-64 overflow-auto'>
           <table className='w-full text-start tabular-nums'>
             <thead>
               <tr>

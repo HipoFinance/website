@@ -53,6 +53,8 @@ let elTime: HTMLElement | null = null
 let elChangeWrap: HTMLElement | null = null
 let elChange: HTMLElement | null = null
 let elChangeLabel: HTMLElement | null = null
+let elTable: HTMLElement | null = null
+let elKeys: HTMLElement | null = null
 
 // The root of the current run and the teardown of what it set up.
 let current: SVGSVGElement | undefined
@@ -72,6 +74,8 @@ function start() {
   elChangeWrap = document.getElementById('hpoChangeWrap')
   elChange = document.getElementById('hpoChange')
   elChangeLabel = document.getElementById('hpoChangeLabel')
+  elTable = document.getElementById('hpoSparklineTable')
+  elKeys = document.getElementById('hpoSparklineKeys')
   teardown = init(svg)
 }
 
@@ -183,6 +187,29 @@ function init(svg: SVGSVGElement): () => void {
     return node
   }
 
+  // The "Show table" rows: one per point the line is drawn from, newest last, as on the Stats charts.
+  function fillTable(points: ChartPoint[]) {
+    if (elTable == null) {
+      return
+    }
+    const rows = points.map((p) => {
+      const tr = document.createElement('tr')
+      const when = document.createElement('td')
+      when.className = 'num pe-4'
+      when.textContent = formatDate(locale, p.t * 1000, { dateStyle: 'medium', timeStyle: 'short' })
+      const value = document.createElement('td')
+      value.className = 'num pe-4'
+      value.textContent = price(p.v)
+      tr.append(when, value)
+      return tr
+    })
+    elTable.replaceChildren(...rows)
+    const box = elTable.closest('details')
+    if (box != null) {
+      box.hidden = rows.length === 0
+    }
+  }
+
   function showNote(text: string | undefined) {
     if (note == null) {
       return
@@ -269,6 +296,7 @@ function init(svg: SVGSVGElement): () => void {
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
 
     const points = series()
+    fillTable(loaded == null ? [] : points)
     if (loaded == null || points.length < 2) {
       // A range with no line shows no change: not another window's, and not the baked figure, which is
       // as old as the last deploy and would sit beside the Live badge with nothing to refresh it.
@@ -506,8 +534,18 @@ function init(svg: SVGSVGElement): () => void {
       return
     }
     applyHover()
+    // Spoken on keyboard moves only; hover and touch leave the live region alone.
+    const picked = hovered === undefined ? undefined : points[hovered]
+    if (elKeys != null && picked !== undefined) {
+      elKeys.textContent = `${time(picked.t)}, ${price(picked.v)}`
+    }
   })
-  svg.addEventListener('blur', clearHover)
+  svg.addEventListener('blur', () => {
+    if (elKeys != null) {
+      elKeys.textContent = ''
+    }
+    clearHover()
+  })
 
   const onLivePrice = (e: Event) => {
     live = validLive((e as CustomEvent<ChartPoint>).detail)

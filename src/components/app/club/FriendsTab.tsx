@@ -114,6 +114,9 @@ const FriendsTab = observer(({ club }: Props) => {
                   <Button size='sm' className='!rounded-input !px-[18px] !py-2.5' onClick={() => void copy()}>
                     {t(copied ? 'club.friends.copied' : 'club.friends.copy')}
                   </Button>
+                  <span role='status' className='sr-only'>
+                    {copied ? t('club.friends.copied') : ''}
+                  </span>
                 </div>
               </div>
               <Button kind='primary' size='sm' className='self-start' href={club.shareUrl(link)}>

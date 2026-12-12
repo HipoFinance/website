@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}، {range}، لا توجد بيانات",
   "app.chart.ariaSummary": "{title}، {range}، الأول {first}، الأخير {last}، الأدنى {min}، الأعلى {max}",
   "app.chart.deltaPp": "{value} نقطة مئوية",
+  "app.chart.keysHint": "استخدم مفتاحَي السهم الأيسر والأيمن لقراءة القيم",
   "app.chart.loadError": "تعذّر تحميل السجل",
   "app.chart.noData": "لا توجد بيانات لهذه الفترة",
   "app.chart.range1m": "1M",

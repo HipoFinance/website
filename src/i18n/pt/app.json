@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}, {range}, sem dados",
   "app.chart.ariaSummary": "{title}, {range}, primeiro {first}, último {last}, mín. {min}, máx. {max}",
   "app.chart.deltaPp": "{value} p.p.",
+  "app.chart.keysHint": "Use as setas para a esquerda e para a direita para ler os valores",
   "app.chart.loadError": "Não foi possível carregar o histórico",
   "app.chart.noData": "Sem dados para este período",
   "app.chart.range1m": "1M",

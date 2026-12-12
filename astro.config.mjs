@@ -11,6 +11,7 @@ import { DEFAULT_LOCALE, LOCALES, builtLocales, indexableLocales } from './src/i
 import remarkLocalizeLinks from './src/i18n/remark-localize-links.mjs'
 import rehypeHeadingAnchors from './src/blog/rehype-heading-anchors.mjs'
 import rehypeResponsiveImages from './src/blog/rehype-responsive-images.mjs'
+import rehypeTableScroll from './src/blog/rehype-table-scroll.mjs'
 import rehypeDocsHomeCards from './src/i18n/rehype-docs-home-cards.mjs'
 
 // Sitemap groups: the five dApp shell pages, the docs, and everything else (home, FAQ, HPO, verify,
@@ -483,7 +484,7 @@ export default defineConfig({
     // Section links on blog headings, and responsive widths/sizes on blog body images; both a no-op
     // for every file outside src/content/blog/. The docs home's section cards
     // (specs/docs-home-landing.md); a no-op for every file but src/content/docs/[<locale>/]index.md.
-    rehypePlugins: [rehypeHeadingAnchors, rehypeResponsiveImages, rehypeDocsHomeCards],
+    rehypePlugins: [rehypeHeadingAnchors, rehypeTableScroll, rehypeResponsiveImages, rehypeDocsHomeCards],
   },
 
   vite: {

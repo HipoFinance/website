@@ -139,6 +139,20 @@
     border-collapse: collapse;
     font-size: 0.9375rem;
   }
+  /* A table inside .table-scroll (a focusable region in the post's Markdown) leaves the scrolling to the
+     wrapper, so the keyboard can reach it. */
+  .blog-prose :global(.table-scroll) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .blog-prose :global(.table-scroll:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .blog-prose :global(.table-scroll > table) {
+    display: table;
+    overflow: visible;
+  }
   .blog-prose :global(:is(th, td)) {
     border-block-end: 1px solid var(--color-border);
     padding: 0.5rem 0.75rem;

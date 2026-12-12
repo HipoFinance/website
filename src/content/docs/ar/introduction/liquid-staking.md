@@ -13,7 +13,7 @@ description: "ما هو الستاكينغ السائل على TON، وكيف ي
 
 على سبيل المثال، بعد حصولك على hGRAM مقابل إيداع GRAM الخاص بك في الستاكينغ مع Hipo، يمكنك الاحتفاظ به، أو تحويله، أو مبادلته على منصة DEX، أو توفيره لمجمع سيولة — بينما يستمر GRAM الأساسي في كسب مكافآت الستاكينغ. لكل استخدام من هذه الاستخدامات مخاطره الخاصة المتعلقة بالعقد الذكي والسيولة وتأثير السعر؛ تسرد [صفحة DeFi](/defi/) عمليات التكامل التي تشير إليها Hipo حاليًا.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/fmLawb3gaxk" title="What is liquid staking?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/fmLawb3gaxk" title="ما هو الستاكينغ السائل؟" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## لماذا TON؟
 

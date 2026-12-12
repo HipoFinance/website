@@ -503,6 +503,7 @@
   "club.status.d2Title": "تمت المطالبة · لكنك ما زلتَ تحت الحد الأدنى لمستواك",
   "club.status.dBody": "ينقصك {short} HPO. لم يتغير شيء بعد. عد فوق {minimum} HPO قبل {date} للحفاظ على المستوى {level} بالتعزيز الكامل.",
   "club.status.dTitle": "HPO لديك تحت الحد الأدنى لمستواك · بقي {left} لتصحيح ذلك",
+  "club.status.dTitleSr": "HPO لديك تحت الحد الأدنى لمستواك · صحّح ذلك قبل {date}",
   "club.status.eBody": "أنت أقل بـ {short} HPO من الحد الأدنى لمستواك، لذا تكسب بمعدل ١٫٠× الآن. عد فوقه فيعود المستوى {level} فورًا.",
   "club.status.eTitle": "المستوى {level} معلّق · استعده قبل {date}",
   "club.status.errorBody": "تحقق من اتصالك وحاول مرة أخرى.",

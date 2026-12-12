@@ -11,7 +11,7 @@ description: "Что такое токен управления HPO: жетон 
 
 **HPO** — это токен управления и распределения прибыли Hipo, который позволяет держателям голосовать по решениям протокола и получать долю прибыли протокола.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/QYU-TWJK1yg" title="What is the HPO token?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/QYU-TWJK1yg" title="Что такое токен HPO?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Токеномика
 

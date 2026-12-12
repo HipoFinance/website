@@ -13,7 +13,7 @@ description: "Что такое ликвидный стейкинг на TON и 
 
 Например, получив hGRAM за стейкинг GRAM в Hipo, вы можете держать его, передавать, обменивать на DEX или вносить в пул ликвидности — при этом базовый GRAM продолжает приносить награды за стейкинг. У каждого из этих способов использования свои риски — смарт-контракта, ликвидности и влияния на цену; на [странице DeFi](/defi/) перечислены интеграции, на которые сейчас указывает Hipo.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/fmLawb3gaxk" title="What is liquid staking?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/fmLawb3gaxk" title="Что такое ликвидный стейкинг?" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Почему TON?
 

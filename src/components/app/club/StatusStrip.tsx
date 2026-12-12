@@ -1,6 +1,7 @@
 // The Overview's status message — one sentence and one action, picked in the order of
 // specs/club-website.md §5 — and the grace/restore panel shown while below the Level minimum.
 import { observer } from 'mobx-react-lite'
+import type { ReactNode } from 'react'
 import type { ClubModel, Tone } from './ClubModel.ts'
 import { BUY_HPO_URL, HIPO_CHAT_URL } from './ClubModel.ts'
 import { Button, ErrorLine, Strip, useCardBox } from './ui.tsx'
@@ -108,7 +109,7 @@ const StatusStrip = observer(({ club }: Props) => {
   const level = club.level(o?.clubLevel)
   const nextLevel = o !== undefined && o.clubLevel < 9 ? club.level(o.clubLevel + 1) : undefined
   let tone: Tone = 'info'
-  let title = ''
+  let title: ReactNode = ''
   let body: string | undefined
   let action: React.ReactNode = null
 
@@ -208,7 +209,15 @@ const StatusStrip = observer(({ club }: Props) => {
       break
     case 'D':
       tone = 'warn'
-      title = t('club.status.dTitle', { left: club.duration((o?.stateUntil ?? club.displayNow) - club.displayNow) })
+      // The countdown ticks every second: hidden from the live region, which hears the deadline instead.
+      title = (
+        <>
+          <span aria-hidden='true'>
+            {t('club.status.dTitle', { left: club.duration((o?.stateUntil ?? club.displayNow) - club.displayNow) })}
+          </span>
+          <span className='sr-only'>{t('club.status.dTitleSr', { date: club.date(o?.stateUntil, true) })}</span>
+        </>
+      )
       body = t('club.status.dBody', {
         short: club.amountUp(o?.short),
         minimum: club.amount2(o?.minimum),

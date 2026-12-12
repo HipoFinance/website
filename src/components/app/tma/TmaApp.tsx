@@ -141,7 +141,14 @@ const TmaApp = observer(({ model }: Props) => {
     <div className='tma-shell font-body text-text flex flex-col overflow-hidden' onClickCapture={onLinkClick}>
       <div ref={bodyRef} className='flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain'>
         <TmaHeader model={model} />
-        {page}
+        {/* The HPO tab brings its own <main> (adopted above), so it gets a plain wrapper. */}
+        {activePage === 'hpo' ? (
+          <div className='flex flex-1 flex-col'>{page}</div>
+        ) : (
+          <main id='main' className='flex flex-1 flex-col'>
+            {page}
+          </main>
+        )}
       </div>
       <TmaTabs model={model} />
       {/* Both are fixed overlays driven by the stake flow, so they sit outside the scroller — same

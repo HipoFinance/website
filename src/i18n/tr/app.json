@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}, {range}, veri yok",
   "app.chart.ariaSummary": "{title}, {range}, ilk {first}, son {last}, min {min}, maks {max}",
   "app.chart.deltaPp": "{value} pp",
+  "app.chart.keysHint": "Değerleri okumak için sol ve sağ ok tuşlarını kullanın",
   "app.chart.loadError": "Geçmiş yüklenemedi",
   "app.chart.noData": "Bu aralık için veri yok",
   "app.chart.range1m": "1M",

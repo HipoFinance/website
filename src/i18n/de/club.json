@@ -503,6 +503,7 @@
   "club.status.d2Title": "Geclaimt · aber Sie liegen noch unter Ihrem Level-Minimum",
   "club.status.dBody": "Ihnen fehlen {short} HPO. Noch hat sich nichts geändert. Kommen Sie bis {date} wieder über {minimum} HPO, um Level {level} mit vollem Boost zu behalten.",
   "club.status.dTitle": "Ihr HPO liegt unter Ihrem Level-Minimum · noch {left}, um das zu beheben",
+  "club.status.dTitleSr": "Ihr HPO liegt unter Ihrem Level-Minimum · beheben bis {date}",
   "club.status.eBody": "Sie liegen {short} HPO unter Ihrem Level-Minimum und verdienen daher vorerst mit 1.0×. Kommen Sie wieder darüber, und Level {level} kehrt sofort zurück.",
   "club.status.eTitle": "Level {level} ausgesetzt · wiederherstellen bis {date}",
   "club.status.errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",

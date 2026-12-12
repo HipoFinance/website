@@ -7,6 +7,7 @@
   "app.chart.ariaNoData": "{title}, {range}, tidak ada data",
   "app.chart.ariaSummary": "{title}, {range}, awal {first}, akhir {last}, min {min}, maks {max}",
   "app.chart.deltaPp": "{value} pp",
+  "app.chart.keysHint": "Gunakan tombol panah kiri dan kanan untuk membaca nilai",
   "app.chart.loadError": "Riwayat gagal dimuat",
   "app.chart.noData": "Tidak ada data untuk rentang ini",
   "app.chart.range1m": "1M",

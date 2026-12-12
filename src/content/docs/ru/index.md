@@ -7,7 +7,7 @@ next: false
 hero:
   tagline: 'Hipo — протокол ликвидного стейкинга с открытым исходным кодом на TON. Он позволяет застейкать GRAM и получить hGRAM — токен ликвидного стейкинга, который представляет ваш застейканный GRAM и может использоваться в TON DeFi, пока начисляются награды.'
   image:
-    html: '<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/hig4MBlddSg" title="Hipo Liquid Staking on TON, How It Works!" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
+    html: '<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/hig4MBlddSg" title="Ликвидный стейкинг Hipo на TON: как это работает!" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
 ---
 
 Hipo не обещает фиксированную доходность, не является безрисковым и не гарантирует мгновенный нативный вывод в любом случае — раздел [Риски](/docs/risks/) объясняет каждый риск и что протокол с ним делает.

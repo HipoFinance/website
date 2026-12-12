@@ -130,6 +130,7 @@ const StakeUnstake = observer(({ model }: Props) => {
             both sides and tucked 18px under the form card, so the darker strip reads as a drawer
             sliding out from behind the card rather than a separate stacked box. */}
         <div
+          inert={!model.isWalletConnected}
           className={
             'overflow-hidden transition-all duration-700 motion-reduce:transition-none' +
             (model.isWalletConnected ? ' max-h-80' : ' max-h-0')

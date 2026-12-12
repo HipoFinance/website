@@ -21,6 +21,7 @@ import { chartGeometry, stakeOutcome } from '../data/lst-geometry.ts'
 const payload = document.getElementById('vs-lst-data')
 const chart = document.getElementById('vsGapChart')
 const input = document.getElementById('vsStakeInput')
+const status = document.getElementById('vsStakeStatus')
 if (payload !== null && chart !== null && input !== null) {
   const data = JSON.parse(payload.textContent)
   const series = { days: data.days, growth: data.growth }
@@ -124,6 +125,26 @@ if (payload !== null && chart !== null && input !== null) {
   // The input is a plain number field, so its value is ASCII whatever the page's digits look like;
   // only what we WRITE back needs localising. A blank or nonsense entry leaves the last good
   // figures on screen rather than blanking the page.
+  // Spoken once the visitor stops typing: a status that rewrote itself on every keystroke would be
+  // read out for every digit. The chart's label gets the same sentence.
+  const summarize = (stake) => {
+    const outcome = stakeOutcome(series, stake)
+    const sentence = status.dataset.template
+      .replace('{stake}', gram(stake))
+      .replace('{end}', gram(outcome.hipoEnd))
+      .replace('{earned}', gram(outcome.hipoEarned))
+    status.textContent = sentence
+    chart.setAttribute('aria-label', sentence)
+  }
+  let summaryTimer
+  const scheduleSummary = (stake) => {
+    if (status === null) {
+      return
+    }
+    clearTimeout(summaryTimer)
+    summaryTimer = setTimeout(() => summarize(stake), 800)
+  }
+
   const readStake = () => {
     const value = Number(input.value)
     return Number.isFinite(value) && value > 0 ? value : undefined
@@ -133,6 +154,7 @@ if (payload !== null && chart !== null && input !== null) {
     const stake = readStake()
     if (stake !== undefined) {
       render(stake)
+      scheduleSummary(stake)
     }
   })
 
@@ -141,6 +163,7 @@ if (payload !== null && chart !== null && input !== null) {
       const stake = Number(chip.dataset.vsStake)
       input.value = String(stake)
       render(stake)
+      scheduleSummary(stake)
     })
   }
 

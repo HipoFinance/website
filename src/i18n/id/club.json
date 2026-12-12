@@ -503,6 +503,7 @@
   "club.status.d2Title": "Diklaim · tetapi Anda masih di bawah minimal Level",
   "club.status.dBody": "Anda kurang {short} HPO. Belum ada yang berubah. Kembali di atas {minimum} HPO sebelum {date} untuk mempertahankan Level {level} dengan boost penuh.",
   "club.status.dTitle": "HPO Anda di bawah minimal Level · {left} untuk memperbaikinya",
+  "club.status.dTitleSr": "HPO Anda di bawah minimal Level · perbaiki sebelum {date}",
   "club.status.eBody": "HPO Anda {short} di bawah minimal Level, jadi Anda menghasilkan 1.0× untuk sementara. Kembali di atasnya dan Level {level} langsung kembali.",
   "club.status.eTitle": "Level {level} ditangguhkan · pulihkan sebelum {date}",
   "club.status.errorBody": "Periksa koneksi Anda dan coba lagi.",

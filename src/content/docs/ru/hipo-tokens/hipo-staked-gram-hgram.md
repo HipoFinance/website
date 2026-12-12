@@ -13,4 +13,4 @@ description: "Что такое hGRAM: ликвидный токен, котор
 
 С hGRAM вы сохраняете **ликвидность, пока ваш GRAM приносит награды за стейкинг**. Вы также можете использовать hGRAM в различных [DeFi-активностях](/defi/) в TON.
 
-<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/nS7DcVXseyo" title="Dive into the World of hGRAM: Hipo Staked GRAM" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe class="docs-embed" src="https://www.youtube-nocookie.com/embed/nS7DcVXseyo" title="Погрузитесь в мир hGRAM: застейканный GRAM Hipo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

@@ -23,6 +23,7 @@
   "vs.compare.hipoEndLabel": "{stake} GRAM شما با Hipo امروز",
   "vs.compare.chartHeading": "چیزی که روز به روز از دست می‌دادید",
   "vs.compare.chartLead": "مجموع تجمعی آنچه همان استیک در هر پروتکل از دست می‌داد. Hipo خط بالایی است؛ هر پروتکل به اندازهٔ GRAM‌هایی که روی میز جا گذاشته، از آن پایین‌تر می‌رود. چیزی پیش‌بینی نشده — هر نقطه از یک قرارداد در یک بلاک واقعی خوانده شده است.",
+  "vs.compare.summary": "با {stake} GRAM استیک‌شده، Hipo به {end} GRAM می‌رسد و شما {earned} GRAM به دست می‌آورید.",
   "vs.compare.chartLabel": "GRAM اضافه به‌دست‌آمده با Hipo در مقایسه با دیگر پروتکل‌های استیکینگ نقدشونده، طی دو سال",
   "vs.compare.tableHeading": "استیک شما به کجا رسید",
   "vs.compare.colProtocol": "پروتکل",

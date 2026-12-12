@@ -47,7 +47,14 @@ const xLabel = (day: string) =>
   formatDate(locale, Date.parse(day + 'T00:00:00Z'), { month: 'short', year: '2-digit', timeZone: 'UTC' })
 ---
 
-<div class='-mx-2 overflow-x-auto px-2' dir='ltr'>
+<!-- On phones the chart scrolls sideways: a focusable region, named by the chart, so a keyboard can scroll it. -->
+<div
+  class='focus-visible:outline-accent -mx-2 overflow-x-auto px-2 focus-visible:outline-2'
+  dir='ltr'
+  tabindex='0'
+  role='region'
+  aria-labelledby='vsGapChart'
+>
   <svg
     id='vsGapChart'
     viewBox={`0 0 ${geo.width} ${geo.height}`}

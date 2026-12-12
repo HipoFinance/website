@@ -596,7 +596,13 @@ const Modals = observer(({ club }: Props) => {
       break
   }
   return (
-    <Sheet title={title} onClose={() => club.closeModal()} locked={locked} closeLabel={t('club.common.close')}>
+    <Sheet
+      key={modal.kind}
+      title={title}
+      onClose={() => club.closeModal()}
+      locked={locked}
+      closeLabel={t('club.common.close')}
+    >
       {body}
     </Sheet>
   )

@@ -9,6 +9,16 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-12 — Accessibility round 4: Club results, structure, and silent updates
+
+- The Club tells a screen-reader user how a money action ended: the sheet remounts on claim → claimDone and upgrade → upgradeDone, so focus moves into the result and its title is read, and "withdrawal sent" is announced; a busy Club button (Withdraw included) stays focusable with `aria-disabled` and no click handler, so Firefox and Safari no longer drop focus to the top of the page.
+- The grace countdown leaves the strip's live region (a sr-only line names the deadline instead), so it is no longer read out every minute; "Copied" is announced for the invite link and the multisig fields, whose button keeps the name "Copy".
+- Structure: `/stats/` card and chart titles are h2 (the spec said h3 inside a card, but the charts are sibling cards); the Mini App has a main region and an h1 on Stake and Club; the phone logo link is named "Hipo"; the 404 page has a main region; the docs title link sits in a "Documentation" nav.
+- Silent updates: `/vs/` announces Hipo's result 800 ms after typing or a chip click and puts it in the chart's label; LineChart and the HPO sparkline say they take arrow keys and read the chosen point on keyboard moves only. The HPO price chart gets the "Show table" the `/stats/` charts have, the round's one visible change, approved from before/after screenshots.
+- Smaller: the `/vs/` tables, every blog table (a new rehype plugin, `src/blog/rehype-table-scroll.mjs`) and the chart tables' scroll boxes are keyboard-focusable named regions; the balances drawer is `inert` while no wallet is connected; skeletons pulse only without reduced motion (the refresh spinner still spins); the copy-link icons have a 24 px hit area with no visual change; the two `/hpo/` videos have their own titles.
+- The new screen-reader texts are in every released locale, `hpo.watch.videoTitle` is removed, and the YouTube titles still in English in the fa, ar and ru docs are translated; the docs sidebar nav is now named "Contents" so the docs title's nav keeps "Documentation" (two landmarks may not share a name).
+- Left for later: text sizes that follow the browser's font setting (round 5), the blog's image tables, the Club confirm sheet's time limit, the hover-only exact TVL. Not money-audited (no-go by Behrang): in `MultisigGuidance.tsx` only the "Copied" announcement changed, and the copied text is unchanged. Spec: `specs/accessibility-round-4.md`.
+
 ## 2026-12-12 — Brand kit: the text coral on light follows the site
 
 - The brand kit's "Coral (on light)" is now #c03930, the site's text coral since accessibility round 3 (4.5:1 on white); #e0574b stays in the palette as "Coral headline (on light)" for large headlines, and the kit's README says the same. Rebuilt with `npm run brand-kit`.

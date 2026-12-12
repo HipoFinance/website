@@ -108,13 +108,13 @@ export function Button({
         ? 'min-h-11 px-[22px] py-3 '
         : 'min-h-12 px-[22px] py-3.5 '
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-control text-center text-body leading-normal cursor-pointer disabled:cursor-not-allowed ' +
+    'inline-flex items-center justify-center gap-2 rounded-control text-center text-body leading-normal cursor-pointer disabled:cursor-not-allowed aria-disabled:cursor-not-allowed ' +
     box
   const look = {
     primary:
-      'bg-accent-fill text-on-accent hover:bg-accent-fill-hover font-semibold disabled:bg-surface-raised disabled:hover:bg-surface-raised disabled:border disabled:border-border disabled:text-text-faint disabled:font-normal',
+      'bg-accent-fill text-on-accent hover:bg-accent-fill-hover font-semibold disabled:bg-surface-raised disabled:hover:bg-surface-raised disabled:border disabled:border-border disabled:text-text-faint disabled:font-normal aria-disabled:bg-surface-raised aria-disabled:hover:bg-surface-raised aria-disabled:border aria-disabled:border-border aria-disabled:text-text-faint aria-disabled:font-normal',
     secondary:
-      'border-border-control text-text hover:text-accent border font-normal disabled:bg-surface-raised disabled:border-border disabled:text-text-muted disabled:hover:text-text-muted',
+      'border-border-control text-text hover:text-accent border font-normal disabled:bg-surface-raised disabled:border-border disabled:text-text-muted disabled:hover:text-text-muted aria-disabled:bg-surface-raised aria-disabled:border-border aria-disabled:text-text-muted aria-disabled:hover:text-text-muted',
     quiet: 'text-text-muted hover:text-accent font-medium underline underline-offset-4',
   }[kind]
   if (href !== undefined) {
@@ -133,8 +133,9 @@ export function Button({
     <button
       type='button'
       className={base + look + ' ' + className}
-      onClick={onClick}
-      disabled={disabled || busy}
+      onClick={busy ? undefined : onClick}
+      disabled={disabled}
+      aria-disabled={busy ? 'true' : undefined}
       aria-busy={busy}
     >
       {busy && (
@@ -320,7 +321,7 @@ export function Row({ label, value, strong }: { label: ReactNode; value: ReactNo
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={'bg-surface-deep animate-pulse rounded-xl ' + className} aria-hidden='true'></div>
+  return <div className={'bg-surface-deep rounded-xl motion-safe:animate-pulse ' + className} aria-hidden='true'></div>
 }
 
 export function ErrorLine({ children }: { children?: ReactNode }) {
@@ -337,6 +338,10 @@ export function ErrorLine({ children }: { children?: ReactNode }) {
 // The modal: top-aligned 120px from the top on wide screens (the boards' dialogs hang from the top),
 // a bottom sheet on phones (§11). Escape and the backdrop close
 // it unless `locked` (a request is in flight).
+// A sheet that remounts (Modals keys it on the modal's kind, so claim to claimDone) hands the element that opened it to the next one, so
+// closing still returns focus there. The timeout restores focus when nobody took the handoff.
+let openerHandoff: Element | null = null
+
 export function Sheet({
   title,
   children,
@@ -363,15 +368,23 @@ export function Sheet({
   // Once, on mount: focus goes to the first control in the panel (else the panel), and back to the
   // element that had it when the sheet closes, if that is still in the page and enabled.
   useEffect(() => {
-    const opener = document.activeElement
+    const opener = openerHandoff ?? document.activeElement
+    openerHandoff = null
     const first = panel.current?.querySelector<HTMLElement>(
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
     )
     ;(first ?? panel.current)?.focus()
     return () => {
-      if (opener instanceof HTMLElement && opener.isConnected && !(opener as HTMLButtonElement).disabled) {
-        opener.focus()
-      }
+      openerHandoff = opener
+      setTimeout(() => {
+        if (openerHandoff !== opener) {
+          return
+        }
+        openerHandoff = null
+        if (opener instanceof HTMLElement && opener.isConnected && !(opener as HTMLButtonElement).disabled) {
+          opener.focus()
+        }
+      }, 0)
     }
   }, [])
   // While a request runs the buttons are disabled and × is removed; if the focused control went with
