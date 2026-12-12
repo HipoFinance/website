@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react'
 import type { Glyph } from './icons.tsx'
 import type { Tone } from './ClubModel.ts'
+import { useInertOutside } from '../ModalDialog.tsx'
 
 // M1: inside the Telegram Mini App cards are tighter (radius 18px, padding 16px). ClubPage provides
 // `club.tma` here, so Card, Strip and the other card-like boxes need no prop for it.
@@ -349,20 +350,52 @@ export function Sheet({
   locked?: boolean
   closeLabel: string
 }) {
+  const outer = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const titleId = useId()
+  // Read through refs: Modals passes a new onClose every render, which must not re-run the effects.
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+  const lockedRef = useRef(locked)
+  lockedRef.current = locked
+  // The outer wrapper, not the panel: the scrim beside the panel must stay live to take its click.
+  useInertOutside(outer)
+  // Once, on mount: focus goes to the first control in the panel (else the panel), and back to the
+  // element that had it when the sheet closes, if that is still in the page and enabled.
+  useEffect(() => {
+    const opener = document.activeElement
+    const first = panel.current?.querySelector<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    )
+    ;(first ?? panel.current)?.focus()
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected && !(opener as HTMLButtonElement).disabled) {
+        opener.focus()
+      }
+    }
+  }, [])
+  // While a request runs the buttons are disabled and × is removed; if the focused control went with
+  // them, focus falls to <body>. Put it on the panel instead, so it stays in the sheet.
+  useEffect(() => {
+    const active = document.activeElement
+    if (active == null || active === document.body || (active as HTMLButtonElement).disabled) {
+      panel.current?.focus()
+    }
+  }, [locked])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !locked) {
-        onClose()
+      if (e.key === 'Escape' && !lockedRef.current) {
+        onCloseRef.current()
       }
     }
     document.addEventListener('keydown', key)
-    panel.current?.focus()
     return () => document.removeEventListener('keydown', key)
-  }, [onClose, locked])
+  }, [])
   return (
-    <div className='fixed inset-0 z-40 flex items-end justify-center sm:items-start sm:px-6 sm:pt-[120px] sm:pb-6'>
+    <div
+      ref={outer}
+      className='fixed inset-0 z-40 flex items-end justify-center sm:items-start sm:px-6 sm:pt-[120px] sm:pb-6'
+    >
       <div className='bg-scrim absolute inset-0' onClick={() => !locked && onClose()} aria-hidden='true'></div>
       <div
         ref={panel}

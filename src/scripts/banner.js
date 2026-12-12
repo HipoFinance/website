@@ -140,6 +140,8 @@ let initBanner = () => {
   document.getElementById('close-banner')?.addEventListener('click', () => {
     document.documentElement.classList.add(OFF_CLASS)
     writeStorage(BANNER_KEY, HIDDEN_CODE)
+    // The close button is now hidden; keep keyboard focus in the page by moving it to the logo link.
+    document.querySelector('header a[href]')?.focus()
   })
 }
 

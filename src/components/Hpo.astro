@@ -309,7 +309,7 @@ const hpoFaq = await Promise.all(
         <div dir='ltr' class='relative -mt-2'>
           <svg
             id='hpoSparkline'
-            class='focus-visible:outline-accent rounded-input h-[120px] w-full touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-4'
+            class='focus-visible:outline-accent rounded-input h-[120px] w-full touch-pan-y outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid'
             tabindex='0'
             role='img'
             aria-label={t('app.chart.ariaNoData', { title: t('hpo.hero.pair'), range: t('app.chart.range1m') })}
@@ -511,9 +511,18 @@ const hpoFaq = await Promise.all(
                     />
                     <span>
                       {f.flame && '🔥 '}
-                      <span id={f.id} data-burned={f.flame ? supply?.burnedExact : undefined}>
+                      <span
+                        id={f.id}
+                        data-burned={f.flame ? supply?.burnedExact : undefined}
+                        aria-hidden={f.flame ? 'true' : undefined}
+                      >
                         {f.value ?? DASH}
                       </span>
+                      {f.flame && (
+                        <span class='sr-only' id='hpoBurnedText'>
+                          {f.value ?? DASH}
+                        </span>
+                      )}
                     </span>
                   </div>
                   <div class='text-text-muted text-label'>{t(f.label)}</div>
@@ -751,19 +760,23 @@ const hpoFaq = await Promise.all(
     <div class='flex flex-col gap-4'>
       {
         hpoFaq.map(({ entry, anchor, Content }, i) => (
-          <details
-            id={anchor}
-            open={i === 0}
-            class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
-          >
-            <summary class='anchor-host text-text text-lead cursor-pointer font-medium'>
-              {t('hpo.faq.item', { n: formatNumber(locale, entry.data.order), question: entry.data.question ?? '' })}
+          <div class='anchor-wrap relative'>
+            <details
+              id={anchor}
+              open={i === 0}
+              class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
+            >
+              <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
+                {t('hpo.faq.item', { n: formatNumber(locale, entry.data.order), question: entry.data.question ?? '' })}
+              </summary>
+              <div class='hpo-answer text-text-muted text-body flex flex-col gap-2.5 pt-3 leading-[1.6]'>
+                <Content />
+              </div>
+            </details>
+            <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
               <AnchorLink anchor={anchor} />
-            </summary>
-            <div class='hpo-answer text-text-muted text-body flex flex-col gap-2.5 pt-3 leading-[1.6]'>
-              <Content />
-            </div>
-          </details>
+            </span>
+          </div>
         ))
       }
     </div>

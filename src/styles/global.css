@@ -29,3 +29,11 @@ body {
 code:not(pre code) {
   overflow-wrap: anywhere;
 }
+
+/* Room above the fixed bottom tab bar (about 48px, below lg) when the browser scrolls a focused or
+   targeted element into view from below. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: 4rem;
+  }
+}

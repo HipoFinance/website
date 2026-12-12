@@ -14,12 +14,13 @@
 //
 // /stake/, /unstake/ and /stats/ get a body mirror; /rewards/ and /defi/ get their title block only
 // (the page's <h1>, ShellPageTitle.astro); /hpo/ is static Astro below the island and gets the header
-// alone. The body sits in the same <main id='main'> as App.tsx's, not on /hpo/. /club/ gets the header
-// alone too: its English strings live in the lazy Club chunk, so the shell cannot mirror its title.
+// alone. The body sits in the same <main id='main'> as App.tsx's, not on /hpo/. /club/ gets the header and
+// its title block (ShellClubTitle.astro, the page's <h1>).
 import type { Locale } from '../../../i18n/locale.ts'
 import type { AppStats, StatsCards } from '../../../data/gauge.ts'
 import type { StatsSeed } from '../../../data/stats.ts'
 import type { ShellPage } from '../../pages/shellJsonLd'
+import ShellClubTitle from './ShellClubTitle.astro'
 import ShellHeader from './ShellHeader.astro'
 import ShellPageTitle from './ShellPageTitle.astro'
 import ShellStakeForm from './ShellStakeForm.astro'
@@ -64,6 +65,7 @@ const isStakeForm = page === 'stake' || page === 'unstake'
           </>
         )}
         {page === 'stats' && <ShellStatsPage locale={locale} cards={cards} seed={seed} />}
+        {page === 'club' && <ShellClubTitle />}
         {(page === 'rewards' || page === 'defi') && <ShellPageTitle locale={locale} page={page} />}
       </main>
     )

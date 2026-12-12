@@ -9,6 +9,18 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-12 — Accessibility round 2: Club dialogs, menus, tooltips and the leftovers
+
+- One inert marker for every dialog (`useInertOutside` in `ModalDialog.tsx`): while one is open, everything outside the newest dialog is inert, except TonConnect's window and portals, the error display and the wallet-picker notice (`data-keep-live`). `App.tsx` no longer sets its own `inert`. Closing the top one of two moves focus into the one left.
+- Club sheets: focus moves in once and returns to the opener on close; it no longer jumps to the panel on every re-render (`onClose` read through a ref) and stays in the panel when a request disables the buttons. The backdrop still closes the sheet.
+- Wallet menu is a disclosure: no `menu`/`menuitem` roles (it had no arrow keys), `aria-controls` while open, Escape focuses the pill, and "Address copied" is read out through a `role="status"` span.
+- Stats tiles under the stake form read label first (DOM order with `flex-col-reverse`) and lose the hover-only `title`: a named 24 px "?" in each tile's top corner opens the explanation on hover and focus, Escape hides it. The icon is a lucide circle in the label's grey; the white "?" image of Transaction cost nearly vanishes on the light scheme and is left for round 3.
+- The HPO burned figure is read as its real value (a visually hidden copy) while the count-up is `aria-hidden`. Charts on /stats/ and the HPO sparkline show a ring on keyboard focus only (the sparkline showed Chrome's ring on a mouse click). Below `lg`, `scroll-padding-bottom` keeps a focused link clear of the bottom tab bar.
+- FAQ and HPO FAQ: the "Copy link" icon moves out of `<summary>` (a control inside a control, 47 axe `nested-interactive` nodes) to an `.anchor-wrap` overlay at the end of the question row, outside `<details>`, where a closed question would hide it.
+- /club/ has its title in the static HTML in every locale (`#club-title` JSON, `ClubTitle.tsx`, `ShellClubTitle.astro`), shown through the shell, both loading states and the loaded page at the same position, so the page has one `<h1>` at every stage; the Mini App still shows none.
+- Small fixes: the Stats ▲/▼ glyphs are `aria-hidden`; each unstake option is described by its own line; DeFi links name their partner ("Swap DeDust"); footer headings are `<h2>`; closing the banner focuses the logo link; the Club "Live" mark is `role="img"`; the amount alert renders once in the Mini App (round 1 had left two).
+- No new strings. Visual changes approved by Behrang from before/after screenshots. Not money-audited (no-go by Behrang). Left open: elements that mount behind an open Club sheet are not made inert; the Club title sits inside the `aria-busy` loading region. Declined: rem text sizes, announcing the polling spinner, focus on the shell-to-island swap. Round 3 (light-scheme contrast) is next. Spec: `specs/accessibility-round-2.md`.
+
 ## 2026-12-12 — Accessibility round 1: staking with a keyboard and a screen reader
 
 - The stake/unstake amount field is announced as "GRAM to stake" / "GRAM to receive" (it read "Max", because the Max button sat inside its label), carries `aria-invalid` and is linked to the hint lines under it; a wrong amount keeps a coral focus ring. The fee "?" is a named 24 px button with its tooltip as description and Escape to close. The static shell mirrors both.

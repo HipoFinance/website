@@ -95,7 +95,7 @@ const docsLinks = [
 
       <div class='flex flex-row flex-wrap gap-x-16 gap-y-8'>
         <div>
-          <h3 class='text-text-muted text-sm font-medium'>{t('site.footer.social')}</h3>
+          <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.social')}</h2>
           {
             socialLinks.map(({ href, label, external = true, hreflang }) => (
               <a
@@ -112,7 +112,7 @@ const docsLinks = [
         </div>
 
         <div>
-          <h3 class='text-text-muted text-sm font-medium'>{t('site.footer.docs')}</h3>
+          <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.docs')}</h2>
           {
             docsLinks.map(({ href, label, external }) => (
               <a
@@ -128,7 +128,7 @@ const docsLinks = [
         </div>
 
         <div>
-          <h3 class='text-text-muted text-sm font-medium'>{t('site.footer.compareHeading')}</h3>
+          <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.compareHeading')}</h2>
           {
             compareLinks.map(({ href, label }) => (
               <a class='hover:text-accent mt-3 block text-sm' href={href}>

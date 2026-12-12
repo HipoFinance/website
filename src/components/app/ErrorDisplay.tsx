@@ -10,7 +10,7 @@ interface Props {
 // appears inside it.
 const ErrorDisplay = observer(({ model }: Props) => {
   return (
-    <div role='alert'>
+    <div role='alert' data-keep-live=''>
       {model.errorMessage !== '' && (
         <div className='font-body bg-accent-fill text-on-accent fixed start-6 bottom-20 z-50 flex max-w-[min(40rem,calc(100vw-3rem))] rounded-2xl p-2 drop-shadow sm:bottom-2'>
           <img src='/images/app/error.svg' alt='' className='h-6' />

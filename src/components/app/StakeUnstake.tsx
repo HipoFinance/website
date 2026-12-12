@@ -230,6 +230,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                 <button
                   type='button'
                   aria-pressed={model.unstakeOption === 'best'}
+                  aria-describedby='unstake-option-best-line'
                   className={
                     'bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
                     (model.unstakeOption === 'best' ? 'border-accent' : 'border-border')
@@ -246,6 +247,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                 <button
                   type='button'
                   aria-pressed={model.unstakeOption === 'instant'}
+                  aria-describedby='unstake-option-instant-line'
                   className={
                     'bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
                     (model.unstakeOption === 'instant' ? 'border-accent' : 'border-border')
@@ -270,10 +272,16 @@ const StakeUnstake = observer(({ model }: Props) => {
                   stay one line tall on a phone. Both texts share one grid cell and the other one is only
                   invisible, so the line is as tall as the longer one and switching never moves the button. */}
               <div className='text-text-muted -mt-2.5 grid text-[12.5px] leading-[1.45]'>
-                <p className={'[grid-area:1/1]' + (model.unstakeOption === 'best' ? '' : ' invisible')}>
+                <p
+                  id='unstake-option-best-line'
+                  className={'[grid-area:1/1]' + (model.unstakeOption === 'best' ? '' : ' invisible')}
+                >
                   {`${t('app.stake.optionFullLine1')} · ${t('app.stake.optionFullLine2')}`}
                 </p>
-                <p className={'[grid-area:1/1]' + (model.unstakeOption === 'instant' ? '' : ' invisible')}>
+                <p
+                  id='unstake-option-instant-line'
+                  className={'[grid-area:1/1]' + (model.unstakeOption === 'instant' ? '' : ' invisible')}
+                >
                   {`${t('app.stake.optionInstantLine1')} · ${t('app.stake.optionInstantLine2')}`}
                 </p>
               </div>

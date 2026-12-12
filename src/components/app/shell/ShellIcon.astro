@@ -11,7 +11,7 @@
 // node_modules/lucide-react/dist/esm/icons/<name>.mjs when bumping lucide-react; a changed path
 // would show up as the icon shifting the moment the island mounts.
 interface Props {
-  name: 'coins' | 'gift' | 'chart-line' | 'arrow-right' | 'clock' | 'zap' | 'check' | 'hpo'
+  name: 'coins' | 'gift' | 'chart-line' | 'arrow-right' | 'clock' | 'zap' | 'check' | 'circle-help' | 'hpo'
   class?: string
   strokeWidth?: number
   // Mask id of the hpo coin; ids are page-global, so each place that renders it passes its own.
@@ -39,6 +39,11 @@ const paths: Record<Exclude<Props['name'], 'hpo'>, string[]> = {
   'arrow-right': ['<path d="M5 12h14"/>', '<path d="m12 5 7 7-7 7"/>'],
   clock: ['<circle cx="12" cy="12" r="10"/>', '<path d="M12 6v6l4 2"/>'],
   check: ['<path d="M20 6 9 17l-5-5"/>'],
+  'circle-help': [
+    '<circle cx="12" cy="12" r="10"/>',
+    '<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>',
+    '<path d="M12 17h.01"/>',
+  ],
   zap: [
     '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
   ],

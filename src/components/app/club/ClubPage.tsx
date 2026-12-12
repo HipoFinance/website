@@ -9,6 +9,7 @@ import RewardsTab from './RewardsTab.tsx'
 import FriendsTab from './FriendsTab.tsx'
 import CommunityTab from './CommunityTab.tsx'
 import Modals from './Modals.tsx'
+import ClubTitle from './ClubTitle.tsx'
 import { ClockIcon } from './icons.tsx'
 import { Button, Card, ErrorLine, Skeleton, TmaContext } from './ui.tsx'
 
@@ -142,7 +143,7 @@ function readCommunitySeen(): boolean {
 // The "live" mark on the Community tab: a green dot that pulses until the member has opened the tab,
 // and from md up on the web a "Live" pill after it. Hidden once the server says Community is off.
 const LiveMark = ({ label, seen, pill }: { label: string; seen: boolean; pill: boolean }) => (
-  <span className='inline-flex shrink-0 items-center gap-1.5' aria-label={label} title={label}>
+  <span className='inline-flex shrink-0 items-center gap-1.5' role='img' aria-label={label} title={label}>
     <span className='relative inline-flex h-2 w-2' aria-hidden='true'>
       {!seen && (
         <span className='bg-tone-success-fg absolute inline-flex h-full w-full rounded-full opacity-75 motion-safe:animate-ping'></span>
@@ -292,7 +293,7 @@ const ClubPage = observer(({ model }: Props) => {
           <p className='text-text-muted'>{model.t('app.reward.tryAgain')}</p>
         ) : (
           <>
-            <Skeleton className='h-11 max-w-md rounded-full' />
+            {model.isTelegram ? <Skeleton className='h-11 max-w-md rounded-full' /> : <ClubTitle model={model} />}
             <Skeleton className='h-24' />
           </>
         )}

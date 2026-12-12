@@ -14,6 +14,7 @@ const WalletPickerNotice = observer(({ model }: Props) => {
   return (
     <div
       role='alert'
+      data-keep-live=''
       className='font-body bg-accent-fill text-on-accent fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-[min(28rem,calc(100vw-2rem))] items-center gap-2 rounded-2xl p-3 drop-shadow sm:bottom-4'
     >
       <img src='/images/app/error.svg' alt='' className='h-6 shrink-0' />

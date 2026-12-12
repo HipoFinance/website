@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Check, ChevronDown, Copy, LogOut } from 'lucide-react'
 import { Model } from './Model'
@@ -17,6 +17,8 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const pillRef = useRef<HTMLButtonElement>(null)
+  const menuId = useId()
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   // Read by the copy callback, which can resolve after the menu has closed: a slow clipboard write
   // must not then start a timer that would close the menu the next time it opens.
@@ -37,6 +39,7 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
+        pillRef.current?.focus()
       }
     }
     document.addEventListener('click', onClick)
@@ -65,8 +68,9 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
     <div ref={rootRef} className={'relative shrink-0' + (className == null ? '' : ' ' + className)}>
       <button
         type='button'
-        aria-haspopup='menu'
+        ref={pillRef}
         aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
         aria-label={model.t('app.header.walletMenu', { address: model.isolate(model.connectedAddressShort) })}
         className={pillClassName + ' flex items-center gap-1.5'}
         onClick={() => {
@@ -82,7 +86,7 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
 
       {open && (
         <div
-          role='menu'
+          id={menuId}
           className={
             'border-border bg-surface absolute end-0 top-full z-20 mt-2 min-w-44 rounded-xl border py-1.5 shadow-lg ' +
             (panelClassName ?? '')
@@ -90,7 +94,6 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
         >
           <button
             type='button'
-            role='menuitem'
             className={itemClass}
             onClick={() => {
               // No clipboard API at all (an insecure origin) does nothing rather than throw.
@@ -117,9 +120,11 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
             )}
             {copied ? model.t('app.header.addressCopied') : model.t('app.header.copyAddress')}
           </button>
+          <span role='status' className='sr-only'>
+            {copied ? model.t('app.header.addressCopied') : ''}
+          </span>
           <button
             type='button'
-            role='menuitem'
             className={itemClass}
             onClick={() => {
               setOpen(false)

@@ -587,7 +587,10 @@ const LineChart = ({
             width={size.width}
             height={size.height}
             viewBox={`0 0 ${size.width} ${size.height}`}
-            className={'touch-pan-y outline-none select-none' + (status === 'refreshing' ? ' opacity-60' : '')}
+            className={
+              'focus-visible:outline-accent rounded-input touch-pan-y outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid' +
+              (status === 'refreshing' ? ' opacity-60' : '')
+            }
             tabIndex={0}
             role='img'
             aria-label={ariaLabel}

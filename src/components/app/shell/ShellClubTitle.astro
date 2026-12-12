@@ -1,0 +1,27 @@
+---
+// Static mirror of the Club's title block (club/ClubTitle.tsx, which copies Header's in ClubPage.tsx), so
+// the static HTML of /club/ carries the page's <h1>. The tab comes from the URL. Classes are copied from the
+// React components and must stay copied; see ShellHeader.astro.
+import { localeOf, stripLocale } from '../../../i18n/locale.ts'
+import { getT } from '../../../i18n/t.ts'
+
+const locale = localeOf(Astro)
+const { t } = getT(locale, ['club'])
+const { path } = stripLocale(Astro.url.pathname)
+const tab = path.split('/')[2] ?? ''
+const subtitle =
+  {
+    rewards: 'club.header.subtitleRewards',
+    friends: 'club.header.subtitleFriends',
+    community: 'club.header.subtitleCommunity',
+  }[tab] ?? 'club.header.subtitle'
+---
+
+<div class='mx-auto flex w-full max-w-[1232px] flex-col gap-4 px-4 pt-2 sm:px-6'>
+  <div class='flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-4'>
+    <div class='flex min-w-0 flex-col gap-1.5'>
+      <h1 class='font-display text-display leading-[1.1] font-extrabold' set:text={t('club.header.title')} />
+      <p class='text-text-muted text-lead leading-normal' set:text={t(subtitle)} />
+    </div>
+  </div>
+</div>

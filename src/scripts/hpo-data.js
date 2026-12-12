@@ -65,6 +65,7 @@ function start() {
   burnedTarget = Number(elBurned?.dataset.burned) > 0 ? Number(elBurned.dataset.burned) : undefined
   burnedSeen = false
   burnedShown = elBurned == null || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  setBurnedText()
 
   if (!burnedShown) {
     if (burnedTarget !== undefined) {
@@ -104,6 +105,13 @@ function stop() {
   io = undefined
 }
 
+// The screen-reader copy of the burned figure: always the final number, never a count-up frame.
+function setBurnedText() {
+  if (burnedTarget !== undefined) {
+    SetText(document.getElementById('hpoBurnedText'), formatNumber(locale, Math.round(burnedTarget)))
+  }
+}
+
 function countBurnedUp() {
   if (burnedShown || !burnedSeen || burnedTarget === undefined) {
     return
@@ -136,6 +144,7 @@ let updateSupply = (data) => {
     return
   }
   burnedTarget = supply.burnedExact
+  setBurnedText()
   if (burnedShown) {
     SetText(elBurned, supply.burned)
   } else {

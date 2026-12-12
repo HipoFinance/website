@@ -49,7 +49,15 @@ const StatCard = ({ value, label, caption, accent, delta, exact }: StatCardProps
     <div className='text-text-muted text-sm'>{label}</div>
     {delta != null ? (
       <div className={'text-label pt-1 font-medium ' + (delta.direction === 'up' ? 'text-positive' : 'text-accent')}>
-        {delta.text}
+        {delta.text.split(/([▲▼])/).map((part, i) =>
+          part === '▲' || part === '▼' ? (
+            <span key={i} aria-hidden='true'>
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}
       </div>
     ) : (
       caption != null && <div className='text-text-faint text-label pt-1 font-medium'>{caption}</div>

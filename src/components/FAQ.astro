@@ -79,19 +79,23 @@ const groups = sections.map((section) => ({
             </h2>
             <div class='flex flex-col gap-3'>
               {group.items.map(({ entry, anchor, Content }, i) => (
-                <details
-                  id={anchor}
-                  open={gi === 0 && i === 0}
-                  class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
-                >
-                  <summary class='anchor-host text-text text-lead cursor-pointer font-medium'>
-                    {entry.data.question}
+                <div class='anchor-wrap relative'>
+                  <details
+                    id={anchor}
+                    open={gi === 0 && i === 0}
+                    class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
+                  >
+                    <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
+                      {entry.data.question}
+                    </summary>
+                    <div class='prose-answer text-text-muted text-body pt-3 leading-[1.6]'>
+                      <Content />
+                    </div>
+                  </details>
+                  <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
                     <AnchorLink anchor={anchor} />
-                  </summary>
-                  <div class='prose-answer text-text-muted text-body pt-3 leading-[1.6]'>
-                    <Content />
-                  </div>
-                </details>
+                  </span>
+                </div>
               ))}
             </div>
           </section>

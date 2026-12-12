@@ -8,6 +8,7 @@
 import type { Locale } from '../../../i18n/locale.ts'
 import { getT } from '../../../i18n/t.ts'
 import type { AppStats } from '../../../data/gauge.ts'
+import ShellIcon from './ShellIcon.astro'
 
 interface Props {
   locale: Locale
@@ -17,10 +18,26 @@ interface Props {
 const { locale, stats } = Astro.props
 const { t } = getT(locale, ['app'])
 
-const tiles: { label: string; tooltip: string; value?: string; accent?: boolean }[] = [
-  { label: t('app.stats.apyWindow'), tooltip: t('app.stats.apyTooltip'), value: stats.apy, accent: true },
-  { label: t('app.stats.gramStaked'), tooltip: t('app.stats.gramStakedTooltip'), value: stats.staked },
-  { label: t('app.stats.hgramHolders'), tooltip: t('app.stats.hgramHoldersTooltip'), value: stats.holders },
+const tiles: { id: string; label: string; tooltip: string; value?: string; accent?: boolean }[] = [
+  {
+    id: 'stats-tip-apy',
+    label: t('app.stats.apyWindow'),
+    tooltip: t('app.stats.apyTooltip'),
+    value: stats.apy,
+    accent: true,
+  },
+  {
+    id: 'stats-tip-staked',
+    label: t('app.stats.gramStaked'),
+    tooltip: t('app.stats.gramStakedTooltip'),
+    value: stats.staked,
+  },
+  {
+    id: 'stats-tip-holders',
+    label: t('app.stats.hgramHolders'),
+    tooltip: t('app.stats.hgramHoldersTooltip'),
+    value: stats.holders,
+  },
 ]
 ---
 
@@ -28,13 +45,29 @@ const tiles: { label: string; tooltip: string; value?: string; accent?: boolean 
   <div class='mx-auto w-full max-w-[480px]'>
     <div class='grid grid-cols-1 gap-3 sm:grid-cols-3'>
       {
-        tiles.map(({ label, tooltip, value, accent }) => (
-          <div class='border-border bg-surface rounded-card border px-5 py-4'>
+        tiles.map(({ id, label, tooltip, value, accent }) => (
+          <div class='border-border bg-surface rounded-card relative flex flex-col-reverse justify-end border px-5 py-4'>
+            <div>
+              <p class='text-text-muted text-sm' set:text={label} />
+              <button
+                type='button'
+                aria-label={label}
+                aria-describedby={id}
+                class='peer focus-visible:outline-accent text-text-muted hover:text-text absolute end-2 top-2 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+              >
+                <ShellIcon name='circle-help' class='size-4' />
+              </button>
+              <p
+                id={id}
+                role='tooltip'
+                class='border-border bg-surface-deep text-text-muted absolute inset-x-0 top-full z-10 mt-1 hidden rounded-xl border p-4 text-xs font-normal shadow-xl peer-hover:block peer-focus:block'
+                set:text={tooltip}
+              />
+            </div>
             <p
               class={'font-display num font-heading text-2xl ' + (accent === true ? 'text-positive' : 'text-text')}
               set:text={value ?? '—'}
             />
-            <p class='text-text-muted text-sm' title={tooltip} set:text={label} />
           </div>
         ))
       }
