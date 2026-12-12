@@ -151,9 +151,9 @@ const idle = 'text-text-muted hover:text-accent'
             type='button'
             aria-label={t('app.stake.transactionCost')}
             aria-describedby='fee-tip'
-            class='peer focus-visible:outline-accent -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+            class='peer focus-visible:outline-accent text-text-muted hover:text-text -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
           >
-            <img src='/images/app/question-dark.svg' class='w-4' alt='' />
+            <ShellIcon name='circle-help' class='size-4' />
           </button>
           <p
             id='fee-tip'
@@ -169,7 +169,7 @@ const idle = 'text-text-muted hover:text-accent'
     <p
       class='text-text-faint text-label pt-5 text-center'
       set:html={tHtml('app.stake.questions', {
-        link: `<a class="text-accent hover:text-accent-hover" href="https://t.me/hipo_chat" target="_blank" rel="noopener noreferrer">${t('app.stake.askOnTelegram')}</a>`,
+        link: `<a class="text-accent hover:text-accent-hover underline underline-offset-2" href="https://t.me/hipo_chat" target="_blank" rel="noopener noreferrer">${t('app.stake.askOnTelegram')}</a>`,
       })}
     />
 

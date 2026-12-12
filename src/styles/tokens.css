@@ -80,19 +80,26 @@
   --color-text-muted: #b8ada6;
   --color-text-faint: #9c918a;
 
-  /* Coral plays two roles and they diverge in light mode.
-     As a FOREGROUND (links, the hero highlight, the APY stat, hover states) it has to earn its
-     contrast against the page, so it darkens to #e0574b on cream — that is `--color-accent`.
+  /* Coral plays three roles and they diverge in light mode.
+     As a FOREGROUND (links, small coral text, hover states) it has to earn 4.5:1 against the page,
+     so it darkens to #c03930 on cream — that is `--color-accent`. Large display text (the hero
+     highlight, section titles) needs only 3:1 and keeps #e0574b — that is `--color-accent-display`.
      As a SOLID FILL behind --color-on-accent text (buttons, the banner, the step numerals) it is
      the fixed brand coral in both themes — that is `--color-accent-fill`. */
   --color-accent: #ff7e73;
   --color-accent-hover: #ff958c;
+  /* Coral for large display text only (3:1 is enough there); keeps the brand coral on cream. */
+  --color-accent-display: #ff7e73;
   --color-accent-fill: #ff7e73;
   --color-accent-fill-hover: #ff958c;
   --color-accent-shadow: #c1544a;
   --color-on-accent: #2b1410;
 
   --color-positive: #4ade80;
+  /* A small green pill (the /vs/ "0% fee"): green text on a tint of itself on dark; on light that is
+     3.7:1, so light takes the success-tone pair instead. */
+  --color-badge-positive-bg: color-mix(in oklab, var(--color-positive) 15%, transparent);
+  --color-badge-positive-fg: var(--color-positive);
 
   /* The dimmed page behind a modal (the wireframe's rgba(15, 12, 11, 0.78)). The light block keeps
      the plain black at 60% the modals used before the token existed. */
@@ -197,19 +204,25 @@
     --color-border: #e7dccf;
     --color-border-strong: #dbcdb9;
     --color-text: #291f20;
-    --color-text-muted: #6f6058;
+    --color-text-muted: #6e5f57;
     /* Darker than the #8d7f76 it shared with the dark scheme until 2026-11-08, which was 3.6:1 on
-       cream; this holds 4.5:1 on bg, surface and surface-raised. */
-    --color-text-faint: #776a62;
+       cream; this holds 4.5:1 on bg, surface and surface-deep. */
+    --color-text-faint: #74675f;
 
-    --color-accent: #e0574b;
-    --color-accent-hover: #c9483c;
+    /* Holds 4.5:1 on surface-deep too, for the phone tab bar's active label. Large coral text
+       uses --color-accent-display. */
+    --color-accent: #c03930;
+    --color-accent-hover: #a5302a;
+    /* Coral for large display text only (3:1 is enough there); keeps the brand coral on cream. */
+    --color-accent-display: #e0574b;
     /* --color-accent-fill, its hover, --color-accent-shadow and --color-on-accent are brand
        constants and deliberately not re-declared. */
 
-    /* Halfway between #16a34a (3.3:1 on white, too faint) and #1d7a3c (tone-success-fg, which read
-       too dark): 4.2:1 on surface, 3.9:1 on bg. Chosen by eye on 2026-12-09, over full AA. */
-    --color-positive: #1a8e43;
+    /* Moved from #1a8e43, which Behrang chose by eye on 2026-12-09, to #0e883e on 2026-12-12:
+       4.56:1 on white. */
+    --color-positive: #0e883e;
+    --color-badge-positive-bg: var(--color-tone-success-bg);
+    --color-badge-positive-fg: var(--color-tone-success-fg);
     --color-scrim: rgba(0, 0, 0, 0.6);
 
     /* The coin's own purple holds its contrast on cream. */

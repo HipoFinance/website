@@ -394,6 +394,13 @@
     font-size: var(--text-body);
   }
 
+  /* Starlight's skip link paints on-accent text on --sl-color-text-accent, the text coral, which on
+     cream is too dark under that text (3.2:1). A solid fill takes the fill coral, as the site's buttons do.
+     `body >`: the "Overview" entry of "On this page" links to #_top too. */
+  body > a[href='#_top']:focus {
+    background-color: var(--color-accent-fill);
+  }
+
   /* Prev/next cards: faint label, coral title, flat. */
   .pagination-links a {
     color: var(--color-text-faint);
@@ -406,7 +413,8 @@
     border-color: var(--color-accent);
   }
   .pagination-links .link-title {
-    color: var(--color-accent);
+    /* Large display text: the brand coral holds the 3:1 large text needs (round 3). */
+    color: var(--color-accent-display);
     font-family: var(--font-display);
     font-weight: var(--font-weight-heading);
   }

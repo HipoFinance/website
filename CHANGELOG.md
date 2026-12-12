@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-12 — Accessibility round 3: contrast on the light scheme
+
+- A scan of 15 pages (axe, light and dark, 1280 and 390) found about 750 light-scheme texts under WCAG AA and none on dark; after the change it finds no `color-contrast` and no `link-in-text-block` violation in either scheme.
+- Light tokens, each darkened in OKLCH lightness only: `text-faint` #776a62 → #74675f (the footer, 4.33 → 4.54:1 on surface-deep), `text-muted` #6f6058 → #6e5f57 (Max), `accent` #e0574b → #c03930 (links and small coral text, 4.51:1 even on surface-deep where the phone tab bar's active label sits), `accent-hover` → #a5302a, `positive` #1a8e43 → #0e883e (4.2 → 4.56:1 on white; Behrang had chosen #1a8e43 by eye on 2026-12-09 and approved the step).
+- New `--color-accent-display` (light #e0574b, dark #ff7e73) keeps the brand coral on large display text, which needs only 3:1: the hero highlights, `/hpo/`'s hero, the FAQ section titles, the `/vs/` and compare highlights, the 404 figure and the docs prev/next titles. A deeper coral there looked brick-red. The 19 px `/hpo/` investor titles stay on `accent`: at the fa/ar weight of 600 they are normal text.
+- Links inside running text are underlined (FAQ and HPO FAQ answers, `/hpo/`'s in-sentence links and burn footnotes, also when `hpo-data.js` rebuilds them, home's "Meet Hipo Club →", "Ask us on Telegram"). The `/vs/` "0% fee" pill takes the success-tone pair on light only, through a new `badge-positive` token pair (dark keeps its look). The fee "?" is the grey lucide icon the stats tiles use, in both schemes. The docs skip link takes the fill coral, since the deeper text coral was 3.2:1 under its dark text.
+- TonConnect's light `colorsSet` in `Model.ts` follows the tokens (colour strings only), and the styling notes list the three coral tokens. Left as is: the brand kit still names #e0574b as coral for text on light, now the display-only value; `question-dark.svg` is unused. Visual changes approved by Behrang from before/after screenshots. Not money-audited (no-go by Behrang): `Model.ts` changes only colour strings. Spec: `specs/accessibility-round-3.md`.
+
 ## 2026-12-12 — Accessibility round 2: Club dialogs, menus, tooltips and the leftovers
 
 - One inert marker for every dialog (`useInertOutside` in `ModalDialog.tsx`): while one is open, everything outside the newest dialog is inert, except TonConnect's window and portals, the error display and the wallet-picker notice (`data-keep-live`). `App.tsx` no longer sets its own `inert`. Closing the top one of two moves focus into the one left.

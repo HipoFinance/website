@@ -93,7 +93,7 @@ const why = [
       <h1
         class='font-display text-text sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:text-[60px] lg:leading-[1.08]'
         set:html={tHtml('landing.hero.title', {
-          accent: `<span class="text-accent">${t('landing.hero.titleAccent')}</span>`,
+          accent: `<span class="text-accent-display">${t('landing.hero.titleAccent')}</span>`,
         })}
       />
 
@@ -225,7 +225,9 @@ const why = [
         <div class='font-display text-text font-heading text-xl'>{t('landing.how.step3.title')}</div>
         <div class='text-text-muted text-body leading-[1.55]'>
           {t('landing.how.step3.body')}
-          <a href='#hipo-club' class='text-accent hover:text-accent-hover'>{t('landing.how.step3.link')}</a>
+          <a href='#hipo-club' class='text-accent hover:text-accent-hover underline underline-offset-2'
+            >{t('landing.how.step3.link')}</a
+          >
         </div>
       </div>
       <div class='border-border bg-surface rounded-card flex snap-start flex-col gap-3 border p-6'>

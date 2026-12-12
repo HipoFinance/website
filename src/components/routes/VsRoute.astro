@@ -120,7 +120,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
       </div>
 
       <h1
-        class='font-display text-text [&_em]:text-accent sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08] [&_em]:not-italic'
+        class='font-display text-text [&_em]:text-accent-display sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08] [&_em]:not-italic'
         set:html={tHtml('vs.hero.title')}
       />
 
@@ -318,7 +318,9 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
             <tr class='border-border border-b'>
               <td class='text-text p-4 font-medium'>
                 Hipo
-                <span class='bg-positive/15 text-positive ms-2 rounded-full px-2 py-0.5 text-[11.5px] font-medium'>
+                <span
+                  class='bg-badge-positive-bg text-badge-positive-fg ms-2 rounded-full px-2 py-0.5 text-[11.5px] font-medium'
+                >
                   {t('vs.compare.youAreHere')}
                 </span>
               </td>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Model } from './Model'
-import { Clock, Zap, ArrowRight, Check } from 'lucide-react'
+import { Clock, Zap, ArrowRight, Check, CircleHelp } from 'lucide-react'
 import { nodes } from './Interpolate'
 import { onAmountInput } from './amountInput'
 
@@ -56,7 +56,7 @@ const StakeUnstake = observer(({ model }: Props) => {
       {nodes(t('app.stake.questions'), {
         link: (
           <a
-            className='text-accent hover:text-accent-hover'
+            className='text-accent hover:text-accent-hover underline underline-offset-2'
             href='https://t.me/hipo_chat'
             target='_blank'
             rel='noopener noreferrer'
@@ -341,7 +341,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                 type='button'
                 aria-label={t('app.stake.transactionCost')}
                 aria-describedby='fee-tip'
-                className='peer focus-visible:outline-accent -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+                className='peer focus-visible:outline-accent text-text-muted hover:text-text -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') {
                     setTipHidden(true)
@@ -354,7 +354,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                   setTipHidden(false)
                 }}
               >
-                <img src='/images/app/question-dark.svg' className='w-4' alt='' />
+                <CircleHelp className='size-4' aria-hidden='true' />
               </button>
               <p
                 id='fee-tip'

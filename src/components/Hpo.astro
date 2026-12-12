@@ -205,7 +205,7 @@ const tokenomicsDocs = localizedPath('/docs/hipo-tokens/hipo-governance-token-hp
 const clubDocs = localizedPath('/docs/giveaways-and-prizes/hipo-club/', locale)
 const supplyDocs = localizedPath('/docs/hipo-tokens/hipo-governance-token-hpo/hpo-tokens-distribution/', locale)
 const link = (href: string, label: string, external = false) =>
-  `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''} class="text-accent">${label}</a>`
+  `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''} class="text-accent underline underline-offset-2">${label}</a>`
 
 // The FAQ answers come from the `prose` collection: src/content/prose/<locale>/hpo-faq/<nn>-<slug>.md;
 // each one gets the anchor hpoFaqAnchor() derives, so questions are deep-linkable like /faq/.
@@ -231,7 +231,7 @@ const hpoFaq = await Promise.all(
     <div class='flex flex-col items-start gap-[22px]'>
       <h1
         class='font-display font-heading text-[40px] leading-[1.1] hyphens-auto sm:text-[54px]'
-        set:html={tHtml('hpo.hero.title', { accent: '<span class="text-accent">HPO</span>' })}
+        set:html={tHtml('hpo.hero.title', { accent: '<span class="text-accent-display">HPO</span>' })}
       />
       <p class='text-text-muted max-w-[480px] text-[19px] leading-[1.6]'>{t('hpo.hero.lead')}</p>
       <div class='flex flex-wrap items-center gap-3.5'>
@@ -591,7 +591,7 @@ const hpoFaq = await Promise.all(
                             href={href}
                             target='_blank'
                             rel='noopener noreferrer'
-                            class='text-accent'
+                            class='text-accent underline underline-offset-2'
                             aria-label={t('hpo.tokenomics.burnTx', { n: i + 1 })}
                           >
                             {formatNumber(locale, i + 1)}
@@ -622,7 +622,8 @@ const hpoFaq = await Promise.all(
           <p class='text-text-muted text-body mt-5 leading-[1.55]'>
             {t('hpo.tokenomics.live')}
             {t('hpo.tokenomics.body')}
-            <a href={tokenomicsDocs} class='text-accent'>{t('hpo.tokenomics.learnMore')}</a>
+            <a href={tokenomicsDocs} class='text-accent underline underline-offset-2'>{t('hpo.tokenomics.learnMore')}</a
+            >
           </p>
         </div>
       </div>
@@ -820,5 +821,7 @@ const hpoFaq = await Promise.all(
   }
   .hpo-answer :global(a) {
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>

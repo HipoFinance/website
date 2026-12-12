@@ -299,7 +299,7 @@ function updateBurns(data) {
           a.href = href
           a.target = '_blank'
           a.rel = 'noopener noreferrer'
-          a.className = 'text-accent'
+          a.className = 'text-accent underline underline-offset-2'
           a.setAttribute('aria-label', interpolate(list.dataset.txLabel ?? '', { n: i + 1 }))
           a.textContent = formatNumber(locale, i + 1)
           txs.append(a)

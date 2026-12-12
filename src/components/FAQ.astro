@@ -73,7 +73,7 @@ const groups = sections.map((section) => ({
       {
         groups.map((group, gi) => (
           <section id={group.id} class='scroll-mt-6 pb-6'>
-            <h2 class='anchor-host font-display text-accent sm:text-section font-heading mb-4 text-2xl'>
+            <h2 class='anchor-host font-display text-accent-display sm:text-section font-heading mb-4 text-2xl'>
               {group.heading}
               <AnchorLink anchor={group.id} />
             </h2>
@@ -123,6 +123,8 @@ const groups = sections.map((section) => ({
   }
   .prose-answer :global(a) {
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   @media (hover: hover) {
     .prose-answer :global(a:hover) {

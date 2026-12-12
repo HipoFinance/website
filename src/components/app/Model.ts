@@ -3884,14 +3884,14 @@ export class Model {
             },
             text: {
               primary: '#291f20', // dialog text
-              secondary: '#6f6058', // dialog subtitle
+              secondary: '#6e5f57', // dialog subtitle
             },
             icon: {
               primary: '#291f20', // browser extension icon
-              secondary: '#6f6058', // dialog close
+              secondary: '#6e5f57', // dialog close
               tertiary: '#291f20', // loading indicator
-              success: '#1a8e43', // success notification color
-              error: '#e0574b', // error notification color
+              success: '#0e883e', // success notification color
+              error: '#c03930', // error notification color
             },
             constant: {
               black: '#291f20', // qrcode color
