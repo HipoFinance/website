@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "Всего заработано HPO",
   "app.reward.tryAgain": "Упс! Попробуйте ещё раз чуть позже.",
   "app.reward.valueInGram": "Стоимость в GRAM",
+  "app.stake.amountLabelStake": "Сумма GRAM для стейкинга",
+  "app.stake.amountLabelUnstake": "Сумма GRAM к получению",
   "app.stake.amountPlaceholder": "Сумма",
   "app.stake.askOnTelegram": "Спросите нас в Telegram",
   "app.stake.audits": "Аудиты",

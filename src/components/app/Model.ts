@@ -813,6 +813,9 @@ export class Model {
   timeoutEndpointProbe?: ReturnType<typeof setTimeout>
   timeoutReadLastBlock?: ReturnType<typeof setTimeout>
   timeoutErrorMessage?: ReturnType<typeof setTimeout>
+  // True while the message shown is the network error, so a recovered read (or a page that never
+  // reads) can clear it. A flag, not a text comparison: the catalog can change language meanwhile.
+  errorIsNetwork = false
   timeoutHipoGauge?: ReturnType<typeof setTimeout>
   timeoutMultisigHint?: ReturnType<typeof setTimeout>
   timeoutDeepLink?: ReturnType<typeof setTimeout>
@@ -2686,12 +2689,14 @@ export class Model {
     this.ongoingRequests -= 1
   }
 
-  setErrorMessage = (errorMessage: string, delay: number) => {
+  // No delay: the message stays until it is replaced, cleared, or the person closes it.
+  setErrorMessage = (errorMessage: string, delay?: number) => {
     this.errorMessage = errorMessage
+    this.errorIsNetwork = false
     clearTimeout(this.timeoutErrorMessage)
-    if (errorMessage !== '') {
+    if (errorMessage !== '' && delay != null) {
       this.timeoutErrorMessage = setTimeout(() => {
-        this.setErrorMessage('', 0)
+        this.setErrorMessage('')
       }, delay)
     }
   }
@@ -2978,6 +2983,10 @@ export class Model {
     // init() re-runs on every page change, a pending transaction's finally, the retry). Leaving them
     // re-runs the autorun, which reads at once (specs/one-header-across-site.md, phase 2).
     if (document.hidden || activePage === 'hpo' || activePage === 'defi') {
+      // These pages never read, so nothing would ever clear a network error carried over to them.
+      if (!document.hidden && this.errorIsNetwork) {
+        this.setErrorMessage('')
+      }
       return
     }
     this.scheduleNextBlockRead()
@@ -3095,12 +3104,21 @@ export class Model {
         this.wallet = wallet
         this.walletState = walletState
         this.lastBlock = lastBlock
+        // The network answered again: drop its error, but not an unrelated one.
+        if (this.errorIsNetwork) {
+          this.setErrorMessage('')
+        }
       })
     } catch {
       if (!sameAddress(address, this.address)) {
         return
       }
-      this.setErrorMessage(this.t('app.model.errorTonAccess'), retryDelay - 500)
+      // /hpo/ and /defi/ show nothing read from the chain, so a read that fails there (one already in
+      // flight when the page changed, or a failover's restarted read) says nothing to the visitor.
+      if (this.activePage !== 'hpo' && this.activePage !== 'defi') {
+        this.setErrorMessage(this.t('app.model.errorTonAccess'))
+        this.errorIsNetwork = true
+      }
       clearTimeout(this.timeoutReadLastBlock)
       this.timeoutReadLastBlock = setTimeout(() => void this.readLastBlock(), retryDelay)
       // Last, so that a failover's restarted read owns the timer, not this retry.
@@ -3179,7 +3197,7 @@ export class Model {
       send.catch(() => undefined)
       if (e instanceof StaleSessionError || isNotConnectedError(e)) {
         void tonConnectUI.disconnect()
-        this.setErrorMessage(this.t('app.model.errorSessionExpired'), 10000)
+        this.setErrorMessage(this.t('app.model.errorSessionExpired'))
       }
       throw e
     } finally {

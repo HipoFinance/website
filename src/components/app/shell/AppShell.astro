@@ -12,14 +12,16 @@
 // AppLayout inlines that payload as #gauge-data and Model seeds itself from it, so the island
 // reproduces those numbers on its first paint too.
 //
-// /stake/, /unstake/ and /stats/ get a body mirror. /rewards/ shows nothing until a wallet is
-// connected, /defi/ still wants its own pass, and /hpo/ is static Astro below the island; those three
-// get the header alone, which is still an improvement on a bare spinner.
+// /stake/, /unstake/ and /stats/ get a body mirror; /rewards/ and /defi/ get their title block only
+// (the page's <h1>, ShellPageTitle.astro); /hpo/ is static Astro below the island and gets the header
+// alone. The body sits in the same <main id='main'> as App.tsx's, not on /hpo/. /club/ gets the header
+// alone too: its English strings live in the lazy Club chunk, so the shell cannot mirror its title.
 import type { Locale } from '../../../i18n/locale.ts'
 import type { AppStats, StatsCards } from '../../../data/gauge.ts'
 import type { StatsSeed } from '../../../data/stats.ts'
 import type { ShellPage } from '../../pages/shellJsonLd'
 import ShellHeader from './ShellHeader.astro'
+import ShellPageTitle from './ShellPageTitle.astro'
 import ShellStakeForm from './ShellStakeForm.astro'
 import ShellStats from './ShellStats.astro'
 import ShellStatsPage from './ShellStatsPage.astro'
@@ -53,12 +55,17 @@ const isStakeForm = page === 'stake' || page === 'unstake'
 <div class={page === 'hpo' ? 'flex flex-col' : 'flex min-h-screen flex-col'}>
   <ShellHeader locale={locale} activePage={activePage} />
   {
-    isStakeForm && (
-      <>
-        <ShellStakeForm locale={locale} tab={page === 'unstake' ? 'unstake' : 'stake'} />
-        <ShellStats locale={locale} stats={stats} />
-      </>
+    page !== 'hpo' && (
+      <main id='main' class='flex flex-1 flex-col'>
+        {isStakeForm && (
+          <>
+            <ShellStakeForm locale={locale} tab={page === 'unstake' ? 'unstake' : 'stake'} />
+            <ShellStats locale={locale} stats={stats} />
+          </>
+        )}
+        {page === 'stats' && <ShellStatsPage locale={locale} cards={cards} seed={seed} />}
+        {(page === 'rewards' || page === 'defi') && <ShellPageTitle locale={locale} page={page} />}
+      </main>
     )
   }
-  {page === 'stats' && <ShellStatsPage locale={locale} cards={cards} seed={seed} />}
 </div>

@@ -109,7 +109,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
   <Header />
 
-  <main class='mx-auto w-full max-w-[900px] px-6 pb-4 md:px-12'>
+  <main id='main' class='mx-auto w-full max-w-[900px] px-6 pb-4 md:px-12'>
     <!-- Hero: the two numbers the campaign is about, in static HTML. -->
     <section class='flex flex-col gap-[22px] py-12'>
       <div
@@ -228,7 +228,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
                 type='button'
                 data-vs-stake={preset}
                 aria-pressed={preset === DEFAULT_STAKE ? 'true' : 'false'}
-                aria-label={`${gram(preset)} GRAM`}
+                aria-label={`${compact(preset)} GRAM`}
                 class='border-border bg-surface text-text-muted hover:border-border-strong aria-pressed:bg-accent-fill aria-pressed:text-on-accent num text-label cursor-pointer rounded-full border px-3.5 py-1.5 font-medium whitespace-nowrap aria-pressed:border-transparent'
               >
                 {compact(preset)}

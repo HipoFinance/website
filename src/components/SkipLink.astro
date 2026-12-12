@@ -1,0 +1,16 @@
+---
+// The first link in every page: hidden until it takes keyboard focus, then it jumps past the banner
+// and the header to <main id='main'>. Takes its locale from the request, like Banner.astro.
+// Padding and position are focus: variants because not-sr-only resets both.
+import { localeOf } from '../i18n/locale.ts'
+import { getT } from '../i18n/t.ts'
+
+const { t } = getT(localeOf(Astro), ['site'])
+---
+
+<a
+  href='#main'
+  class='bg-surface text-text text-body focus:outline-accent sr-only rounded-lg font-semibold focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[1100] focus:px-4 focus:py-2 focus:shadow-xl focus:outline-2 focus:outline-offset-2'
+>
+  {t('site.a11y.skipToContent')}
+</a>

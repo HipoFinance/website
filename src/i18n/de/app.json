@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "Insgesamt verdientes HPO",
   "app.reward.tryAgain": "Hoppla! Bitte versuchen Sie es später noch einmal.",
   "app.reward.valueInGram": "Wert in GRAM",
+  "app.stake.amountLabelStake": "GRAM zum Staken",
+  "app.stake.amountLabelUnstake": "GRAM, die Sie erhalten",
   "app.stake.amountPlaceholder": "Betrag",
   "app.stake.askOnTelegram": "Uns auf Telegram fragen",
   "app.stake.audits": "Audits",

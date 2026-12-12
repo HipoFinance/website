@@ -10,6 +10,7 @@
   "site.cta.openApp": "فتح التطبيق",
   "site.header.menuToggle": "تبديل قائمة الجوال",
   "site.header.mainNav": "الأقسام الرئيسية",
+  "site.header.menu": "القائمة",
   "site.anchor.copy": "نسخ الرابط",
   "site.anchor.copied": "تم نسخ الرابط",
   "site.banner.headline": "احصل على ١٠٠٪ من مكافآت الستاكينغ.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "العودة إلى الرئيسية",
   "site.notFound.askChat": "اسأل في محادثة Hipo →",
   "site.langSuggest.text": "هل تريد قراءة هذه الصفحة بلغة {language}؟",
-  "site.langSuggest.dismiss": "الاستمرار بالإنجليزية"
+  "site.langSuggest.dismiss": "الاستمرار بالإنجليزية",
+  "site.a11y.skipToContent": "الانتقال إلى المحتوى",
+  "site.banner.label": "إعلان"
 }

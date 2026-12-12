@@ -1,5 +1,7 @@
 import { observer } from 'mobx-react-lite'
+import { useRef } from 'react'
 import { Model } from './Model'
+import ModalDialog from './ModalDialog'
 
 interface Props {
   model: Model
@@ -7,6 +9,7 @@ interface Props {
 
 const AmountAlert = observer(({ model }: Props) => {
   const t = model.t
+  const okayRef = useRef<HTMLButtonElement>(null)
   let heading
   let message
   if (model.amountAlert === 'stake-max') {
@@ -21,33 +24,38 @@ const AmountAlert = observer(({ model }: Props) => {
   }
 
   if (model.amountAlert !== 'none') {
+    // Returns focus to #amount through ModalDialog on unmount.
+    const close = () => {
+      model.setAmountAlert('none')
+    }
     return (
-      <div className='font-body text-text bg-scrim fixed start-0 top-0 z-1000 flex h-full w-full overflow-y-auto p-8'>
-        <div className='border-border bg-surface rounded-card m-auto w-96 max-w-sm border p-8 shadow-2xl'>
-          <img src='/images/app/warning-dark.svg' alt='' className='m-4 mx-auto h-16' />
-          <h1 className='font-display font-heading text-center text-xl'>{heading}</h1>
-          <p className='text-text-muted mt-4 text-center text-sm'>{message}</p>
-          <button
-            className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
-            onClick={() => {
-              model.setAmountAlert('none')
-              const amountEl = document.querySelector<HTMLInputElement>('#amount')
-              if (amountEl != null) {
-                amountEl.focus()
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key == 'Escape') {
-                const button = e.target as HTMLButtonElement
-                button.click()
-              }
-            }}
-            autoFocus
-          >
-            {t('app.common.okay')}
-          </button>
-        </div>
-      </div>
+      <ModalDialog
+        labelledBy='amount-alert-title'
+        describedBy='amount-alert-message'
+        contentKey={model.amountAlert}
+        initialFocus={okayRef}
+        onEscape={close}
+        returnFocus={['#amount']}
+      >
+        <img src='/images/app/warning-dark.svg' alt='' className='m-4 mx-auto h-16' />
+        <h1
+          id='amount-alert-title'
+          tabIndex={-1}
+          className='font-display font-heading text-center text-xl outline-none'
+        >
+          {heading}
+        </h1>
+        <p id='amount-alert-message' className='text-text-muted mt-4 text-center text-sm'>
+          {message}
+        </p>
+        <button
+          ref={okayRef}
+          className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+          onClick={close}
+        >
+          {t('app.common.okay')}
+        </button>
+      </ModalDialog>
     )
   }
 })

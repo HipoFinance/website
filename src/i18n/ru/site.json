@@ -10,6 +10,7 @@
   "site.cta.openApp": "Открыть приложение",
   "site.header.menuToggle": "Открыть или закрыть меню",
   "site.header.mainNav": "Основные разделы",
+  "site.header.menu": "Меню",
   "site.anchor.copy": "Скопировать ссылку",
   "site.anchor.copied": "Ссылка скопирована",
   "site.banner.headline": "Получайте 100 % наград за стейкинг.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "На главную",
   "site.notFound.askChat": "Спросить в чате Hipo →",
   "site.langSuggest.text": "Открыть эту страницу на языке «{language}»?",
-  "site.langSuggest.dismiss": "Продолжить чтение на английском"
+  "site.langSuggest.dismiss": "Продолжить чтение на английском",
+  "site.a11y.skipToContent": "Перейти к содержимому",
+  "site.banner.label": "Объявление"
 }

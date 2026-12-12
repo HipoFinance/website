@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "کل HPO کسب‌شده",
   "app.reward.tryAgain": "اوه! لطفاً کمی بعد دوباره تلاش کنید.",
   "app.reward.valueInGram": "ارزش به GRAM",
+  "app.stake.amountLabelStake": "مقدار GRAM برای استیک",
+  "app.stake.amountLabelUnstake": "مقدار GRAM دریافتی",
   "app.stake.amountPlaceholder": "مقدار",
   "app.stake.askOnTelegram": "در تلگرام از ما بپرسید",
   "app.stake.audits": "حسابرسی‌ها",

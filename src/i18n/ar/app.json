@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "إجمالي HPO المكتسب",
   "app.reward.tryAgain": "عذرًا! يُرجى إعادة المحاولة بعد قليل.",
   "app.reward.valueInGram": "القيمة بعملة GRAM",
+  "app.stake.amountLabelStake": "مبلغ GRAM للإيداع في الستاكينغ",
+  "app.stake.amountLabelUnstake": "مبلغ GRAM الذي ستستلمه",
   "app.stake.amountPlaceholder": "المبلغ",
   "app.stake.askOnTelegram": "اسألنا عبر Telegram",
   "app.stake.audits": "التدقيقات الأمنية",

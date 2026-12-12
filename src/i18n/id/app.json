@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "Total HPO diperoleh",
   "app.reward.tryAgain": "Ups, coba lagi sebentar lagi.",
   "app.reward.valueInGram": "Nilai dalam GRAM",
+  "app.stake.amountLabelStake": "GRAM untuk di-stake",
+  "app.stake.amountLabelUnstake": "GRAM yang akan Anda terima",
   "app.stake.amountPlaceholder": "Jumlah",
   "app.stake.askOnTelegram": "Tanya kami di Telegram",
   "app.stake.audits": "Audit",

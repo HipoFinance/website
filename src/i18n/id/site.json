@@ -10,6 +10,7 @@
   "site.cta.openApp": "Buka aplikasi",
   "site.header.menuToggle": "Alihkan menu seluler",
   "site.header.mainNav": "Bagian utama",
+  "site.header.menu": "Menu",
   "site.anchor.copy": "Salin tautan",
   "site.anchor.copied": "Tautan disalin",
   "site.banner.headline": "Dapatkan 100% imbalan staking.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "Kembali ke beranda",
   "site.notFound.askChat": "Tanya di Chat Hipo →",
   "site.langSuggest.text": "Baca halaman ini dalam {language}?",
-  "site.langSuggest.dismiss": "Tetap baca dalam bahasa Inggris"
+  "site.langSuggest.dismiss": "Tetap baca dalam bahasa Inggris",
+  "site.a11y.skipToContent": "Lompat ke konten",
+  "site.banner.label": "Pengumuman"
 }

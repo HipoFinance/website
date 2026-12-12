@@ -10,6 +10,7 @@
   "site.cta.openApp": "Відкрити застосунок",
   "site.header.menuToggle": "Показати або сховати меню",
   "site.header.mainNav": "Основні розділи",
+  "site.header.menu": "Меню",
   "site.anchor.copy": "Копіювати посилання",
   "site.anchor.copied": "Посилання скопійовано",
   "site.banner.headline": "Отримуй 100 % винагород за стейкінг.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "На головну",
   "site.notFound.askChat": "Запитати в Hipo Chat →",
   "site.langSuggest.text": "Читати цю сторінку мовою {language}?",
-  "site.langSuggest.dismiss": "Читати далі англійською"
+  "site.langSuggest.dismiss": "Читати далі англійською",
+  "site.a11y.skipToContent": "Перейти до вмісту",
+  "site.banner.label": "Оголошення"
 }

@@ -59,24 +59,25 @@ const idle = 'text-text-muted hover:text-accent'
     <div class='max-h-0 overflow-hidden transition-all duration-700 motion-reduce:transition-none'></div>
 
     <div class='border-border bg-surface rounded-card relative flex flex-col gap-4 border p-7'>
-      <label>
-        <div class='bg-surface-deep border-border rounded-control flex flex-row items-center gap-3 border px-4 py-3.5'>
+      <div class='bg-surface-deep border-border rounded-control flex flex-row items-center gap-3 border px-4 py-3.5'>
+        <label class='flex min-w-0 flex-1 flex-row items-center gap-3'>
           <img src='/images/app/gram.svg' alt='' class='h-7 w-7' />
           <input
             type='text'
             inputmode='decimal'
             placeholder={t('app.stake.amountPlaceholder')}
+            aria-label={stake ? t('app.stake.amountLabelStake') : t('app.stake.amountLabelUnstake')}
             size='1'
             dir='ltr'
             disabled
             class='placeholder:text-text-faint text-text h-full w-full min-w-0 flex-1 bg-transparent text-start text-[19px] font-medium focus:outline-none'
           />
-          <span
-            class='bg-border text-text-muted rounded-lg px-2.5 py-1.5 text-xs font-semibold'
-            set:text={t('app.common.max')}
-          />
-        </div>
-      </label>
+        </label>
+        <span
+          class='bg-border text-text-muted rounded-lg px-2.5 py-1.5 text-xs font-semibold'
+          set:text={t('app.common.max')}
+        />
+      </div>
 
       {
         !stake && (
@@ -146,8 +147,17 @@ const idle = 'text-text-muted hover:text-accent'
         </div>
         <div class='relative flex flex-row flex-wrap'>
           <p set:text={t('app.stake.transactionCost')} />
-          <img src='/images/app/question-dark.svg' tabindex='0' class='peer ms-1 w-4' alt='' />
+          <button
+            type='button'
+            aria-label={t('app.stake.transactionCost')}
+            aria-describedby='fee-tip'
+            class='peer focus-visible:outline-accent -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+          >
+            <img src='/images/app/question-dark.svg' class='w-4' alt='' />
+          </button>
           <p
+            id='fee-tip'
+            role='tooltip'
             class='border-border bg-surface-deep text-text-muted absolute start-1/3 top-6 z-10 hidden -translate-x-1/4 rounded-xl border p-4 text-xs font-normal shadow-xl peer-hover:block peer-focus:block rtl:translate-x-1/4'
             set:text={t('app.stake.transactionCostTooltip')}
           />

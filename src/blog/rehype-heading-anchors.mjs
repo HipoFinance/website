@@ -17,8 +17,9 @@ const HEADING = /^h[2-6]$/
 const LABEL = JSON.parse(readFileSync(new URL('../i18n/en/blog.json', import.meta.url), 'utf8'))['blog.anchor.label']
 
 // Ids already spoken for by the page chrome every blog post renders inside (BlogLayout.astro's Header
-// and Banner) — seeded into `seen` so a heading slug can never collide with them and steal a
-// `document.getElementById` or an in-page `#anchor` link meant for the chrome.
+// and Banner, and the <main id='main'> the skip link targets) — seeded into `seen` so a heading slug
+// can never collide with them and steal a `document.getElementById` or an in-page `#anchor` link meant
+// for the chrome.
 const CHROME_IDS = [
   'mobile-menu',
   'menu-button',
@@ -27,6 +28,7 @@ const CHROME_IDS = [
   'lang-suggest',
   'lang-suggest-text',
   'lang-suggest-dismiss',
+  'main',
 ]
 
 function textOf(node) {

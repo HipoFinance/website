@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Model } from './Model'
 import { Clock, Zap, ArrowRight, Check } from 'lucide-react'
@@ -13,6 +14,9 @@ const StakeUnstake = observer(({ model }: Props) => {
   const t = model.t
 
   const tma = model.isTelegram
+
+  // Escape hides the fee tooltip while its button keeps focus; hover or blur brings it back.
+  const [tipHidden, setTipHidden] = useState(false)
 
   // In the card under the field in both modes. The Mini App pinned it to the bottom of the screen for a
   // while (specs/mini-app-stake-form-unified.md); the bar hid the focused field behind it and sat in the
@@ -171,13 +175,15 @@ const StakeUnstake = observer(({ model }: Props) => {
         </div>
 
         <div className='border-border bg-surface rounded-card relative flex flex-col gap-4 border p-7'>
-          <label>
-            <div
-              className={
-                'bg-surface-deep rounded-control flex flex-row items-center gap-3 border px-4 py-3.5 ' +
-                (model.isAmountValid ? 'border-border focus-within:border-text-faint' : 'border-accent')
-              }
-            >
+          <div
+            className={
+              'bg-surface-deep rounded-control flex flex-row items-center gap-3 border px-4 py-3.5 ' +
+              (model.isAmountValid
+                ? 'border-border focus-within:border-text-faint'
+                : 'border-accent focus-within:ring-accent/40 focus-within:ring-2')
+            }
+          >
+            <label className='flex min-w-0 flex-1 flex-row items-center gap-3'>
               {/* GRAM on both tabs: the unstake field asks for the GRAM to receive (specs/unstake-amount-in-gram.md). */}
               <img src='/images/app/gram.svg' alt='' className='h-7 w-7' />
               <input
@@ -185,6 +191,9 @@ const StakeUnstake = observer(({ model }: Props) => {
                 type='text'
                 inputMode='decimal'
                 placeholder={t('app.stake.amountPlaceholder')}
+                aria-label={stake ? t('app.stake.amountLabelStake') : t('app.stake.amountLabelUnstake')}
+                aria-invalid={!model.isAmountValid || undefined}
+                aria-describedby={stake ? (model.stakeRemain != null ? 'stake-remain' : undefined) : 'unstake-remain'}
                 size={1}
                 dir='ltr'
                 className={
@@ -205,15 +214,15 @@ const StakeUnstake = observer(({ model }: Props) => {
                   }
                 }}
               />
-              <button
-                type='button'
-                className='bg-border text-text-muted hover:text-text hover:bg-border-strong cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold'
-                onClick={model.setAmountToMax}
-              >
-                {t('app.common.max')}
-              </button>
-            </div>
-          </label>
+            </label>
+            <button
+              type='button'
+              className='bg-border text-text-muted hover:text-text hover:bg-border-strong cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold'
+              onClick={model.setAmountToMax}
+            >
+              {t('app.common.max')}
+            </button>
+          </div>
 
           {!stake && (
             <>
@@ -270,6 +279,7 @@ const StakeUnstake = observer(({ model }: Props) => {
               </div>
 
               <div
+                id='unstake-remain'
                 className={
                   '-mt-2.5 text-[12.5px] ' +
                   (model.unstakeOption === 'instant' && model.unstakeMoreThanInstantBurnable
@@ -284,7 +294,9 @@ const StakeUnstake = observer(({ model }: Props) => {
           )}
 
           {stake && model.stakeRemain != null && (
-            <div className='text-text-faint -mt-2.5 text-[12.5px]'>{model.stakeRemain}</div>
+            <div id='stake-remain' className='text-text-faint -mt-2.5 text-[12.5px]'>
+              {model.stakeRemain}
+            </div>
           )}
 
           {submitButton}
@@ -317,8 +329,33 @@ const StakeUnstake = observer(({ model }: Props) => {
             </div>
             <div className='relative flex flex-row flex-wrap'>
               <p>{t('app.stake.transactionCost')}</p>
-              <img src='/images/app/question-dark.svg' tabIndex={0} className='peer ms-1 w-4' alt='' />
-              <p className='border-border bg-surface-deep text-text-muted absolute start-1/3 top-6 z-10 hidden -translate-x-1/4 rounded-xl border p-4 text-xs font-normal shadow-xl peer-hover:block peer-focus:block rtl:translate-x-1/4'>
+              <button
+                type='button'
+                aria-label={t('app.stake.transactionCost')}
+                aria-describedby='fee-tip'
+                className='peer focus-visible:outline-accent -my-1 -me-1 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setTipHidden(true)
+                  }
+                }}
+                onBlur={() => {
+                  setTipHidden(false)
+                }}
+                onMouseLeave={() => {
+                  setTipHidden(false)
+                }}
+              >
+                <img src='/images/app/question-dark.svg' className='w-4' alt='' />
+              </button>
+              <p
+                id='fee-tip'
+                role='tooltip'
+                className={
+                  'border-border bg-surface-deep text-text-muted absolute start-1/3 top-6 z-10 -translate-x-1/4 rounded-xl border p-4 text-xs font-normal shadow-xl rtl:translate-x-1/4 ' +
+                  (tipHidden ? 'hidden' : 'hidden peer-hover:block peer-focus:block')
+                }
+              >
                 {t('app.stake.transactionCostTooltip')}
               </p>
               <p className='text-text num ms-auto font-medium'>

@@ -539,6 +539,14 @@
     "sourceHash": "542a46dd2a5e606ba7e4436f32e4f603e98ea0c3",
     "reviewed": false
   },
+  "app.stake.amountLabelStake": {
+    "sourceHash": "27d2aa970c45ba9f3657769de7b4c188bf1ddbb9",
+    "reviewed": false
+  },
+  "app.stake.amountLabelUnstake": {
+    "sourceHash": "f81f85a4a8f3417c67454ff3ede4cee87cc004fe",
+    "reviewed": false
+  },
   "app.stake.amountPlaceholder": {
     "sourceHash": "43dc8532f7e57be250d7397de3d14085d51516f0",
     "reviewed": false
@@ -5647,6 +5655,10 @@
     "sourceHash": "26b4b86a1ca0edffa955c1bdb1b954a77b89ab90",
     "reviewed": false
   },
+  "site.a11y.skipToContent": {
+    "sourceHash": "0a4470d64e9d32597eececc636ba833f0a727528",
+    "reviewed": false
+  },
   "site.anchor.copied": {
     "sourceHash": "c2e98476efb5e35f50dae898c1b56d7085eee7da",
     "reviewed": false
@@ -5677,6 +5689,10 @@
   },
   "site.banner.headline": {
     "sourceHash": "4f6e4670d77141d553287814c2dc7225dd82c646",
+    "reviewed": false
+  },
+  "site.banner.label": {
+    "sourceHash": "cf84a98d6cf7f156862a08ba8236467b6f471004",
     "reviewed": false
   },
   "site.cta.openApp": {
@@ -5753,6 +5769,10 @@
   },
   "site.header.mainNav": {
     "sourceHash": "09beb93ca17d07e4c120acae675c11888f452734",
+    "reviewed": false
+  },
+  "site.header.menu": {
+    "sourceHash": "57f5f5efbc5990f5230aa95359042338b856707b",
     "reviewed": false
   },
   "site.header.menuToggle": {

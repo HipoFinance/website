@@ -43,7 +43,10 @@ const groups = sections.map((section) => ({
   <div
     class='mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-8 px-6 pt-10 pb-20 md:px-12 lg:grid-cols-[220px_1fr] lg:items-start lg:gap-14'
   >
-    <nav class='text-body flex flex-row flex-wrap gap-1 font-medium lg:sticky lg:top-8 lg:flex-col'>
+    <nav
+      aria-label={t('faq.page.sections')}
+      class='text-body flex flex-row flex-wrap gap-1 font-medium lg:sticky lg:top-8 lg:flex-col'
+    >
       <span
         class='text-text-faint text-label hidden w-full px-3 pb-2 font-semibold tracking-[.08em] uppercase lg:block'
       >

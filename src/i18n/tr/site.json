@@ -10,6 +10,7 @@
   "site.cta.openApp": "Uygulamayı aç",
   "site.header.menuToggle": "Mobil menüyü aç/kapat",
   "site.header.mainNav": "Ana bölümler",
+  "site.header.menu": "Menü",
   "site.anchor.copy": "Bağlantıyı kopyala",
   "site.anchor.copied": "Bağlantı kopyalandı",
   "site.banner.headline": "Staking ödüllerinin %100'ünü kazanın.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "Ana sayfaya dön",
   "site.notFound.askChat": "Hipo Chat'te sorun →",
   "site.langSuggest.text": "Bu sayfayı {language} dilinde okumak ister misiniz?",
-  "site.langSuggest.dismiss": "İngilizce okumaya devam et"
+  "site.langSuggest.dismiss": "İngilizce okumaya devam et",
+  "site.a11y.skipToContent": "İçeriğe geç",
+  "site.banner.label": "Duyuru"
 }

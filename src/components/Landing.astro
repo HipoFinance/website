@@ -148,7 +148,7 @@ const why = [
          audit cards below so the two card grids on this page stay consistent. -->
     <a
       href={localizedPath('/stats/', locale)}
-      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform hover:scale-[1.02]'
+      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform motion-safe:hover:scale-[1.02]'
     >
       <div
         id='statStakedUsd'
@@ -165,7 +165,7 @@ const why = [
     </a>
     <a
       href={localizedPath('/stats/', locale)}
-      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform hover:scale-[1.02]'
+      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform motion-safe:hover:scale-[1.02]'
     >
       <div
         id='statApy'
@@ -176,7 +176,7 @@ const why = [
     </a>
     <a
       href={localizedPath('/stats/', locale)}
-      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform hover:scale-[1.02]'
+      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform motion-safe:hover:scale-[1.02]'
     >
       <div
         id='statHolders'
@@ -187,7 +187,7 @@ const why = [
     </a>
     <a
       href={localizedPath('/stats/', locale)}
-      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform hover:scale-[1.02]'
+      class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform motion-safe:hover:scale-[1.02]'
     >
       <div id='statFee' class='font-display text-text text-display-sm font-heading' set:text={gauge.statFee ?? '—'} />
       <div class='text-text-muted text-sm'>{t('landing.stats.feeCaption')}</div>
@@ -407,7 +407,7 @@ const why = [
             href={audit.href}
             target='_blank'
             rel='noopener noreferrer'
-            class='border-border bg-surface rounded-card flex flex-col gap-2 border p-[22px] transition-transform hover:scale-[1.02]'
+            class='border-border bg-surface rounded-card flex flex-col gap-2 border p-[22px] transition-transform motion-safe:hover:scale-[1.02]'
           >
             <span class='text-text text-lead flex items-center gap-2 font-semibold'>
               {audit.logo ? (

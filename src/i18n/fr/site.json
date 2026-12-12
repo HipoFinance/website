@@ -10,6 +10,7 @@
   "site.cta.openApp": "Ouvrir l’app",
   "site.header.menuToggle": "Afficher ou masquer le menu mobile",
   "site.header.mainNav": "Sections principales",
+  "site.header.menu": "Menu",
   "site.anchor.copy": "Copier le lien",
   "site.anchor.copied": "Lien copié",
   "site.banner.headline": "Garde 100 % des récompenses de staking.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "Retour à l’accueil",
   "site.notFound.askChat": "Demander sur le chat Hipo →",
   "site.langSuggest.text": "Lire cette page en {language} ?",
-  "site.langSuggest.dismiss": "Continuer en anglais"
+  "site.langSuggest.dismiss": "Continuer en anglais",
+  "site.a11y.skipToContent": "Aller au contenu",
+  "site.banner.label": "Annonce"
 }

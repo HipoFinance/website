@@ -7,6 +7,7 @@ import AppIsland from '../components/app/AppIsland.tsx'
 import SiteFooter from '../components/SiteFooter.astro'
 import LanguageSwitcherScript from '../components/LanguageSwitcherScript.astro'
 import Banner from '../components/Banner.astro'
+import SkipLink from '../components/SkipLink.astro'
 import AppShell from '../components/app/shell/AppShell.astro'
 import type { ShellPage } from '../components/pages/shellJsonLd'
 import { dirOf, langOf, localeOf, localizedPath, stripLocale } from '../i18n/locale.ts'
@@ -82,14 +83,14 @@ const seedJson = seed === undefined ? undefined : JSON.stringify(seed).replace(/
 const cards = page === 'stats' ? statsCards(locale, gauge, seed?.rate) : {}
 
 // /hpo/ is an app page whose island renders only the header: the HPO content is the slot, with its own
-// <main>, so the wrapper below is a <div> there, and the footer keeps its call-to-action and drops the
-// app nav row.
+// <main>, and the footer keeps its call-to-action and drops the app nav row. The wrapper below is a <div>
+// on every page: the island (App.tsx) and its shell (AppShell.astro) render their own <header> and <main>.
 const isHpo = page === 'hpo'
-const Wrapper = isHpo ? 'div' : 'main'
+const Wrapper = 'div'
 ---
 
 <!doctype html>
-<html lang={langOf(locale)} dir={dirOf(locale)} class='scroll-smooth'>
+<html lang={langOf(locale)} dir={dirOf(locale)} class='motion-safe:scroll-smooth'>
   <head>
     <meta charset='UTF-8' />
 
@@ -216,6 +217,7 @@ const Wrapper = isHpo ? 'div' : 'main'
   <!-- Both palettes come from `prefers-color-scheme` alone (src/styles/global.css), so there is
        still no toggle and no theme bootstrap script — nothing here depends on a class. -->
   <body class='bg-bg text-text font-body'>
+    <div data-tma-hide><SkipLink /></div>
     <div data-tma-hide><Banner /></div>
 
     <Wrapper>

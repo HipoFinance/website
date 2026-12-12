@@ -62,7 +62,6 @@ const App = observer(() => {
   let page: ReactNode = (
     <>
       <StakeUnstake model={model} />
-      <AmountAlert model={model} />
       <MultisigGuidance model={model} />
       <Stats model={model} />
     </>
@@ -90,14 +89,24 @@ const App = observer(() => {
   // The overlays and the TonConnect root below are shared by both chromes rather than duplicated
   // inside each, so that a late chrome switch (tier-2 detection revoking a false positive, see
   // tma/telegram.ts) can never remount the element TonConnect has already mounted into.
+  //
+  // The chrome is inert while a dialog (Wait, AmountAlert) is open, so Tab and screen readers stay in it.
+  const inert = model.waitForTransaction !== 'no' || model.amountAlert !== 'none' ? true : undefined
   const chrome = model.isTelegram ? (
-    <TmaApp model={model} />
+    // A plain block div: its parent is the island's display: contents element and .tma-shell sets its own height.
+    <div inert={inert}>
+      <TmaApp model={model} />
+    </div>
   ) : (
     // No min-h-screen on /hpo/: its content is static Astro below the island, and a screen-tall
     // wrapper would leave a gap. Keep in sync with shell/AppShell.astro.
-    <div className={model.activePage === 'hpo' ? 'flex flex-col' : 'flex min-h-screen flex-col'}>
+    <div className={model.activePage === 'hpo' ? 'flex flex-col' : 'flex min-h-screen flex-col'} inert={inert}>
       <Header model={model} />
-      {page}
+      {page != null && (
+        <main id='main' className='flex flex-1 flex-col'>
+          {page}
+        </main>
+      )}
     </div>
   )
 
@@ -107,6 +116,7 @@ const App = observer(() => {
       {/* Rendered outside the active page so a pending transaction's modal survives a page
           switch, including browser back/forward, instead of unmounting with the stake widget. */}
       <Wait model={model} />
+      <AmountAlert model={model} />
       <LoadingIndicator model={model} />
       <ErrorDisplay model={model} />
       <WalletPickerNotice model={model} />

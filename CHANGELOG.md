@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-12 — Accessibility round 1: staking with a keyboard and a screen reader
+
+- The stake/unstake amount field is announced as "GRAM to stake" / "GRAM to receive" (it read "Max", because the Max button sat inside its label), carries `aria-invalid` and is linked to the hint lines under it; a wrong amount keeps a coral focus ring. The fee "?" is a named 24 px button with its tooltip as description and Escape to close. The static shell mirrors both.
+- The transaction screen and the amount alert are modal alert dialogs (`ModalDialog.tsx`): focus moves to the button or heading at each step, the rest of the page is inert (the island's chrome and the static parts outside it, re-applied after a back/forward swap), Escape closes the result states, and focus goes back to the stake button, or to the amount field after keyboard use when the button is disabled.
+- Errors are read out (`role="alert"`) and stay until closed or until the condition clears: "Session expired" has no timer; the network error clears on the next successful read and is not shown on /hpo/ and /defi/, which read nothing. A Close button replaces the 10 s timer.
+- Every page: a "Skip to content" link to `<main id="main">`; on app pages the header is a banner landmark outside `<main>` and the SEO copy a named region; menus report `aria-expanded` and Escape returns focus to the toggle; desktop navs set `aria-current`; the banner is a named region; logo images get empty alt; unlabelled navs get labels; `/vs/` preset buttons' names start with their visible text; smooth scroll, the Club ping and the home card zoom respect reduced motion. Blog heading slugs can no longer take the id `main`.
+- One `<h1>` on /defi/, present in the static HTML through a shell copy of its title. /club/ took the fallback: one `<h1>` after the app loads, none in the static HTML, because the English Club strings ship only in the lazy chunk; a static title there is left open.
+- Five new labels translated into the ten released locales, no native review. Visual changes approved by Behrang from before/after screenshots. Not money-audited (no-go by Behrang). Round 2 (Club dialogs, wallet menu, hover-only tooltips, FAQ "Copy link" inside the question) and round 3 (light-scheme contrast) are listed in the spec. Spec: `specs/accessibility-round-1.md`.
+
 ## 2026-12-09 — /stats/: the APY chart's figure in green
 
 - The "APY, 2-round average" chart's figure above the plot was neutral ink; it is now `text-positive`, matching its green line and the APY card. `ChartSeriesInput` gains an optional `valueClass` for the readout figure, and only the APY series sets it, so the other charts keep neutral figures (a near-zero liquidity figure must not read as an alarm). The "Last round" figure is `text-text-faint`, the same grey as its line.

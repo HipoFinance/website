@@ -68,6 +68,7 @@ const Header = observer(({ model }: Props) => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false)
+        toggleRef.current?.focus()
       }
     }
     document.addEventListener('click', onClick)
@@ -91,14 +92,14 @@ const Header = observer(({ model }: Props) => {
   }
 
   return (
-    <div className='font-body text-text w-full'>
+    <header className='font-body text-text w-full'>
       {/* Below sm the header is one row: logo (no wordmark) · language (globe and two-letter code) ·
           wallet pill or the short Connect · menu. The switcher stays in the bar, never in the menu
           (specs/language-switcher-rollout.md, Amendment 1). ShellHeader.astro mirrors this exactly. */}
       <div className='mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'>
         <a href={model.localizedPath('/')} className='flex flex-none items-center gap-2.5'>
-          <img src='/images/hipo.svg' alt='Hipo' className='logo-on-dark size-9' />
-          <img src='/images/hipo-light.svg' alt='Hipo' className='logo-on-light size-9' />
+          <img src='/images/hipo.svg' alt='' className='logo-on-dark size-9' />
+          <img src='/images/hipo-light.svg' alt='' className='logo-on-light size-9' />
           <span className='font-wordmark text-2xl font-semibold max-sm:hidden'>Hipo</span>
         </a>
 
@@ -111,6 +112,7 @@ const Header = observer(({ model }: Props) => {
               key={href}
               href={model.localizedPath(href)}
               className={isActive(appPage) ? 'text-accent' : 'hover:text-accent'}
+              aria-current={isActive(appPage) ? 'page' : undefined}
               onClick={siteLinkClick(appPage)}
             >
               {model.t(label)}
@@ -154,6 +156,8 @@ const Header = observer(({ model }: Props) => {
             className='text-text cursor-pointer lg:hidden'
             title={model.t('app.header.toggleMenu')}
             aria-label={model.t('app.header.toggleMenu')}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'app-menu' : undefined}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <svg className='size-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
@@ -164,7 +168,7 @@ const Header = observer(({ model }: Props) => {
       </div>
 
       {menuOpen && (
-        <div ref={menuRef} className='px-6 pb-4 max-sm:px-4 lg:hidden'>
+        <div ref={menuRef} id='app-menu' className='px-6 pb-4 max-sm:px-4 lg:hidden'>
           <nav
             aria-label={model.t('app.header.siteNav')}
             className='text-text-muted text-body flex flex-col gap-1 font-medium'
@@ -225,7 +229,7 @@ const Header = observer(({ model }: Props) => {
           )
         })}
       </nav>
-    </div>
+    </header>
   )
 })
 

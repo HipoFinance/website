@@ -10,6 +10,7 @@
   "site.cta.openApp": "باز کردن اپ",
   "site.header.menuToggle": "باز و بسته کردن منوی موبایل",
   "site.header.mainNav": "بخش‌های اصلی",
+  "site.header.menu": "منو",
   "site.anchor.copy": "کپی لینک",
   "site.anchor.copied": "لینک کپی شد",
   "site.banner.headline": "۱۰۰٪ پاداش استیکینگ را دریافت کنید.",
@@ -48,5 +49,7 @@
   "site.notFound.backHome": "بازگشت به خانه",
   "site.notFound.askChat": "در چت Hipo بپرسید ←",
   "site.langSuggest.text": "این صفحه را به {language} بخوانید؟",
-  "site.langSuggest.dismiss": "ادامهٔ خواندن به انگلیسی"
+  "site.langSuggest.dismiss": "ادامهٔ خواندن به انگلیسی",
+  "site.a11y.skipToContent": "رفتن به محتوا",
+  "site.banner.label": "اطلاعیه"
 }

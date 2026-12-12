@@ -145,7 +145,7 @@ const LiveMark = ({ label, seen, pill }: { label: string; seen: boolean; pill: b
   <span className='inline-flex shrink-0 items-center gap-1.5' aria-label={label} title={label}>
     <span className='relative inline-flex h-2 w-2' aria-hidden='true'>
       {!seen && (
-        <span className='bg-tone-success-fg absolute inline-flex h-full w-full animate-ping rounded-full opacity-75'></span>
+        <span className='bg-tone-success-fg absolute inline-flex h-full w-full rounded-full opacity-75 motion-safe:animate-ping'></span>
       )}
       <span className='bg-tone-success-fg relative inline-flex h-2 w-2 rounded-full'></span>
     </span>

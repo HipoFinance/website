@@ -6,6 +6,7 @@
 // not exist.
 import '../styles/global.css'
 import SEO from '../components/SEO.astro'
+import SkipLink from '../components/SkipLink.astro'
 import Banner from '../components/Banner.astro'
 import Header from '../components/SiteHeader.astro'
 import Footer from '../components/SiteFooter.astro'
@@ -47,7 +48,7 @@ const { t } = getT('en', ['blog'])
 ---
 
 <!doctype html>
-<html lang='en' dir='ltr' class='scroll-smooth'>
+<html lang='en' dir='ltr' class='motion-safe:scroll-smooth'>
   <head>
     <meta charset='UTF-8' />
 
@@ -71,6 +72,8 @@ const { t } = getT('en', ['blog'])
   </head>
 
   <body class='bg-bg font-body text-text'>
+    <SkipLink />
+
     <Banner localized={false} />
 
     <Header localized={false} />

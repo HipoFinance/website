@@ -18,6 +18,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && isOpen()) {
     toggleMenu()
+    button?.focus()
   }
 })
 
@@ -28,4 +29,5 @@ let toggleMenu = () => {
   // the app pages. `classList.toggle` returns true when it added the class, i.e. menu now hidden.
   const hidden = menu?.classList.toggle('hidden')
   document.documentElement.classList.toggle('menu-open', hidden === false)
+  button?.setAttribute('aria-expanded', String(hidden === false))
 }

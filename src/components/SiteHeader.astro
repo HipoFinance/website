@@ -54,15 +54,22 @@ const secondary = [
 
   <div class='mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 md:px-12'>
     <a href={localizedPath('/', locale)} class='flex flex-none items-center gap-2.5'>
-      <img src='/images/hipo.svg' alt='Hipo' class='logo-on-dark size-9' />
-      <img src='/images/hipo-light.svg' alt='Hipo' class='logo-on-light size-9' />
+      <img src='/images/hipo.svg' alt='' class='logo-on-dark size-9' />
+      <img src='/images/hipo-light.svg' alt='' class='logo-on-light size-9' />
       <span class='font-wordmark text-text text-2xl font-semibold'>Hipo</span>
     </a>
 
-    <nav class='text-text-muted text-body hidden items-center gap-6 font-medium lg:flex'>
+    <nav
+      aria-label={t('site.header.mainNav')}
+      class='text-text-muted text-body hidden items-center gap-6 font-medium lg:flex'
+    >
       {
         items.map(({ key, href, label }) => (
-          <a href={href} class={key === active ? 'text-accent' : 'hover:text-accent'}>
+          <a
+            href={href}
+            class={key === active ? 'text-accent' : 'hover:text-accent'}
+            aria-current={key === active ? 'page' : undefined}
+          >
             {label}
           </a>
         ))
@@ -84,6 +91,8 @@ const secondary = [
         class='text-text lg:hidden'
         title={t('site.header.menuToggle')}
         aria-label={t('site.header.menuToggle')}
+        aria-expanded='false'
+        aria-controls='mobile-menu'
       >
         <svg class='size-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
           <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 6h16M4 12h16M4 18h16'></path>
@@ -93,7 +102,7 @@ const secondary = [
   </div>
 
   <div id='mobile-menu' class='hidden px-6 pb-6 lg:hidden'>
-    <nav class='text-text-muted text-body flex flex-col gap-1 font-medium'>
+    <nav aria-label={t('site.header.menu')} class='text-text-muted text-body flex flex-col gap-1 font-medium'>
       {
         secondary.map(({ key, href, label, hreflang }) => (
           <a

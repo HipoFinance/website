@@ -134,6 +134,8 @@
   "app.reward.totalHpoEarned": "Kazanılan toplam HPO",
   "app.reward.tryAgain": "Bir şeyler ters gitti! Lütfen biraz sonra tekrar deneyin.",
   "app.reward.valueInGram": "GRAM cinsinden değer",
+  "app.stake.amountLabelStake": "Stake edilecek GRAM",
+  "app.stake.amountLabelUnstake": "Alacağınız GRAM",
   "app.stake.amountPlaceholder": "Miktar",
   "app.stake.askOnTelegram": "Telegram'da bize sorun",
   "app.stake.audits": "Denetimler",

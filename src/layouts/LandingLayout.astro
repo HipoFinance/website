@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import SEO from '../components/SEO.astro'
+import SkipLink from '../components/SkipLink.astro'
 import { dirOf, langOf, localeOf, localizedPath } from '../i18n/locale.ts'
 
 interface Props {
@@ -42,7 +43,7 @@ const {
 ---
 
 <!doctype html>
-<html lang={langOf(locale)} dir={dirOf(locale)} class='scroll-smooth'>
+<html lang={langOf(locale)} dir={dirOf(locale)} class='motion-safe:scroll-smooth'>
   <head>
     <meta charset='UTF-8' />
 
@@ -53,6 +54,7 @@ const {
   </head>
 
   <body class='bg-bg font-body text-text'>
+    <SkipLink />
     <slot />
   </body>
 </html>

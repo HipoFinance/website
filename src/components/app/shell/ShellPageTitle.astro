@@ -1,0 +1,31 @@
+---
+// Static mirror of the page root and title block of Reward.tsx and Defi.tsx, so the static HTML of
+// /rewards/ and /defi/ carries the page's <h1>. Only the wrapper classes that place the title are
+// copied; the island lands on top of this at hydration. Classes are copied from the React components
+// and must stay copied; see ShellHeader.astro.
+import type { Locale } from '../../../i18n/locale.ts'
+import { getT } from '../../../i18n/t.ts'
+
+interface Props {
+  locale: Locale
+  page: 'rewards' | 'defi'
+}
+
+const { locale, page } = Astro.props
+const { t } = getT(locale, ['app'])
+
+const key = page === 'rewards' ? 'reward' : 'defi'
+// Reward.tsx's root is a centred column at 1120 px; Defi.tsx's is a 560 px block. Same padding in both.
+const wrapper =
+  page === 'rewards'
+    ? 'font-body text-text mx-auto flex w-full max-w-[1120px] flex-col items-center px-6 pt-10 pb-8'
+    : 'font-body text-text mx-auto w-full max-w-[560px] px-6 pt-10 pb-8'
+const subtitle = page === 'rewards' ? 'text-text-muted text-base' : 'text-text-muted mx-auto max-w-lg text-base'
+---
+
+<div class={wrapper}>
+  <div class='pb-7 text-center'>
+    <h1 class='font-display font-heading mb-2 text-3xl sm:text-[34px]' set:text={t(`app.${key}.title`)} />
+    <p class={subtitle} set:text={t(`app.${key}.subtitle`)} />
+  </div>
+</div>

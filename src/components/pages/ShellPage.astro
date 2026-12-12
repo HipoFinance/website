@@ -25,8 +25,8 @@ const cards = (await getCollection('prose', (entry) => entry.id.startsWith(prefi
 const rendered = await Promise.all(cards.map(async (entry) => ({ entry, Content: (await render(entry)).Content })))
 ---
 
-<section class='font-body text-text mx-auto w-full max-w-3xl px-4 pt-8 pb-24'>
-  <Heading class='font-display font-heading mb-6 text-center text-3xl'>{heading}</Heading>
+<section aria-labelledby={`shell-${page}-heading`} class='font-body text-text mx-auto w-full max-w-3xl px-4 pt-8 pb-24'>
+  <Heading id={`shell-${page}-heading`} class='font-display font-heading mb-6 text-center text-3xl'>{heading}</Heading>
 
   {
     rendered.map(({ entry, Content }, i) => (

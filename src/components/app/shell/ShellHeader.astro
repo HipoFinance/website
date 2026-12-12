@@ -45,13 +45,13 @@ const mainItems: {
 ]
 ---
 
-<div class='font-body text-text w-full'>
+<header class='font-body text-text w-full'>
   <div
     class='mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'
   >
     <a href={localizedPath('/', locale)} class='flex flex-none items-center gap-2.5'>
-      <img src='/images/hipo.svg' alt='Hipo' class='logo-on-dark size-9' />
-      <img src='/images/hipo-light.svg' alt='Hipo' class='logo-on-light size-9' />
+      <img src='/images/hipo.svg' alt='' class='logo-on-dark size-9' />
+      <img src='/images/hipo-light.svg' alt='' class='logo-on-light size-9' />
       <span class='font-wordmark text-2xl font-semibold max-sm:hidden'>Hipo</span>
     </a>
 
@@ -64,6 +64,7 @@ const mainItems: {
           <a
             href={localizedPath(href, locale)}
             class={appPage != null && appPage === activePage ? 'text-accent' : 'hover:text-accent'}
+            aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
             set:text={t(label)}
           />
         ))
@@ -99,6 +100,7 @@ const mainItems: {
         class='text-text cursor-pointer lg:hidden'
         title={t('app.header.toggleMenu')}
         aria-label={t('app.header.toggleMenu')}
+        aria-expanded='false'
       >
         <svg class='size-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
           <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 6h16M4 12h16M4 18h16'></path>
@@ -128,4 +130,4 @@ const mainItems: {
       ))
     }
   </nav>
-</div>
+</header>
