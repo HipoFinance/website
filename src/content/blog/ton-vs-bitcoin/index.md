@@ -52,13 +52,21 @@ Now that we’ve explored some of the most significant features of the TON block
 
 As blockchain technology evolves, various platforms bring unique innovations to the table.
 
-<figure>
-
-![Table Comparing Bitcoin and TON blockchains](./table-comparing-bitcoin-and-ton-blockchains.png)
-
-<figcaption>Comparison of TON and Bitcoin blockchains</figcaption>
-
-</figure>
+| Feature | TON (The Open Network) | Bitcoin |
+| --- | --- | --- |
+| Scalability & Speed | Supports millions of transactions per second through dynamic sharding. | Limited to about 7 transactions per second, causing slower transaction times and higher fees. |
+| Security | Utilizes advanced cryptographic protocols and secure proof-of-stake (PoS) for robust security. | Relies on energy-intensive proof-of-work (PoW), susceptible to 51% attacks and high energy consumption. |
+| DApp Ecosystem | Supports diverse decentralized applications (DApps) like DeFi, gaming, and social networking. | Primarily serves as digital gold, with limited DApp functionality compared to TON and Ethereum. |
+| Governance Model | Employs decentralized governance where community votes on key decisions. | Relies on consensus among developers and miners, potentially slowing decision-making processes. |
+| Developer Community | Active community expanding network capabilities and ecosystem. | Strong developer community focused on maintaining core protocol; less emphasis on new use cases. |
+| Interoperability | Designed for seamless integration with other blockchains and protocols. | Limited interoperability; projects like Lightning Network facilitate some cross-chain transactions. |
+| Energy Efficiency | Utilizes energy-efficient proof-of-stake (PoS) consensus mechanism. | Relies on energy-intensive PoW, contributing to environmental concerns. |
+| DeFi Solutions | Offers robust support for DeFi activities such as staking and lending. | Limited DeFi ecosystem; activities primarily facilitated by wrapped Bitcoin (WBTC) on other blockchains. |
+| User-Friendly | Focuses on intuitive interfaces and comprehensive user documentation. | Requires technical knowledge for effective use, although usability has improved over time. |
+| Leadership & Development | Benefits from visionary leadership and ongoing development efforts. | Decentralized governance limits centralized leadership, potentially slowing innovation. |
+| Privacy Features | Incorporates advanced privacy protocols for transactions and user data. | Pseudonymous transactions; lacks built-in privacy features compared to newer blockchains. |
+| Inter-Chain Communication | Facilitates seamless communication and data exchange between different blockchains. | Limited capabilities for direct inter-chain communication; relies on secondary protocols for cross-chain operations. |
+| Economic Model | Implements a flexible economic model with incentives for network participation and growth. | Known for its deflationary model with a fixed supply, emphasizing scarcity and store of value. |
 
 TON (The Open Network) stands out with its advanced features, designed to overcome some of the limitations seen in Bitcoin. By examining these advantages, we can understand why TON has the potential to be a significant player in the future of cryptocurrencies.
 

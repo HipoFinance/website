@@ -62,17 +62,35 @@ interface Size {
   height: number
 }
 
-const padding = { top: 12, right: 60, bottom: 24, left: 4 }
+// top and bottom are for a 16px root font size; the chart scales them with the reader's root size.
+const basePadding = { top: 12, right: 60, bottom: 24, left: 4 }
 
-let measureCtx: CanvasRenderingContext2D | null = null
+// Label widths are measured in a hidden span, not on a canvas: the labels are drawn with tabular
+// figures, which a canvas cannot apply, and in Persian and Arabic digits tabular figures are about half
+// as wide again as the canvas measured (65px against 43px for "۱.۱۹۵۰" at 18px), so the label column
+// came out too narrow and the labels ran past the chart's edge.
+let measureSpan: HTMLSpanElement | null = null
+const measured = new Map<string, number>()
 
 function labelWidth(text: string, font: string): number {
-  if (measureCtx == null && typeof document !== 'undefined') {
-    measureCtx = document.createElement('canvas').getContext('2d')
+  if (typeof document === 'undefined' || document.body == null) return text.length * 7
+  const key = font + '\u0000' + text
+  const hit = measured.get(key)
+  if (hit != null) return hit
+  if (measureSpan == null || !measureSpan.isConnected) {
+    measureSpan = document.createElement('span')
+    measureSpan.setAttribute('aria-hidden', 'true')
+    measureSpan.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;inset-inline-start:0;top:0'
+    document.body.appendChild(measureSpan)
   }
-  if (measureCtx == null) return text.length * 7
-  measureCtx.font = font
-  return measureCtx.measureText(text).width
+  measureSpan.style.font = font
+  // After the shorthand, which resets it.
+  measureSpan.style.fontVariantNumeric = 'tabular-nums'
+  measureSpan.textContent = text
+  const width = measureSpan.getBoundingClientRect().width
+  // A width taken before the web font arrived is not kept, so it is measured again once it has.
+  if (document.fonts == null || document.fonts.status === 'loaded') measured.set(key, width)
+  return width
 }
 
 function clamp(n: number, min: number, max: number): number {
@@ -236,6 +254,7 @@ const LineChart = ({
 }: LineChartProps) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
+  const [rootPx, setRootPx] = useState(16)
   const touchStateRef = useRef<{ x: number; y: number; decided: boolean; horizontal: boolean } | null>(null)
   const touchDismissTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const hintId = useId()
@@ -252,10 +271,24 @@ const LineChart = ({
       if (entry != null) {
         const box = entry.contentRect
         setSize({ width: box.width, height: box.height })
+        const root = parseFloat(getComputedStyle(document.documentElement).fontSize)
+        setRootPx(Number.isFinite(root) && root > 0 ? root : 16)
       }
     })
     observer.observe(el)
     return () => observer.disconnect()
+  }, [])
+
+  // Label widths taken before a web font arrived are wrong for it; draw again once fonts have loaded.
+  const [, setFontsLoaded] = useState(0)
+  useEffect(() => {
+    if (document.fonts == null) {
+      return
+    }
+    const redraw = () => setFontsLoaded((n) => n + 1)
+    document.fonts.addEventListener('loadingdone', redraw)
+    void document.fonts.ready.then(redraw)
+    return () => document.fonts.removeEventListener('loadingdone', redraw)
   }, [])
 
   useEffect(() => () => clearTimeout(touchDismissTimer.current), [])
@@ -277,7 +310,12 @@ const LineChart = ({
   })()
   // The gutter grows to fit the widest label: long compact forms such as "23,24 тыс." would
   // otherwise be clipped at the card's edge.
-  const labelFont = `12px ${containerRef.current ? getComputedStyle(containerRef.current).fontFamily : 'sans-serif'}`
+  // Accessibility round 6: the axis labels follow the reader's root font size (0.75rem, 12px at 16px),
+  // and the bands around them scale with it.
+  const scale = rootPx / 16
+  const labelPx = 0.75 * rootPx
+  const padding = { ...basePadding, top: basePadding.top * scale, bottom: basePadding.bottom * scale }
+  const labelFont = `${labelPx}px ${containerRef.current ? getComputedStyle(containerRef.current).fontFamily : 'sans-serif'}`
   const padRight = Math.max(
     padding.right,
     Math.ceil(Math.max(0, ...tickLabels.map((l) => labelWidth(l, labelFont)))) + 6 + 4,
@@ -298,7 +336,33 @@ const LineChart = ({
   const yMax = tickMax + yPad
   const yScale = (v: number) => padding.top + (1 - (v - yMin) / (yMax - yMin || 1)) * plotHeight
 
-  const xTickCount = size.width < 400 ? 3 : 5
+  // Where an x label is drawn: the first label's centre is at least half its width in from the chart's
+  // edge, so it never starts left of it (a long first date such as "13 нояб." at the default size, or any
+  // first date at a large text size, was cut off), and at least 16px scaled, as before round 6.
+  const xLabelX = (t: number) =>
+    clamp(
+      xScale(t),
+      Math.max(padding.left + 16 * scale, labelWidth(xTickFormat(t), labelFont) / 2 + 1),
+      size.width - padRight - 16 * scale,
+    )
+  // At the default root size the chart's width alone picks five labels or three, as before. Above it
+  // the count is the largest of five, three and two whose labels, where they are drawn, keep a gap of
+  // one label height between them: long dates ("13. Nov.") at a large text size do not fit three
+  // across a phone's chart.
+  const xTickCount = (() => {
+    const counts = size.width < 400 ? [3] : [5, 3]
+    if (scale <= 1) return counts[0]
+    const fits = (count: number) => {
+      const boxes = Array.from({ length: count }, (_, i) => {
+        const t = domainStart + (domainSpan * i) / (count - 1)
+        const half = labelWidth(xTickFormat(t), labelFont) / 2
+        const x = xLabelX(t)
+        return [x - half, x + half]
+      })
+      return boxes.every((b, i) => i === 0 || b[0] - boxes[i - 1][1] >= labelPx)
+    }
+    return counts.find(fits) ?? 2
+  })()
   const xTicks = useMemo(() => {
     const result: number[] = []
     for (let i = 0; i < xTickCount; i++) {
@@ -503,7 +567,7 @@ const LineChart = ({
     // physical on purpose: chart is dir="ltr" — SVG coordinates, the padding object, and the
     // pointer-derived tooltip position below stay physical regardless of page direction.
     <div dir='ltr' className='border-border bg-surface text-text rounded-card border p-6'>
-      <div className='flex flex-row items-baseline'>
+      <div className='flex flex-row flex-wrap items-baseline'>
         <h2 className='font-display font-heading text-[1.125rem]'>{title}</h2>
         {status === 'refreshing' && <RefreshCw className='text-text-faint ms-2 size-4 animate-spin' />}
         {/* Both labels share ONE grid cell, so the slot is always as wide as the wider of the two and the
@@ -548,7 +612,7 @@ const LineChart = ({
         {readouts.map((r, i) => {
           const value = hoverValues != null ? (hoverValues[i] ?? '—') : r.value
           return (
-            <div key={r.key} className='flex min-w-0 flex-row items-baseline gap-2'>
+            <div key={r.key} className='flex min-w-0 flex-row flex-wrap items-baseline gap-x-2'>
               {series.length > 1 && (
                 <span className='size-2 shrink-0 self-center rounded-full' style={{ backgroundColor: r.color }} />
               )}
@@ -640,7 +704,7 @@ const LineChart = ({
                     x={size.width - padRight + 6}
                     y={y}
                     dy='0.32em'
-                    fontSize={12}
+                    fontSize={labelPx}
                     className='tabular-nums'
                     fill='var(--chart-ink)'
                   >
@@ -653,9 +717,9 @@ const LineChart = ({
             {xTicks.map((t) => (
               <text
                 key={t}
-                x={clamp(xScale(t), padding.left + 16, size.width - padRight - 16)}
-                y={size.height - 6}
-                fontSize={12}
+                x={xLabelX(t)}
+                y={size.height - 6 * scale}
+                fontSize={labelPx}
                 textAnchor='middle'
                 className='tabular-nums'
                 fill='var(--chart-ink)'

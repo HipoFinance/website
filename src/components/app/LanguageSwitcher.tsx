@@ -34,7 +34,13 @@ const LanguageSwitcher = observer(({ model, className }: Props) => {
   const path = model.activePath
   const label = model.t('app.header.language')
   return (
-    <details data-i18n-switcher className={'group relative' + (className == null ? '' : ' ' + className)}>
+    // Below 22.5rem the globe sits close to the logo, so a list hung from it would run off the
+    // screen at a large text size; there the list hangs from the header row's end instead (the row
+    // is the positioned box), 1rem in from the edge like the row's own padding.
+    <details
+      data-i18n-switcher
+      className={'group relative max-[22.5rem]:static' + (className == null ? '' : ' ' + className)}
+    >
       <summary
         className='text-text-muted hover:text-accent flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden'
         title={label}
@@ -44,15 +50,15 @@ const LanguageSwitcher = observer(({ model, className }: Props) => {
           <circle cx='12' cy='12' r='9' />
           <path strokeLinecap='round' d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' />
         </svg>
-        {/* Below sm the header bar is tight, so a two-letter code replaces the name, and below 360px the
-            globe stands alone. The name stays in the accessibility tree at every width; the code is
+        {/* Below sm the header bar is tight, so a two-letter code replaces the name, and below 22.5rem
+            (360px at the default text size, wider when the reader's is larger) the globe stands alone. The name stays in the accessibility tree at every width; the code is
             decoration. */}
         <span className='max-sm:sr-only'>{LOCALES[model.locale].label}</span>
-        <span aria-hidden='true' className='max-[360px]:hidden sm:hidden'>
+        <span aria-hidden='true' className='max-[22.5rem]:hidden sm:hidden'>
           {localeCode(model.locale)}
         </span>
         <svg
-          className='size-3 shrink-0 transition-transform group-open:rotate-180'
+          className='size-3 shrink-0 transition-transform group-open:rotate-180 max-[22.5rem]:hidden'
           fill='none'
           stroke='currentColor'
           strokeWidth='2'
@@ -61,7 +67,7 @@ const LanguageSwitcher = observer(({ model, className }: Props) => {
           <path strokeLinecap='round' strokeLinejoin='round' d='m6 9 6 6 6-6' />
         </svg>
       </summary>
-      <ul className='border-border bg-surface absolute end-0 top-full z-20 mt-2 max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5 shadow-lg'>
+      <ul className='border-border bg-surface absolute end-0 top-full z-20 mt-2 max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5 shadow-lg max-[22.5rem]:end-4'>
         {locales.map((l) => {
           const current = l === model.locale
           return (

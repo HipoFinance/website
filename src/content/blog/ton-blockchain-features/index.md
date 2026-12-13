@@ -113,13 +113,16 @@ The fast-paced world of blockchain technology is constantly innovating, with new
 
 We have compared some key features of each blockchain in the following table.
 
-<figure>
-
-![Table of TON, SOL, and ETH unique features](./table-of-ton-sol-and-eth-unique-features.png)
-
-<figcaption>Comparison between TON, Solana, and Ethereum blockchains</figcaption>
-
-</figure>
+| Feature | TON | Ethereum | Solana |
+| --- | --- | --- | --- |
+| Scalability | Millions of transactions per second (TPS) | Limited to ~15 TPS currently, aiming for 100,000 TPS in Ethereum 2.0 | Up to 65,000 TPS |
+| Transaction Speed | Sub-second confirmation times | Average confirmation times vary and can be slow during peak usage (minutes) | Sub-second confirmation times |
+| Security | Proof-of-Stake with additional security measures | Recently shifted from Proof-of-Work to Proof-of-Stake in Ethereum 2.0 | Proof-of-History with Proof-of-Stake, considered highly secure |
+| Governance | On-chain voting for key network decisions | Limited user involvement in governance | Limited user involvement in governance |
+| Fees | Very low transaction fees (fractions of a cent) | Transaction fees can be high and fluctuate (can reach tens of dollars) | Very low transaction fees (fractions of a cent) |
+| Smart Contracts | Supports Turing-complete smart contracts | Pioneered smart contracts, widely used for various applications | Supports Turing-complete smart contracts |
+| Developer Friendliness | Relatively new ecosystem, growing developer tools | Established developer ecosystem, vast libraries, and resources | Relatively new ecosystem, growing developer tools |
+| Community | Growing community with passionate developers and users | Large and active community, but may be more fragmented | Growing and active community |
 
 ## Earning on TON Blockchain
 

@@ -254,9 +254,12 @@ const hpoFaq = await Promise.all(
         <!-- Header and price row share a tighter gap than the card's 18px, so the price reads as part of
         the header; the graph below is pulled up to sit 10px under it. -->
         <div class='flex flex-col gap-2'>
-          <div class='flex items-center gap-3'>
+          <!-- Below 20rem (a phone at a large text size; 320px at the default size stays out) the live badge
+          drops under the pair when the row cannot hold it with the labels broken at their spaces: the label
+          block starts from no width (basis-0) and grows. Above it the row is as it always was. -->
+          <div class='flex items-center gap-3 max-[20rem]:flex-wrap'>
             <img src='/hpo.png' class='size-11' alt='HPO' />
-            <div>
+            <div class='max-[20rem]:grow max-[20rem]:basis-0'>
               <div class='font-display font-heading text-lg'>{t('hpo.hero.pair')}</div>
               <div class='text-text-muted text-label'>{t('hpo.hero.liveData')}</div>
             </div>
@@ -561,9 +564,13 @@ const hpoFaq = await Promise.all(
           >
             {
               sectionRows.map((row) => (
-                <li class='flex items-center gap-2' hidden={row.section === undefined}>
+                <li class='flex flex-wrap items-center gap-2' hidden={row.section === undefined}>
                   <span class='hatch rounded-bar inline-block size-2.5 shrink-0' style={`--hatch-color:${row.color}`} />
-                  <span class='min-w-0'>{row.label}</span>
+                  {/* The label starts from no width (basis-0) and grows to fill the row, never narrower
+                      than its longest word; when that word and the figure do not fit side by side (a
+                      large default text size, accessibility round 6), the figure moves to a line of its
+                      own, still at the row's end. */}
+                  <span class='grow basis-0'>{row.label}</span>
                   <span class='num text-text-muted ms-auto whitespace-nowrap'>
                     <span id={row.id}>{row.section?.amount ?? DASH}</span> ·{' '}
                     <span id={`${row.id}Pct`}>{row.section?.pct ?? DASH}</span>
@@ -811,7 +818,9 @@ const hpoFaq = await Promise.all(
       style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)'
     >
       <div class='flex max-w-[620px] flex-col gap-2.5'>
-        <h2 class='font-display font-heading text-[2rem]'>{t('hpo.cta.title')}</h2>
+        <h2 class='font-display font-heading text-[2rem] wrap-anywhere max-[20rem]:hyphens-auto'>
+          {t('hpo.cta.title')}
+        </h2>
         <p class='text-text-muted text-[1rem] leading-[1.6]'>{t('hpo.cta.body')}</p>
       </div>
       <a

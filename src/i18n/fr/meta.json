@@ -2767,8 +2767,20 @@
     "sourceHash": "e3b82040565bb4be6b11f778a2e3df327ed20a3b",
     "reviewed": false
   },
+  "club.modal.confirm.oneMinute": {
+    "sourceHash": "075c58b72c7b0552c747703a769c2d77bd2f4d1a",
+    "reviewed": false
+  },
   "club.modal.confirm.switch": {
     "sourceHash": "5de9d9197de2330f242450d4f0af1cf662df89a3",
+    "reviewed": false
+  },
+  "club.modal.confirm.timeLeft": {
+    "sourceHash": "60b51d21b0c95c8d9abf16ffcac0cf9a0186b4bb",
+    "reviewed": false
+  },
+  "club.modal.confirm.timeUp": {
+    "sourceHash": "d8f215db4432434a29cbbfe0dc9668ea2dbc2f7d",
     "reviewed": false
   },
   "club.modal.confirm.title": {

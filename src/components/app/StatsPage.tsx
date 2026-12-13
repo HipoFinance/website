@@ -72,9 +72,12 @@ interface RowProps {
   accent?: 'up' | 'down'
 }
 
+// The figure moves under its label only when the two cannot share a line even with the label broken at
+// its spaces (long labels at a large text size): the label starts from no width (basis-0) and grows, so the
+// row wraps at the label's longest word, not at its full length.
 const Row = ({ label, value, accent }: RowProps) => (
-  <div className='flex flex-row'>
-    <p>{label}</p>
+  <div className='flex flex-row flex-wrap gap-x-2'>
+    <p className='grow basis-0'>{label}</p>
     <p
       className={
         'num ms-auto font-medium ' +

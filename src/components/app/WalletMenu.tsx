@@ -7,13 +7,15 @@ interface Props {
   model: Model
   pillClassName: string
   panelClassName?: string
+  // Classes for the address's head (UQ/EQ plus two characters); the website header hides it when narrow.
+  headClassName?: string
   className?: string
 }
 
 // The connected-wallet pill as a small dropdown (Copy address, Disconnect), shared by Header.tsx
 // and tma/TmaHeader.tsx. A tap on your own address used to disconnect at once; now Disconnect is
 // two taps, and the pill is narrower because it no longer spells out "Disconnect".
-const WalletMenu = observer(({ model, pillClassName, panelClassName, className }: Props) => {
+const WalletMenu = observer(({ model, pillClassName, panelClassName, headClassName, className }: Props) => {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -77,7 +79,10 @@ const WalletMenu = observer(({ model, pillClassName, panelClassName, className }
           setOpen(!open)
         }}
       >
-        <bdi className='num'>{model.connectedAddressShort}</bdi>
+        <bdi className='num'>
+          <span className={headClassName}>{model.connectedAddressShort.slice(0, 4)}</span>
+          {model.connectedAddressShort.slice(4)}
+        </bdi>
         <ChevronDown
           className={'size-3.5 shrink-0 transition-transform' + (open ? ' rotate-180' : '')}
           aria-hidden='true'

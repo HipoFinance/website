@@ -230,6 +230,22 @@ const Confirm = observer(({ club, modal }: Props & { modal: Extract<Modal, { kin
   const o = club.overview
   const name = o?.displayName ?? ''
   const expired = p.expiresAt !== undefined && club.displayNow >= p.expiresAt
+  const left = p.expiresAt === undefined ? 0 : Math.max(0, Math.ceil(p.expiresAt - club.displayNow))
+  // m:ss with the locale's digits; the seconds are padded digit by digit.
+  const clock = club.model.isolate(
+    `${club.amount(Math.floor(left / 60), 0)}:${club.amount(Math.floor((left % 60) / 10), 0)}${club.amount(left % 10, 0)}`,
+  )
+  const timer = p.expiresAt !== undefined && (
+    <>
+      <p className='text-text-muted text-sm'>
+        {expired ? t('club.modal.confirm.timeUp') : t('club.modal.confirm.timeLeft', { time: clock })}
+      </p>
+      {/* Three states only, so a screen reader hears two sentences, not a tick every second. */}
+      <p className='sr-only' aria-live='polite' aria-atomic='true'>
+        {expired ? t('club.modal.confirm.timeUp') : left <= 60 ? t('club.modal.confirm.oneMinute') : ''}
+      </p>
+    </>
+  )
   if (modal.release) {
     return (
       <>
@@ -238,6 +254,7 @@ const Confirm = observer(({ club, modal }: Props & { modal: Extract<Modal, { kin
           {Number(p.minimum ?? '0') > 0 && ' ' + t('club.modal.release.grace')}
           {' ' + t('club.modal.release.after', { name })}
         </p>
+        {timer}
         <ErrorLine>
           {club.actionError !== undefined ? t(club.actionError.key, club.actionError.params) : undefined}
         </ErrorLine>
@@ -318,6 +335,7 @@ const Confirm = observer(({ club, modal }: Props & { modal: Extract<Modal, { kin
           ? t('club.modal.confirm.firstNote', { name })
           : t('club.modal.confirm.note', { old: p.clubWalletMasked ?? '—', amount: club.amount2(o?.unclaimed), name })}
       </p>
+      {timer}
       <ErrorLine>
         {club.actionError !== undefined ? t(club.actionError.key, club.actionError.params) : undefined}
       </ErrorLine>

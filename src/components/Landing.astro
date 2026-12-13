@@ -17,9 +17,17 @@ const gauge = gaugeValues(locale, await fetchGauge())
 // Pre-rendered attribute for the two staked figures, whose compact value carries the exact amount
 // as a tooltip (landing-data.js sets the same title on both when it refreshes).
 const stakedTitle = gauge.stakedExact === undefined ? '' : ` title="${gauge.stakedExact}"`
-// The hero pill is two facts joined by " · " in every catalog. Each half is its own no-wrap item:
-// on a phone they stack as two lines (so the pill hugs the longer one and never breaks inside
-// "Yearly rewards 16.43%"); from sm up they sit on one row with the "·" drawn between them.
+// The exact figure for screen readers: the compact one is hidden from them. The caption already
+// says " GRAM" after the amount, so the " GRAM" that stakedExact ends with is cut to avoid saying it twice.
+const stakedExactNumber = gauge.stakedExact?.replace(/ GRAM$/, '')
+// Always rendered, with "—" like the figure when the build had no gauge data, so landing-data.js has an
+// element to fill when it refreshes.
+const stakedExactSr = `<span id="statStakedExact" class="sr-only">${stakedExactNumber ?? '—'}</span>`
+// The hero pill is two facts joined by " · " in every catalog. Each half is its own item: on a phone
+// they stack as two lines, and the pill (w-fit) hugs the longer one, so a half breaks only when it is
+// wider than the screen, as French "Récompenses annuelles 16,15 %" is at a large default text size
+// (accessibility round 6); the figure itself never splits, its unit is joined by a no-break space.
+// From sm up the halves sit on one row with the "·" drawn between them.
 const heroPill = tHtml('landing.hero.pill', {
   apy: `<strong id="heroApy" class="text-text">${gauge.heroApy ?? '—'}</strong>`,
   fee: `<span id="heroFee">${gauge.heroFee ?? '—'}</span>`,
@@ -82,7 +90,7 @@ const why = [
           {
             heroPill.map((part) => (
               <span
-                class="whitespace-nowrap sm:not-first:before:inline-block sm:not-first:before:w-4 sm:not-first:before:text-center sm:not-first:before:content-['·']"
+                class="sm:not-first:before:inline-block sm:not-first:before:w-4 sm:not-first:before:text-center sm:not-first:before:content-['·']"
                 set:html={part}
               />
             ))
@@ -157,13 +165,13 @@ const why = [
       <div
         id='statStakedUsd'
         title={gauge.stakedExact}
-        class='font-display text-text text-display-sm font-heading'
+        class='font-display text-text text-display-sm font-heading whitespace-nowrap'
         set:text={gauge.statStakedUsd ?? '—'}
       />
       <div
         class='text-text-muted text-sm'
         set:html={tHtml('landing.stats.stakedCaption', {
-          amount: `<span id="statStaked"${stakedTitle}>${gauge.statStaked ?? '—'}</span>`,
+          amount: `<span id="statStaked" aria-hidden="true"${stakedTitle}>${gauge.statStaked ?? '—'}</span>${stakedExactSr}`,
         })}
       />
     </a>
@@ -173,7 +181,7 @@ const why = [
     >
       <div
         id='statApy'
-        class='font-display text-positive text-display-sm font-heading'
+        class='font-display text-positive text-display-sm font-heading whitespace-nowrap'
         set:text={gauge.statApy ?? '—'}
       />
       <div class='text-text-muted text-sm'>{t('landing.stats.apyCaption')}</div>
@@ -184,7 +192,7 @@ const why = [
     >
       <div
         id='statHolders'
-        class='font-display text-text text-display-sm font-heading'
+        class='font-display text-text text-display-sm font-heading whitespace-nowrap'
         set:text={gauge.statHolders ?? '—'}
       />
       <div class='text-text-muted text-sm'>{t('landing.stats.holdersCaption')}</div>
@@ -193,14 +201,22 @@ const why = [
       href={localizedPath('/stats/', locale)}
       class='border-border bg-surface rounded-card block border px-6 py-5 transition-transform motion-safe:hover:scale-[1.02]'
     >
-      <div id='statFee' class='font-display text-text text-display-sm font-heading' set:text={gauge.statFee ?? '—'} />
+      <div
+        id='statFee'
+        class='font-display text-text text-display-sm font-heading whitespace-nowrap'
+        set:text={gauge.statFee ?? '—'}
+      />
       <div class='text-text-muted text-sm'>{t('landing.stats.feeCaption')}</div>
     </a>
   </section>
 
   <!-- How Hipo works -->
   <section id='how-it-works' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
-    <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.how.title')}</h2>
+    <h2
+      class='font-display text-text font-heading mb-2 text-[2rem] wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.5rem]'
+    >
+      {t('landing.how.title')}
+    </h2>
     <p class='text-text-muted mb-7 text-lg'>{t('landing.how.subtitle')}</p>
 
     <!-- Below sm the four steps plus the closing CTA are a snapping horizontal carousel rather than
@@ -269,7 +285,11 @@ const why = [
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/heart-shine.svg' alt='' class='size-11' />
-        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.community.title')}</h2>
+        <h2
+          class='font-display text-text text-stat font-heading wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.25rem]'
+        >
+          {t('landing.community.title')}
+        </h2>
         <p class='text-text-muted text-lead leading-[1.6]'>
           <strong class='text-text'>{t('landing.community.lead')}</strong>
           {t('landing.community.body')}
@@ -294,7 +314,11 @@ const why = [
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/star-shine.svg' alt='' class='size-11' />
-        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.club.title')}</h2>
+        <h2
+          class='font-display text-text text-stat font-heading wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.25rem]'
+        >
+          {t('landing.club.title')}
+        </h2>
         <p class='text-text-muted text-lead leading-[1.6]'>
           {t('landing.club.body')}
           <a
@@ -319,7 +343,11 @@ const why = [
       class='border-border bg-surface grid grid-cols-1 items-center gap-10 rounded-[28px] border p-8 lg:grid-cols-2 lg:p-12'
     >
       <div class='flex flex-col items-start gap-4'>
-        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.hpo.title')}</h2>
+        <h2
+          class='font-display text-text text-stat font-heading wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.25rem]'
+        >
+          {t('landing.hpo.title')}
+        </h2>
         <p class='text-text-muted text-lead leading-[1.6]'>{t('landing.hpo.body')}</p>
 
         <div class='flex flex-wrap gap-7 py-1.5'>
@@ -376,7 +404,11 @@ const why = [
 
   <!-- Why Hipo -->
   <section id='why-hipo' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
-    <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.why.title')}</h2>
+    <h2
+      class='font-display text-text font-heading mb-2 text-[2rem] wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.5rem]'
+    >
+      {t('landing.why.title')}
+    </h2>
     <p class='text-text-muted mb-7 text-lg'>{t('landing.why.subtitle')}</p>
 
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
@@ -394,7 +426,11 @@ const why = [
   <!-- Security audits -->
   <section id='audits' class='mx-auto w-full max-w-[1280px] px-6 pt-12 pb-18 md:px-12'>
     <div class='flex flex-wrap items-baseline justify-between gap-2'>
-      <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.audits.title')}</h2>
+      <h2
+        class='font-display text-text font-heading mb-2 text-[2rem] wrap-anywhere max-[20rem]:hyphens-auto sm:text-[2.5rem]'
+      >
+        {t('landing.audits.title')}
+      </h2>
       <a
         href='https://github.com/HipoFinance/audits'
         target='_blank'

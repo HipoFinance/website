@@ -134,12 +134,12 @@ const secondary = [
           aria-label={label}
           aria-current={key === active ? 'page' : undefined}
           class={
-            'flex min-h-12 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+            'flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
             (key === active ? 'text-accent' : 'text-text-muted hover:text-accent')
           }
         >
           <ShellIcon name={icon} class='size-[18px]' maskId='hpo-m-site' />
-          <span set:text={label} />
+          <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={label} />
         </a>
       ))
     }

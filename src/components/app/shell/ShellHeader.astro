@@ -47,7 +47,7 @@ const mainItems: {
 
 <header class='font-body text-text w-full'>
   <div
-    class='mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'
+    class='relative mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'
   >
     <a href={localizedPath('/', locale)} class='flex flex-none items-center gap-2.5'>
       <img src='/images/hipo.svg' alt='' class='logo-on-dark size-9' />
@@ -88,7 +88,7 @@ const mainItems: {
       <button
         type='button'
         disabled
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap max-sm:px-4'
+        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap max-sm:px-4 max-[22.5rem]:px-3'
       >
         <span class='sm:hidden' set:text={t('app.tma.connect')} />
         <span class='max-sm:hidden' set:text={t('app.common.connectWallet')} />
@@ -120,12 +120,12 @@ const mainItems: {
           aria-label={t(label)}
           aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
           class={
-            'flex min-h-12 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+            'flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
             (appPage != null && appPage === activePage ? 'text-accent' : 'text-text-muted hover:text-accent')
           }
         >
           <ShellIcon name={icon} class='size-[18px]' />
-          <span set:text={t(label)} />
+          <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={t(label)} />
         </a>
       ))
     }

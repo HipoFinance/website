@@ -25,7 +25,10 @@ const label = t('app.header.language')
 
 {
   locales.length >= 2 && (
-    <details data-i18n-switcher class={'group relative' + (className == null ? '' : ' ' + className)}>
+    <details
+      data-i18n-switcher
+      class={'group relative max-[22.5rem]:static' + (className == null ? '' : ' ' + className)}
+    >
       <summary
         class='text-text-muted hover:text-accent flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden'
         title={label}
@@ -36,11 +39,11 @@ const label = t('app.header.language')
           <path stroke-linecap='round' d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' />
         </svg>
         <span class='max-sm:sr-only'>{LOCALES[locale].label}</span>
-        <span aria-hidden='true' class='max-[360px]:hidden sm:hidden'>
+        <span aria-hidden='true' class='max-[22.5rem]:hidden sm:hidden'>
           {localeCode(locale)}
         </span>
         <svg
-          class='size-3 shrink-0 transition-transform group-open:rotate-180'
+          class='size-3 shrink-0 transition-transform group-open:rotate-180 max-[22.5rem]:hidden'
           fill='none'
           stroke='currentColor'
           stroke-width='2'
@@ -49,7 +52,7 @@ const label = t('app.header.language')
           <path stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6' />
         </svg>
       </summary>
-      <ul class='border-border bg-surface absolute end-0 top-full z-20 mt-2 max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5 shadow-lg'>
+      <ul class='border-border bg-surface absolute end-0 top-full z-20 mt-2 max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5 shadow-lg max-[22.5rem]:end-4'>
         {locales.map((l) => (
           <li>
             <a

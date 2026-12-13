@@ -96,7 +96,7 @@ const Header = observer(({ model }: Props) => {
       {/* Below sm the header is one row: logo (no wordmark) · language (globe and two-letter code) ·
           wallet pill or the short Connect · menu. The switcher stays in the bar, never in the menu
           (specs/language-switcher-rollout.md, Amendment 1). ShellHeader.astro mirrors this exactly. */}
-      <div className='mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'>
+      <div className='relative mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-6 py-5 max-sm:px-4 max-sm:py-3 md:px-12'>
         <a href={model.localizedPath('/')} className='flex flex-none items-center gap-2.5'>
           <img src='/images/hipo.svg' alt='' className='logo-on-dark size-9' />
           <img src='/images/hipo-light.svg' alt='' className='logo-on-light size-9' />
@@ -124,8 +124,12 @@ const Header = observer(({ model }: Props) => {
           <LanguageSwitcher model={model} />
 
           {model.isWalletConnected ? (
+            // Below 22.5rem (360px at the default text size, wider when the reader's is larger) the row
+            // has room for the address's tail only: the head is UQ/EQ plus two characters, the tail is
+            // what tells two wallets apart, and the pill's label keeps both.
             <WalletMenu
               model={model}
+              headClassName='max-[22.5rem]:hidden'
               pillClassName='border-border bg-surface text-text-muted hover:text-accent min-h-11 cursor-pointer rounded-full border px-4 py-2.5 text-sm font-medium whitespace-nowrap max-sm:px-3'
             />
           ) : (
@@ -136,11 +140,17 @@ const Header = observer(({ model }: Props) => {
               type='button'
               disabled={model.isConnectBusy}
               aria-busy={model.isConnectBusy}
-              className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap disabled:cursor-progress disabled:opacity-70 max-sm:px-4'
+              className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap disabled:cursor-progress disabled:opacity-70 max-sm:px-4 max-[22.5rem]:px-3'
               onClick={model.connect}
             >
               {model.isConnectBusy ? (
-                model.t('app.common.connecting')
+                // "Connecting…" does not fit the row below 22.5rem (360px at the default text size,
+                // wider when the reader's is larger; a stored session is restored on every load, for
+                // up to 8 s); there the short label stays, dimmed, and aria-busy says it is working.
+                <>
+                  <span className='max-[22.5rem]:hidden'>{model.t('app.common.connecting')}</span>
+                  <span className='hidden max-[22.5rem]:inline'>{model.t('app.tma.connect')}</span>
+                </>
               ) : (
                 <>
                   <span className='sm:hidden'>{model.t('app.tma.connect')}</span>
@@ -201,12 +211,12 @@ const Header = observer(({ model }: Props) => {
         {mainItems.map(({ href, label, appPage, icon: Icon }) => {
           const active = isActive(appPage)
           const className =
-            'flex min-h-12 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+            'flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
             (active ? 'text-accent' : 'text-text-muted hover:text-accent')
           const content = (
             <>
               {Icon ? <Icon className='size-[18px]' aria-hidden='true' /> : <HpoIcon className='size-[18px]' />}
-              <span>{model.t(label)}</span>
+              <span className='max-w-full text-center wrap-anywhere hyphens-auto'>{model.t(label)}</span>
             </>
           )
           return appPage != null ? (
