@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-13 — Multisig amounts are copied exactly
+
+- `formatAsciiNano`, the plain-ASCII amount a multisig user retypes into their order, now keeps all nine decimals (trailing zeros cut) and works on the bigint, where it used to round to two decimals through a float: after Max, 12.345678912 GRAM was shown as "12.35", which differs from the deep link. A smaller digit count rounds half up. Unstaking was not affected: its payload already carries the exact amount.
+- Seven new self-test cases in `scripts/i18n-selftest.mjs`. Money-audited, one run (go by Behrang): no finding with a loss scenario; 200,000 values round-tripped through toNano and fromNano with no mismatch.
+
 ## 2026-12-13 — Money map refreshed
 
 - A full mapping run (three readers: the app, the Club, the rest) added eight entries: at tier 2 the Club API and socket clients, the wallets-list script and its fallback JSON, the legacy TonConnect manifest, the Club flag and the shell stake form's own copy of the hGRAM jetton address; at tier 3 `formatAsciiNano`. The descriptions of `amountInput.ts` and `ClubModel.ts` now say what they cover today.

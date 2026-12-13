@@ -465,9 +465,20 @@ export function formatInput(locale: Locale, ascii: string): string {
 // Plain ASCII "1234.5" for amounts the user must retype into another tool (the multisig transfer
 // amount): English formatting, no grouping, so every locale gets "0.1", not "۰٫۱" or "0,1". Note that
 // `numberingSystem: 'latn'` alone is not enough — de/ru keep their "," decimal under it.
-export function formatAsciiNano(nano: bigint | number, maxFractionDigits = 2): string {
-  return formatNumber(DEFAULT_LOCALE, Number(nano) / 1e9, {
-    useGrouping: false,
-    maximumFractionDigits: maxFractionDigits,
-  })
+// Exact by default: all nine decimals, trailing zeros cut, computed on the bigint so amounts above
+// 2^53 nano are not rounded through a float. A rounded copy would differ from the deep link and from
+// what the page says (12.345678912 copied as "12.35" after Max). A smaller maxFractionDigits rounds
+// half up.
+export function formatAsciiNano(nano: bigint | number, maxFractionDigits = 9): string {
+  let n = typeof nano === 'bigint' ? nano : BigInt(Math.round(nano))
+  const sign = n < 0n ? '-' : ''
+  if (n < 0n) {
+    n = -n
+  }
+  const digits = Math.max(0, Math.min(9, Math.floor(maxFractionDigits)))
+  const unit = 10n ** BigInt(9 - digits)
+  n = ((n + unit / 2n) / unit) * unit
+  const whole = (n / 1_000_000_000n).toString()
+  const fraction = (n % 1_000_000_000n).toString().padStart(9, '0').slice(0, digits).replace(/0+$/, '')
+  return sign + whole + (fraction === '' ? '' : '.' + fraction)
 }

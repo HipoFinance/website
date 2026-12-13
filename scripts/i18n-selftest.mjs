@@ -531,6 +531,17 @@ check('formatAsciiNano', () => {
   assert.equal(formatAsciiNano(100_000_000n), '0.1')
   assert.equal(formatAsciiNano(1_234_567_000_000_000n), '1234567')
   assert.equal(formatAsciiNano(1_234_567_890_000n, 9), '1234.56789')
+  // Exact by default: a Max amount with nine decimals is copied as it is, not rounded to two.
+  assert.equal(formatAsciiNano(12_345_678_912n), '12.345678912')
+  assert.equal(formatAsciiNano(12_445_678_912n), '12.445678912')
+  assert.equal(formatAsciiNano(1n), '0.000000001')
+  assert.equal(formatAsciiNano(0n), '0')
+  // Above 2^53 nano (about 9 million GRAM) a float would round; the bigint path does not.
+  assert.equal(formatAsciiNano(12_345_678_123_456_789n), '12345678.123456789')
+  // A smaller limit rounds half up.
+  assert.equal(formatAsciiNano(12_345_678_912n, 2), '12.35')
+  assert.equal(formatAsciiNano(12_344_999_999n, 2), '12.34')
+  assert.equal(formatAsciiNano(999_999_999n, 2), '1')
 })
 
 check('formatInput', () => {
