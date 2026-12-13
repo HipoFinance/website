@@ -24,7 +24,7 @@ const Row = ({ logo, name, round, actions }: RowProps) => (
       {actions.map(({ label, href, target }) => (
         <a
           key={target + label}
-          className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-label rounded-full px-3.5 py-1.5 font-semibold'
+          className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-label rounded-full px-3.5 py-1.5 font-semibold'
           href={href}
           aria-label={`${label} ${name}`}
           target={target}

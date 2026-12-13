@@ -40,7 +40,7 @@ const TmaTabs = observer(({ model }: Props) => {
             aria-label={model.t(label)}
             aria-current={active ? 'page' : undefined}
             className={
-              'flex min-h-11 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs ' +
+              'fc-chosen flex min-h-11 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs ' +
               (active ? 'text-accent font-medium' : 'text-text-faint')
             }
             onClick={() => {

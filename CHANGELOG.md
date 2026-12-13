@@ -9,6 +9,16 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-13 — Accessibility round 7: Windows contrast themes, Club sheet and loading, Club links and tables
+
+- In a Windows contrast theme (forced colours) the chosen item shows in the theme's highlight colour: the current page in the header, phone menu and bottom bar, Stake/Unstake, Full/Instant, the range pills, the Club tabs, the `/vs/` amounts, the current language. Before, the theme removed the coral that marked it. Two Tailwind utilities in `tokens.css`, `fc-chosen` and `fc-button`, do it; the static shell's chosen items carry `aria-current` so they show it before the app loads.
+- Buttons get an outline in a contrast theme, and the marks that carry data keep their colours: the `/hpo/` supply bar and swatches, the live dots, the three `/vs/` legend lines, the Club level bar. The FAQ section links stay plain links; the chip on the first one is decoration, not a state.
+- Normal display is unchanged: computed styles on 12 pages in both schemes at 390 and 1280 px equal the baseline apart from `forced-color-adjust`.
+- Something that appears outside an open Club sheet (a notice, a refreshed card) is now blocked for keyboard and screen readers too, by an observer that runs only while a sheet is open. Nodes added directly to `<body>` are left alone, so password-manager overlays keep working.
+- While the Club page loads, its heading is outside the busy region, so screen readers read it.
+- Club: four coral links inside text (three to `/defi/`, one to `/stats/`) are always underlined, and a table wider than its card is a keyboard stop while it scrolls (`ScrollX`).
+- Left out, by Behrang's decision: the `/vs/` chart's fixed 11 px labels, and the 320 px header at a 24 px default. The Starlight docs search button's name mismatch stays. Not checked on a real Windows contrast theme, only emulated. Not money-audited (no-go by Behrang): display code only. Spec: `specs/accessibility-round-7.md`.
+
 ## 2026-12-13 — Accessibility round 6: exact TVL, Club time limit, blog tables, fitted figures and charts, no sideways scroll at large text
 
 - Screen readers read the home TVL caption as the exact amount ("10,212,829 GRAM staked"), not "10.21M"; the exact figure is always in the page, so `landing-data.js` keeps it current after a refresh even when the build had no gauge data.

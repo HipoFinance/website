@@ -134,7 +134,7 @@ const CommentFallback = observer(({ model }: Props) => {
 const OpenWalletButton = observer(({ model, href }: { model: Model; href: string }) => (
   <>
     <a
-      className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 block h-14 w-full rounded-2xl text-center text-lg leading-14 font-semibold'
+      className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 block h-14 w-full rounded-2xl text-center text-lg leading-14 font-semibold'
       href={href}
     >
       {model.t('app.multisig.openInWallet')}

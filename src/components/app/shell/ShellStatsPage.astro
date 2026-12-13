@@ -114,8 +114,9 @@ const statCards: {
       {
         ranges.map(({ key, label }) => (
           <span
+            aria-current={key === activeRange ? 'true' : undefined}
             class={
-              'num cursor-pointer rounded-full px-3.5 py-1.5 ' +
+              'fc-chosen fc-button num cursor-pointer rounded-full px-3.5 py-1.5 ' +
               (key === activeRange ? 'bg-accent-fill text-on-accent' : 'text-text-muted hover:text-accent')
             }
             set:text={label}

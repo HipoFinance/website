@@ -328,3 +328,34 @@ html.menu-open {
   background-color: color-mix(in srgb, var(--hatch-color) 36%, transparent);
   background-image: repeating-linear-gradient(135deg, var(--hatch-color) 0 2.5px, transparent 2.5px 6px);
 }
+
+/* Windows contrast themes (forced colours, accessibility round 7). The browser repaints the page in a
+   few system colours and drops backgrounds, so a coral or raised background no longer shows which item
+   is chosen, and a filled button reads as loose words. These apply only while a contrast theme is on.
+
+   fc-chosen: on a control that marks its state with aria-pressed, aria-current or aria-selected, the
+   chosen one takes the theme's selection colours. Forcing is switched off on it, because Chrome paints
+   a Canvas-coloured backplate behind forced text that would hide the label on Highlight; the system
+   colours are then set by hand, children included.
+   fc-button: a 1px border in ButtonText on a button or button-styled link that has no border of its own.
+   Colour marks that carry data (the supply bar, legend squares, dots) use Tailwind's own
+   forced-color-adjust-none, as SVG chart lines already keep their colours. */
+@utility fc-chosen {
+  @media (forced-colors: active) {
+    &:is([aria-pressed='true'], [aria-current]:not([aria-current='false']), [aria-selected='true']) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      & * {
+        color: HighlightText;
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+@utility fc-button {
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+  }
+}

@@ -20,6 +20,7 @@ import {
   tableRow,
   tableTd,
   tableTh,
+  ScrollX,
 } from './ui.tsx'
 
 // The friends table's cells: tighter side padding on a phone, so its columns fit 320px
@@ -161,7 +162,7 @@ const FriendsTab = observer(({ club }: Props) => {
             {t(club.friendsFilter === 'all' ? 'club.friends.empty' : 'club.friends.emptyFilter')}
           </p>
         ) : (
-          <div className='overflow-x-auto'>
+          <ScrollX>
             {/* No min-width. On a phone (below sm) the table has three columns, not four: the Status folds
                 under the name, the member's 1% goes under the friend's amount, and the name truncates, so it
                 fits the card at 320px with a seven-figure amount and no horizontal scroll. */}
@@ -204,7 +205,7 @@ const FriendsTab = observer(({ club }: Props) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         )}
         {!club.friendsDone && club.friendsRows.length > 0 && (
           <Button

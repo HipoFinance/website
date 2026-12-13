@@ -24,7 +24,7 @@ const StakeUnstake = observer(({ model }: Props) => {
   const submitButton = (
     <button
       id='submit'
-      className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold disabled:cursor-not-allowed disabled:opacity-60'
+      className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold disabled:cursor-not-allowed disabled:opacity-60'
       disabled={!model.isButtonEnabled}
       onClick={(e) => {
         const target = e.target as HTMLInputElement
@@ -101,7 +101,7 @@ const StakeUnstake = observer(({ model }: Props) => {
           type='button'
           aria-pressed={stake}
           className={
-            'min-h-11 flex-1 cursor-pointer rounded-full px-4 py-2 text-center whitespace-nowrap sm:px-9 ' +
+            'fc-chosen fc-button min-h-11 flex-1 cursor-pointer rounded-full px-4 py-2 text-center whitespace-nowrap sm:px-9 ' +
             (stake ? 'bg-accent-fill text-on-accent' : 'text-text-muted hover:text-accent')
           }
           onClick={() => {
@@ -114,7 +114,7 @@ const StakeUnstake = observer(({ model }: Props) => {
           type='button'
           aria-pressed={!stake}
           className={
-            'min-h-11 flex-1 cursor-pointer rounded-full px-4 py-2 text-center whitespace-nowrap sm:px-9 ' +
+            'fc-chosen fc-button min-h-11 flex-1 cursor-pointer rounded-full px-4 py-2 text-center whitespace-nowrap sm:px-9 ' +
             (!stake ? 'bg-accent-fill text-on-accent' : 'text-text-muted hover:text-accent')
           }
           onClick={() => {
@@ -218,7 +218,7 @@ const StakeUnstake = observer(({ model }: Props) => {
             </label>
             <button
               type='button'
-              className='bg-border text-text-muted hover:text-text hover:bg-border-strong cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold'
+              className='fc-button bg-border text-text-muted hover:text-text hover:bg-border-strong cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold'
               onClick={model.setAmountToMax}
             >
               {t('app.common.max')}
@@ -233,7 +233,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                   aria-pressed={model.unstakeOption === 'best'}
                   aria-describedby='unstake-option-best-line'
                   className={
-                    'bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
+                    'fc-chosen bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
                     (model.unstakeOption === 'best' ? 'border-accent' : 'border-border')
                   }
                   onClick={() => {
@@ -250,7 +250,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                   aria-pressed={model.unstakeOption === 'instant'}
                   aria-describedby='unstake-option-instant-line'
                   className={
-                    'bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
+                    'fc-chosen bg-surface-deep rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none ' +
                     (model.unstakeOption === 'instant' ? 'border-accent' : 'border-border')
                   }
                   onClick={() => {

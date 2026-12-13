@@ -33,6 +33,7 @@ import {
   tableRow,
   tableTdTight,
   tableTh,
+  ScrollX,
 } from './ui.tsx'
 import { BUY_HPO_URL } from './ClubModel.ts'
 
@@ -136,7 +137,7 @@ export const LevelCard = observer(({ club }: Props) => {
       : t('club.chip.' + (chip === 'at_risk' ? 'atRisk' : chip))
   let line = nodes(t('club.level.line'), {
     link: (
-      <a className='text-accent hover:underline' href={club.model.localizedPath(POOL_HELP)}>
+      <a className='text-accent underline' href={club.model.localizedPath(POOL_HELP)}>
         {t('club.level.lineLink')}
       </a>
     ),
@@ -340,15 +341,16 @@ export const YourHpo = observer(({ club }: Props) => {
       </div>
       {!reset && (
         <div className='flex flex-col gap-2'>
-          <div className='bg-border relative h-3.5 rounded-full' aria-hidden='true'>
+          <div className='bg-border relative h-3.5 rounded-full forced-color-adjust-none' aria-hidden='true'>
             <div
               className={
-                'absolute inset-y-0 start-0 rounded-full ' + (below ? 'bg-tone-warn-fg' : 'bg-tone-success-fg')
+                'absolute inset-y-0 start-0 rounded-full forced-color-adjust-none ' +
+                (below ? 'bg-tone-warn-fg' : 'bg-tone-success-fg')
               }
               style={{ width: ((holdings / scale) * 100).toFixed(1) + '%' }}
             ></div>
             <div
-              className='bg-text absolute -top-1.5 -bottom-1.5 w-[3px] rounded-xs'
+              className='bg-text absolute -top-1.5 -bottom-1.5 w-[3px] rounded-xs forced-color-adjust-none'
               style={{ insetInlineStart: ((minimum / scale) * 100).toFixed(1) + '%' }}
             ></div>
           </div>
@@ -391,7 +393,7 @@ export const YourHpo = observer(({ club }: Props) => {
             }),
             {
               link: (
-                <a className='text-accent hover:underline' href={club.model.localizedPath(POOL_HELP)}>
+                <a className='text-accent underline' href={club.model.localizedPath(POOL_HELP)}>
                   {t('club.common.learnMore')}
                 </a>
               ),
@@ -537,7 +539,7 @@ export const LevelUp = observer(({ club }: Props) => {
       {levels.length > 0 && (
         <details className='border-border bg-surface rounded-card min-w-0 border px-5 py-[18px] sm:px-6'>
           <summary className='text-body cursor-pointer leading-normal font-semibold'>{t('club.levelUp.table')}</summary>
-          <div className='mt-3 overflow-x-auto'>
+          <ScrollX className='mt-3'>
             <table className='w-full min-w-[280px] border-collapse'>
               <thead>
                 <tr>
@@ -567,7 +569,7 @@ export const LevelUp = observer(({ club }: Props) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         </details>
       )}
     </section>
@@ -639,7 +641,7 @@ export const Balances = observer(({ club }: Props) => {
     <p className='text-text-faint text-label leading-normal'>
       {nodes(t('club.balances.note'), {
         link: (
-          <a className='text-accent hover:underline' href={club.model.localizedPath(POOL_HELP)}>
+          <a className='text-accent underline' href={club.model.localizedPath(POOL_HELP)}>
             {t('club.common.learnMore')}
           </a>
         ),

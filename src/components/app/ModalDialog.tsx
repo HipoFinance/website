@@ -26,9 +26,16 @@ interface Props {
 // branches without a kept element freeze.
 // Only the newest dialog is live: the walk starts from the last opener, so a Club sheet under Wait is
 // inert while Wait is up. Each open and each close re-marks from the newest one still open.
+// What mounts outside the dialog while it is open (a notice, a refreshed card) is marked too: a
+// MutationObserver watches the containers the walk went through, each level of the path and each sibling
+// it descended into because it held a kept element, and marks a new child there the same way. <body>
+// itself is not watched: the page's own content never mounts there, while password managers and other
+// extensions add their overlays there, and an inert overlay would block autofill inside the dialog.
 const KEEP = '#ton-connect-widget-root, [data-keep-live]'
 const openers = new Set<Element>()
 let marked: Element[] = []
+let watched: Element[] = []
+let observer: MutationObserver | null = null
 
 const isTonConnectPortal = (el: Element) =>
   el.tagName === 'DIV' && el.querySelector('[data-tc-dropdown-container], [data-tc-list-notifications]') != null
@@ -38,6 +45,7 @@ const mark = (el: Element) => {
     return
   }
   if (el.querySelector(KEEP) != null) {
+    watched.push(el)
     for (const child of Array.from(el.children)) {
       mark(child)
     }
@@ -50,6 +58,9 @@ const mark = (el: Element) => {
 const markOutside = () => {
   let node: Element | null = Array.from(openers).at(-1) ?? null
   while (node != null && node !== document.body && node.parentElement != null) {
+    if (node.parentElement !== document.body) {
+      watched.push(node.parentElement)
+    }
     for (const sibling of Array.from(node.parentElement.children)) {
       if (sibling !== node) {
         mark(sibling)
@@ -60,10 +71,38 @@ const markOutside = () => {
 }
 
 const unmarkOutside = () => {
+  observer?.disconnect()
+  watched = []
   for (const el of marked) {
     el.removeAttribute('inert')
   }
   marked = []
+}
+
+const watch = () => {
+  observer ??= new MutationObserver((records) => {
+    const top = Array.from(openers).at(-1)
+    if (top == null) {
+      return
+    }
+    for (const record of records) {
+      for (const node of Array.from(record.addedNodes)) {
+        // Skip the dialog itself and anything on its path (a re-parented ancestor).
+        if (node instanceof Element && !node.contains(top) && !top.contains(node)) {
+          mark(node)
+        }
+      }
+    }
+    // mark() may have descended into a new container that holds a kept element: watch it too.
+    observer?.disconnect()
+    for (const el of watched) {
+      observer?.observe(el, { childList: true })
+    }
+  })
+  observer.disconnect()
+  for (const el of watched) {
+    observer.observe(el, { childList: true })
+  }
 }
 
 // The ClientRouter replaces <body> on back/forward while the persisted island (and a dialog it holds)
@@ -73,6 +112,7 @@ const unmarkOutside = () => {
 const remarkAfterSwap = () => {
   unmarkOutside()
   markOutside()
+  watch()
 }
 
 // Marks everything outside the dialog `ref` points to inert while it is mounted (see above).

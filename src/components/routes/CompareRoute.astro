@@ -259,7 +259,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
       <div
         class='border-border bg-surface text-text-muted flex w-fit items-center gap-2 rounded-full border px-3.5 py-[7px] text-sm font-medium'
       >
-        <span class='bg-positive inline-block size-2 rounded-full'></span>
+        <span class='bg-positive inline-block size-2 rounded-full forced-color-adjust-none'></span>
         {t('compare.hero.badge')}
       </div>
 
@@ -334,7 +334,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
             </ul>
             <a
               href={localizedPath('/stake/', locale)}
-              class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+              class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
             >
               {t('compare.cta.button')}
             </a>
@@ -543,7 +543,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
       <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('compare.cta.lead')}</p>
       <a
         href={localizedPath('/stake/', locale)}
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead inline-block rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+        class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead inline-block rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
       >
         {t('compare.cta.button')}
       </a>

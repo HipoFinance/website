@@ -91,7 +91,10 @@ const Header = observer(({ club }: { club: ClubModel }) => {
           // H3: linked — a green dot, the name in the ordinary text colour, and the Log out link.
           <div className={chip + ' border-border bg-surface flex-wrap gap-x-3 gap-y-1'}>
             <span className='flex min-w-0 items-center gap-2'>
-              <span className='bg-tone-success-fg size-2 shrink-0 rounded-full' aria-hidden='true'></span>
+              <span
+                className='bg-tone-success-fg size-2 shrink-0 rounded-full forced-color-adjust-none'
+                aria-hidden='true'
+              ></span>
               <span className='min-w-0 truncate'>
                 {o?.displayName ? t('club.header.linkedAs', { name: o.displayName }) : t('club.header.linked')}
               </span>
@@ -146,9 +149,9 @@ const LiveMark = ({ label, seen, pill }: { label: string; seen: boolean; pill: b
   <span className='inline-flex shrink-0 items-center gap-1.5' role='img' aria-label={label} title={label}>
     <span className='relative inline-flex h-2 w-2' aria-hidden='true'>
       {!seen && (
-        <span className='bg-tone-success-fg absolute inline-flex h-full w-full rounded-full opacity-75 motion-safe:animate-ping'></span>
+        <span className='bg-tone-success-fg absolute inline-flex h-full w-full rounded-full opacity-75 forced-color-adjust-none motion-safe:animate-ping'></span>
       )}
-      <span className='bg-tone-success-fg relative inline-flex h-2 w-2 rounded-full'></span>
+      <span className='bg-tone-success-fg relative inline-flex h-2 w-2 rounded-full forced-color-adjust-none'></span>
     </span>
     {pill && (
       <span
@@ -192,7 +195,7 @@ export const ClubTabs = observer(({ club }: { club: ClubModel }) => {
           href={club.model.localizedPath(tab === 'overview' ? '/club/' : `/club/${tab}/`)}
           aria-current={active === tab ? 'page' : undefined}
           className={
-            'text-label flex min-h-10 min-w-0 flex-auto items-center justify-center rounded-full px-1.5 text-center leading-tight font-medium hyphens-auto sm:px-2 sm:text-sm ' +
+            'fc-chosen fc-button text-label flex min-h-10 min-w-0 flex-auto items-center justify-center rounded-full px-1.5 text-center leading-tight font-medium hyphens-auto sm:px-2 sm:text-sm ' +
             (active === tab ? 'bg-surface text-text shadow-sm' : 'text-text-muted hover:text-accent') +
             (desk ? ' ' + DESK_TAB + ' ' + (active === tab ? DESK_TAB_ON : DESK_TAB_OFF) : '')
           }
@@ -291,13 +294,17 @@ const ClubPage = observer(({ model }: Props) => {
 
   if (club === undefined) {
     return (
-      <div className='mx-auto flex w-full max-w-[1232px] flex-col gap-4 px-4 pt-2 pb-28 sm:px-6' aria-busy={!failed}>
+      // The title stays outside the busy region, so a screen reader reads the page heading while the cards
+      // load; only the placeholder below it is marked busy.
+      <div className='mx-auto flex w-full max-w-[1232px] flex-col gap-4 px-4 pt-2 pb-28 sm:px-6'>
         {failed ? (
           <p className='text-text-muted'>{model.t('app.reward.tryAgain')}</p>
         ) : (
           <>
             {model.isTelegram ? <Skeleton className='h-11 max-w-md rounded-full' /> : <ClubTitle model={model} />}
-            <Skeleton className='h-24' />
+            <div aria-busy='true'>
+              <Skeleton className='h-24' />
+            </div>
           </>
         )}
       </div>

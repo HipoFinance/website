@@ -111,7 +111,7 @@ const Reward = observer(({ model }: Props) => {
         </div>
       )}
       <a
-        className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead block h-14 w-full rounded-2xl text-center leading-14 font-semibold'
+        className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead block h-14 w-full rounded-2xl text-center leading-14 font-semibold'
         href='https://t.me/HipoFinanceBot/join'
         target='_blank'
         rel='noopener noreferrer'
@@ -195,7 +195,7 @@ const Reward = observer(({ model }: Props) => {
               <button
                 disabled={model.isConnectBusy}
                 aria-busy={model.isConnectBusy}
-                className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead h-14 w-full cursor-pointer rounded-2xl font-semibold disabled:cursor-progress disabled:opacity-70'
+                className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead h-14 w-full cursor-pointer rounded-2xl font-semibold disabled:cursor-progress disabled:opacity-70'
                 onClick={(e) => {
                   model.connect()
                   const target = e.target as HTMLInputElement
@@ -287,7 +287,7 @@ const Reward = observer(({ model }: Props) => {
                 <p className='text-text-muted text-center text-sm'>{t('app.reward.startStaking')}</p>
                 <img src='/images/app/hpo-hgram-gram-gift.webp' alt='' className='h-36 object-contain' />
                 <button
-                  className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead h-14 w-full cursor-pointer rounded-2xl font-semibold'
+                  className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead h-14 w-full cursor-pointer rounded-2xl font-semibold'
                   onClick={() => {
                     model.navigateToTab('stake')
                   }}

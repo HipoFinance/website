@@ -84,7 +84,7 @@ const LanguageSwitcher = observer(({ model, className }: Props) => {
                   e.currentTarget.closest('details')?.removeAttribute('open')
                 }}
                 className={
-                  'hover:bg-surface-deep hover:text-accent block px-4 py-2 text-sm ' +
+                  'fc-chosen hover:bg-surface-deep hover:text-accent block px-4 py-2 text-sm ' +
                   (current ? 'text-accent' : 'text-text-muted')
                 }
               >

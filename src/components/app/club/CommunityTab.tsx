@@ -11,7 +11,7 @@ import type { CommunityWeek, CommunityWhy } from './api.ts'
 import type { ClubModel } from './ClubModel.ts'
 import { HIPO_CHAT_URL, LIMZO_URL } from './ClubModel.ts'
 import { CalendarIcon, HpoIcon, TrophyIcon } from './icons.tsx'
-import { Card, Chip, Eyebrow, Skeleton, tableRow, tableTd, tableTh } from './ui.tsx'
+import { Card, Chip, Eyebrow, Skeleton, tableRow, tableTd, tableTh, ScrollX } from './ui.tsx'
 import * as fmt from '../../../i18n/format.ts'
 
 interface Props {
@@ -31,7 +31,7 @@ const thEnd = th.replace('text-start', 'text-end')
 const rowSelf = 'flex justify-between gap-3 bg-row-self rounded-lg px-[10px] py-2 font-semibold'
 const noticeBox = 'bg-tone-neutral-bg border-tone-neutral-border rounded-card flex flex-col gap-4 border p-6'
 const primaryLook =
-  'bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-control px-[22px] py-3 font-semibold'
+  'fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-control px-[22px] py-3 font-semibold'
 
 function ChatLinks({ club }: Props) {
   const t = club.t
@@ -597,7 +597,7 @@ const CommunityTab = observer(({ club }: Props) => {
 
           <section className={box}>
             <h2 className={heading}>{t('club.community.historyTitle')}</h2>
-            <div className='overflow-x-auto'>
+            <ScrollX>
               <table className='w-full min-w-[640px] border-collapse'>
                 <thead>
                   <tr>
@@ -620,7 +620,7 @@ const CommunityTab = observer(({ club }: Props) => {
                   )}
                 </tbody>
               </table>
-            </div>
+            </ScrollX>
             {adjusted.length > 0 && (
               <p className='text-text-faint text-small'>
                 {adjusted

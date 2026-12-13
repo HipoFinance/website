@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import type { ClubBoardRow } from './api.ts'
 import type { ClubModel } from './ClubModel.ts'
 import { TrophyIcon } from './icons.tsx'
-import { Card, Pill, Pills, rowSelf, tableRow, tableTdBoard as tableTd, tableTh } from './ui.tsx'
+import { Card, Pill, Pills, rowSelf, tableRow, tableTdBoard as tableTd, tableTh, ScrollX } from './ui.tsx'
 
 interface Props {
   club: ClubModel
@@ -111,7 +111,7 @@ const Leaderboard = observer(({ club }: Props) => {
       ) : rows.length === 0 && board?.clubLevel === level ? (
         <p className='text-text-muted text-sm'>{t('club.board.empty', { level: club.level(level) })}</p>
       ) : (
-        <div className='overflow-x-auto'>
+        <ScrollX>
           <table className='w-full min-w-[300px] border-collapse'>
             <thead>
               <tr>
@@ -150,7 +150,7 @@ const Leaderboard = observer(({ club }: Props) => {
               )}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
       )}
       <div className='border-border flex flex-wrap items-center justify-between gap-3 border-t pt-3'>
         <p className='text-text-faint text-label min-w-0 flex-1 leading-normal'>{t('club.board.names')}</p>

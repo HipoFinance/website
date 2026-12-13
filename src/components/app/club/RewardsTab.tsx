@@ -22,6 +22,7 @@ import {
   tableRow,
   tableTd,
   tableTh,
+  ScrollX,
 } from './ui.tsx'
 
 interface Props {
@@ -302,7 +303,7 @@ const Boosted = observer(({ club }: Props) => {
         {rows.length === 0 ? (
           <p className='text-text-muted text-body leading-normal'>{t('club.rewards.historyEmpty')}</p>
         ) : (
-          <div className='overflow-x-auto'>
+          <ScrollX>
             <table className='w-full min-w-[300px]'>
               <thead>
                 <tr>
@@ -329,7 +330,7 @@ const Boosted = observer(({ club }: Props) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         )}
         {r.referralBeforeLaunch !== undefined && (
           <Row
@@ -344,7 +345,7 @@ const Boosted = observer(({ club }: Props) => {
         {r.claims.length === 0 ? (
           <p className='text-text-muted text-body leading-normal'>{t('club.rewards.claimsEmpty')}</p>
         ) : (
-          <div className='overflow-x-auto'>
+          <ScrollX>
             <table className='w-full min-w-[360px]'>
               <thead>
                 <tr>
@@ -378,7 +379,7 @@ const Boosted = observer(({ club }: Props) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         )}
         <p className={footnote}>{t('club.rewards.claimsNote')}</p>
       </Card>
@@ -449,7 +450,7 @@ const BaseGram = observer(({ club }: Props) => {
               sub={
                 <>
                   {t('club.rewards.yearSub', { apy: m.apyFormatted })} ·{' '}
-                  <a href={m.localizedPath('/stats/')} className='text-accent hover:underline'>
+                  <a href={m.localizedPath('/stats/')} className='text-accent underline'>
                     {t('club.rewards.apyStats')}
                   </a>
                 </>
@@ -465,7 +466,7 @@ const BaseGram = observer(({ club }: Props) => {
             {t(club.connected === undefined ? 'club.rewards.baseConnect' : 'club.rewards.historyEmpty')}
           </p>
         ) : (
-          <div className='overflow-x-auto'>
+          <ScrollX>
             <table className='w-full min-w-[260px]'>
               <thead>
                 <tr>
@@ -507,7 +508,7 @@ const BaseGram = observer(({ club }: Props) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         )}
         <div className={inset + ' flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'}>
           <div className='flex min-w-0 flex-col gap-0.5'>

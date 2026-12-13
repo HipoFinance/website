@@ -1,7 +1,7 @@
 // Shared pieces of the Club's UI: cards, buttons, chips, strips, the modal (a bottom sheet on phones)
 // and the skeleton. Semantic tokens only (styling.md); the strip tones are the `tone-*` tokens of
 // app.css, never `bg-accent`. The look follows specs/club-wireframe-match.md (G1–G11).
-import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { Glyph } from './icons.tsx'
 import type { Tone } from './ClubModel.ts'
 import { useInertOutside } from '../ModalDialog.tsx'
@@ -112,7 +112,7 @@ export function Button({
     box
   const look = {
     primary:
-      'bg-accent-fill text-on-accent hover:bg-accent-fill-hover font-semibold disabled:bg-surface-raised disabled:hover:bg-surface-raised disabled:border disabled:border-border disabled:text-text-faint disabled:font-normal aria-disabled:bg-surface-raised aria-disabled:hover:bg-surface-raised aria-disabled:border aria-disabled:border-border aria-disabled:text-text-faint aria-disabled:font-normal',
+      'fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover font-semibold disabled:bg-surface-raised disabled:hover:bg-surface-raised disabled:border disabled:border-border disabled:text-text-faint disabled:font-normal aria-disabled:bg-surface-raised aria-disabled:hover:bg-surface-raised aria-disabled:border aria-disabled:border-border aria-disabled:text-text-faint aria-disabled:font-normal',
     secondary:
       'border-border-control text-text hover:text-accent border font-normal disabled:bg-surface-raised disabled:border-border disabled:text-text-muted disabled:hover:text-text-muted aria-disabled:bg-surface-raised aria-disabled:border-border aria-disabled:text-text-muted aria-disabled:hover:text-text-muted',
     quiet: 'text-text-muted hover:text-accent font-medium underline underline-offset-4',
@@ -166,7 +166,7 @@ export function Pill({ active, onClick, children }: { active: boolean; onClick: 
       aria-pressed={active}
       onClick={onClick}
       className={
-        'text-body inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 leading-normal ' +
+        'fc-chosen text-body inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-3.5 py-2 leading-normal ' +
         (active
           ? 'bg-text text-bg border-transparent'
           : 'border-border-strong text-text hover:text-accent bg-transparent')
@@ -174,6 +174,33 @@ export function Pill({ active, onClick, children }: { active: boolean; onClick: 
     >
       {children}
     </button>
+  )
+}
+
+// A table that may be wider than its card scrolls inside this box. While it does, the box is a tab stop,
+// so a keyboard user can scroll it with the arrow keys (axe's scrollable-region-focusable); a table that
+// fits is not, so it adds no empty stop. The box is measured on mount and on every resize.
+export function ScrollX({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    if (el == null) {
+      return
+    }
+    const measure = () => setScrolls(el.scrollWidth > el.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    if (el.firstElementChild != null) {
+      observer.observe(el.firstElementChild)
+    }
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div ref={box} tabIndex={scrolls ? 0 : undefined} className={'overflow-x-auto ' + className}>
+      {children}
+    </div>
   )
 }
 

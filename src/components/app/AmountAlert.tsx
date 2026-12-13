@@ -50,7 +50,7 @@ const AmountAlert = observer(({ model }: Props) => {
         </p>
         <button
           ref={okayRef}
-          className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+          className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
           onClick={close}
         >
           {t('app.common.okay')}

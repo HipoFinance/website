@@ -85,7 +85,7 @@ const why = [
       <div
         class='border-border bg-surface text-text-muted flex w-fit max-w-full items-center gap-2 rounded-full border px-3.5 py-[7px] text-sm font-medium'
       >
-        <span class='bg-positive inline-block size-2 shrink-0 rounded-full'></span>
+        <span class='bg-positive inline-block size-2 shrink-0 rounded-full forced-color-adjust-none'></span>
         <span class='flex min-w-0 flex-col sm:flex-row'>
           {
             heroPill.map((part) => (
@@ -115,7 +115,7 @@ const why = [
       <div class='flex flex-wrap items-center gap-3.5'>
         <a
           href={localizedPath('/stake/', locale)}
-          class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+          class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-lead rounded-full px-8 py-[15px] font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
         >
           {t('landing.hero.stakeNow')}
         </a>
@@ -269,7 +269,7 @@ const why = [
         </div>
         <a
           href={localizedPath('/stake/', locale)}
-          class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+          class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
         >
           {t('landing.how.cta.button')}
         </a>
@@ -299,7 +299,7 @@ const why = [
         href='https://t.me/hipo_chat'
         target='_blank'
         rel='noopener noreferrer'
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold'
+        class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold'
       >
         {t('landing.community.cta')}
       </a>
@@ -330,7 +330,7 @@ const why = [
       <!-- The Club is a page of the site since 2026-10-31 (it used to be the Telegram bot only). -->
       <a
         href={localizedPath('/club/', locale)}
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold'
+        class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover flex-none rounded-full px-[30px] py-3.5 text-base font-semibold'
       >
         {t('landing.club.cta')}
       </a>
@@ -382,7 +382,7 @@ const why = [
             href='https://app.ston.fi/swap?chartVisible=false&ft=TON&tt=HPO'
             target='_blank'
             rel='noopener noreferrer'
-            class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-full px-7 py-[13px] text-base font-semibold'
+            class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-full px-7 py-[13px] text-base font-semibold'
           >
             {t('landing.hpo.buy')}
           </a>

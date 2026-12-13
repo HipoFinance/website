@@ -60,7 +60,7 @@ const Wait = observer(({ model }: Props) => {
     button = (
       <button
         ref={okayRef}
-        className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+        className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
         onClick={() => {
           model.setWaitForTransaction('no')
         }}
@@ -88,7 +88,7 @@ const Wait = observer(({ model }: Props) => {
     button = (
       <button
         ref={okayRef}
-        className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+        className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
         onClick={() => {
           model.setWaitForTransaction('no')
         }}
@@ -114,7 +114,7 @@ const Wait = observer(({ model }: Props) => {
     button = (
       <button
         ref={okayRef}
-        className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+        className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
         onClick={() => {
           model.setWaitForTransaction('no')
         }}
@@ -145,7 +145,7 @@ const Wait = observer(({ model }: Props) => {
     button = (
       <button
         ref={okayRef}
-        className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
+        className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover mt-6 h-14 w-full cursor-pointer rounded-2xl text-lg font-semibold'
         onClick={() => {
           model.setWaitForTransaction('no')
         }}

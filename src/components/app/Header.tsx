@@ -111,7 +111,7 @@ const Header = observer(({ model }: Props) => {
             <a
               key={href}
               href={model.localizedPath(href)}
-              className={isActive(appPage) ? 'text-accent' : 'hover:text-accent'}
+              className={'fc-chosen ' + (isActive(appPage) ? 'text-accent' : 'hover:text-accent')}
               aria-current={isActive(appPage) ? 'page' : undefined}
               onClick={siteLinkClick(appPage)}
             >
@@ -140,7 +140,7 @@ const Header = observer(({ model }: Props) => {
               type='button'
               disabled={model.isConnectBusy}
               aria-busy={model.isConnectBusy}
-              className='bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap disabled:cursor-progress disabled:opacity-70 max-sm:px-4 max-[22.5rem]:px-3'
+              className='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover min-h-11 cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap disabled:cursor-progress disabled:opacity-70 max-sm:px-4 max-[22.5rem]:px-3'
               onClick={model.connect}
             >
               {model.isConnectBusy ? (
@@ -189,7 +189,7 @@ const Header = observer(({ model }: Props) => {
                 href={blog ? href : model.localizedPath(href)}
                 hrefLang={blog && model.locale !== 'en' ? 'en' : undefined}
                 className={
-                  'hover:bg-surface hover:text-accent rounded-lg px-3 py-2.5' +
+                  'fc-chosen hover:bg-surface hover:text-accent rounded-lg px-3 py-2.5' +
                   (isActive(appPage) ? ' text-accent' : '')
                 }
                 aria-current={isActive(appPage) ? 'page' : undefined}
@@ -211,7 +211,7 @@ const Header = observer(({ model }: Props) => {
         {mainItems.map(({ href, label, appPage, icon: Icon }) => {
           const active = isActive(appPage)
           const className =
-            'flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+            'fc-chosen flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
             (active ? 'text-accent' : 'text-text-muted hover:text-accent')
           const content = (
             <>

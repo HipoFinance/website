@@ -5,7 +5,7 @@
 import { observer } from 'mobx-react-lite'
 import type { ClubModel, Modal } from './ClubModel.ts'
 import { ShieldIcon } from './icons.tsx'
-import { Button, ErrorLine, Row, Sheet } from './ui.tsx'
+import { Button, ErrorLine, Row, Sheet, ScrollX } from './ui.tsx'
 
 interface Props {
   club: ClubModel
@@ -282,7 +282,7 @@ const Confirm = observer(({ club, modal }: Props & { modal: Extract<Modal, { kin
   const label = 'text-text-muted px-2.5 py-2.5'
   return (
     <>
-      <div className='overflow-x-auto'>
+      <ScrollX>
         <table className='text-body w-full min-w-[300px]'>
           <thead className='text-text-muted text-sm'>
             <tr>
@@ -317,7 +317,7 @@ const Confirm = observer(({ club, modal }: Props & { modal: Extract<Modal, { kin
             </tr>
           </tbody>
         </table>
-      </div>
+      </ScrollX>
       {p.belowMinimum ? (
         <div className='bg-tone-warn-bg border-tone-warn-border rounded-control flex flex-col gap-1 border px-4 py-3.5'>
           <p className='text-tone-warn-fg font-semibold'>
