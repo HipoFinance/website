@@ -101,7 +101,7 @@ const Reward = observer(({ model }: Props) => {
   const claimCta = (
     <div className='flex flex-col gap-2'>
       {(caption.hpo != null || caption.gram != null) && (
-        <div className='text-text-faint flex flex-col gap-0.5 text-center text-[12.5px]'>
+        <div className='text-text-faint flex flex-col gap-0.5 text-center text-[0.78125rem]'>
           {caption.hpo != null && (
             <p className='num'>{t('app.reward.claimableHpo', { amount: model.isolate(caption.hpo) })}</p>
           )}
@@ -133,7 +133,7 @@ const Reward = observer(({ model }: Props) => {
   return (
     <div className='font-body text-text mx-auto flex w-full max-w-[1120px] flex-col items-center px-6 pt-10 pb-8'>
       <div className='pb-7 text-center'>
-        <h1 className='font-display font-heading mb-2 text-3xl sm:text-[34px]'>{t('app.reward.title')}</h1>
+        <h1 className='font-display font-heading mb-2 text-3xl sm:text-[2.125rem]'>{t('app.reward.title')}</h1>
         <p className='text-text-muted text-base'>{t('app.reward.subtitle')}</p>
       </div>
 
@@ -160,7 +160,7 @@ const Reward = observer(({ model }: Props) => {
                 <Row label={t('app.reward.valueInGram')} value={model.htonBalanceInTon} />
                 <div className='flex flex-col gap-2.5'>
                   {model.totalEarnedSinceFormatted != null && (
-                    <p className='text-text-faint text-[12.5px]'>
+                    <p className='text-text-faint text-[0.78125rem]'>
                       {nodes(t('app.reward.earnedSince'), { date: <Num>{model.totalEarnedSinceFormatted}</Num> })}
                     </p>
                   )}
@@ -174,7 +174,7 @@ const Reward = observer(({ model }: Props) => {
               </div>
 
               {level < coefficients.length - 1 && (
-                <p className='text-text-faint -mt-2 text-[12.5px]'>
+                <p className='text-text-faint -mt-2 text-[0.78125rem]'>
                   {nodes(t('app.reward.lastLevelRewards'), {
                     level: <Num>{model.formatNumber(coefficients.length)}</Num>,
                     amount: <Num>{model.profitAfterOneYearOnLastLevel ?? '—'}</Num>,

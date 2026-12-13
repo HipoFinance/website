@@ -230,10 +230,10 @@ const hpoFaq = await Promise.all(
   >
     <div class='flex flex-col items-start gap-[22px]'>
       <h1
-        class='font-display font-heading text-[40px] leading-[1.1] hyphens-auto sm:text-[54px]'
+        class='font-display font-heading text-[2.5rem] leading-[1.1] hyphens-auto sm:text-[3.375rem]'
         set:html={tHtml('hpo.hero.title', { accent: '<span class="text-accent-display">HPO</span>' })}
       />
-      <p class='text-text-muted max-w-[480px] text-[19px] leading-[1.6]'>{t('hpo.hero.lead')}</p>
+      <p class='text-text-muted max-w-[480px] text-[1.1875rem] leading-[1.6]'>{t('hpo.hero.lead')}</p>
       <div class='flex flex-wrap items-center gap-3.5'>
         <a
           href='https://app.ston.fi/swap?chartVisible=false&ft=TON&tt=HPO'
@@ -273,7 +273,7 @@ const hpoFaq = await Promise.all(
           <div class='flex flex-wrap items-baseline gap-x-3 gap-y-1'>
             <div
               id='hpoPrice'
-              class='font-display num font-heading text-[24px] leading-tight'
+              class='font-display num font-heading text-[1.5rem] leading-tight'
               set:text={gauge.hpoPrice ?? '—'}
             />
             <!-- The 24h change and the chart's hovered time share one grid cell: while a point of the chart
@@ -332,7 +332,7 @@ const hpoFaq = await Promise.all(
           id='hpoRange'
           role='group'
           aria-label={t('app.chart.rangeGroup')}
-          class='bg-surface-deep text-caption -mt-1 inline-flex flex-row gap-0.5 self-start rounded-full p-0.5 font-semibold'
+          class='bg-surface-deep text-caption -mt-1 inline-flex max-w-full flex-row flex-wrap gap-0.5 self-start rounded-full p-0.5 font-semibold'
         >
           {
             ranges.map((r) => (
@@ -398,7 +398,7 @@ const hpoFaq = await Promise.all(
 
   <!-- HPO utility -->
   <section id='utility' class='py-6'>
-    <h2 class='anchor-host font-display font-heading mb-7 text-[40px]'>
+    <h2 class='anchor-host font-display font-heading mb-7 text-[2.5rem]'>
       {t('hpo.utility.title')}<AnchorLink anchor='utility' />
     </h2>
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
@@ -406,7 +406,7 @@ const hpoFaq = await Promise.all(
         utility.map(({ icon, key }) => (
           <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
             <img src={icon} class='size-11' alt='' />
-            <div class='font-display font-heading text-[19px]'>{t(`hpo.utility.${key}.title`)}</div>
+            <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.utility.${key}.title`)}</div>
             <p class='text-text-muted text-body leading-[1.55]'>{t(`hpo.utility.${key}.body`)}</p>
           </div>
         ))
@@ -416,9 +416,9 @@ const hpoFaq = await Promise.all(
 
   <!-- How to buy / Tokenomics -->
   <section id='tokenomics' class='py-12'>
-    <div class='grid items-start gap-12 lg:grid-cols-2'>
+    <div class='grid grid-cols-1 items-start gap-12 lg:grid-cols-2'>
       <div>
-        <h2 class='font-display font-heading mb-5 text-[40px]'>{t('hpo.buy.title')}</h2>
+        <h2 class='font-display font-heading mb-5 text-[2.5rem]'>{t('hpo.buy.title')}</h2>
         <div class='flex flex-col'>
           {
             buySteps.map((step, i) => (
@@ -429,17 +429,17 @@ const hpoFaq = await Promise.all(
                     : 'grid grid-cols-[56px_1fr] items-center gap-[18px] py-[18px]'
                 }
               >
-                <span class='bg-accent-fill text-on-accent font-display rounded-control font-heading inline-flex size-11 items-center justify-center text-[19px]'>
+                <span class='bg-accent-fill text-on-accent font-display rounded-control font-heading inline-flex size-11 items-center justify-center text-[1.1875rem]'>
                   {step.num}
                 </span>
-                <span class='text-[16px] leading-[1.5]'>{step.text}</span>
+                <span class='text-[1rem] leading-[1.5]'>{step.text}</span>
               </div>
             ))
           }
         </div>
       </div>
       <div>
-        <h2 class='anchor-host font-display font-heading mb-5 text-[40px]'>
+        <h2 class='anchor-host font-display font-heading mb-5 text-[2.5rem]'>
           {t('hpo.tokenomics.title')}<AnchorLink anchor='tokenomics' />
         </h2>
         <div class='border-border bg-surface rounded-card border p-6'>
@@ -463,7 +463,7 @@ const hpoFaq = await Promise.all(
                 }
               </svg>
               <div class='absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center'>
-                <div class='font-display font-heading text-[21px]'>{formatNumber(locale, HPO_MINTED)}</div>
+                <div class='font-display font-heading text-[1.3125rem]'>{formatNumber(locale, HPO_MINTED)}</div>
                 <div class='text-text-muted text-label'>{t('hpo.tokenomics.minted')}</div>
               </div>
             </div>
@@ -520,7 +520,7 @@ const hpoFaq = await Promise.all(
             {
               supplyFigures.map((f) => (
                 <div>
-                  <div class='font-display font-heading flex items-center gap-2 text-[19px]'>
+                  <div class='font-display font-heading flex items-center gap-2 text-[1.1875rem]'>
                     <span
                       id={f.id === 'hpoSupplyHeld' ? 'hpoSupplyHeldSwatch' : undefined}
                       class={`rounded-bar inline-block size-2.5 shrink-0 ${f.id === 'hpoSupplyHeld' && supply?.sections !== undefined ? 'hatch' : f.swatch}`}
@@ -653,16 +653,16 @@ const hpoFaq = await Promise.all(
 
   <!-- A shrinking supply -->
   <section id='scarcity' class='py-12'>
-    <h2 class='anchor-host font-display font-heading mb-2 text-[40px]'>
+    <h2 class='anchor-host font-display font-heading mb-2 text-[2.5rem]'>
       {t('hpo.scarcity.title')}<AnchorLink anchor='scarcity' />
     </h2>
-    <p class='text-text-muted mb-7 text-[18px]'>{t('hpo.scarcity.subtitle')}</p>
+    <p class='text-text-muted mb-7 text-[1.125rem]'>{t('hpo.scarcity.subtitle')}</p>
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
       {
         scarcity.map(({ icon, key, amount }) => (
           <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
             <img src={icon} class='size-11' alt='' />
-            <div class='font-display font-heading text-[19px]'>{t(`hpo.scarcity.${key}.title`)}</div>
+            <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.scarcity.${key}.title`)}</div>
             <p class='text-text-muted text-body leading-[1.55]'>
               {t(`hpo.scarcity.${key}.body`, amount === undefined ? undefined : { amount })}
             </p>
@@ -693,13 +693,13 @@ const hpoFaq = await Promise.all(
 
   <!-- Early investors -->
   <section id='investors' class='py-12'>
-    <h2 class='anchor-host font-display font-heading mb-2 text-[40px]'>
+    <h2 class='anchor-host font-display font-heading mb-2 text-[2.5rem]'>
       {t('hpo.investors.title')}<AnchorLink anchor='investors' />
     </h2>
-    <p class='text-text-muted mb-7 text-[18px]'>{t('hpo.investors.subtitle')}</p>
+    <p class='text-text-muted mb-7 text-[1.125rem]'>{t('hpo.investors.subtitle')}</p>
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-3'>
       <div class='border-border bg-surface rounded-card flex flex-col gap-3 border p-6'>
-        <div class='font-display text-accent font-heading text-[19px]'>{t('hpo.investors.metrics.title')}</div>
+        <div class='font-display text-accent font-heading text-[1.1875rem]'>{t('hpo.investors.metrics.title')}</div>
         <div class='text-body flex flex-col gap-2 leading-[1.5]'>
           <span
             set:html={tHtml('hpo.investors.metrics.tvl', {
@@ -716,7 +716,7 @@ const hpoFaq = await Promise.all(
         </div>
       </div>
       <div class='border-border bg-surface rounded-card flex flex-col gap-3 border p-6'>
-        <div class='font-display text-accent font-heading text-[19px]'>{t('hpo.investors.audited.title')}</div>
+        <div class='font-display text-accent font-heading text-[1.1875rem]'>{t('hpo.investors.audited.title')}</div>
         <div class='text-body flex flex-col gap-2 leading-[1.5]'>
           <span
             set:html={tHtml('hpo.investors.audited.audits', {
@@ -731,7 +731,7 @@ const hpoFaq = await Promise.all(
         </div>
       </div>
       <div class='border-border bg-surface rounded-card flex flex-col gap-3 border p-6'>
-        <div class='font-display text-accent font-heading text-[19px]'>{t('hpo.investors.growth.title')}</div>
+        <div class='font-display text-accent font-heading text-[1.1875rem]'>{t('hpo.investors.growth.title')}</div>
         <div class='text-body flex flex-col gap-2 leading-[1.5]'>
           <span>{t('hpo.investors.growth.early')}</span>
           <span>{t('hpo.investors.growth.fundraising')}</span>
@@ -742,7 +742,7 @@ const hpoFaq = await Promise.all(
 
   <!-- Watch & learn -->
   <section id='watch' class='py-12'>
-    <h2 class='anchor-host font-display font-heading mb-7 text-[40px]'>
+    <h2 class='anchor-host font-display font-heading mb-7 text-[2.5rem]'>
       {t('hpo.watch.title')}<AnchorLink anchor='watch' />
     </h2>
     <div class='grid grid-cols-1 gap-6 lg:grid-cols-2'>
@@ -776,7 +776,7 @@ const hpoFaq = await Promise.all(
 
   <!-- FAQ -->
   <section id='faq' class='py-12'>
-    <h2 class='anchor-host font-display font-heading mb-7 text-[40px]'>
+    <h2 class='anchor-host font-display font-heading mb-7 text-[2.5rem]'>
       {t('hpo.faq.title')}<AnchorLink anchor='faq' />
     </h2>
     <div class='flex flex-col gap-4'>
@@ -811,14 +811,14 @@ const hpoFaq = await Promise.all(
       style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)'
     >
       <div class='flex max-w-[620px] flex-col gap-2.5'>
-        <h2 class='font-display font-heading text-[32px]'>{t('hpo.cta.title')}</h2>
-        <p class='text-text-muted text-[16px] leading-[1.6]'>{t('hpo.cta.body')}</p>
+        <h2 class='font-display font-heading text-[2rem]'>{t('hpo.cta.title')}</h2>
+        <p class='text-text-muted text-[1rem] leading-[1.6]'>{t('hpo.cta.body')}</p>
       </div>
       <a
         href='https://app.ston.fi/swap?chartVisible=false&ft=TON&tt=HPO'
         target='_blank'
         rel='noopener noreferrer'
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover shrink-0 rounded-full px-[30px] py-[14px] text-[16px] font-semibold'
+        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover shrink-0 rounded-full px-[30px] py-[14px] text-[1rem] font-semibold'
       >
         {t('hpo.cta.buy')}
       </a>

@@ -290,7 +290,7 @@ export function Strip({
       <div className='flex min-w-0 flex-[1_1_20rem] items-start gap-3.5'>
         <ToneIcon tone={tone} />
         <div className='flex min-w-0 flex-col gap-1'>
-          <p className='font-body text-text text-[19px] leading-normal font-semibold'>{title}</p>
+          <p className='font-body text-text text-[1.1875rem] leading-normal font-semibold'>{title}</p>
           {body !== undefined && <p className='text-text-secondary text-body leading-normal'>{body}</p>}
         </div>
       </div>

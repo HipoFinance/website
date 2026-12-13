@@ -42,7 +42,9 @@
 
   /* Corner radii and text sizes from the Club wireframe, by role (token list in
      .claude/rules/styling.md). Text sizes carry no paired line-height on purpose: they replaced
-     hand-typed `text-[Npx]`, which set font-size only. Pills are Tailwind's `rounded-full`. */
+     hand-typed `text-[Npx]`, which set font-size only. Pills are Tailwind's `rounded-full`.
+     Text sizes are in rem, so they follow the reader's default font size; the comment on each
+     line is the pixel value at the 16px default. */
   --radius-card: 20px;
   --radius-sheet: 24px;
   --radius-mini: 18px;
@@ -51,18 +53,18 @@
   --radius-input: 12px;
   --radius-chip: 10px;
   --radius-bar: 3px;
-  --text-caption: 12px;
-  --text-label: 13px;
-  --text-small: 14px;
-  --text-body: 15px;
-  --text-lead: 17px;
-  --text-title-sm: 20px;
-  --text-title: 22px;
-  --text-section: 26px;
-  --text-stat: 28px;
-  --text-display-sm: 30px;
-  --text-display: 44px;
-  --text-display-lg: 48px;
+  --text-caption: 0.75rem; /* 12px */
+  --text-label: 0.8125rem; /* 13px */
+  --text-small: 0.875rem; /* 14px */
+  --text-body: 0.9375rem; /* 15px */
+  --text-lead: 1.0625rem; /* 17px */
+  --text-title-sm: 1.25rem; /* 20px */
+  --text-title: 1.375rem; /* 22px */
+  --text-section: 1.625rem; /* 26px */
+  --text-stat: 1.75rem; /* 28px */
+  --text-display-sm: 1.875rem; /* 30px */
+  --text-display: 2.75rem; /* 44px */
+  --text-display-lg: 3rem; /* 48px */
 
   /* Warm Dark palette (see changelog 2026-08-11), set to the Club wireframe's exact values on
      2026-11-08 — the token list in .claude/rules/styling.md maps each one. This is the authored base; the light palette

@@ -123,12 +123,12 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
       </div>
 
       <h1
-        class='font-display text-text [&_em]:text-accent-display sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08] [&_em]:not-italic'
+        class='font-display text-text [&_em]:text-accent-display sm:text-display-lg font-heading text-[2.25rem] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08] [&_em]:not-italic'
         set:html={tHtml('vs.hero.title')}
       />
 
       <p
-        class='text-text-muted [&_strong]:text-text text-lead max-w-[560px] leading-[1.6] lg:text-[19px]'
+        class='text-text-muted [&_strong]:text-text text-lead max-w-[560px] leading-[1.6] lg:text-[1.1875rem]'
         set:html={tHtml('vs.hero.lead')}
       />
 
@@ -158,7 +158,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- What the fee is worth. Hipo's own numbers only in this section. -->
     <section class='pb-14'>
-      <h2 id='vsWorthHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>
+      <h2 id='vsWorthHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>
         {t('vs.worth.heading')}
       </h2>
       <p class='text-text-muted text-lead mb-6 max-w-[560px] leading-[1.6]' set:html={worthLead} />
@@ -205,7 +205,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
     <!-- The measured comparison. Every figure here is derived from contract reads at historical
          blocks; the method block at the end of the section names them. -->
     <section class='pb-14'>
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.compare.heading')}</h2>
+      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>{t('vs.compare.heading')}</h2>
       <p class='text-text-muted text-lead mb-4 max-w-[600px] leading-[1.6]'>{t('vs.compare.lead')}</p>
 
       {
@@ -255,7 +255,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
             <div>
               <div
                 class:list={[
-                  'font-display num font-heading text-[38px] leading-none',
+                  'font-display num font-heading text-[2.375rem] leading-none',
                   other.extra >= 0 ? 'text-positive' : 'text-text',
                 ]}
               >
@@ -270,7 +270,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
           ))
         }
         <div>
-          <div class='font-display text-text num font-heading text-[38px] leading-none'>
+          <div class='font-display text-text num font-heading text-[2.375rem] leading-none'>
             <span data-vs-cell='hipoEnd'>{gram(outcome.hipoEnd)}</span>
           </div>
           <div class='text-text-muted mt-1.5 text-sm' set:html={hipoEndLabel} />
@@ -337,7 +337,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
               <td class='text-text p-4 font-medium'>
                 Hipo
                 <span
-                  class='bg-badge-positive-bg text-badge-positive-fg ms-2 rounded-full px-2 py-0.5 text-[11.5px] font-medium'
+                  class='bg-badge-positive-bg text-badge-positive-fg ms-2 rounded-full px-2 py-0.5 text-[0.71875rem] font-medium'
                 >
                   {t('vs.compare.youAreHere')}
                 </span>
@@ -404,7 +404,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- The HPO boost, valued honestly: a big token count means nothing without its price. -->
     <section class='pb-14'>
-      <h2 id='vsHpoHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>
+      <h2 id='vsHpoHeading' class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>
         {t('vs.hpo.heading')}
       </h2>
       <p
@@ -476,7 +476,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- Getting out. The question this audience asks second. -->
     <section class='pb-14'>
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.exit.heading')}</h2>
+      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>{t('vs.exit.heading')}</h2>
       <p class='text-text-muted text-lead mb-6 max-w-[560px] leading-[1.6]'>{t('vs.exit.lead')}</p>
 
       <div class='grid gap-4 md:grid-cols-2'>
@@ -495,7 +495,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <!-- Credibility, which is what this audience actually checks. -->
     <section class='pb-14'>
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.trust.heading')}</h2>
+      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>{t('vs.trust.heading')}</h2>
       <ul class='grid gap-3 md:grid-cols-2'>
         <li class='border-border bg-surface rounded-card border p-6'>
           <strong class='font-display text-text font-heading mb-1 block text-lg'>{t('vs.trust.walletHeading')}</strong>
@@ -528,7 +528,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
       class='border-border rounded-card mb-14 border p-8 text-center'
       style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
     >
-      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[32px]'>{t('vs.cta.heading')}</h2>
+      <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>{t('vs.cta.heading')}</h2>
       <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('vs.cta.lead')}</p>
       <a
         href={locale === 'en' ? '/stake/' : `/${locale}/stake/`}

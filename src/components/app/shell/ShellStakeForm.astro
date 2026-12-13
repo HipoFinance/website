@@ -31,7 +31,7 @@ const idle = 'text-text-muted hover:text-accent'
 <div class='font-body text-text mx-auto flex w-full max-w-[1120px] flex-col items-center px-6 pt-5 pb-8 sm:pt-10'>
   <div class='pb-5 text-center sm:pb-7'>
     <h1
-      class='font-display font-heading text-section mb-1 leading-[1.2] sm:mb-2 sm:text-[34px]'
+      class='font-display font-heading text-section mb-1 leading-[1.2] sm:mb-2 sm:text-[2.125rem]'
       set:text={stake ? t('app.stake.titleStake') : t('app.stake.titleUnstake')}
     />
     <p
@@ -70,7 +70,7 @@ const idle = 'text-text-muted hover:text-accent'
             size='1'
             dir='ltr'
             disabled
-            class='placeholder:text-text-faint text-text h-full w-full min-w-0 flex-1 bg-transparent text-start text-[19px] font-medium focus:outline-none'
+            class='placeholder:text-text-faint text-text h-full w-full min-w-0 flex-1 bg-transparent text-start text-[1.1875rem] font-medium focus:outline-none'
           />
         </label>
         <span
@@ -100,14 +100,14 @@ const idle = 'text-text-muted hover:text-accent'
               </div>
             </div>
 
-            <div class='text-text-muted -mt-2.5 grid text-[12.5px] leading-[1.45]'>
+            <div class='text-text-muted -mt-2.5 grid text-[0.78125rem] leading-[1.45]'>
               <p class='[grid-area:1/1]'>{`${t('app.stake.optionFullLine1')} · ${t('app.stake.optionFullLine2')}`}</p>
               <p class='invisible [grid-area:1/1]'>
                 {`${t('app.stake.optionInstantLine1')} · ${t('app.stake.optionInstantLine2')}`}
               </p>
             </div>
 
-            <div class='text-text-faint -mt-2.5 text-[12.5px]'>&nbsp;</div>
+            <div class='text-text-faint -mt-2.5 text-[0.78125rem]'>&nbsp;</div>
           </>
         )
       }

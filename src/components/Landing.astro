@@ -91,14 +91,14 @@ const why = [
       </div>
 
       <h1
-        class='font-display text-text sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:text-[60px] lg:leading-[1.08]'
+        class='font-display text-text sm:text-display-lg font-heading text-[2.25rem] leading-[1.1] tracking-[-0.5px] lg:text-[3.75rem] lg:leading-[1.08]'
         set:html={tHtml('landing.hero.title', {
           accent: `<span class="text-accent-display">${t('landing.hero.titleAccent')}</span>`,
         })}
       />
 
       <p
-        class='text-text-muted text-lead max-w-[460px] leading-[1.6] lg:text-[19px]'
+        class='text-text-muted text-lead max-w-[460px] leading-[1.6] lg:text-[1.1875rem]'
         set:html={tHtml('landing.hero.lead', {
           holders: `<span id="heroHolders">${gauge.heroHolders ?? t('landing.hero.holdersPlaceholder')}</span>`,
         })}
@@ -143,7 +143,11 @@ const why = [
   </section>
 
   <!-- Stats row -->
-  <section class='mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-4 px-6 pt-2 pb-12 md:px-12 lg:grid-cols-4'>
+  <!-- Two tiles a row below lg, one when a large default font size leaves a tile under 10rem, so a figure
+       is never split across lines (accessibility round 5). -->
+  <section
+    class='mx-auto grid w-full max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(max(10rem,calc((100%_-_1rem)/2)),1fr))] gap-4 px-6 pt-2 pb-12 md:px-12 lg:grid-cols-4'
+  >
     <!-- Each card links to the Stats page; the hover treatment is deliberately the same as the
          audit cards below so the two card grids on this page stay consistent. -->
     <a
@@ -196,7 +200,7 @@ const why = [
 
   <!-- How Hipo works -->
   <section id='how-it-works' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
-    <h2 class='font-display text-text font-heading mb-2 text-[32px] sm:text-[40px]'>{t('landing.how.title')}</h2>
+    <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.how.title')}</h2>
     <p class='text-text-muted mb-7 text-lg'>{t('landing.how.subtitle')}</p>
 
     <!-- Below sm the four steps plus the closing CTA are a snapping horizontal carousel rather than
@@ -265,7 +269,7 @@ const why = [
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/heart-shine.svg' alt='' class='size-11' />
-        <h2 class='font-display text-text text-stat font-heading sm:text-[36px]'>{t('landing.community.title')}</h2>
+        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.community.title')}</h2>
         <p class='text-text-muted text-lead leading-[1.6]'>
           <strong class='text-text'>{t('landing.community.lead')}</strong>
           {t('landing.community.body')}
@@ -290,7 +294,7 @@ const why = [
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/star-shine.svg' alt='' class='size-11' />
-        <h2 class='font-display text-text text-stat font-heading sm:text-[36px]'>{t('landing.club.title')}</h2>
+        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.club.title')}</h2>
         <p class='text-text-muted text-lead leading-[1.6]'>
           {t('landing.club.body')}
           <a
@@ -315,7 +319,7 @@ const why = [
       class='border-border bg-surface grid grid-cols-1 items-center gap-10 rounded-[28px] border p-8 lg:grid-cols-2 lg:p-12'
     >
       <div class='flex flex-col items-start gap-4'>
-        <h2 class='font-display text-text text-stat font-heading sm:text-[36px]'>{t('landing.hpo.title')}</h2>
+        <h2 class='font-display text-text text-stat font-heading sm:text-[2.25rem]'>{t('landing.hpo.title')}</h2>
         <p class='text-text-muted text-lead leading-[1.6]'>{t('landing.hpo.body')}</p>
 
         <div class='flex flex-wrap gap-7 py-1.5'>
@@ -372,7 +376,7 @@ const why = [
 
   <!-- Why Hipo -->
   <section id='why-hipo' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
-    <h2 class='font-display text-text font-heading mb-2 text-[32px] sm:text-[40px]'>{t('landing.why.title')}</h2>
+    <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.why.title')}</h2>
     <p class='text-text-muted mb-7 text-lg'>{t('landing.why.subtitle')}</p>
 
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
@@ -380,7 +384,7 @@ const why = [
         why.map(({ icon, iconClass, key }) => (
           <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
             <img src={icon} alt='' class={iconClass} />
-            <div class='font-display text-text font-heading text-[19px]'>{t(`landing.why.${key}.title`)}</div>
+            <div class='font-display text-text font-heading text-[1.1875rem]'>{t(`landing.why.${key}.title`)}</div>
             <div class='text-text-muted text-body leading-[1.55]'>{t(`landing.why.${key}.body`)}</div>
           </div>
         ))
@@ -390,7 +394,7 @@ const why = [
   <!-- Security audits -->
   <section id='audits' class='mx-auto w-full max-w-[1280px] px-6 pt-12 pb-18 md:px-12'>
     <div class='flex flex-wrap items-baseline justify-between gap-2'>
-      <h2 class='font-display text-text font-heading mb-2 text-[32px] sm:text-[40px]'>{t('landing.audits.title')}</h2>
+      <h2 class='font-display text-text font-heading mb-2 text-[2rem] sm:text-[2.5rem]'>{t('landing.audits.title')}</h2>
       <a
         href='https://github.com/HipoFinance/audits'
         target='_blank'
@@ -418,7 +422,7 @@ const why = [
                 </span>
               ) : (
                 <span
-                  class={`text-on-gradient flex size-[26px] items-center justify-center rounded-full bg-gradient-to-t ${audit.gradient} text-[11px] font-light`}
+                  class={`text-on-gradient flex size-[26px] items-center justify-center rounded-full bg-gradient-to-t ${audit.gradient} text-[0.6875rem] font-light`}
                 >
                   {audit.initials}
                 </span>

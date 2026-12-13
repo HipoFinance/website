@@ -116,10 +116,12 @@ const description = t('seo.verify.description')
 
   <main id='main' class='mx-auto w-full max-w-[760px] px-6 pb-4 md:px-12'>
     <header class='py-12'>
-      <h1 class='font-display text-text sm:text-display font-heading mb-5 text-[36px] leading-[1.1] tracking-[-0.5px]'>
+      <h1
+        class='font-display text-text sm:text-display font-heading mb-5 text-[2.25rem] leading-[1.1] tracking-[-0.5px]'
+      >
         {t('verify.title')}
       </h1>
-      <p class='text-text-muted text-lead leading-[1.6] lg:text-[19px]'>{t('verify.lead')}</p>
+      <p class='text-text-muted text-lead leading-[1.6] lg:text-[1.1875rem]'>{t('verify.lead')}</p>
     </header>
 
     <!-- The warning goes first: it is the most useful thing on the page. -->
@@ -156,7 +158,10 @@ const description = t('seo.verify.description')
               <ul class='mt-4 space-y-2'>
                 {wallet.forms.map((form) => (
                   <li class='border-border bg-surface-deep flex items-center gap-2 rounded-xl border p-2'>
-                    <span class='text-text-faint w-7 shrink-0 text-center font-mono text-[11px]' aria-hidden='true'>
+                    <span
+                      class='text-text-faint w-7 shrink-0 text-center font-mono text-[0.6875rem]'
+                      aria-hidden='true'
+                    >
                       {form.label}
                     </span>
                     {/* select-all makes one click (or one tap) take the whole address, which is the

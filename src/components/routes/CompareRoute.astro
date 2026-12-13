@@ -246,7 +246,7 @@ const paybackKey = has(`${paybackBase}_${paybackCategory}`)
   : `${paybackBase}_other`
 const prose =
   'text-text-muted [&_a]:text-accent hover:[&_a]:text-accent-hover [&_strong]:text-text leading-[1.6] [&_a]:underline'
-const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
+const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
 ---
 
 <Layout title={title} description={description} jsonLd={jsonLd} localized>
@@ -264,7 +264,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
       </div>
 
       <h1
-        class='font-display text-text sm:text-display-lg font-heading text-[36px] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08]'
+        class='font-display text-text sm:text-display-lg font-heading text-[2.25rem] leading-[1.1] tracking-[-0.5px] lg:leading-[1.08]'
       >
         {heroTitle}
       </h1>
@@ -322,7 +322,7 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[32px]'
             <ul class='mt-6 grid gap-3 sm:grid-cols-3'>
               {pitch.facts.map((fact) => (
                 <li class='bg-surface border-border rounded-tile flex flex-col gap-1.5 border p-5'>
-                  <span class='font-display text-positive num font-heading text-[32px] leading-none'>
+                  <span class='font-display text-positive num font-heading text-[2rem] leading-none'>
                     {fact.figure}
                   </span>
                   <span

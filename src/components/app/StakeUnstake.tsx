@@ -87,7 +87,7 @@ const StakeUnstake = observer(({ model }: Props) => {
     >
       {!tma && (
         <div className='pb-5 text-center sm:pb-7'>
-          <h1 className='font-display font-heading text-section mb-1 leading-[1.2] sm:mb-2 sm:text-[34px]'>
+          <h1 className='font-display font-heading text-section mb-1 leading-[1.2] sm:mb-2 sm:text-[2.125rem]'>
             {stake ? t('app.stake.titleStake') : t('app.stake.titleUnstake')}
           </h1>
           <p className='text-text-muted text-small sm:text-base'>
@@ -198,7 +198,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                 size={1}
                 dir='ltr'
                 className={
-                  'placeholder:text-text-faint h-full w-full min-w-0 flex-1 bg-transparent text-start text-[19px] font-medium focus:outline-none ' +
+                  'placeholder:text-text-faint h-full w-full min-w-0 flex-1 bg-transparent text-start text-[1.1875rem] font-medium focus:outline-none ' +
                   (model.isAmountValid ? 'text-text' : 'text-accent')
                 }
                 value={model.amountRaw}
@@ -272,7 +272,7 @@ const StakeUnstake = observer(({ model }: Props) => {
                   The chosen option's two lines, under the pair rather than inside each card, so the cards
                   stay one line tall on a phone. Both texts share one grid cell and the other one is only
                   invisible, so the line is as tall as the longer one and switching never moves the button. */}
-              <div className='text-text-muted -mt-2.5 grid text-[12.5px] leading-[1.45]'>
+              <div className='text-text-muted -mt-2.5 grid text-[0.78125rem] leading-[1.45]'>
                 <p
                   id='unstake-option-best-line'
                   className={'[grid-area:1/1]' + (model.unstakeOption === 'best' ? '' : ' invisible')}
@@ -290,7 +290,7 @@ const StakeUnstake = observer(({ model }: Props) => {
               <div
                 id='unstake-remain'
                 className={
-                  '-mt-2.5 text-[12.5px] ' +
+                  '-mt-2.5 text-[0.78125rem] ' +
                   (model.unstakeOption === 'instant' && model.unstakeMoreThanInstantBurnable
                     ? 'text-accent'
                     : 'text-text-faint')
@@ -303,7 +303,7 @@ const StakeUnstake = observer(({ model }: Props) => {
           )}
 
           {stake && model.stakeRemain != null && (
-            <div id='stake-remain' className='text-text-faint -mt-2.5 text-[12.5px]'>
+            <div id='stake-remain' className='text-text-faint -mt-2.5 text-[0.78125rem]'>
               {model.stakeRemain}
             </div>
           )}

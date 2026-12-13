@@ -504,7 +504,7 @@ const LineChart = ({
     // pointer-derived tooltip position below stay physical regardless of page direction.
     <div dir='ltr' className='border-border bg-surface text-text rounded-card border p-6'>
       <div className='flex flex-row items-baseline'>
-        <h2 className='font-display font-heading text-[18px]'>{title}</h2>
+        <h2 className='font-display font-heading text-[1.125rem]'>{title}</h2>
         {status === 'refreshing' && <RefreshCw className='text-text-faint ms-2 size-4 animate-spin' />}
         {/* Both labels share ONE grid cell, so the slot is always as wide as the wider of the two and the
             title's wrap never changes when a pointer enters a chart. Reserving that width is not fussiness:

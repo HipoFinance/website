@@ -76,7 +76,7 @@ export const LevelLadder = ({
 
 // The ladder's end labels, "1 · 1.0×" and "10 · 10×" (static, so the wallet-only card has them too).
 const LadderEnds = ({ club }: Props) => (
-  <div className='text-text-faint text-caption flex justify-between leading-[18px]'>
+  <div className='text-text-faint text-caption flex justify-between leading-[1.125rem]'>
     <Num>{club.t('club.level.ladderLow')}</Num>
     <Num>{club.t('club.level.ladderHigh')}</Num>
   </div>

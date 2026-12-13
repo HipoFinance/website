@@ -152,7 +152,7 @@ const LiveMark = ({ label, seen, pill }: { label: string; seen: boolean; pill: b
     </span>
     {pill && (
       <span
-        className='text-tone-success-fg border-tone-success-fg hidden rounded-full border px-1.5 text-[11px] leading-4 font-semibold md:inline'
+        className='text-tone-success-fg border-tone-success-fg hidden rounded-full border px-1.5 text-[0.6875rem] leading-4 font-semibold md:inline'
         aria-hidden='true'
       >
         {label}

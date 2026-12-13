@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-13 — Accessibility round 5: text follows the reader's font size
+
+- The twelve text tokens and the 79 hand-typed `text-[Npx]` sizes are now in rem (px ÷ 16), as are the copy-link tooltip and one line-height, so a reader who sets a larger default font size in the browser or on Android gets larger text on the landing pages, `/hpo/`, the compare pages and the dApp, as the blog and docs already did. At the usual 16 px setting the 12-page pixel diff is empty apart from live prices and the spinner. `.claude/rules/styling.md` now says a new hand-typed size is written in rem.
+- At a 24 px setting the median text on the landing pages went from 15 to 17 px up to 22.5 to 24 px. `/stake/` and `/stats/` stay at 21 px: that was already their median before, from Tailwind's `text-sm`, which was in rem already.
+- Layout fixes so nothing scrolls sideways at 20 and 24 px (19 pages, phone and desktop): the DeFi rows and their pills wrap, the chart range pills wrap, the `/hpo/` buy and tokenomics grid has an explicit single column, and the home stat tiles drop to one column when a tile would be under 10rem. `/defi/` already scrolled sideways on phones at 24 px before this round.
+- Two changes at the normal size, approved by Behrang from screenshots: phones under about 384 px wide (320, 360, 375) show the home tiles in one column, where "16.28%" used to split across lines, and the DeFi Swap/Earn pills move to a second line in Russian on phones (German and Ukrainian at 360 px), where they used to run into the card's padding.
+- Left open: at 390 px the fa staked figure and the ru and de APY figure still split inside a two-column tile, as before. Chart text stays 12 px at every setting (SVG units), and the charts have tables since round 4. Not money-audited (no-go by Behrang): `StakeUnstake.tsx` and `VerifyRoute.astro` changed only text-size classes. Spec: `specs/accessibility-round-5.md`.
+
 ## 2026-12-12 — Accessibility round 4: Club results, structure, and silent updates
 
 - The Club tells a screen-reader user how a money action ended: the sheet remounts on claim → claimDone and upgrade → upgradeDone, so focus moves into the result and its title is read, and "withdrawal sent" is announced; a busy Club button (Withdraw included) stays focusable with `aria-disabled` and no click handler, so Firefox and Safari no longer drop focus to the top of the page.

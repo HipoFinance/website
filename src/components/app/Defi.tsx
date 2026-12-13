@@ -14,12 +14,13 @@ interface RowProps {
 }
 
 // One compact row per partner: logo, name, and small action pills — a table, not a card wall.
+// The row and its pills wrap when a large default font size leaves no room (accessibility round 5).
 // Partner names are proper nouns and stay as-is; the action labels come translated from the parent.
 const Row = ({ logo, name, round, actions }: RowProps) => (
-  <div className='border-border flex flex-row items-center gap-3 border-b py-3.5 first:pt-0 last:border-b-0 last:pb-0'>
+  <div className='border-border flex flex-row flex-wrap items-center gap-3 border-b py-3.5 first:pt-0 last:border-b-0 last:pb-0'>
     <img src={logo} alt='' className={'h-9 w-9 object-contain' + (round === true ? ' rounded-full' : '')} />
     <p className='font-medium'>{name}</p>
-    <div className='ms-auto flex flex-row gap-2'>
+    <div className='ms-auto flex flex-row flex-wrap gap-2'>
       {actions.map(({ label, href, target }) => (
         <a
           key={target + label}
@@ -52,7 +53,7 @@ const Defi = observer(({ model }: Props) => {
   return (
     <div className='font-body text-text mx-auto w-full max-w-[560px] px-6 pt-10 pb-8'>
       <div className='pb-7 text-center'>
-        <h1 className='font-display font-heading mb-2 text-3xl sm:text-[34px]'>{t('app.defi.title')}</h1>
+        <h1 className='font-display font-heading mb-2 text-3xl sm:text-[2.125rem]'>{t('app.defi.title')}</h1>
         <p className='text-text-muted mx-auto max-w-lg text-base'>{t('app.defi.subtitle')}</p>
       </div>
 
