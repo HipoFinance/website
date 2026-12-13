@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-13 — Money map refreshed
+
+- A full mapping run (three readers: the app, the Club, the rest) added eight entries: at tier 2 the Club API and socket clients, the wallets-list script and its fallback JSON, the legacy TonConnect manifest, the Club flag and the shell stake form's own copy of the hGRAM jetton address; at tier 3 `formatAsciiNano`. The descriptions of `amountInput.ts` and `ClubModel.ts` now say what they cover today.
+- Declined: `src/components/app/club/mock.ts`, a local preview stand-in that is never deployed. Stamped as a full run at 5b770c6, all entries by Behrang.
+
 ## 2026-12-13 — Accessibility round 5: text follows the reader's font size
 
 - The twelve text tokens and the 79 hand-typed `text-[Npx]` sizes are now in rem (px ÷ 16), as are the copy-link tooltip and one line-height, so a reader who sets a larger default font size in the browser or on Android gets larger text on the landing pages, `/hpo/`, the compare pages and the dApp, as the blog and docs already did. At the usual 16 px setting the 12-page pixel diff is empty apart from live prices and the spinner. `.claude/rules/styling.md` now says a new hand-typed size is written in rem.
