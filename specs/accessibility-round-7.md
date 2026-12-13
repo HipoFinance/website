@@ -196,3 +196,7 @@ would miss the controls that show their state with a class.
   Recommendation: leave it. Decided: left out (Behrang, 2026-12-13).
 - **"More time" on the Club sheet.** Still option (c) from round 6, the warning only; a "More time" button
   needs a club-server change. No change proposed here.
+- **A hands-on pass with real assistive technology.** Every check in rounds 1 to 7 ran in headless Chrome:
+  axe, the accessibility tree and emulated forced colours. Nobody has yet gone through Stake, Unstake and a
+  Club claim with a real screen reader (NVDA on Windows, VoiceOver on an iPhone) or in a real Windows
+  contrast theme. It needs a person with the device, about 30 minutes. Left open (Behrang, 2026-12-13).

@@ -17,7 +17,7 @@ here — `git log` remains the complete record.
 - Something that appears outside an open Club sheet (a notice, a refreshed card) is now blocked for keyboard and screen readers too, by an observer that runs only while a sheet is open. Nodes added directly to `<body>` are left alone, so password-manager overlays keep working.
 - While the Club page loads, its heading is outside the busy region, so screen readers read it.
 - Club: four coral links inside text (three to `/defi/`, one to `/stats/`) are always underlined, and a table wider than its card is a keyboard stop while it scrolls (`ScrollX`).
-- Left out, by Behrang's decision: the `/vs/` chart's fixed 11 px labels, and the 320 px header at a 24 px default. The Starlight docs search button's name mismatch stays. Not checked on a real Windows contrast theme, only emulated. Not money-audited (no-go by Behrang): display code only. Spec: `specs/accessibility-round-7.md`.
+- Left out, by Behrang's decision: the `/vs/` chart's fixed 11 px labels, and the 320 px header at a 24 px default. The Starlight docs search button's name mismatch stays. Not checked on a real Windows contrast theme, only emulated, nor with a real screen reader; that hands-on pass is left open in the spec. Not money-audited (no-go by Behrang): display code only. Spec: `specs/accessibility-round-7.md`.
 
 ## 2026-12-13 — Accessibility round 6: exact TVL, Club time limit, blog tables, fitted figures and charts, no sideways scroll at large text
 
