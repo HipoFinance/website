@@ -15,8 +15,10 @@ export class ChartsStore {
   domainStart = 0
   domainEnd = 0
   hoveredTs: number | null = null
-  hpoLive: ChartPoint | undefined = undefined
-  stakedLive: ChartPoint | undefined = undefined
+  // The one instant every chart ends at, so the shared crosshair runs to the end of all of them.
+  liveTs: number | undefined = undefined
+  // True once a gauge load has replaced the build-time seed, so a gauge figure is known to be live.
+  private gaugeLive = false
 
   private readonly model: Model
   private abortController?: AbortController
@@ -25,10 +27,11 @@ export class ChartsStore {
   private refreshTimer?: ReturnType<typeof setInterval>
   private readonly disposeReaction: () => void
   private readonly disposeLiveReaction: () => void
-  private readonly disposeStakedReaction: () => void
+  private readonly initialGauge: Model['gauge']
 
   constructor(model: Model) {
     this.model = model
+    this.initialGauge = model.gauge
 
     makeAutoObservable<
       ChartsStore,
@@ -39,7 +42,8 @@ export class ChartsStore {
       | 'refreshTimer'
       | 'disposeReaction'
       | 'disposeLiveReaction'
-      | 'disposeStakedReaction'
+      | 'initialGauge'
+      | 'withLive'
       | 'onVisibilityChange'
     >(this, {
       model: false,
@@ -49,7 +53,8 @@ export class ChartsStore {
       refreshTimer: false,
       disposeReaction: false,
       disposeLiveReaction: false,
-      disposeStakedReaction: false,
+      initialGauge: false,
+      withLive: false,
       onVisibilityChange: false,
     })
 
@@ -58,38 +63,19 @@ export class ChartsStore {
       () => this.load(),
     )
 
-    // Not fired immediately: the first gauge value can be the build-time seed inlined in the HTML,
-    // which is not live. StatsPage loads the gauge on mount, so a live value follows at once. Keyed on
-    // the gauge object, which every load replaces, so an unchanged price is still stamped as fresh.
+    // Each chain read and each gauge load replaces these objects, so a read is stamped even when its
+    // figures are unchanged. Not fired immediately, and gaugeLive exists, because the first gauge
+    // value can be the build-time seed inlined in the HTML, which is not live (StatsPage loads the
+    // gauge on mount, so a live one follows at once). The one shared stamp is what keeps every chart
+    // ending at the same instant for the shared crosshair. A value can be up to one poll (5 min)
+    // older than the stamp.
     this.disposeLiveReaction = reaction(
-      () => this.model.gauge,
-      (gauge) => {
-        const v = gauge?.hpo?.market?.current_price?.usd
-        if (typeof v === 'number' && Number.isFinite(v) && v > 0) {
-          this.hpoLive = { t: Math.floor(Date.now() / 1000), v }
+      () => [this.model.treasuryState, this.model.maxBurnableTokens, this.model.gauge] as const,
+      ([, , gauge]) => {
+        if (gauge !== this.initialGauge) {
+          this.gaugeLive = true
         }
-      },
-    )
-
-    // Not fired immediately, for the same reason as above. Keyed on the objects, which each read
-    // replaces, so an unchanged figure is still stamped as fresh. The precedence mirrors
-    // Model.statsStakedCompact, so the line ends on the card's number.
-    // The data function returns only the source the card uses, so a gauge refresh does not re-stamp a
-    // treasury state read long ago (block reads pause on /hpo/, /defi/ and in a hidden tab).
-    this.disposeStakedReaction = reaction(
-      () => this.model.treasuryState ?? (this.model.useGauge ? this.model.gauge : undefined),
-      () => {
-        const treasuryState = this.model.treasuryState
-        const tvl = this.model.gauge?.treasury?.current_tvl
-        let v: number | undefined
-        if (treasuryState != null) {
-          v = Number(treasuryState.totalCoins) / 1e9
-        } else if (this.model.useGauge && tvl != null) {
-          v = tvl / 1e9
-        }
-        if (v != null && Number.isFinite(v) && v > 0) {
-          this.stakedLive = { t: Math.floor(Date.now() / 1000), v }
-        }
+        this.liveTs = Math.floor(Date.now() / 1000)
       },
     )
 
@@ -128,44 +114,75 @@ export class ChartsStore {
     return this.step * 2.5
   }
 
-  // Mirrors hpo-sparkline.ts so the two HPO charts end at the same point: the live price is appended
-  // when newer than the last grid point and within 2.5 steps of it.
-  private liveAppended(grid: ChartPoint[], live: ChartPoint | undefined): ChartPoint | undefined {
-    const last = grid[grid.length - 1]
-    if (live != null && last != null && live.t > last.t && live.t - last.t <= this.step * 2.5) {
-      return live
+  get liveDomainEnd(): number {
+    const ts = this.liveTs
+    if (ts != null && ts > this.domainEnd && ts - this.domainEnd <= this.step * 2.5) {
+      return ts
     }
-    return undefined
+    return this.domainEnd
   }
 
-  private get hpoLiveAppended(): ChartPoint | undefined {
-    return this.liveAppended(this.series?.hipo_hpo_current_price ?? [], this.hpoLive)
+  // Live values, each in the unit of its Prometheus series: GRAM for staked and liquidity, percent
+  // for the APYs, USD for prices. A figure is undefined when its source has not been read.
+  get live() {
+    const m = this.model
+    const state = m.treasuryState
+    const gauge = this.gaugeLive ? m.gauge : undefined
+    const finite = (v: number | undefined): number | undefined => (v != null && Number.isFinite(v) ? v : undefined)
+    // TVL, the rate and the prices are never 0; a 0 is a missing value and is carried flat instead of
+    // drawing a drop to zero. Liquidity, holders and the APYs can be 0.
+    const positive = (v: number | undefined): number | undefined =>
+      v != null && Number.isFinite(v) && v > 0 ? v : undefined
+
+    const tvl = gauge?.treasury?.current_tvl
+    const staked = state != null ? Number(state.totalCoins) / 1e9 : tvl != null ? tvl / 1e9 : undefined
+
+    // The exporter writes -1 for "no value".
+    const gaugeApy = gauge?.treasury?.current_apy
+    const apy = m.apy != null ? m.apy * 100 : gaugeApy != null && gaugeApy >= 0 ? gaugeApy : undefined
+    const latestApy = m.latestApy != null ? m.latestApy * 100 : undefined
+
+    // BigInt floor division, as the gauge exporter computes hipo_treasury_instant_liquidity.
+    const liquidity =
+      state != null && m.maxBurnableTokens != null && state.totalTokens > 0n
+        ? Number((m.maxBurnableTokens * state.totalCoins) / state.totalTokens) / 1e9
+        : undefined
+
+    // The same float as statsRateFormatted and the exporter.
+    const rate =
+      state != null && state.totalTokens > 0n ? Number(state.totalCoins) / Number(state.totalTokens) : undefined
+
+    const gramPrice = gauge?.gram?.market?.current_price?.usd
+    // What Model.derivedHgram shows on the card.
+    const hgramPrice =
+      gramPrice != null && rate != null && Number.isFinite(rate) && rate >= 1 ? gramPrice * rate : undefined
+
+    return {
+      staked: positive(staked),
+      apy: finite(apy),
+      latestApy: finite(latestApy),
+      liquidity: finite(liquidity),
+      rate: positive(rate),
+      holders: finite(gauge?.hgram?.holders_count),
+      hpoHolders: finite(gauge?.hpo?.holders_count),
+      gramPrice: positive(gramPrice),
+      hgramPrice: positive(hgramPrice),
+      hpoPrice: positive(gauge?.hpo?.market?.current_price?.usd),
+    }
   }
 
-  private get stakedLiveAppended(): ChartPoint | undefined {
-    return this.liveAppended(this.series?.hipo_treasury_total_coins ?? [], this.stakedLive)
-  }
-
-  get stakedPoints(): ChartPoint[] {
-    const grid = this.series?.hipo_treasury_total_coins ?? []
-    const live = this.stakedLiveAppended
-    return live == null ? grid : [...grid, live]
-  }
-
-  get stakedDomainEnd(): number {
-    const live = this.stakedLiveAppended
-    return live == null ? this.domainEnd : Math.max(this.domainEnd, live.t)
-  }
-
-  get hpoPoints(): ChartPoint[] {
-    const grid = this.series?.hipo_hpo_current_price ?? []
-    const live = this.hpoLiveAppended
-    return live == null ? grid : [...grid, live]
-  }
-
-  get hpoDomainEnd(): number {
-    const live = this.hpoLiveAppended
-    return live == null ? this.domainEnd : Math.max(this.domainEnd, live.t)
+  // Ends a series at the shared live instant. Two rules. A series in an outage is not extended, so a
+  // gap stays a gap. A series with no live value is carried flat from its last point, so every chart
+  // still ends at the same instant (Behrang's call, 2026-12-14: the crosshair stopping on some
+  // charts felt jumpy).
+  withLive = (grid: ChartPoint[], liveValue: number | undefined): ChartPoint[] => {
+    const end = this.liveDomainEnd
+    const last = grid[grid.length - 1]
+    if (end <= this.domainEnd || last == null || last.t < end - this.maxGapSeconds) {
+      return grid
+    }
+    const v = liveValue != null && Number.isFinite(liveValue) ? liveValue : last.v
+    return [...grid, { t: end, v }]
   }
 
   // Translated through the Model so it follows a locale change like everything else.
@@ -230,7 +247,6 @@ export class ChartsStore {
     }
     this.disposeReaction()
     this.disposeLiveReaction()
-    this.disposeStakedReaction()
     document.removeEventListener('visibilitychange', this.onVisibilityChange)
   }
 }

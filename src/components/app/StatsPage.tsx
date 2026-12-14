@@ -164,10 +164,17 @@ const StatsPage = observer(({ model }: Props) => {
     return { text, direction: delta.direction }
   }
 
-  const stakedPoints: ChartPoint[] = chartsStore.stakedPoints
-  const holdersPoints: ChartPoint[] = chartsStore.series?.hipo_hton_holders_count ?? []
-  const hpoHoldersPoints: ChartPoint[] = chartsStore.series?.hipo_hpo_holders_count ?? []
-  const ratePoints: ChartPoint[] = chartsStore.series?.hipo_treasury_hton_rate ?? []
+  // Every chart ends at the store's one shared live instant, with its own live value there (carried
+  // flat when it has none), so the shared crosshair runs to the end of all of them. The cards' deltas
+  // read the same points as their charts.
+  const series = chartsStore.series
+  const live = chartsStore.live
+  const withLive = chartsStore.withLive
+  const stakedPoints: ChartPoint[] = withLive(series?.hipo_treasury_total_coins ?? [], live.staked)
+  const holdersPoints: ChartPoint[] = withLive(series?.hipo_hton_holders_count ?? [], live.holders)
+  const hpoHoldersPoints: ChartPoint[] = withLive(series?.hipo_hpo_holders_count ?? [], live.hpoHolders)
+  const rateGrid: ChartPoint[] = series?.hipo_treasury_hton_rate ?? []
+  const ratePoints: ChartPoint[] = withLive(rateGrid, live.rate)
   const hasHistory = chartsStore.status === 'done' || chartsStore.status === 'refreshing'
 
   // Two series on one chart, and the pairing is the point. The published APY averages two
@@ -182,14 +189,14 @@ const StatsPage = observer(({ model }: Props) => {
   // published average's green — and being listed second it was PAINTED second, i.e. on top. Both
   // are fixed: a faint warm grey here, and LineChart now paints series back to front so series[0]
   // always lands on top. Second in this array means subordinate; it no longer means in front.
-  const latestApyPoints: ChartPoint[] = chartsStore.series?.hipo_treasury_latest_apy ?? []
+  const latestApyPoints: ChartPoint[] = withLive(series?.hipo_treasury_latest_apy ?? [], live.latestApy)
   const apySeries: ChartSeriesInput[] = [
     {
       key: 'apy',
       name: t('app.statsPage.seriesApy'),
       color: positiveColor,
       valueClass: 'text-positive',
-      points: chartsStore.series?.hipo_treasury_apy ?? [],
+      points: withLive(series?.hipo_treasury_apy ?? [], live.apy),
     },
     ...(latestApyPoints.length > 1
       ? [
@@ -213,7 +220,7 @@ const StatsPage = observer(({ model }: Props) => {
   // borrowers' stake) at the current rate, so the two are one quantity in two units and the rate
   // moves ~0.03% per round -- plotting both would draw the same line twice. GRAM is the primary
   // one, matches the TVL chart above, and is what a staker is actually asking.
-  const liquidityPoints: ChartPoint[] = chartsStore.series?.hipo_treasury_instant_liquidity ?? []
+  const liquidityPoints: ChartPoint[] = withLive(series?.hipo_treasury_instant_liquidity ?? [], live.liquidity)
   const liquiditySeries: ChartSeriesInput[] = [
     { key: 'liquidity', name: t('app.statsPage.seriesLiquidity'), color: accentColor, points: liquidityPoints },
   ]
@@ -233,21 +240,26 @@ const StatsPage = observer(({ model }: Props) => {
   // hipo_hton_current_price series — see deriveHgramPrice for why that series is not trusted. The
   // metric is still fetched (the Prometheus query string is matched byte-for-byte by the proxy
   // allowlist, so it is not free to edit) and is simply no longer what this chart draws.
-  const gramPricePoints: ChartPoint[] = chartsStore.series?.hipo_ton_current_price ?? []
+  // deriveHgramPrice joins GRAM and the rate on exact timestamps, so it gets the raw grids; the live
+  // point is added to its result.
+  const gramGrid: ChartPoint[] = series?.hipo_ton_current_price ?? []
+  const gramPricePoints: ChartPoint[] = withLive(gramGrid, live.gramPrice)
+  const hgramPricePoints: ChartPoint[] = withLive(deriveHgramPrice(gramGrid, rateGrid), live.hgramPrice)
   const priceSeries: ChartSeriesInput[] = [
-    { key: 'hgram', name: 'hGRAM', color: accentColor, points: deriveHgramPrice(gramPricePoints, ratePoints) },
+    { key: 'hgram', name: 'hGRAM', color: accentColor, points: hgramPricePoints },
     { key: 'gram', name: 'GRAM', color: inkColor, points: gramPricePoints },
   ]
   // Green when the range ended at or above where it started, coral when below: the rule of the
   // /hpo/ page's chart (hpo-sparkline.ts), and the same first-to-last delta this card shows beside
   // the title, so the line and the figure never disagree (Behrang, 2026-12-05).
-  const hpoDirection = computeDelta(chartsStore.hpoPoints, '%')?.direction
+  const hpoPoints: ChartPoint[] = withLive(series?.hipo_hpo_current_price ?? [], live.hpoPrice)
+  const hpoDirection = computeDelta(hpoPoints, '%')?.direction
   const hpoSeries: ChartSeriesInput[] = [
     {
       key: 'hpo',
       name: 'HPO',
       color: hpoDirection === 'down' ? accentColor : positiveColor,
-      points: chartsStore.hpoPoints,
+      points: hpoPoints,
     },
   ]
 
@@ -259,7 +271,7 @@ const StatsPage = observer(({ model }: Props) => {
   const chartCommon = {
     status: chartsStore.status,
     domainStart: chartsStore.domainStart,
-    domainEnd: chartsStore.domainEnd,
+    domainEnd: chartsStore.liveDomainEnd,
     maxGapSeconds: chartsStore.maxGapSeconds,
     deltaFormat: formatDelta,
     rangeLabel,
@@ -339,7 +351,6 @@ const StatsPage = observer(({ model }: Props) => {
           axisFormat={formatCompactAxis}
           deltaUnit='%'
           {...chartCommon}
-          domainEnd={chartsStore.stakedDomainEnd}
         />
         <LineChart
           title={t('app.statsPage.chartApy')}
@@ -392,7 +403,6 @@ const StatsPage = observer(({ model }: Props) => {
           valueFormat={formatPrice}
           deltaUnit='%'
           {...chartCommon}
-          domainEnd={chartsStore.hpoDomainEnd}
         />
         <LineChart
           title={t('app.statsPage.chartHpoHolders')}

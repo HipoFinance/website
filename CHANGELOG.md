@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — Every Stats chart ends on a live point at the same moment
+
+- Every chart now ends at one shared moment, the latest chain or gauge read, with its live value there. The shared hover line used to stop at the last grid point on the charts without a live point, which felt jumpy (Behrang).
+- Live values come from the chain (TVL, rate, APY, instant liquidity) and the gauge (prices, holders). The hGRAM price is the GRAM price times the rate.
+- A chart with no live value at that moment carries its last value flat. A chart in a data gap is not extended.
+- The holders and rate cards' deltas use the same points as their charts, as the TVL card's does.
+- Left open: the gauge TVL fallback (`current_tvl`) also counts deposits still waiting to be staked, so when the chain read fails and deposits are pending, the TVL card and its last point read slightly high. Unchanged from before.
+- Not money-audited: display code only.
+
 ## 2026-12-14 — Stats charts refresh on return to the tab, and the TVL chart ends on the live figure
 
 - User feedback: the TVL chart did not update while the summary did; switching 1M → 1W → 1M refreshed it. The main cause, each 5-minute refresh reading the 5-minute cache, was already fixed on 2026-11-14 (70d41c5).
