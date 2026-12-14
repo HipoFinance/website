@@ -23,9 +23,9 @@ Todos os ativos que ele guarda ficam on-chain e podem ser verificados por qualqu
 | Indicador                                         | Valor                                                                                                   |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Capital inicial (18 de abril de 2025)**         | US$ 186.963,96                                                                                          |
-| **Capital aportado desde então**                  | ≈ US$ 37.092 (resgates da Temporada 2 e da Temporada 3)                                                 |
+| **Capital aportado desde então**                  | US$ 35.462 (resgates da Temporada 2 e da Temporada 3)                                                   |
 | **Último valor informado (24 de agosto de 2026)** | US$ 98.776,51                                                                                           |
-| **Retorno desde o início (Modified Dietz)**       | −58,4 %                                                                                                 |
+| **Retorno desde o início (Modified Dietz)**       | −57,7 %                                                                                                 |
 | **GRAM no mesmo período**                         | −49,8 %                                                                                                 |
 | **Último relatório**                              | [relatório de agosto de 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                         |
 | **Política de Investimento**                      | [Ratificada por votação da DAO em 18 de setembro de 2026](/docs/hipo-fund/investment-policy-statement/) |

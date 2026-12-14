@@ -3,7 +3,14 @@ title: 'Relatório do Hipo Fund — agosto de 2026'
 description: 'As posições do Hipo Fund em agosto de 2026, geradas a partir de um snapshot on-chain das duas carteiras do fundo.'
 ---
 
-**Publicado em 24 de agosto de 2026 · Atualizado em 29 de agosto de 2026**
+**Publicado em 24 de agosto de 2026 · Atualizado em 14 de dezembro de 2026**
+
+:::note[Correção, 14 de dezembro de 2026]
+Os resgates da Temporada 2 e da Temporada 3 em "Desempenho desde o início" agora usam as datas e os valores lidos
+da blockchain. A Temporada 2 chegou em julho de 2025, não em agosto, e cada resgate agora é avaliado pelo preço do
+GRAM na hora em que chegou. O total de capital aportado passa de ≈ US$ 224.056 para US$ 222.425, e o retorno desde
+o início de −58,4 % para −57,7 %. Nenhuma posição, saldo ou outro número deste relatório mudou.
+:::
 
 :::note[Atualização, 29 de agosto de 2026]
 Este relatório foi ampliado desde a primeira publicação. Acrescentamos o desempenho desde o início, o
@@ -28,7 +35,7 @@ bloco. O número do bloco, a taxa de conversão, os preços e todas as URLs usad
 Duas coisas para levar deste relatório. Uma única transação mexeu na carteira neste período — 10.000 hGRAM
 convertidos em stablecoins até 18 de março — e todos os saldos, exceto o de GRAM nativo, seguem
 inalterados desde então, então a queda de 10,91 % é quase inteiramente preço, e não atividade. E, medido
-contra todo o capital já aportado, o fundo está **58,4 % abaixo desde o lançamento**, contra uma queda de
+contra todo o capital já aportado, o fundo está **57,7 % abaixo desde o lançamento**, contra uma queda de
 49,8 % do GRAM na mesma janela. Este é o primeiro relatório do Hipo Fund a publicar um número desde o início e
 um benchmark, e os dois vão aparecer em todos os relatórios daqui em diante.
 
@@ -56,15 +63,15 @@ fundo.
 Os relatórios anteriores comparavam cada trimestre com o trimestre anterior. Isso deixa de fora o capital
 aportado ao longo do caminho, então aqui está o quadro completo.
 
-| Indicador                                   | Valor             |
-| ------------------------------------------- | ----------------- |
-| Capital inicial, 18 de abril de 2025        | US$ 186.963,96    |
-| Resgate da Temporada 2 (ago. de 2025)       | ≈ US$ 31.557      |
-| Resgate da Temporada 3 (dez. de 2025)       | ≈ US$ 5.535       |
-| **Total de capital aportado**               | **≈ US$ 224.056** |
-| Valor hoje                                  | US$ 98.776,51     |
-| **Retorno desde o início (Modified Dietz)** | **−58,4 %**       |
-| **GRAM no mesmo período**                   | **−49,8 %**       |
+| Indicador                                   | Valor           |
+| ------------------------------------------- | --------------- |
+| Capital inicial, 18 de abril de 2025        | US$ 186.963,96  |
+| Resgate da Temporada 2 (jul. de 2025)       | US$ 29.264      |
+| Resgate da Temporada 3 (dez. de 2025)       | US$ 6.198       |
+| **Total de capital aportado**               | **US$ 222.425** |
+| Valor hoje                                  | US$ 98.776,51   |
+| **Retorno desde o início (Modified Dietz)** | **−57,7 %**     |
+| **GRAM no mesmo período**                   | **−49,8 %**     |
 
 O GRAM caiu de US$ 2,994 em 18 de abril de 2025 para US$ 1,5044 neste snapshot. Durante a maior parte do
 primeiro ano, o fundo estava quase inteiramente atrelado ao GRAM, então ele acompanhou o GRAM e foi além — a
@@ -73,11 +80,14 @@ diferença adicional vem do HPO, que caiu mais do que o GRAM.
 A migração para stablecoins que começou em dezembro de 2025 é o que estabilizou o fundo desde então: dois
 terços da carteira agora estão isolados desses movimentos.
 
-**Uma observação sobre a avaliação dos resgates.** O preço exato de GRAM/USD no momento em que cada resgate do
-Hipo Club foi recebido não foi registrado na época. Os números acima avaliam cada resgate pelo preço do GRAM
-implícito no relatório publicado mais próximo dele — US$ 3,4499 para a Temporada 2 (da tabela de alocação de
-1º de agosto de 2025) e US$ 1,4032 para a Temporada 3 (da tabela de dezembro de 2025). São estimativas
-próximas. Toda entrada futura será registrada com o bloco e o preço no momento do recebimento.
+**Uma observação sobre a avaliação dos resgates.** Cada resgate é datado e avaliado a partir da blockchain. A
+hipo.ton pagou o resgate da Temporada 2 em três partes: 1.000 GRAM em 11 de julho de 2025, 1.000 GRAM em 13 de
+julho e 6.860 hGRAM em 19 de julho (7.320,58 GRAM à taxa de 1,06714 GRAM por hGRAM em que foram feitos stake
+naquela manhã). Pagou o resgate da Temporada 3 como 2.443,02 GRAM e 2.335,14 USDT em 6 de dezembro de 2025. Cada
+valor em GRAM é avaliado pelo preço TON/USDT da Binance para a hora cheia mais próxima da transação: US$ 2,932,
+US$ 3,001 e US$ 3,187 para a Temporada 2, e US$ 1,581 para a Temporada 3. A primeira versão deste relatório
+avaliava os dois resgates pelo preço do GRAM do relatório publicado mais próximo e datava a Temporada 2 em agosto;
+essas estimativas eram US$ 31.557 e US$ 5.535.
 
 O **Modified Dietz** pondera cada aporte pelo tempo em que ele ficou no fundo, então um dólar aportado em
 dezembro não é tratado da mesma forma que um dólar presente desde abril de 2025. É o método padrão para
@@ -247,8 +257,8 @@ foram reapresentados: a tabela de comparação os cita como foram publicados, e 
 método acima.
 
 **Sobre os números de desempenho.** O cálculo do Modified Dietz e as avaliações dos resgates da Temporada 2 e
-da Temporada 3 em "Desempenho desde o início" derivam de tabelas do Hipo Fund publicadas anteriormente, não do
-script de snapshot. A base delas está indicada naquela seção.
+da Temporada 3 em "Desempenho desde o início" usam as transações dos resgates na blockchain e os preços horários
+TON/USDT da Binance, não o script de snapshot. A base delas está indicada naquela seção.
 
 ---
 

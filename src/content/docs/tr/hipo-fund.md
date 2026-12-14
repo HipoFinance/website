@@ -20,9 +20,9 @@ Tuttuğu her varlık zincir üstündedir ve herkes tarafından doğrulanabilir.
 | Ölçüt                                          | Değer                                                                                    |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **Açılış sermayesi (18 Nisan 2025)**           | 186.963,96 $                                                                             |
-| **O tarihten bu yana eklenen sermaye**         | ~37.092 $ (Sezon 2 ve Sezon 3 claim'leri)                                                |
+| **O tarihten bu yana eklenen sermaye**         | 35.462 $ (Sezon 2 ve Sezon 3 claim'leri)                                                 |
 | **Son raporlanan değer (24 Ağustos 2026)**     | 98.776,51 $                                                                              |
-| **Kuruluştan bu yana getiri (Modified Dietz)** | −%58,4                                                                                   |
+| **Kuruluştan bu yana getiri (Modified Dietz)** | −%57,7                                                                                   |
 | **Aynı dönemde GRAM**                          | −%49,8                                                                                   |
 | **Son rapor**                                  | [Ağustos 2026 raporu](/docs/hipo-fund/quarterly-report-august-24-2026/)                  |
 | **Yatırım Politikası Beyanı**                  | [DAO oylamasıyla onaylandı, 18 Eylül 2026](/docs/hipo-fund/investment-policy-statement/) |

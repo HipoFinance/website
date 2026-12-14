@@ -3,7 +3,14 @@ title: 'Laporan Hipo Fund — Agustus 2026'
 description: 'Kepemilikan Hipo Fund per Agustus 2026, dihasilkan dari snapshot on-chain atas dua dompet dana tersebut.'
 ---
 
-**Diterbitkan 24 Agustus 2026 · Diperbarui 29 Agustus 2026**
+**Diterbitkan 24 Agustus 2026 · Diperbarui 14 Desember 2026**
+
+:::note[Koreksi, 14 Desember 2026]
+Klaim Season 2 dan Season 3 pada "Kinerja sejak awal" kini memakai tanggal dan nilai yang dibaca dari chain.
+Season 2 tiba pada Juli 2025, bukan Agustus, dan setiap klaim kini dinilai pada harga GRAM pada jam saat klaim itu
+tiba. Total modal yang disetorkan berubah dari ~$224.056 menjadi $222.425, dan imbal hasil sejak awal dari −58,4%
+menjadi −57,7%. Tidak ada kepemilikan, saldo, atau angka lain dalam laporan ini yang berubah.
+:::
 
 :::note[Pembaruan, 29 Agustus 2026]
 Laporan ini telah diperluas sejak pertama kali diterbitkan. Kami menambahkan kinerja sejak awal, alasan di
@@ -27,7 +34,7 @@ pun dapat mereproduksi tabelnya.
 Ada dua hal yang bisa diambil dari laporan ini. Satu transaksi menggerakkan portofolio pada periode ini —
 10.000 hGRAM dikonversi menjadi stablecoin sebelum 18 Maret — dan setiap saldo kecuali GRAM native tidak
 berubah sejak saat itu, sehingga penurunan 10,91% hampir seluruhnya berasal dari harga, bukan dari aktivitas.
-Dan diukur terhadap seluruh modal yang pernah disetorkan, dana ini **turun 58,4% sejak diluncurkan**,
+Dan diukur terhadap seluruh modal yang pernah disetorkan, dana ini **turun 57,7% sejak diluncurkan**,
 dibandingkan penurunan GRAM sebesar 49,8% pada rentang waktu yang sama. Ini adalah laporan Hipo Fund pertama
 yang menerbitkan angka sejak awal beserta benchmark-nya, dan keduanya akan muncul dalam setiap laporan mulai
 sekarang.
@@ -56,15 +63,15 @@ sebagian dana.
 Laporan-laporan sebelumnya membandingkan setiap kuartal dengan kuartal sebelumnya. Cara itu mengabaikan modal
 yang ditambahkan sepanjang jalan, jadi berikut gambaran utuhnya.
 
-| Metrik                                      | Nilai         |
-| ------------------------------------------- | ------------- |
-| Modal awal, 18 April 2025                   | $186.963,96   |
-| Klaim Season 2 (Agu 2025)                   | ~$31.557      |
-| Klaim Season 3 (Des 2025)                   | ~$5.535       |
-| **Total modal yang disetorkan**             | **~$224.056** |
-| Nilai hari ini                              | $98.776,51    |
-| **Imbal hasil sejak awal (Modified Dietz)** | **−58,4%**    |
-| **GRAM pada periode yang sama**             | **−49,8%**    |
+| Metrik                                      | Nilai        |
+| ------------------------------------------- | ------------ |
+| Modal awal, 18 April 2025                   | $186.963,96  |
+| Klaim Season 2 (Jul 2025)                   | $29.264      |
+| Klaim Season 3 (Des 2025)                   | $6.198       |
+| **Total modal yang disetorkan**             | **$222.425** |
+| Nilai hari ini                              | $98.776,51   |
+| **Imbal hasil sejak awal (Modified Dietz)** | **−57,7%**   |
+| **GRAM pada periode yang sama**             | **−49,8%**   |
 
 GRAM turun dari $2,994 pada 18 April 2025 menjadi $1,5044 pada snapshot ini. Selama sebagian besar tahun
 pertamanya, dana ini hampir seluruhnya terkait GRAM, sehingga ia bergerak mengikuti GRAM lalu turun lebih
@@ -73,11 +80,13 @@ jauh lagi, dengan selisih tambahan berasal dari HPO, yang turun lebih dalam dari
 Pergeseran ke stablecoin yang dimulai pada Desember 2025 adalah yang menstabilkan dana ini sejak saat itu:
 dua pertiga portofolio kini terlindung dari pergerakan tersebut.
 
-**Catatan tentang penilaian klaim.** Harga GRAM/USD yang persis pada saat setiap klaim Hipo Club diterima
-tidak dicatat waktu itu. Angka di atas menilai setiap klaim pada harga GRAM yang tersirat dari laporan yang
-terbit paling dekat dengannya — $3,4499 untuk Season 2 (dari tabel alokasi 1 Agustus 2025) dan $1,4032 untuk
-Season 3 (dari tabel Desember 2025). Keduanya adalah perkiraan yang mendekati. Setiap aliran masuk pada masa
-depan akan dicatat beserta blok dan harganya pada saat penerimaan.
+**Catatan tentang penilaian klaim.** Setiap klaim diberi tanggal dan dinilai berdasarkan chain. hipo.ton
+membayar klaim Season 2 dalam tiga bagian: 1.000 GRAM pada 11 Juli 2025, 1.000 GRAM pada 13 Juli, dan 6.860 hGRAM
+pada 19 Juli (7.320,58 GRAM pada kurs 1,06714 GRAM per hGRAM saat di-stake pagi itu). Klaim Season 3 dibayarkan
+sebagai 2.443,02 GRAM dan 2.335,14 USDT pada 6 Desember 2025. Setiap jumlah GRAM dinilai pada harga TON/USDT
+Binance untuk satu jam penuh yang terdekat dengan transaksi: $2,932, $3,001, dan $3,187 untuk Season 2, serta
+$1,581 untuk Season 3. Versi pertama laporan ini menilai kedua klaim pada harga GRAM dari laporan terbit terdekat
+dan menanggalkan Season 2 pada Agustus; perkiraan itu adalah $31.557 dan $5.535.
 
 **Modified Dietz** menimbang setiap setoran berdasarkan berapa lama setoran itu berada di dalam dana,
 sehingga satu dolar yang ditambahkan pada Desember tidak diperlakukan sama dengan satu dolar yang sudah ada
@@ -251,8 +260,8 @@ tersebut (1,083246) dikalikan harga GRAM menghasilkan $1,61. Angka Desember tida
 perbandingan mengutipnya sebagaimana diterbitkan, dan hanya kolom terkini yang memakai metode di atas.
 
 **Tentang angka kinerja.** Perhitungan Modified Dietz serta penilaian klaim Season 2 dan Season 3 pada
-"Kinerja sejak awal" diturunkan dari tabel Hipo Fund yang diterbitkan sebelumnya, bukan dari skrip snapshot.
-Dasarnya dinyatakan di bagian tersebut.
+"Kinerja sejak awal" memakai transaksi klaim di chain dan harga TON/USDT per jam dari Binance, bukan skrip
+snapshot. Dasarnya dinyatakan di bagian tersebut.
 
 ---
 

@@ -13,7 +13,8 @@ here — `git log` remains the complete record.
 
 - The English August 2026 report now dates the Season 2 claim to July 2025 (paid on 11, 13 and 19 Jul), not August, and values each claim at the GRAM price for the hour it arrived. Season 2 is $29,264 (was ~$31,557) and Season 3 $6,198 (was ~$5,535). Total capital contributed is $222,425 (was ~$224,056) and the return since inception −57.7% (was −58.4%). A dated correction note at the top says what changed.
 - The chain dates are the hipo.ton transfers to the fund. Prices come from Binance's TON/USDT hourly candles, because CoinGecko's free history stops at 365 days. Milad agreed to this method for the December report, so the two reports now agree.
-- Left open: the ten translated copies of the page, the "Latest report" return on the Hipo Fund overview page (−58.4%), and the high-water mark of ~$224,056 in the Investment Policy Statement.
+- Then the Hipo Fund overview page took the new figures (capital contributed $35,462, was ~$37,092; return −57.7%), and the August page and the overview were translated into the ten locales.
+- Left open: the high-water mark of ~$224,056 in the Investment Policy Statement.
 
 ## 2026-12-14 — The borrowers page, second layout
 

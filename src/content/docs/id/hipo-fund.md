@@ -23,9 +23,9 @@ Setiap aset yang dipegangnya berada on-chain dan dapat diperiksa oleh siapa pun.
 | Metrik                                               | Nilai                                                                                                        |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | **Modal awal (18 April 2025)**                       | $186.963,96                                                                                                  |
-| **Modal yang disetorkan sejak itu**                  | ~$37.092 (klaim Season 2 dan Season 3)                                                                       |
+| **Modal yang disetorkan sejak itu**                  | $35.462 (klaim Season 2 dan Season 3)                                                                        |
 | **Nilai terakhir yang dilaporkan (24 Agustus 2026)** | $98.776,51                                                                                                   |
-| **Imbal hasil sejak awal (Modified Dietz)**          | −58,4%                                                                                                       |
+| **Imbal hasil sejak awal (Modified Dietz)**          | −57,7%                                                                                                       |
 | **GRAM pada periode yang sama**                      | −49,8%                                                                                                       |
 | **Laporan terbaru**                                  | [Laporan Agustus 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                                     |
 | **Investment Policy Statement**                      | [Diratifikasi melalui pemungutan suara DAO, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |

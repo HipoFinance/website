@@ -23,9 +23,9 @@ Jedes Asset, das er hält, liegt on-chain und lässt sich von jedem überprüfen
 | Kennzahl                                       | Wert                                                                                               |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | **Anfangskapital (18. April 2025)**            | 186.963,96 $                                                                                       |
-| **Seither eingebrachtes Kapital**              | ≈ 37.092 $ (Claims aus Saison 2 und Saison 3)                                                      |
+| **Seither eingebrachtes Kapital**              | 35.462 $ (Claims aus Saison 2 und Saison 3)                                                        |
 | **Zuletzt berichteter Wert (24. August 2026)** | 98.776,51 $                                                                                        |
-| **Rendite seit Auflegung (Modified Dietz)**    | −58,4 %                                                                                            |
+| **Rendite seit Auflegung (Modified Dietz)**    | −57,7 %                                                                                            |
 | **GRAM im selben Zeitraum**                    | −49,8 %                                                                                            |
 | **Aktueller Bericht**                          | [Bericht vom August 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                        |
 | **Investment Policy Statement**                | [Per DAO-Abstimmung ratifiziert, 18. September 2026](/docs/hipo-fund/investment-policy-statement/) |

@@ -23,9 +23,9 @@ Chaque actif qu’il détient se trouve on-chain et peut être vérifié par n�
 | Indicateur                                         | Valeur                                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | **Capital initial (18 avril 2025)**                | 186 963,96 $                                                                                  |
-| **Capital apporté depuis**                         | ≈ 37 092 $ (réclamations des saisons 2 et 3)                                                  |
+| **Capital apporté depuis**                         | 35 462 $ (réclamations des saisons 2 et 3)                                                    |
 | **Dernière valeur publiée (24 août 2026)**         | 98 776,51 $                                                                                   |
-| **Performance depuis la création (Dietz modifié)** | −58,4 %                                                                                       |
+| **Performance depuis la création (Dietz modifié)** | −57,7 %                                                                                       |
 | **GRAM sur la même période**                       | −49,8 %                                                                                       |
 | **Dernier rapport**                                | [Rapport d’août 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                       |
 | **Investment Policy Statement**                    | [Ratifié par vote de la DAO, 18 septembre 2026](/docs/hipo-fund/investment-policy-statement/) |

@@ -3,7 +3,15 @@ title: 'Informe de Hipo Fund — agosto de 2026'
 description: 'Las posiciones del Hipo Fund a agosto de 2026, generadas a partir de una instantánea on-chain de las dos billeteras del fondo.'
 ---
 
-**Publicado el 24 de agosto de 2026 · Actualizado el 29 de agosto de 2026**
+**Publicado el 24 de agosto de 2026 · Actualizado el 14 de diciembre de 2026**
+
+:::note[Corrección, 14 de diciembre de 2026]
+Las reclamaciones de la Temporada 2 y la Temporada 3 en «Rendimiento desde el inicio» usan ahora las fechas y los
+valores leídos de la cadena. La Temporada 2 llegó en julio de 2025, no en agosto, y cada reclamación se valora
+ahora al precio de GRAM de la hora en que llegó. El capital total aportado pasa de ~224.056 $ a 222.425 $, y el
+rendimiento desde el inicio de −58,4 % a −57,7 %. Ninguna posición, saldo ni otra cifra de este informe ha
+cambiado.
+:::
 
 :::note[Actualización, 29 de agosto de 2026]
 Este informe se ha ampliado desde su primera publicación. Hemos añadido el rendimiento desde el inicio, el
@@ -28,7 +36,7 @@ aparecen en **Notas**, para que cualquiera pueda reproducir las tablas.
 Hay dos cosas que llevarse de este informe. Una sola transacción movió la cartera en este periodo —10.000
 hGRAM convertidos en stablecoins antes del 18 de marzo— y desde entonces todos los saldos salvo el GRAM nativo
 están sin cambios, así que la caída del 10,91 % es casi por completo precio y no actividad. Y medido frente a
-todo el capital aportado desde el inicio, el fondo está **un 58,4 % por debajo desde su lanzamiento**, frente a
+todo el capital aportado desde el inicio, el fondo está **un 57,7 % por debajo desde su lanzamiento**, frente a
 una caída del 49,8 % de GRAM en la misma ventana. Este es el primer informe del Hipo Fund que publica una
 cifra desde el inicio y un índice de referencia, y ambos aparecerán en todos los informes a partir de ahora.
 
@@ -56,15 +64,15 @@ fondo.
 Los informes anteriores comparaban cada trimestre con el anterior. Eso deja fuera el capital aportado por el
 camino, así que aquí está el panorama completo.
 
-| Medida                                           | Valor          |
-| ------------------------------------------------ | -------------- |
-| Capital de apertura, 18 de abril de 2025         | 186.963,96 $   |
-| Reclamación de la Temporada 2 (ago. 2025)        | ~31.557 $      |
-| Reclamación de la Temporada 3 (dic. 2025)        | ~5.535 $       |
-| **Capital total aportado**                       | **~224.056 $** |
-| Valor hoy                                        | 98.776,51 $    |
-| **Rendimiento desde el inicio (Modified Dietz)** | **−58,4 %**    |
-| **GRAM en el mismo periodo**                     | **−49,8 %**    |
+| Medida                                           | Valor         |
+| ------------------------------------------------ | ------------- |
+| Capital de apertura, 18 de abril de 2025         | 186.963,96 $  |
+| Reclamación de la Temporada 2 (jul. 2025)        | 29.264 $      |
+| Reclamación de la Temporada 3 (dic. 2025)        | 6.198 $       |
+| **Capital total aportado**                       | **222.425 $** |
+| Valor hoy                                        | 98.776,51 $   |
+| **Rendimiento desde el inicio (Modified Dietz)** | **−57,7 %**   |
+| **GRAM en el mismo periodo**                     | **−49,8 %**   |
 
 GRAM cayó de 2,994 $ el 18 de abril de 2025 a 1,5044 $ en esta instantánea. Durante la mayor parte de su
 primer año, el fondo estuvo ligado casi por completo a GRAM, así que se movió con GRAM y luego algo más; la
@@ -73,12 +81,13 @@ diferencia adicional viene de HPO, que cayó más que GRAM.
 El giro hacia las stablecoins que empezó en diciembre de 2025 es lo que ha estabilizado el fondo desde
 entonces: dos tercios de la cartera están ahora aislados de esos movimientos.
 
-**Una nota sobre la valoración de las reclamaciones.** El precio exacto de GRAM/USD en el momento en que se
-recibió cada reclamación de Hipo Club no quedó registrado en su día. Las cifras de arriba valoran cada
-reclamación al precio de GRAM que implica el informe publicado más cercano: 3,4499 $ para la Temporada 2 (de la
-tabla de asignación del 1 de agosto de 2025) y 1,4032 $ para la Temporada 3 (de la tabla de diciembre de 2025).
-Son estimaciones aproximadas. Todas las entradas futuras se registrarán con su bloque y su precio en el momento
-de recibirlas.
+**Una nota sobre la valoración de las reclamaciones.** Cada reclamación está fechada y valorada a partir de la
+cadena. hipo.ton pagó la reclamación de la Temporada 2 en tres partes: 1.000 GRAM el 11 de julio de 2025, 1.000
+GRAM el 13 de julio y 6.860 hGRAM el 19 de julio (7.320,58 GRAM al tipo de 1,06714 GRAM por hGRAM al que se hizo
+staking esa mañana). Pagó la reclamación de la Temporada 3 como 2.443,02 GRAM y 2.335,14 USDT el 6 de diciembre de 2025. Cada importe en GRAM se valora al precio TON/USDT de Binance de la hora completa más cercana a la
+transacción: 2,932 $, 3,001 $ y 3,187 $ para la Temporada 2, y 1,581 $ para la Temporada 3. La primera versión de
+este informe valoró ambas reclamaciones al precio de GRAM del informe publicado más cercano y fechó la Temporada 2
+en agosto; esas estimaciones eran 31.557 $ y 5.535 $.
 
 **Modified Dietz** pondera cada aportación según el tiempo que ha estado en el fondo, de modo que un dólar
 aportado en diciembre no se trata igual que un dólar presente desde abril de 2025. Es el método estándar para
@@ -251,8 +260,8 @@ se han reformulado: la tabla de comparación las cita tal como se publicaron, y 
 método descrito arriba.
 
 **Sobre las cifras de rendimiento.** El cálculo Modified Dietz y las valoraciones de las reclamaciones de las
-temporadas 2 y 3 en «Rendimiento desde el inicio» se derivan de tablas del Hipo Fund publicadas anteriormente,
-no del script de instantáneas. Su base se explica en esa sección.
+temporadas 2 y 3 en «Rendimiento desde el inicio» usan las transacciones de las reclamaciones en la cadena y los
+precios horarios TON/USDT de Binance, no el script de instantáneas. Su base se explica en esa sección.
 
 ---
 

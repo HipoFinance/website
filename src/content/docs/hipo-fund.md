@@ -23,9 +23,9 @@ Every asset it holds sits on-chain and can be checked by anyone.
 | Measure                                     | Value                                                                                   |
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
 | **Opening capital (April 18, 2025)**        | $186,963.96                                                                             |
-| **Capital contributed since**               | ~$37,092 (Season 2 and Season 3 claims)                                                 |
+| **Capital contributed since**               | $35,462 (Season 2 and Season 3 claims)                                                  |
 | **Latest reported value (August 24, 2026)** | $98,776.51                                                                              |
-| **Return since inception (Modified Dietz)** | −58.4%                                                                                  |
+| **Return since inception (Modified Dietz)** | −57.7%                                                                                  |
 | **GRAM over the same period**               | −49.8%                                                                                  |
 | **Latest report**                           | [August 2026 report](/docs/hipo-fund/quarterly-report-august-24-2026/)                  |
 | **Investment Policy Statement**             | [Ratified by DAO vote, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |

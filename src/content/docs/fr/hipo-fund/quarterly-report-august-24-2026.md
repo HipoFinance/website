@@ -3,7 +3,15 @@ title: 'Rapport Hipo Fund — août 2026'
 description: 'Les avoirs du Hipo Fund au 24 août 2026, établis à partir d’un relevé on-chain des deux portefeuilles du fonds.'
 ---
 
-**Publié le 24 août 2026 · Mis à jour le 29 août 2026**
+**Publié le 24 août 2026 · Mis à jour le 14 décembre 2026**
+
+:::note[Correction du 14 décembre 2026]
+Les claims des saisons 2 et 3 dans « Performance depuis le lancement » reposent désormais sur les dates et les
+valeurs lues sur la chaîne. La saison 2 est arrivée en juillet 2025 et non en août, et chaque claim est
+désormais valorisé au prix du GRAM de l’heure à laquelle il est arrivé. Le total du capital apporté passe de
+~224 056 $ à 222 425 $, et le rendement depuis le lancement de −58,4 % à −57,7 %. Aucune position, aucun solde
+ni aucun autre chiffre de ce rapport n’a changé.
+:::
 
 :::note[Mise à jour du 29 août 2026]
 Ce rapport a été enrichi depuis sa première publication. Nous y avons ajouté la performance depuis le
@@ -28,7 +36,7 @@ ce bloc. Le numéro de bloc, le taux de conversion, les prix et toutes les URL u
 Deux choses à retenir de ce rapport. Une seule transaction a fait bouger le portefeuille sur cette période —
 10 000 hGRAM convertis en stablecoins avant le 18 mars — et tous les soldes, à l’exception du GRAM natif,
 sont inchangés depuis ; la baisse de 10,91 % tient donc presque entièrement au prix, et non à l’activité.
-Et rapporté à l’ensemble du capital jamais apporté, le fonds est **en baisse de 58,4 % depuis son
+Et rapporté à l’ensemble du capital jamais apporté, le fonds est **en baisse de 57,7 % depuis son
 lancement**, contre une chute de 49,8 % pour le GRAM sur la même fenêtre. C’est le premier rapport du Hipo
 Fund à publier un chiffre depuis le lancement et un indice de référence ; les deux figureront désormais
 dans chaque rapport.
@@ -57,15 +65,15 @@ partie du fonds.
 Les rapports précédents comparaient chaque trimestre au précédent. Cela laisse de côté le capital apporté en
 cours de route ; voici donc le tableau complet.
 
-| Indicateur                                         | Valeur         |
-| -------------------------------------------------- | -------------- |
-| Capital de départ, 18 avril 2025                   | 186 963,96 $   |
-| Claim de la saison 2 (août 2025)                   | ~31 557 $      |
-| Claim de la saison 3 (déc. 2025)                   | ~5 535 $       |
-| **Total du capital apporté**                       | **~224 056 $** |
-| Valeur aujourd’hui                                 | 98 776,51 $    |
-| **Rendement depuis le lancement (Modified Dietz)** | **−58,4 %**    |
-| **GRAM sur la même période**                       | **−49,8 %**    |
+| Indicateur                                         | Valeur        |
+| -------------------------------------------------- | ------------- |
+| Capital de départ, 18 avril 2025                   | 186 963,96 $  |
+| Claim de la saison 2 (juil. 2025)                  | 29 264 $      |
+| Claim de la saison 3 (déc. 2025)                   | 6 198 $       |
+| **Total du capital apporté**                       | **222 425 $** |
+| Valeur aujourd’hui                                 | 98 776,51 $   |
+| **Rendement depuis le lancement (Modified Dietz)** | **−57,7 %**   |
+| **GRAM sur la même période**                       | **−49,8 %**   |
 
 Le GRAM est passé de 2,994 $ le 18 avril 2025 à 1,5044 $ au moment de ce relevé. Pendant l’essentiel de sa
 première année, le fonds était presque entièrement adossé au GRAM : il a donc suivi le GRAM, puis a
@@ -74,12 +82,14 @@ reculé davantage, l’écart supplémentaire venant de HPO, qui a baissé plus 
 La bascule vers les stablecoins entamée en décembre 2025 est ce qui a stabilisé le fonds depuis : les
 deux tiers du portefeuille sont désormais à l’abri de ces mouvements.
 
-**Une note sur la valorisation des claims.** Le prix GRAM/USD exact au moment où chaque claim Hipo Club a été
-reçu n’a pas été enregistré à l’époque. Les chiffres ci-dessus valorisent chaque claim au prix du GRAM
-implicite du rapport publié le plus proche — 3,4499 $ pour la saison 2 (d’après le tableau d’allocation du
-1er août 2025) et 1,4032 $ pour la saison 3 (d’après le tableau de décembre 2025). Ce sont des estimations
-proches. Chaque entrée de capital future sera enregistrée avec son bloc et son prix au moment de la
-réception.
+**Une note sur la valorisation des claims.** Chaque claim est daté et valorisé d’après la chaîne. hipo.ton a
+versé le claim de la saison 2 en trois parties : 1 000 GRAM le 11 juillet 2025, 1 000 GRAM le 13 juillet et
+6 860 hGRAM le 19 juillet (7 320,58 GRAM au taux de 1,06714 GRAM par hGRAM auquel ils ont été stakés ce matin-là).
+Il a versé le claim de la saison 3 sous la forme de 2 443,02 GRAM et 2 335,14 USDT le 6 décembre 2025. Chaque
+montant en GRAM est valorisé au prix TON/USDT de Binance pour l’heure entière la plus proche de la transaction :
+2,932 $, 3,001 $ et 3,187 $ pour la saison 2, et 1,581 $ pour la saison 3. La première version de ce rapport
+valorisait les deux claims au prix du GRAM du rapport publié le plus proche et datait la saison 2 d’août ; ces
+estimations étaient de 31 557 $ et 5 535 $.
 
 **Modified Dietz** pondère chaque apport par la durée pendant laquelle il est resté dans le fonds : un
 dollar ajouté en décembre n’est donc pas traité comme un dollar présent depuis avril 2025. C’est la méthode
@@ -259,8 +269,8 @@ protocole à ce bloc (1,083246) multiplié par le prix du GRAM donne 1,61 $. Les
 utilise la méthode ci-dessus.
 
 **Sur les chiffres de performance.** Le calcul Modified Dietz et les valorisations des claims des saisons 2
-et 3 dans « Performance depuis le lancement » sont dérivés de tableaux du Hipo Fund publiés
-précédemment, et non du script de relevé. Leur base est précisée dans cette section.
+et 3 dans « Performance depuis le lancement » reposent sur les transactions des claims sur la chaîne et sur les
+prix horaires TON/USDT de Binance, et non sur le script de relevé. Leur base est précisée dans cette section.
 
 ---
 

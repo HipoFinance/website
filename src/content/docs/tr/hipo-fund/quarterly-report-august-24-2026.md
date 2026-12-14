@@ -3,7 +3,11 @@ title: 'Hipo Fund raporu — Ağustos 2026'
 description: "Hipo Fund'ın Ağustos 2026 itibarıyla varlıkları; fonun iki cüzdanının zincir üzerindeki anlık görüntüsünden oluşturulmuştur."
 ---
 
-**24 Ağustos 2026'da yayımlandı · 29 Ağustos 2026'da güncellendi**
+**24 Ağustos 2026'da yayımlandı · 14 Aralık 2026'da güncellendi**
+
+:::note[Düzeltme, 14 Aralık 2026]
+"Kuruluştan bu yana performans" bölümündeki Sezon 2 ve Sezon 3 claim'leri artık zincirden okunan tarih ve değerleri kullanıyor. Sezon 2, Ağustos'ta değil Temmuz 2025'te geldi ve her claim artık geldiği saatteki GRAM fiyatıyla değerleniyor. Konulan toplam sermaye ~224.056 $'dan 222.425 $'a, kuruluştan bu yana getiri ise −%58,4'ten −%57,7'ye değişiyor. Bu raporda hiçbir varlık, bakiye veya başka bir rakam değişmedi.
+:::
 
 :::note[Güncelleme, 29 Ağustos 2026]
 Bu rapor ilk yayımlanmasından bu yana genişletildi. Kuruluştan bu yana performansı, dönem içindeki işlemlerin gerekçesini, HPO pozisyonu üzerine bir likidite notunu ve gelecek dönemin önceliklerini ekledik. Hiçbir bakiye, fiyat veya değerleme değişmedi — tablolar aynı 23 Ağustos anlık görüntüsüne dayanıyor. [Hipo Fund genel bakış sayfası](/docs/hipo-fund/) da güncellendi.
@@ -17,7 +21,7 @@ Bu rapor, [18 Aralık 2025 raporundan](/docs/hipo-fund/quarterly-report-december
 
 Aşağıdaki her rakam tek bir TON ana zinciri (masterchain) bloğundan okunmuş ve o bloğun zaman damgasındaki fiyatla değerlenmiştir. Blok numarası, dönüşüm oranı, fiyatlar ve kullanılan her URL **Notlar** bölümünde listelenmiştir; böylece herkes tabloları yeniden üretebilir.
 
-Bu rapordan çıkarılacak iki şey var. Bu dönemde portföyü tek bir işlem hareket ettirdi — 18 Mart'a kadar stablecoin'e dönüştürülen 10.000 hGRAM — ve o zamandan bu yana yerel GRAM dışında hiçbir bakiye değişmedi; dolayısıyla %10,91'lik düşüş neredeyse tamamen fiyat kaynaklıdır, faaliyet değil. Ve bugüne kadar konulan tüm sermayeye göre ölçüldüğünde fon **kuruluşundan bu yana %58,4 geride**, aynı dönemde GRAM'ın %49,8'lik düşüşüne karşılık. Bu, kuruluştan bu yana getiriyi ve bir karşılaştırma ölçütünü yayımlayan ilk Hipo Fund raporudur; bundan sonra ikisi de her raporda yer alacak.
+Bu rapordan çıkarılacak iki şey var. Bu dönemde portföyü tek bir işlem hareket ettirdi — 18 Mart'a kadar stablecoin'e dönüştürülen 10.000 hGRAM — ve o zamandan bu yana yerel GRAM dışında hiçbir bakiye değişmedi; dolayısıyla %10,91'lik düşüş neredeyse tamamen fiyat kaynaklıdır, faaliyet değil. Ve bugüne kadar konulan tüm sermayeye göre ölçüldüğünde fon **kuruluşundan bu yana %57,7 geride**, aynı dönemde GRAM'ın %49,8'lik düşüşüne karşılık. Bu, kuruluştan bu yana getiriyi ve bir karşılaştırma ölçütünü yayımlayan ilk Hipo Fund raporudur; bundan sonra ikisi de her raporda yer alacak.
 
 ---
 
@@ -41,21 +45,21 @@ Bu rapordan çıkarılacak iki şey var. Bu dönemde portföyü tek bir işlem h
 
 Önceki raporlar her çeyreği bir öncekiyle karşılaştırıyordu. Bu, yol boyunca eklenen sermayeyi dışarıda bırakıyor; işte tam tablo.
 
-| Ölçüt                                          | Değer          |
-| ---------------------------------------------- | -------------- |
-| Açılış sermayesi, 18 Nisan 2025                | 186.963,96 $   |
-| Sezon 2 claim'i (Ağu 2025)                     | ~31.557 $      |
-| Sezon 3 claim'i (Ara 2025)                     | ~5.535 $       |
-| **Konulan toplam sermaye**                     | **~224.056 $** |
-| Bugünkü değer                                  | 98.776,51 $    |
-| **Kuruluştan bu yana getiri (Modified Dietz)** | **−%58,4**     |
-| **Aynı dönemde GRAM**                          | **−%49,8**     |
+| Ölçüt                                          | Değer         |
+| ---------------------------------------------- | ------------- |
+| Açılış sermayesi, 18 Nisan 2025                | 186.963,96 $  |
+| Sezon 2 claim'i (Tem 2025)                     | 29.264 $      |
+| Sezon 3 claim'i (Ara 2025)                     | 6.198 $       |
+| **Konulan toplam sermaye**                     | **222.425 $** |
+| Bugünkü değer                                  | 98.776,51 $   |
+| **Kuruluştan bu yana getiri (Modified Dietz)** | **−%57,7**    |
+| **Aynı dönemde GRAM**                          | **−%49,8**    |
 
 GRAM, 18 Nisan 2025'te 2,994 $ iken bu anlık görüntüde 1,5044 $'a düştü. Fon, ilk yılının büyük bölümünde neredeyse tamamen GRAM'a bağlıydı; bu yüzden GRAM ile birlikte hareket etti ve sonra daha da geriledi — aradaki ek fark, GRAM'dan daha çok düşen HPO'dan geliyor.
 
 Aralık 2025'te başlayan stablecoin'e geçiş, fonu o zamandan bu yana dengeleyen şey oldu: portföyün üçte ikisi artık bu hareketlerden yalıtılmış durumda.
 
-**Claim değerlemeleri üzerine bir not.** Her Hipo Club claim'inin alındığı andaki tam GRAM/USD fiyatı o sırada kaydedilmedi. Yukarıdaki rakamlar her claim'i, kendisine en yakın tarihte yayımlanan raporun ima ettiği GRAM fiyatıyla değerliyor — Sezon 2 için 3,4499 $ (1 Ağustos 2025 dağılım tablosundan) ve Sezon 3 için 1,4032 $ (Aralık 2025 tablosundan). Bunlar yakın tahminlerdir. Gelecekteki her giriş, alındığı andaki blok ve fiyatıyla birlikte kaydedilecek.
+**Claim değerlemeleri üzerine bir not.** Her claim'in tarihi ve değeri zincirden alınmıştır. hipo.ton Sezon 2 claim'ini üç parça halinde ödedi: 11 Temmuz 2025'te 1.000 GRAM, 13 Temmuz'da 1.000 GRAM ve 19 Temmuz'da 6.860 hGRAM (o sabah stake edildiği hGRAM başına 1,06714 GRAM oranıyla 7.320,58 GRAM). Sezon 3 claim'ini ise 6 Aralık 2025'te 2.443,02 GRAM ve 2.335,14 USDT olarak ödedi. Her GRAM tutarı, işleme en yakın tam saat için Binance'in TON/USDT fiyatıyla değerlenmiştir: Sezon 2 için 2,932 $, 3,001 $ ve 3,187 $, Sezon 3 için 1,581 $. Bu raporun ilk sürümü her iki claim'i de en yakın yayımlanmış raporun GRAM fiyatıyla değerlemiş ve Sezon 2'yi Ağustos'a tarihlemişti; o tahminler 31.557 $ ve 5.535 $ idi.
 
 **Modified Dietz**, her katkıyı fonda kaldığı süreye göre ağırlıklandırır; böylece Aralık'ta eklenen bir dolar, Nisan 2025'ten beri fonda olan bir dolarla aynı sayılmaz. Düzensiz nakit akışları olan portföyler için standart yöntemdir ve Hipo Fund bundan sonra bunu kullanacak.
 
@@ -192,7 +196,7 @@ betiğinden gelir.
 
 **Karşılaştırılabilirlik üzerine.** Aralık 2025 raporu hGRAM'ı token başına 1,52 $ üzerinden değerlemişti. O bloktaki protokol oranı (1,083246) GRAM fiyatıyla çarpıldığında 1,61 $ verir. Aralık'ın rakamları yeniden ifade edilmedi: karşılaştırma tablosu bunları yayımlandığı haliyle aktarır, yalnızca güncel sütun yukarıdaki yöntemi kullanır.
 
-**Performans rakamları üzerine.** "Kuruluştan bu yana performans" bölümündeki Modified Dietz hesabı ile Sezon 2 ve Sezon 3 claim değerlemeleri, anlık görüntü betiğinden değil daha önce yayımlanmış Hipo Fund tablolarından türetilmiştir. Dayanakları o bölümde belirtilmiştir.
+**Performans rakamları üzerine.** "Kuruluştan bu yana performans" bölümündeki Modified Dietz hesabı ile Sezon 2 ve Sezon 3 claim değerlemeleri, anlık görüntü betiğini değil zincirdeki claim işlemlerini ve Binance'in saatlik TON/USDT fiyatlarını kullanır. Dayanakları o bölümde belirtilmiştir.
 
 ---
 
