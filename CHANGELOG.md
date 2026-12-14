@@ -9,6 +9,10 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — Plainer copy on the borrowers page
+
+- Nine English strings of `/borrowers/` reworded against the humanizer rules, at Behrang's request: active sentences in place of passive ones, no line that only points at the page, "currently" for "at the time of writing", and no bold labels on the "Becoming a borrower" paragraphs. No fact or figure changed. Spec: `specs/borrowers-page.md` (its status is now implemented).
+
 ## 2026-12-14 — A borrowers page at /borrowers/, unlinked
 
 - New page `/borrowers/` that shows who borrows the pool's GRAM: totals, the rounds in progress, the ranked bids for the next round with a countdown to the close, the live loans, the treasury's terms, and static copy on how to become a borrower and what stakers ask. It reads the treasury state the island already polls, through the SDK only, and hides a figure the treasury did not return instead of showing 0. Sums are bigint nanoGRAM. The auction keeps the contract's own order (its `sorted` dict); a live loan's seat rate is its stored seat fee over loan plus top-up, since the live contract scales the stored fee with the top-up.

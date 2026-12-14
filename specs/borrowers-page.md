@@ -1,6 +1,6 @@
 # The borrowers page
 
-**Status:** approved
+**Status:** implemented
 
 ## Goal
 
@@ -199,20 +199,22 @@ links from Stats or the home page, `public/llms.txt`. Those come with the approv
 
 ## Acceptance criteria
 
-- [ ] `npm run build` passes, with the i18n gate, and the self-test of `borrowers.ts` passes.
-- [ ] `/borrowers/` on the live site shows, for each participation in `getTreasuryState()`, a card with
+- [x] `npm run build` passes, with the i18n gate, and the self-test of `borrowers.ts` passes.
+- [x] `/borrowers/` on the live site shows, for each participation in `getTreasuryState()`, a card with
       its state and times, and the loan rows match a separate SDK read of the same block to the nanoGRAM
       (loan, top-up, collateral, seat fee, pool floor).
-- [ ] The auction table orders the open round's bids by `F / L`, highest first, and its countdown matches
+- [x] The auction table orders the open round's bids by `F / L`, highest first, and its countdown matches
       `getAuctionClose`.
-- [ ] Minimum seat rate and pool floor rate read 50 and 585.938 GRAM per million against today's
+- [x] Minimum seat rate and pool floor rate read 50 and 585.938 GRAM per million against today's
       treasury (or whatever `getTreasuryState()` returns at the check).
 - [ ] With the endpoint blocked, the page shows the error state and no zero figures; with no bids, the
-      empty auction text.
-- [ ] The page has `noindex`, is absent from every `sitemap-*.xml`, and no other page links to it.
-- [ ] Screenshots at 390 px and 1280 px, light and dark, with no horizontal scroll.
-- [ ] The Stake page still builds a deposit and an unstake after the SDK bump (checked in the browser up
-      to the wallet prompt, not sent).
+      empty auction text. Partly checked: blocked for 15 s, it showed placeholders and no zeros; the error
+      message itself (after the Model's 30 retries) and the empty-auction text were not seen.
+- [x] The page has `noindex`, is absent from every `sitemap-*.xml`, and no other page links to it.
+- [x] Screenshots at 390 px and 1280 px, light and dark, with no horizontal scroll.
+- [x] The Stake page still builds a deposit and an unstake after the SDK bump (checked in the browser up
+      to the wallet prompt, not sent). Checked up to the form (10 GRAM showed ~8.23 hGRAM at 1.2145);
+      no wallet in headless Chrome, so the wallet prompt itself was not reached.
 
 ## Risks & rollback
 
