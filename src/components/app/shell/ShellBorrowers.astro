@@ -1,0 +1,23 @@
+---
+// Static mirror of the title block of src/components/app/borrowers/BorrowersPage.tsx, plus a skeleton, so the
+// static HTML of /borrowers/ carries the page's <h1> and holds its height until the island lands. The figures
+// are read from the chain in the browser, so none is painted here. Classes are copied from the React page and
+// must stay copied; see ShellHeader.astro.
+import { getT } from '../../../i18n/t.ts'
+
+const { t } = getT('en', ['borrowers'])
+---
+
+<div class='font-body text-text mx-auto flex w-full max-w-[1232px] min-w-0 flex-col gap-4 px-4 pt-6 pb-8 sm:px-6'>
+  <div class='pb-3'>
+    <h1 class='font-display sm:text-display font-heading mb-1.5 text-3xl' set:text={t('borrowers.title')} />
+    <p class='text-text-muted text-base' set:text={t('borrowers.subtitle')} />
+  </div>
+  <div class='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4' aria-hidden='true'>
+    <div class='bg-surface rounded-card h-28'></div>
+    <div class='bg-surface rounded-card h-28'></div>
+    <div class='bg-surface rounded-card h-28'></div>
+    <div class='bg-surface rounded-card h-28'></div>
+  </div>
+  <div class='bg-surface rounded-card h-56' aria-hidden='true'></div>
+</div>

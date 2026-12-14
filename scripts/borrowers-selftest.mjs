@@ -1,0 +1,242 @@
+#!/usr/bin/env node
+// Dependency-free assertions for src/components/app/borrowers/borrowers.ts.
+//
+//   node --experimental-strip-types scripts/borrowers-selftest.mjs
+//
+// (Node >= 22.12; on Node >= 23.6 type stripping is on by default and the flag is accepted as a no-op.)
+
+import assert from 'node:assert/strict'
+import { Address } from '@ton/core'
+import {
+  compareRank,
+  rowOf,
+  rowsOf,
+  rowsInContractOrder,
+  totalsOf,
+  seatRateHundredths,
+  ratePerMillion,
+  commonValue,
+  friendlyAddress,
+  shortAddress,
+} from '../src/components/app/borrowers/borrowers.ts'
+
+let count = 0
+function test(name, fn) {
+  fn()
+  count++
+  console.log('ok  ' + name)
+}
+
+const G = 1_000_000_000n
+const request = (loan, seatFee, extra = {}) => ({
+  minPayment: 0n,
+  borrowerRewardShare: 1799n,
+  loanAmount: loan * G,
+  accrueAmount: 0n,
+  stakeAmount: 1000n * G,
+  seatFee: seatFee == null ? undefined : seatFee * G,
+  ...extra,
+})
+const dict = (entries) => ({
+  keys: () => entries.map(([k]) => k),
+  get: (k) => entries.find(([key]) => key === k)?.[1],
+})
+
+test('ranking: higher seat rate first', () => {
+  // 100 GRAM on 1,000,000 is 100 per million; 90 on 1,000,000 is 90 per million
+  const rows = rowsOf(
+    dict([
+      [1n, request(1_000_000n, 90n)],
+      [2n, request(1_000_000n, 100n)],
+    ]),
+  )
+  assert.deepEqual(
+    rows.map((r) => r.key),
+    [2n, 1n],
+  )
+})
+
+test('ranking: compares rates, not fees', () => {
+  // 60 on 500,000 is 120 per million and beats 100 on 1,000,000
+  const rows = rowsOf(
+    dict([
+      [1n, request(1_000_000n, 100n)],
+      [2n, request(500_000n, 60n)],
+    ]),
+  )
+  assert.equal(rows[0].key, 2n)
+})
+
+test('ranking: a tie goes to the smaller loan, then the lower address', () => {
+  const tie = rowsOf(
+    dict([
+      [1n, request(2_000_000n, 200n)],
+      [2n, request(1_000_000n, 100n)],
+    ]),
+  )
+  assert.equal(tie[0].key, 2n)
+  const same = rowsOf(
+    dict([
+      [9n, request(1_000_000n, 100n)],
+      [3n, request(1_000_000n, 100n)],
+    ]),
+  )
+  assert.deepEqual(
+    same.map((r) => r.key),
+    [3n, 9n],
+  )
+})
+
+test('ranking: exact on rates a float would call equal', () => {
+  // 1 nano apart over loans near 10^15 nano: equal as doubles, different as bigints
+  const a = rowOf(1n, { ...request(1_000_000n, 100n), seatFee: 100n * G + 1n })
+  const b = rowOf(2n, request(1_000_000n, 100n))
+  assert.ok(compareRank(a, b) < 0)
+  assert.ok(compareRank(b, a) > 0)
+})
+
+test('contract order: one bucket, the lower address decides', () => {
+  const requests = dict([
+    [9n, request(1_000_000n, 100n)],
+    [3n, request(1_000_000n, 100n)],
+  ])
+  const sorted = dict([
+    [
+      500n,
+      dict([
+        [9n, 1],
+        [3n, 1],
+      ]),
+    ],
+  ])
+  assert.deepEqual(
+    rowsInContractOrder(requests, sorted).map((r) => r.key),
+    [3n, 9n],
+  )
+})
+
+test('contract order: sorted wins over cross-multiplication', () => {
+  // by rate 2 would lead; the sorted dict puts bucket 20 (address 1) above bucket 10 (address 2)
+  const requests = dict([
+    [1n, request(1_000_000n, 90n)],
+    [2n, request(1_000_000n, 100n)],
+    [7n, request(1_000_000n, 50n)],
+  ])
+  const sorted = dict([
+    [10n, dict([[2n, 1]])],
+    [20n, dict([[1n, 1]])],
+  ])
+  // 7n is in no bucket: it goes last
+  assert.deepEqual(
+    rowsInContractOrder(requests, sorted).map((r) => r.key),
+    [1n, 2n, 7n],
+  )
+  assert.deepEqual(
+    rowsInContractOrder(requests, undefined).map((r) => r.key),
+    [2n, 1n, 7n],
+  )
+})
+
+test('a top-up lowers the seat rate: F / (L + A), and ranks by it', () => {
+  // L 1,155,088.95, A 4,398.11, F 57.97 is 50.00 per million, not 50.19
+  const L = 1_155_088_950_000_000n
+  const A = 4_398_110_000_000n
+  const F = 57_970_000_000n
+  const withTopUp = rowOf(1n, { ...request(0n, undefined), loanAmount: L, accrueAmount: A, seatFee: F })
+  assert.equal(withTopUp.rateBase, L + A)
+  assert.equal(seatRateHundredths(withTopUp.seatFee, withTopUp.rateBase), 5000n)
+  assert.equal(seatRateHundredths(F, L), 5019n)
+  // 50.19 per million by loan alone would beat 50.10, but with the top-up it is 50.00 and goes second
+  const other = rowOf(2n, { ...request(1_000_000n, undefined), seatFee: 50_100_000_000n })
+  assert.ok(compareRank(other, withTopUp) < 0)
+})
+
+test('a missing seat fee ranks last, and is not read as 0 in totals', () => {
+  const rows = rowsOf(
+    dict([
+      [1n, request(1_000_000n, undefined)],
+      [2n, request(2_000_000n, 1n)],
+    ]),
+  )
+  assert.equal(rows[0].key, 2n)
+  assert.equal(rows[1].seatFee, undefined)
+  assert.equal(totalsOf(rows).seatFees, undefined)
+  assert.equal(seatRateHundredths(undefined, 1_000_000n * G), undefined)
+})
+
+test('totals sum in nanoGRAM', () => {
+  const rows = rowsOf(
+    dict([
+      [1n, request(850_000n, 43n, { accrueAmount: 5n * G })],
+      [2n, request(2_100_000n, 105n)],
+    ]),
+  )
+  const totals = totalsOf(rows)
+  assert.equal(totals.count, 2)
+  assert.equal(totals.loan, 2_950_000n * G)
+  assert.equal(totals.topUp, 5n * G)
+  assert.equal(totals.lent, 2_950_005n * G)
+  assert.equal(totals.collateral, 2000n * G)
+  assert.equal(totals.seatFees, 148n * G)
+  assert.equal(rows.find((r) => r.key === 1n).totalStake, (850_000n + 5n + 1000n) * G)
+  assert.deepEqual(totalsOf([]), {
+    count: 0,
+    loan: 0n,
+    topUp: 0n,
+    collateral: 0n,
+    lent: 0n,
+    seatFees: 0n,
+  })
+})
+
+test('seat rate in GRAM per million, two decimals, half up', () => {
+  assert.equal(seatRateHundredths(50n * G, 1_000_000n * G), 5000n) // 50.00
+  assert.equal(seatRateHundredths(43n * G, 850_000n * G), 5059n) // 50.588... -> 50.59
+  assert.equal(seatRateHundredths(105n * G, 2_100_000n * G), 5000n)
+  // exactly 0.005 per million rounds half up to 0.01; one nano less rounds down to 0.00
+  assert.equal(seatRateHundredths(5_000_000n, 1_000_000n * G), 1n)
+  assert.equal(seatRateHundredths(4_999_999n, 1_000_000n * G), 0n)
+  assert.equal(seatRateHundredths(1n, 0n), undefined)
+})
+
+test('treasury rates: nanoGRAM per GRAM is thousandths of GRAM per million', () => {
+  assert.equal(ratePerMillion(50000n), 50)
+  assert.equal(ratePerMillion(585938n), 585.938)
+  assert.equal(ratePerMillion(undefined), undefined)
+})
+
+test('commonValue', () => {
+  const rows = [rowOf(1n, request(1n, 1n)), rowOf(2n, request(2n, 1n))]
+  assert.equal(
+    commonValue(rows, (r) => r.rewardShare),
+    1799n,
+  )
+  assert.equal(
+    commonValue([rowOf(3n, request(1n, 1n, { borrowerRewardShare: 5n })), ...rows], (r) => r.rewardShare),
+    undefined,
+  )
+  assert.equal(
+    commonValue([], (r) => r.rewardShare),
+    undefined,
+  )
+})
+
+test('friendly address matches @ton/core (non-bounceable, URL-safe)', () => {
+  for (const hex of [
+    '0'.repeat(64),
+    'f'.repeat(64),
+    '83dfd552e63729b472fcbcc8c45ebcc6691702558b68ec7527e1ba403a0f31a8',
+    '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+  ]) {
+    const expected = new Address(0, Buffer.from(hex, 'hex')).toString({ bounceable: false, urlSafe: true })
+    assert.equal(friendlyAddress(BigInt('0x' + hex)), expected)
+  }
+  assert.equal(friendlyAddress(0n).length, 48)
+})
+
+test('short address', () => {
+  assert.equal(shortAddress('UQAbcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKL'), 'UQAbcd…GHIJKL')
+  assert.equal(shortAddress('short'), 'short')
+})
+
+console.log(`\n${count} groups passed`)

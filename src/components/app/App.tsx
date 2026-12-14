@@ -17,6 +17,7 @@ import AmountAlert from './AmountAlert.tsx'
 import MultisigGuidance from './MultisigGuidance.tsx'
 import TmaApp from './tma/TmaApp.tsx'
 import ClubLoader from './ClubLoader.tsx'
+import BorrowersLoader from './BorrowersLoader.tsx'
 
 const App = observer(() => {
   const modelRef = useRef<Model | null>(null)
@@ -75,6 +76,8 @@ const App = observer(() => {
     page = <ClubLoader model={model} />
   } else if (model.activePage === 'stats') {
     page = <StatsPage model={model} />
+  } else if (model.activePage === 'borrowers') {
+    page = <BorrowersLoader model={model} />
   } else if (model.activePage === 'hpo') {
     // Header only: the HPO content is static Astro below the island.
     page = null

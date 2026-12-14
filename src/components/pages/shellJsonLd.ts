@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content'
 import type { Locale } from '../../i18n/locale.ts'
 import { faqPageJsonLd } from './jsonLd.ts'
 
-export type ShellPage = 'stake' | 'unstake' | 'rewards' | 'club' | 'stats' | 'defi'
+export type ShellPage = 'stake' | 'unstake' | 'rewards' | 'club' | 'stats' | 'defi' | 'borrowers'
 
 interface Options {
   page: ShellPage

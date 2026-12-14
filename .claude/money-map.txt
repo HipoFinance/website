@@ -35,3 +35,4 @@ declined  src/components/app/club/mock.ts  local preview stand-in, only with PUB
 path  2  src/components/app/amountInput.ts  writes the amount field from what is typed (Model.setAmountToMax writes it on Max)  Behrang 2026-12-13
 path  3  src/components/app/club/ClubModel.ts  the checks before a Club claim or upgrade, the payment context and send wiring, the Club wallet link and release, and the revenue-share withdrawal request  Behrang 2026-12-13
 full-run: 2026-12-13  5b770c6  Behrang  new=8
+declined  src/components/app/borrowers/borrowers.ts  display only: turns the treasury's stored loans into rows and totals; sends nothing (spec borrowers-page)  Behrang 2026-12-14

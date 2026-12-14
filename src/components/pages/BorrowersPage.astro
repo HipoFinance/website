@@ -1,0 +1,105 @@
+---
+// The static copy of /borrowers/, below the live sections the island draws: the terms explained, how a
+// validator becomes a borrower, and the questions stakers ask. It is in the page without JavaScript. The
+// page is English-only (specs/borrowers-page.md), so its strings come from the English catalog.
+import { getT } from '../../i18n/t.ts'
+
+const { t, tHtml } = getT('en', ['borrowers'])
+
+const terms = [
+  'loan',
+  'topUp',
+  'collateral',
+  'seatFee',
+  'seatRate',
+  'minSeatRateText',
+  'poolFloorText',
+  'rewardShareText',
+  'borrowerFeeText',
+  'deficitText',
+  'close',
+].map((key) => `borrowers.terms.${key}`)
+const split = ['fine', 'pool', 'burner', 'seatFee', 'borrower'].map((key) => `borrowers.split.${key}`)
+const faq = ['runOff', 'fine', 'small', 'unelected'].map((key) => `borrowers.faq.${key}`)
+---
+
+<div class='font-body text-text mx-auto flex w-full max-w-[1232px] flex-col gap-6 px-4 pt-4 pb-24 sm:px-6'>
+  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-how'>
+    <h2 id='borrowers-how' class='font-display font-heading mb-2 text-xl' set:text={t('borrowers.info.title')} />
+    <div class='prose-borrowers'>
+      <p set:text={t('borrowers.info.intro')} />
+    </div>
+  </section>
+
+  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-terms'>
+    <h2 id='borrowers-terms' class='font-display font-heading mb-2 text-xl' set:text={t('borrowers.terms.heading')} />
+    <ul class='prose-borrowers list-disc ps-5'>
+      {terms.map((key) => <li set:html={tHtml(key)} />)}
+    </ul>
+  </section>
+
+  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-split'>
+    <h2 id='borrowers-split' class='font-display font-heading mb-2 text-xl' set:text={t('borrowers.split.heading')} />
+    <div class='prose-borrowers'>
+      <p set:text={t('borrowers.split.intro')} />
+      <ol class='list-decimal ps-5'>
+        {split.map((key) => <li set:text={t(key)} />)}
+      </ol>
+    </div>
+  </section>
+
+  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-become'>
+    <h2 id='borrowers-become' class='font-display font-heading mb-2 text-xl' set:text={t('borrowers.become.heading')} />
+    <div class='prose-borrowers'>
+      <p set:text={t('borrowers.become.intro')} />
+      <p set:html={tHtml('borrowers.become.needs')} />
+      <p set:html={tHtml('borrowers.become.program')} />
+      <p set:html={tHtml('borrowers.become.docs')} />
+    </div>
+  </section>
+
+  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-faq'>
+    <h2 id='borrowers-faq' class='font-display font-heading mb-3 text-xl' set:text={t('borrowers.faq.heading')} />
+    <div class='prose-borrowers'>
+      {
+        faq.map((key) => (
+          <div>
+            <h3 class='text-text mb-1 text-base font-semibold' set:text={t(`${key}.q`)} />
+            <p set:text={t(`${key}.a`)} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</div>
+
+<style>
+  /* Same body look as the other shell pages' cards (ShellPage.astro): muted text, relaxed lines, accent links. */
+  .prose-borrowers {
+    color: var(--color-text-muted);
+    line-height: 1.625;
+  }
+  .prose-borrowers > :global(* + *) {
+    margin-block-start: 0.75rem;
+  }
+  .prose-borrowers :global(ul > li:not(:last-child)),
+  .prose-borrowers :global(ol > li:not(:last-child)) {
+    margin-block-end: 0.5rem;
+  }
+  ul.prose-borrowers > :global(li:not(:last-child)) {
+    margin-block-end: 0.5rem;
+  }
+  .prose-borrowers :global(strong) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .prose-borrowers :global(a) {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+  }
+  @media (hover: hover) {
+    .prose-borrowers :global(a:hover) {
+      color: var(--color-accent-hover);
+    }
+  }
+</style>

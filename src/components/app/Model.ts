@@ -29,7 +29,7 @@ import * as fmt from '../../i18n/format.ts'
 import enApp from '../../i18n/en/app.json'
 import { clubBuilt } from '../../data/club-flag.mjs'
 
-export type ActivePage = 'stake' | 'reward' | 'club' | 'stats' | 'defi' | 'hpo'
+export type ActivePage = 'stake' | 'reward' | 'club' | 'stats' | 'defi' | 'hpo' | 'borrowers'
 
 // The Club's four tabs (specs/club-website.md §1); the Leaderboard is a section of Overview.
 export type ClubTab = 'overview' | 'rewards' | 'friends' | 'community'
@@ -347,6 +347,7 @@ const routes: Route[] = [
   { path: '/stats/', activePage: 'stats' },
   { path: '/defi/', activePage: 'defi' },
   { path: '/hpo/', activePage: 'hpo' },
+  { path: '/borrowers/', activePage: 'borrowers' },
   ...(CLUB_ON
     ? ([
         { path: '/club/', activePage: 'club', clubTab: 'overview' },
@@ -3149,7 +3150,7 @@ export class Model {
   // Every page that polls resumes when the tab is shown again; before 2026-11-14 only Stake and Stats did, so
   // Rewards and Club stopped reading for good after the tab had been hidden once.
   controlBackgroundJobs = () => {
-    const polls = ['stake', 'stats', 'reward', 'club'].includes(this.activePage)
+    const polls = ['stake', 'stats', 'reward', 'club', 'borrowers'].includes(this.activePage)
     if (!document.hidden && polls) {
       this.resume()
     } else {

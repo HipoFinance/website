@@ -27,6 +27,7 @@ export type CatalogKey =
   | keyof typeof import('./en/blog.json')
   | keyof typeof import('./en/club.json')
   | keyof typeof import('./en/compare.json')
+  | keyof typeof import('./en/borrowers.json')
 
 export const NAMESPACES = [
   'site',
@@ -40,6 +41,7 @@ export const NAMESPACES = [
   'blog',
   'club',
   'compare',
+  'borrowers',
 ] as const
 export type Namespace = (typeof NAMESPACES)[number]
 
@@ -67,12 +69,12 @@ function merged(locale: string, namespaces: readonly string[]): Catalog {
 const translators = new Map<string, Translator>()
 
 // Astro/build-time translator. Default namespaces: everything except 'app' (the island gets its
-// catalog through getAppCatalog) and 'blog' (English-only; the blog pages ask for it by name). English
-// is always merged in as the fallback.
+// catalog through getAppCatalog) and 'blog' (English-only; the blog pages ask for it by name; so does
+// /borrowers/, whose 'borrowers' catalog is English-only too). English is always merged in as the fallback.
 export function getT(
   locale: Locale,
   namespaces: readonly string[] = NAMESPACES.filter(
-    (n) => n !== 'app' && n !== 'blog' && n !== 'club' && n !== 'compare',
+    (n) => n !== 'app' && n !== 'blog' && n !== 'club' && n !== 'compare' && n !== 'borrowers',
   ),
 ): Translator {
   const cacheKey = locale + ':' + namespaces.join(',')

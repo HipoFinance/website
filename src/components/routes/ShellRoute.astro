@@ -10,6 +10,7 @@ import RewardsPage from '../pages/RewardsPage.astro'
 import ClubPage from '../pages/ClubPage.astro'
 import StatsPage from '../pages/StatsPage.astro'
 import DefiPage from '../pages/DefiPage.astro'
+import BorrowersPage from '../pages/BorrowersPage.astro'
 import { shellJsonLd, type ShellPage } from '../pages/shellJsonLd'
 import { localeOf } from '../../i18n/locale.ts'
 import { getT } from '../../i18n/t.ts'
@@ -27,11 +28,15 @@ const Page = {
   club: ClubPage,
   stats: StatsPage,
   defi: DefiPage,
+  borrowers: BorrowersPage,
 }[page]
 
 const locale = localeOf(Astro)
-const { t } = getT(locale, ['seo'])
-const seoKey = page === 'club' ? `seo.club.${clubTab}` : `seo.${page}`
+// /borrowers/ is English-only and unlinked: its title and description live in its own catalog, and the page
+// is noindex with no hreflang (specs/borrowers-page.md).
+const borrowers = page === 'borrowers'
+const { t } = getT(locale, [borrowers ? 'borrowers' : 'seo'])
+const seoKey = page === 'club' ? `seo.club.${clubTab}` : borrowers ? 'borrowers.seo' : `seo.${page}`
 const title = t(`${seoKey}.title`)
 const description = t(`${seoKey}.description`)
 // The tab pages carry the same static body as /club/, so they name /club/ as their canonical page and
@@ -42,6 +47,14 @@ const canonicalPath = page === 'club' && clubTab !== 'overview' ? '/club/' : und
 const jsonLd = await shellJsonLd({ page, title, description, locale, path })
 ---
 
-<Layout title={title} description={description} page={page} jsonLd={jsonLd} canonicalPath={canonicalPath}>
+<Layout
+  title={title}
+  description={description}
+  page={page}
+  jsonLd={jsonLd}
+  canonicalPath={canonicalPath}
+  noindex={borrowers}
+  localized={borrowers ? false : undefined}
+>
   <Page />
 </Layout>

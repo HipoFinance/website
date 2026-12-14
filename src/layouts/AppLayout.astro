@@ -22,6 +22,9 @@ interface Props {
   jsonLd?: Record<string, any>
   // Passed to SEO: the locale-free path search engines should index instead (the Club's tab pages).
   canonicalPath?: string
+  // Passed to SEO: a page with no `[locale]` twin that stays out of search results (/borrowers/).
+  noindex?: boolean
+  localized?: boolean
 }
 
 const locale = localeOf(Astro)
@@ -36,6 +39,8 @@ const {
   description,
   page,
   canonicalPath,
+  noindex,
+  localized,
   jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -223,7 +228,14 @@ const Wrapper = 'div'
       })()
     </script>
 
-    <SEO title={title} description={description} jsonLd={jsonLd} canonicalPath={canonicalPath} />
+    <SEO
+      title={title}
+      description={description}
+      jsonLd={jsonLd}
+      canonicalPath={canonicalPath}
+      noindex={noindex}
+      localized={localized}
+    />
 
     <ClientRouter />
 
@@ -235,7 +247,7 @@ const Wrapper = 'div'
        still no toggle and no theme bootstrap script — nothing here depends on a class. -->
   <body class='bg-bg text-text font-body'>
     <div data-tma-hide><SkipLink /></div>
-    <div data-tma-hide><Banner /></div>
+    <div data-tma-hide><Banner localized={localized} /></div>
 
     <Wrapper>
       <!-- Shown by the inline script in <head> when the app's files are gone and a reload was already

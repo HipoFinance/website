@@ -9,6 +9,16 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — A borrowers page at /borrowers/, unlinked
+
+- New page `/borrowers/` that shows who borrows the pool's GRAM: totals, the rounds in progress, the ranked bids for the next round with a countdown to the close, the live loans, the treasury's terms, and static copy on how to become a borrower and what stakers ask. It reads the treasury state the island already polls, through the SDK only, and hides a figure the treasury did not return instead of showing 0. Sums are bigint nanoGRAM. The auction keeps the contract's own order (its `sorted` dict); a live loan's seat rate is its stored seat fee over loan plus top-up, since the live contract scales the stored fee with the top-up.
+- `@hipo-finance/sdk` moved to `^8.4.0` for the seat fee and the two rates. The change is reader-only: the review compared 8.2.0 and 8.4.0 and found the deposit and unstake messages, fees and minimum deposit byte-identical, and the stake and unstake forms were checked in a browser up to the wallet step.
+- `Model.ts` gains the page id, its route and its place in the list of pages that resume reading when the tab is shown again (without it the page froze after the tab was hidden).
+- English only, `noindex`, no hreflang, out of every sitemap chunk, and linked from nowhere. Its strings are an English-only catalog (`src/i18n/en/borrowers.json`), registered in the i18n gate like the blog's. The language menu and the language banner are left out on this page, since every twin would be a 404.
+- Declined for now: past rounds (the treasury keeps only the rounds in progress, so history needs gauge to record each settlement, with its own spec), names for borrowers (addresses only), a cost calculator (the borrower README explains the check), a link from Stats, and translations. The 680,000 GRAM minimum loan is unreleased and not on the page.
+- Left open: when the contract's next upgrade (share-only top-up) ships, a decided loan's seat fee stops scaling with the top-up, and the live-loan seat rate must go back to seat fee over loan (`rateBase` in `borrowers.ts`). The Mini App has no borrowers screen yet; it would show the Stake form if a link to the page were tapped there.
+- Spec: `specs/borrowers-page.md`.
+
 ## 2026-12-14 — Every Stats chart ends on a live point at the same moment
 
 - Every chart now ends at one shared moment, the latest chain or gauge read, with its live value there. The shared hover line used to stop at the last grid point on the charts without a live point, which felt jumpy (Behrang).
