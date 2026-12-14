@@ -8,6 +8,12 @@
 // and the site was broken until a person opened it. This is the check that closes that gap: a page
 // is "up" when it has rendered, not when it has responded.
 //
+// On the night of 2026-12-13 the opposite happened: the pages loaded but GitHub Pages served none
+// of their /_astro/ files, so readers got pages with no styles and no app. This check passed all
+// along, because the static shell alone holds enough text for --min-text and --expect. So it now
+// also fails when any file from the page's own site does not load, and --absent can require the
+// island to have replaced the shell.
+//
 // No dependencies, deliberately. It drives whatever Chrome the runner already has over the
 // DevTools Protocol using Node's built-in WebSocket (Node >= 22), so there is no Playwright
 // install, no browser download, and nothing to keep in step with a lockfile.
@@ -16,8 +22,16 @@
 //
 //     --min-text=N     fail if document.body.innerText is shorter (default 300)
 //     --expect=REGEX   fail unless the rendered text matches (repeatable)
+//     --absent=CSS     fail while an element matches this selector (repeatable); for an app page,
+//                      '[data-app-loading]' means the island has hydrated and removed the shell
 //     --build=SHA      wait until <meta name="build"> starts with SHA, then check
 //     --timeout=MS     how long to wait for the above (default 90000)
+//
+//   Always: every request to the page's own origin (its CSS, JavaScript, fonts, images, JSON)
+//   must load with a status below 400 and finish before the deadline, and every stylesheet must be
+//   applied. A failed load is retried with up to 3 fresh reloads, 10 s apart, in case the CDN
+//   was still settling after the deploy; a failure that outlasts them fails the check, and the
+//   ones that cleared are printed as notes.
 
 const args = process.argv.slice(2)
 const opt = (name, fallback) => {
@@ -29,6 +43,7 @@ const all = (name) => args.filter((a) => a.startsWith(`--${name}=`)).map((a) => 
 const urls = args.filter((a) => !a.startsWith('--'))
 const minText = Number(opt('min-text', '300'))
 const expects = all('expect').map((r) => new RegExp(r))
+const absents = all('absent')
 const wantBuild = opt('build', '')
 const timeoutMs = Number(opt('timeout', '90000'))
 
@@ -114,6 +129,7 @@ async function waitForBrowser() {
 
 // One fresh tab per URL, so state and errors never leak between pages.
 async function render(url) {
+    const origin = new URL(url).origin
     const target = await (
         await fetch(`http://127.0.0.1:${String(port)}/json/new?about:blank`, { method: 'PUT' })
     ).json()
@@ -125,7 +141,11 @@ async function render(url) {
 
     let id = 0
     const pending = new Map()
-    const errors = []
+    let errors = []
+    // Requests to the page's own origin: those still loading, and those that failed.
+    let inflight = new Map()
+    let failedFiles = []
+    const own = (u) => typeof u === 'string' && u.startsWith(`${origin}/`)
     ws.onmessage = (e) => {
         const m = JSON.parse(e.data)
         if (m.id !== undefined && pending.has(m.id)) {
@@ -139,6 +159,20 @@ async function render(url) {
         if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
             errors.push(m.params.args.map((a) => String(a.description ?? a.value)).join(' '))
         }
+        if (m.method === 'Network.requestWillBeSent' && own(m.params.request.url)) {
+            inflight.set(m.params.requestId, m.params.request.url)
+        }
+        if (m.method === 'Network.responseReceived' && own(m.params.response.url) && m.params.response.status >= 400) {
+            failedFiles.push(`${String(m.params.response.status)} ${m.params.response.url}`)
+        }
+        if (m.method === 'Network.loadingFinished') inflight.delete(m.params.requestId)
+        if (m.method === 'Network.loadingFailed') {
+            const u = inflight.get(m.params.requestId)
+            inflight.delete(m.params.requestId)
+            // A request cut off by a navigation (a reload, the page's own stale-file reload) is
+            // not a failure of the file.
+            if (u !== undefined && m.params.canceled !== true) failedFiles.push(`${m.params.errorText} ${u}`)
+        }
     }
     const send = (method, params = {}) =>
         new Promise((resolve) => {
@@ -150,6 +184,7 @@ async function render(url) {
         (await send('Runtime.evaluate', { expression, returnByValue: true })).result?.value
 
     await send('Runtime.enable')
+    await send('Network.enable')
     await send('Page.enable')
     await send('Page.navigate', { url })
 
@@ -158,26 +193,64 @@ async function render(url) {
     const deadline = Date.now() + timeoutMs
     let text = ''
     let build = ''
+    let present = []
+    let unstyled = []
     let reloads = 0
+    let retries = 0
+    let lastRetry = 0
+    let passes = 0
+    const cleared = []
     for (;;) {
         await new Promise((r) => setTimeout(r, 2000))
         text = String((await evaluate('document.body ? document.body.innerText : ""')) ?? '')
         build = String(
             (await evaluate(`document.querySelector('meta[name="build"]')?.content ?? ''`)) ?? '',
         )
+        present = (await evaluate(`${JSON.stringify(absents)}.filter((s) => document.querySelector(s))`)) ?? absents
+        // A stylesheet that answered 200 with the wrong content type is never applied, and Chrome
+        // reports it only as a canceled load, which the network events above ignore. Its <link>
+        // then has no sheet, or (own origin) a sheet whose rules cannot be read.
+        unstyled =
+            (await evaluate(
+                `[...document.querySelectorAll('link[rel="stylesheet"]')].filter((l) => {
+                    if (!l.sheet) return true
+                    if (new URL(l.href).origin !== location.origin) return false
+                    try { l.sheet.cssRules; return false } catch (e) { return true }
+                }).map((l) => l.href)`,
+            )) ?? []
         const buildOk = wantBuild === '' || wantBuild.startsWith(build) || build.startsWith(wantBuild)
-        const ok = text.length >= minText && expects.every((re) => re.test(text)) && buildOk
-        if (ok || Date.now() > deadline) break
+        const filesOk = failedFiles.length === 0
+        const ok =
+            text.length >= minText &&
+            expects.every((re) => re.test(text)) &&
+            buildOk &&
+            present.length === 0 &&
+            unstyled.length === 0 &&
+            filesOk &&
+            inflight.size === 0
+        // Two passing polls in a row, so the files the page fetches after hydrating (the chain
+        // and wallet chunks) have had time to start and are checked too.
+        passes = ok ? passes + 1 : 0
+        if (passes >= 2 || Date.now() > deadline) break
         // A stale build means the deploy has not propagated; a short page may just still be
         // hydrating, so only reload for the former.
         if (!buildOk && reloads < 20) {
             reloads++
             await send('Page.reload', { ignoreCache: true })
+        } else if (!filesOk && retries < 3 && Date.now() - lastRetry > 10000) {
+            // At most one retry every 10 s, so the CDN gets about half a minute to settle.
+            lastRetry = Date.now()
+            retries++
+            cleared.push(...failedFiles, ...errors)
+            failedFiles = []
+            errors = []
+            inflight = new Map()
+            await send('Page.reload', { ignoreCache: true })
         }
     }
 
     ws.close()
-    return { url, text, build, errors }
+    return { url, text, build, errors, present, unstyled, failedFiles, loading: [...inflight.values()], cleared }
 }
 
 await waitForBrowser()
@@ -193,10 +266,18 @@ for (const url of urls) {
     if (r.text.length < minText) problems.push(`rendered only ${String(r.text.length)} chars (need ${String(minText)})`)
     if (missing.length > 0) problems.push(`missing from the page: ${missing.map(String).join(', ')}`)
     if (!buildOk) problems.push(`build stamp is "${r.build}", expected "${wantBuild}"`)
+    if (r.present.length > 0) problems.push(`still on the page: ${r.present.join(', ')}`)
+    const files = [...new Set(r.failedFiles)]
+    if (files.length > 0) problems.push(`files that did not load:\n    ${files.slice(0, 10).join('\n    ')}`)
+    // The loop only ends with files still loading when it ran out of time.
+    if (r.loading.length > 0) problems.push(`files still loading at the deadline:\n    ${r.loading.slice(0, 10).join('\n    ')}`)
+    if (r.unstyled.length > 0) problems.push(`stylesheets not applied:\n    ${r.unstyled.slice(0, 10).join('\n    ')}`)
     if (real.length > 0) problems.push(`uncaught errors:\n    ${real.slice(0, 5).join('\n    ')}`)
 
     if (problems.length === 0) {
         console.info(`PASS  ${url}  (${String(r.text.length)} chars${r.build ? `, build ${r.build}` : ''})`)
+        const notes = [...new Set(r.cleared)]
+        if (notes.length > 0) console.info(`  note: cleared after a reload:\n    ${notes.slice(0, 10).join('\n    ')}`)
     } else {
         failed = true
         console.error(`FAIL  ${url}`)

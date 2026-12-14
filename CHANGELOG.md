@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — The deploy check fails when the site's own files do not load
+
+- On the night of 2026-12-13 readers got pages with no styles and the "Couldn't load the page" notice: GitHub Pages served the pages but not their `/_astro/` files, for hours, until Alireza re-ran the deploy twice (02:56 and 03:07 UTC). The cause stays unconfirmed. Every build that night produced the same 43 file names, and the deploy checks at 21:38 and 03:09 loaded the app's JavaScript from GitHub's runners, so the likeliest causes are files lost on Pages after 21:38, or a fault at some CDN locations, cleared by the redeploy.
+- `scripts/render-check.mjs` now fails when any request to the page's own origin fails, is still loading at the deadline, or when a stylesheet is not applied. Before this, a page whose CSS was missing passed, since the static shell alone has enough text. A failed file gets up to 3 reloads, 10 s apart, before the check fails, in case the CDN is still settling.
+- New `--absent=SELECTOR` option; the deploy uses it to wait until the island has replaced the static shell and the stale-file notice is not showing. The home page is checked too, since its CSS and scripts differ from the app pages' ones.
+- Tested on the live site (passes) and on local copies with every `/_astro/` file, only the CSS, or only the chain chunk answering 404, with a stylesheet that never answers, and with CSS served as `text/html` (all fail).
+- Left open: the check runs only after a deploy and only from GitHub's runners, so it cannot see a break that starts later or only at some CDN locations. A probe from our monitoring is proposed in `specs/website-probe.md` of the operation repo.
+
 ## 2026-12-13 — Accessibility round 7: Windows contrast themes, Club sheet and loading, Club links and tables
 
 - In a Windows contrast theme (forced colours) the chosen item shows in the theme's highlight colour: the current page in the header, phone menu and bottom bar, Stake/Unstake, Full/Instant, the range pills, the Club tabs, the `/vs/` amounts, the current language. Before, the theme removed the coral that marked it. Two Tailwind utilities in `tokens.css`, `fc-chosen` and `fc-button`, do it; the static shell's chosen items carry `aria-current` so they show it before the app loads.

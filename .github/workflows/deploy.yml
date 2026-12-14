@@ -93,6 +93,12 @@ jobs:
       # rebuilding that exact regression and watching this report "ReferenceError: Buffer is not
       # defined".
       #
+      # It also fails when any file from hipo.finance itself does not load (CSS, JavaScript, fonts),
+      # and --absent waits until the island has replaced the static shell and the "Couldn't load the
+      # page" notice is not showing. Before 2026-12-14 a page whose CSS was missing passed: on the
+      # night of 2026-12-13 readers got pages with no styles and no app. The home page is checked
+      # too, since its CSS and scripts are not the app pages' ones.
+      #
       # /stats/ and /stake/ are the two chosen because both read the chain through the island, so a
       # pass means the lazy chain chunk loaded and hydrated, not merely that Astro emitted HTML.
       - name: Verify the deployed pages actually render
@@ -101,8 +107,15 @@ jobs:
             --min-text=800 \
             --expect='APY' \
             --expect='hGRAM' \
+            --absent='[data-app-loading]' \
+            --absent='#app-load-failed:not([hidden])' \
             https://hipo.finance/stats/ \
             https://hipo.finance/stake/
           node scripts/render-check.mjs \
             --expect='Hipo Club' \
+            --absent='[data-app-loading]' \
+            --absent='#app-load-failed:not([hidden])' \
             https://hipo.finance/club/
+          node scripts/render-check.mjs \
+            --expect='hGRAM' \
+            https://hipo.finance/
