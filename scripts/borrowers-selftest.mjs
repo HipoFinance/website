@@ -18,6 +18,10 @@ import {
   commonValue,
   friendlyAddress,
   shortAddress,
+  loanStatusOf,
+  highestSeatRateHundredths,
+  returningOf,
+  nextRoundCapacity,
 } from '../src/components/app/borrowers/borrowers.ts'
 
 let count = 0
@@ -237,6 +241,76 @@ test('friendly address matches @ton/core (non-bounceable, URL-safe)', () => {
 test('short address', () => {
   assert.equal(shortAddress('UQAbcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKL'), 'UQAbcd…GHIJKL')
   assert.equal(shortAddress('short'), 'short')
+})
+
+const cap = (extra = {}) => ({
+  balance: 100_000n * G,
+  totalBorrowersStake: 0n,
+  bidCount: 0n,
+  requestLoanFee: 0n,
+  totalUnstaking: 0n,
+  totalCoins: 1000n * G,
+  totalTokens: 1000n * G,
+  previousTotalStaked: 0n,
+  roundsImbalance: 84n,
+  returning: 0n,
+  ...extra,
+})
+
+test('capacity: the imbalance cap binds', () => {
+  // now = 100,000 - 10 = 99,990; max = (99,990 + 1,000) * 341 / 512 = 67,258.something
+  const v = nextRoundCapacity(cap({ previousTotalStaked: 1000n * G }))
+  assert.equal(v, ((99_990n * G + 1000n * G) * 341n) / 512n)
+  assert.ok(v < 99_990n * G)
+})
+
+test('capacity: the cap does not bind', () => {
+  const v = nextRoundCapacity(cap({ previousTotalStaked: 1_000_000n * G }))
+  assert.equal(v, 99_990n * G)
+})
+
+test('capacity: reserve for unstaking, fees and borrowers stake', () => {
+  const v = nextRoundCapacity(
+    cap({
+      previousTotalStaked: 1_000_000n * G,
+      totalUnstaking: 500n * G,
+      totalCoins: 2000n * G,
+      totalTokens: 1000n * G,
+      bidCount: 3n,
+      requestLoanFee: 2n * G,
+      totalBorrowersStake: 90n * G,
+    }),
+  )
+  // reserved = 500 * 2000 / 1000 = 1000
+  assert.equal(v, (100_000n - 10n - 90n - 6n - 1000n) * G)
+})
+
+test('capacity: no tokens means no reserve', () => {
+  const v = nextRoundCapacity(cap({ totalTokens: 0n, totalUnstaking: 5n * G, previousTotalStaked: 1_000_000n * G }))
+  assert.equal(v, 99_990n * G)
+})
+
+test('capacity: clamps at zero', () => {
+  assert.equal(nextRoundCapacity(cap({ balance: 5n * G })), 0n)
+})
+
+test('returning: states 4 and 5, other states ignored', () => {
+  const staked = dict([[1n, request(100n, 1n, { minPayment: 2n * G, accrueAmount: 10n * G })]])
+  const recovering = dict([[2n, request(50n, 1n, { minPayment: 1n * G })]])
+  assert.equal(returningOf([{ state: 4, totalStaked: 500n * G, staked, recovering }]), 502n * G)
+  assert.equal(returningOf([{ state: 5, staked, recovering }]), (100n + 10n + 2n + 50n + 1n) * G)
+  assert.equal(returningOf([2, 3, 0, 1].map((state) => ({ state, totalStaked: 9n * G, staked }))), 0n)
+})
+
+test('loan status by state', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(loanStatusOf), ['deciding', 'won', 'validating', 'held', 'returning'])
+  assert.deepEqual([0, 6, 7, undefined].map(loanStatusOf), [undefined, undefined, undefined, undefined])
+})
+
+test('highest seat rate over bids', () => {
+  const rows = [rowOf(1n, request(1_000_000n, 90n)), rowOf(2n, request(1_000_000n, 100n)), rowOf(3n, request(5n, null))]
+  assert.equal(highestSeatRateHundredths(rows), 10000n)
+  assert.equal(highestSeatRateHundredths([rowOf(3n, request(5n, null))]), undefined)
 })
 
 console.log(`\n${count} groups passed`)

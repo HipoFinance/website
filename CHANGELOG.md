@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — The borrowers page, second layout
+
+- `/borrowers/` rebuilt for its two readers, stakers and validators, in the order Behrang set, with blocks taken from a prototype a friend of his sent: four cards (total GRAM staked, GRAM currently lent, GRAM available next round, active loans), rounds in progress, active bids beside a panel with the countdown and the auction's figures, one table of active loans with a status badge (Won, Validating, Held, Returning), current terms with the deficit, then where the rewards go, cards for stakers and for validators, how collateral works, questions that open on a tap, and a box for validators. Spec: `specs/borrowers-page-redesign.md`.
+- "GRAM available next round" is the treasury's own `distribute` formula run on live state (live code `fb8dda2`), with the held round's stake added back because it is normally home 6.5 hours before the decision; it is shown with "≈" and its condition, since deposits and unstakes still move it. The page reads the treasury balance at every block it reads the state at, so the two always match.
+- Declined: the prototype's loan filters and "auction ended / winners" view (the winners are the loans badged Won) and its purple palette; the long list of definitions became the last question, "All the terms". Left open: the fine of 101 GRAM is still typed in the copy, and the shell skeleton still differs a little from the island's.
+- Reviewed by `team:code-reviewer` (no wrong figure; four small defects fixed and re-checked). Not money-audited: display only, not a candidate.
+
 ## 2026-12-14 — Plainer copy on the borrowers page
 
 - Nine English strings of `/borrowers/` reworded against the humanizer rules, at Behrang's request: active sentences in place of passive ones, no line that only points at the page, "currently" for "at the time of writing", and no bold labels on the "Becoming a borrower" paragraphs. No fact or figure changed. Spec: `specs/borrowers-page.md` (its status is now implemented).

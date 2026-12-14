@@ -177,6 +177,109 @@ export function commonValue(rows: LoanRow[], pick: (row: LoanRow) => bigint): bi
   return rows.every((row) => pick(row) === value) ? value : undefined
 }
 
+// The status badge of a loan by its round's participation state (the SDK's ParticipationState number):
+// 1 distributing, 2 staked (won, round not started), 3 validating, 4 held, 5 recovering. Other states have no
+// loans to badge.
+export type LoanStatus = 'deciding' | 'won' | 'validating' | 'held' | 'returning'
+
+export function loanStatusOf(state: number | undefined): LoanStatus | undefined {
+  switch (state) {
+    case 1:
+      return 'deciding'
+    case 2:
+      return 'won'
+    case 3:
+      return 'validating'
+    case 4:
+      return 'held'
+    case 5:
+      return 'returning'
+    default:
+      return undefined
+  }
+}
+
+// The highest seat rate among bids, in hundredths of a GRAM per million (see seatRateHundredths). Undefined
+// when no bid has a seat fee.
+export function highestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
+  let best: bigint | undefined
+  for (const row of rows) {
+    const rate = seatRateHundredths(row.seatFee, row.rateBase)
+    if (rate != null && (best == null || rate > best)) {
+      best = rate
+    }
+  }
+  return best
+}
+
+// ---------------------------------------------------------------------------------- next round capacity
+
+export interface ParticipationLike {
+  state: number
+  totalStaked?: bigint
+  staked?: DictLike<RequestLike>
+  recovering?: DictLike<RequestLike>
+}
+
+function requestsOf(dict: DictLike<RequestLike> | undefined): RequestLike[] {
+  return (dict?.keys() ?? []).flatMap((key) => {
+    const request = dict?.get(key)
+    return request == null ? [] : [request]
+  })
+}
+
+// GRAM that is on its way back to the treasury before the round is decided (treasury.fc fb8dda2, lines
+// 1155-1189). A held round (4): its total stake, which is normally back by the decision, plus the pool
+// floors of its loans. A recovering round (5): per loan, the loan, the top-up and the pool floor, since
+// that is what stays in the treasury at settlement. Other states: 0.
+export function returningOf(participations: ParticipationLike[]): bigint {
+  let sum = 0n
+  for (const p of participations) {
+    if (p.state === 4) {
+      sum += p.totalStaked ?? 0n
+      for (const r of requestsOf(p.staked)) {
+        sum += r.minPayment
+      }
+    } else if (p.state === 5) {
+      for (const r of [...requestsOf(p.staked), ...requestsOf(p.recovering)]) {
+        sum += r.loanAmount + r.accrueAmount + r.minPayment
+      }
+    }
+  }
+  return sum
+}
+
+export interface CapacityInput {
+  /** treasury account balance, nanoGRAM */
+  balance: bigint
+  totalBorrowersStake: bigint
+  /** the open round's request count (requests.keys().length) */
+  bidCount: bigint
+  requestLoanFee: bigint
+  totalUnstaking: bigint
+  totalCoins: bigint
+  totalTokens: bigint
+  /** totalStaked of the participation with the largest key below the open round, 0 if none */
+  previousTotalStaked: bigint
+  roundsImbalance: bigint
+  /** see returningOf */
+  returning: bigint
+}
+
+// What the next round can lend, if nothing is staked or unstaked before it is decided: the treasury's free
+// GRAM now (balance plus what returns, minus the 10 GRAM kept, the borrowers' stake, the prepaid fee of each
+// bid and the GRAM reserved for unstaking), capped by the imbalance rule against the previous round's stake.
+// bidCount * requestLoanFee stands in for the contract's prepaid request-fee counter, which SDK 8.4 does not
+// expose; it is within a few GRAM.
+export function nextRoundCapacity(i: CapacityInput): bigint {
+  const reserved = i.totalTokens > 0n ? (i.totalUnstaking * i.totalCoins) / i.totalTokens : 0n
+  const free =
+    i.balance + i.returning - 10_000_000_000n - i.totalBorrowersStake - i.bidCount * i.requestLoanFee - reserved
+  const availableNow = free > 0n ? free : 0n
+  const availableMax = ((availableNow + i.previousTotalStaked) * (i.roundsImbalance + 257n)) / 512n
+  return availableNow < availableMax ? availableNow : availableMax
+}
+
 // ---------------------------------------------------------------------------------------------- addresses
 
 const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'

@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
 import { makeT } from '../../../i18n/make-t.ts'
@@ -7,6 +7,11 @@ import enApp from '../../../i18n/en/app.json'
 import enBorrowers from '../../../i18n/en/borrowers.json'
 import {
   commonValue,
+  highestSeatRateHundredths,
+  loanStatusOf,
+  nextRoundCapacity,
+  returningOf,
+  type ParticipationLike,
   friendlyAddress,
   compareRank,
   rowsInContractOrder,
@@ -37,6 +42,9 @@ interface Round {
   stakeHeldUntil: bigint | undefined
   bids: LoanRow[]
   loans: LoanRow[]
+  bidCount: bigint
+  totalStaked: bigint
+  participation: ParticipationLike
 }
 
 function roundsOf(state: TreasuryConfig): Round[] {
@@ -54,9 +62,21 @@ function roundsOf(state: TreasuryConfig): Round[] {
       bids: stage === 0 ? rowsInContractOrder(p.requests, p.sorted) : [],
       loans:
         stage === 0 ? [] : [...rowsOf(p.staked, 'staked'), ...rowsOf(p.recovering, 'recovering')].sort(compareRank),
+      bidCount: BigInt(p.requests?.keys().length ?? 0),
+      totalStaked: p.totalStaked ?? 0n,
+      participation: { state: stage, totalStaked: p.totalStaked, staked: p.staked, recovering: p.recovering },
     })
   }
   return rounds.sort((a, b) => (a.since < b.since ? -1 : a.since > b.since ? 1 : 0))
+}
+
+// The status badge of a loan: classes by its status key.
+const STATUS_CLASS: Record<string, string> = {
+  deciding: 'border-border-strong text-text-muted',
+  won: 'border-border-strong text-accent',
+  validating: 'border-tone-success-border bg-tone-success-bg text-tone-success-fg',
+  held: 'border-border-strong bg-tone-neutral-bg text-text-muted',
+  returning: 'border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg',
 }
 
 // ------------------------------------------------------------------------------------------ pieces
@@ -78,19 +98,21 @@ const StatCard = ({
   label,
   caption,
   accent,
+  warn,
   title,
 }: {
   value: string
   label: string
   caption?: string
   accent?: boolean
+  warn?: boolean
   title?: string
 }) => (
   <div className='border-border bg-surface rounded-card min-w-0 border px-4 py-4 sm:px-6 sm:py-5'>
     <div
       className={
         'font-display num font-heading sm:text-display-sm text-[1.125rem] ' +
-        (accent === true ? 'text-positive' : 'text-text')
+        (accent === true ? 'text-positive' : warn === true ? 'text-tone-warn-fg' : 'text-text')
       }
       title={title}
       aria-label={title}
@@ -139,12 +161,27 @@ const AddressLink = ({ hash }: { hash: bigint }) => {
 interface Column<R> {
   label: string
   render: (row: R, index: number) => ReactNode
+  /** On a phone card, shown at the top beside the first column instead of as a row. */
+  cardTop?: boolean
 }
 
 // A table from md up, a stack of cards below it, so no column ever pushes the page sideways. The first
-// column is the card's title.
-function DataTable<R>({ columns, rows, rowKey }: { columns: Column<R>[]; rows: R[]; rowKey: (row: R) => string }) {
-  const [first, ...rest] = columns
+// column is the card's title. `group` marks rows of one group (a round): a gap separates a group from the next.
+function DataTable<R>({
+  columns,
+  rows,
+  rowKey,
+  group,
+}: {
+  columns: Column<R>[]
+  rows: R[]
+  rowKey: (row: R) => string
+  group?: (row: R) => string
+}) {
+  const [first, ...others] = columns
+  const top = others.filter((c) => c.cardTop === true)
+  const rest = others.filter((c) => c.cardTop !== true)
+  const startsGroup = (index: number) => index > 0 && group != null && group(rows[index]) !== group(rows[index - 1])
   return (
     <>
       <table className='hidden w-full text-sm md:table'>
@@ -163,20 +200,38 @@ function DataTable<R>({ columns, rows, rowKey }: { columns: Column<R>[]; rows: R
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={rowKey(row)} className='border-border border-b last:border-b-0'>
-              {columns.map((c, i) => (
-                <td key={c.label} className={'px-2 py-2.5 ' + (i === 0 ? 'text-start' : 'num text-end')}>
-                  {c.render(row, index)}
-                </td>
-              ))}
-            </tr>
+            <Fragment key={rowKey(row)}>
+              {startsGroup(index) && (
+                <tr aria-hidden='true'>
+                  <td colSpan={columns.length} className='h-4'></td>
+                </tr>
+              )}
+              <tr className='border-border border-b last:border-b-0'>
+                {columns.map((c, i) => (
+                  <td key={c.label} className={'px-2 py-2.5 ' + (i === 0 ? 'text-start' : 'num text-end')}>
+                    {c.render(row, index)}
+                  </td>
+                ))}
+              </tr>
+            </Fragment>
           ))}
         </tbody>
       </table>
       <ul className='flex flex-col gap-3 md:hidden'>
         {rows.map((row, index) => (
-          <li key={rowKey(row)} className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1.5 p-4 text-sm'>
-            <div className='pb-1'>{first.render(row, index)}</div>
+          <li
+            key={rowKey(row)}
+            className={
+              'bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1.5 p-4 text-sm ' +
+              (startsGroup(index) ? 'mt-3' : '')
+            }
+          >
+            <div className='flex flex-row flex-wrap items-center justify-between gap-2 pb-1'>
+              <div className='min-w-0'>{first.render(row, index)}</div>
+              {top.map((c) => (
+                <div key={c.label}>{c.render(row, index)}</div>
+              ))}
+            </div>
             {rest.map((c) => (
               <div key={c.label} className='flex flex-row flex-wrap justify-between gap-x-3'>
                 <span className='text-text-muted'>{c.label}</span>
@@ -221,14 +276,14 @@ const BorrowersPage = observer(({ model }: Props) => {
   const [auction, setAuction] = useState<AuctionClose | undefined>()
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000))
   // When the treasury state last changed (each read assigns a new object), reset when the tab is shown again.
-  const lastRead = useRef(Math.floor(Date.now() / 1000))
+  const [lastRead, setLastRead] = useState(() => Math.floor(Date.now() / 1000))
   useEffect(() => {
-    lastRead.current = Math.floor(Date.now() / 1000)
+    setLastRead(Math.floor(Date.now() / 1000))
   }, [state])
   useEffect(() => {
     const shown = () => {
       if (!document.hidden) {
-        lastRead.current = Math.floor(Date.now() / 1000)
+        setLastRead(Math.floor(Date.now() / 1000))
       }
     }
     document.addEventListener('visibilitychange', shown)
@@ -236,7 +291,7 @@ const BorrowersPage = observer(({ model }: Props) => {
   }, [])
   const failed =
     (model.errorMessage !== '' && model.errorMessage === model.t('app.model.errorTonAccess')) ||
-    (state != null && !document.hidden && now - lastRead.current > 60)
+    (state != null && !document.hidden && now - lastRead > 60)
   const rounds = state == null || failed ? [] : roundsOf(state)
   const open = rounds.find((r) => r.state === 0)
   const openSince = open?.since
@@ -271,6 +326,63 @@ const BorrowersPage = observer(({ model }: Props) => {
       cancelled = true
     }
   }, [openSince, lastBlock])
+  // The reads behind "GRAM available next round": the treasury's balance and its request fee, only while a
+  // round takes bids. The balance is read at every block the state is read at, and V is computed only from a
+  // balance of the same block as the state, so a settling round's stake is never counted twice or not at all.
+  const [balance, setBalance] = useState<{ since: bigint; block: number; value: bigint } | undefined>()
+  const [requestLoanFee, setRequestLoanFee] = useState<{ since: bigint; fee: bigint } | undefined>()
+  // The last V computed from a matching balance, shown while the next block's balance is on its way.
+  const lastCapacity = useRef<{ since: bigint; value: bigint } | undefined>(undefined)
+  const tonClient = model.tonClient
+  useEffect(() => {
+    if (openSince == null || treasury == null || tonClient == null || lastBlock <= 0) {
+      setBalance(undefined)
+      return
+    }
+    let cancelled = false
+    tonClient
+      .getAccountLite(lastBlock, treasury.address)
+      .then((res) => {
+        if (!cancelled) {
+          setBalance({ since: openSince, block: lastBlock, value: BigInt(res.account.balance.coins) })
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setBalance(undefined)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [openSince, lastBlock])
+  // The fee changes only with the governor's settings, so it is read once per open round, not on each poll
+  // (model.treasury is a new object at every read).
+  const hasTreasury = treasury != null
+  // Until the fee for this round is in (a read can fail), it is asked again at each new block.
+  const feeRetry = requestLoanFee?.since === openSince ? 0 : lastBlock
+  useEffect(() => {
+    if (openSince == null || treasury == null) {
+      setRequestLoanFee(undefined)
+      return
+    }
+    let cancelled = false
+    treasury
+      .getTreasuryFees(0n)
+      .then((fees) => {
+        if (!cancelled) {
+          setRequestLoanFee({ since: openSince, fee: fees.requestLoanFee })
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setRequestLoanFee(undefined)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [openSince, hasTreasury, feeRetry])
   useEffect(() => {
     const id = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000)
     return () => clearInterval(id)
@@ -298,11 +410,45 @@ const BorrowersPage = observer(({ model }: Props) => {
     const allLoans = rounds.flatMap((r) => r.loans)
     const allRows = [...allLoans, ...rounds.flatMap((r) => r.bids)]
     const totals = totalsOf(allLoans)
-    const borrowerCount = new Set(allLoans.map((r) => r.key)).size
     const rewardShare = commonValue(allRows, (r) => r.rewardShare)
     const minSeat = ratePerMillion(state.minSeatRate)
     const poolFloor = ratePerMillion(state.poolFloorRate)
-    const loanRounds = rounds.filter((r) => r.state !== 0)
+    const loanRounds = rounds
+      .filter((r) => r.state !== 0)
+      .sort((a, b) => (a.since < b.since ? 1 : a.since > b.since ? -1 : 0))
+    const loanRows = loanRounds.flatMap((r) => r.loans.map((row) => ({ round: r, row })))
+    const activeLoans = allLoans.length
+
+    // V: what the next round can lend, from the open round's reads. Undefined until they are in.
+    let capacity: bigint | undefined
+    if (
+      open != null &&
+      balance?.since === open.since &&
+      balance.block === lastBlock &&
+      requestLoanFee?.since === open.since
+    ) {
+      const previous = rounds.filter((r) => r.since < open.since).pop()
+      capacity = nextRoundCapacity({
+        balance: balance.value,
+        totalBorrowersStake: state.totalBorrowersStake,
+        bidCount: open.bidCount,
+        requestLoanFee: requestLoanFee.fee,
+        totalUnstaking: state.totalUnstaking,
+        totalCoins: state.totalCoins,
+        totalTokens: state.totalTokens,
+        previousTotalStaked: previous?.totalStaked ?? 0n,
+        roundsImbalance: state.roundsImbalance,
+        returning: returningOf(rounds.map((r) => r.participation)),
+      })
+      lastCapacity.current = { since: open.since, value: capacity }
+    } else if (open != null && balance != null && lastCapacity.current?.since === open.since) {
+      capacity = lastCapacity.current.value
+    }
+    const compactGram = (nano: bigint) =>
+      t('borrowers.unit.gram', { amount: model.formatCompact(Number(nano) / 1e9, 2) })
+    const requested = open == null ? 0n : open.bids.reduce((sum, row) => sum + row.loan, 0n)
+    const highest = open == null ? undefined : highestSeatRateHundredths(open.bids)
+    const demand = capacity != null && capacity > 0n && open != null ? Number(requested) / Number(capacity) : undefined
 
     // The close the countdown runs to: the stored close or the base close, never past the time the
     // round's participation opens (the SDK says to compare against the earlier of the two).
@@ -315,6 +461,13 @@ const BorrowersPage = observer(({ model }: Props) => {
       }
     }
 
+    const tile = (label: string, value: string) => (
+      <div key={label} className='bg-surface rounded-input min-w-0 p-3'>
+        <div className='text-label text-text-muted'>{label}</div>
+        <div className='text-text num font-semibold'>{value}</div>
+      </div>
+    )
+
     body = (
       <>
         {state.stopped && (
@@ -326,32 +479,44 @@ const BorrowersPage = observer(({ model }: Props) => {
           </div>
         )}
 
-        <div className='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
-          <StatCard
-            value={t('borrowers.unit.gram', { amount: model.formatCompact(Number(totals.lent) / 1e9, 2) })}
-            title={gram(totals.lent)}
-            label={t('borrowers.cards.lent')}
-            caption={t('borrowers.cards.lentCaption')}
-            accent
-          />
-          <StatCard
-            value={model.formatNumber(borrowerCount, { maximumFractionDigits: 0 })}
-            label={t('borrowers.cards.borrowers')}
-            caption={t('borrowers.cards.borrowersCaption')}
-          />
-          {totals.seatFees != null && (
+        <div className='flex flex-col gap-2'>
+          <div className='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
             <StatCard
-              value={gram(totals.seatFees)}
-              label={t('borrowers.cards.seatFees')}
-              caption={t('borrowers.cards.seatFeesCaption')}
+              value={t('borrowers.unit.gram', { amount: model.formatCompact(Number(state.totalCoins) / 1e9, 2) })}
+              title={gram(state.totalCoins)}
+              label={t('borrowers.cards.staked')}
+              caption={t('borrowers.cards.stakedCaption')}
+            />
+            <StatCard
+              value={t('borrowers.unit.gram', { amount: model.formatCompact(Number(totals.lent) / 1e9, 2) })}
+              title={gram(totals.lent)}
+              label={t('borrowers.cards.lent')}
+              caption={t('borrowers.cards.lentCaption')}
               accent
             />
-          )}
-          <StatCard
-            value={gram(state.deficit)}
-            label={t('borrowers.cards.deficit')}
-            caption={t('borrowers.cards.deficitCaption')}
-          />
+            <StatCard
+              value={capacity != null ? '≈ ' + compactGram(capacity) : '—'}
+              title={capacity != null ? gram(capacity) : undefined}
+              label={t('borrowers.cards.available')}
+              caption={
+                open == null
+                  ? t('borrowers.cards.availableNone')
+                  : capacity == null
+                    ? t('borrowers.unavailable')
+                    : auction != null
+                      ? t('borrowers.cards.availableCaption', { date: dateTime(auction.participateSince) })
+                      : t('borrowers.unavailable')
+              }
+            />
+            <StatCard
+              value={model.formatNumber(activeLoans, { maximumFractionDigits: 0 })}
+              label={t('borrowers.cards.active')}
+              caption={t('borrowers.cards.activeCaption')}
+            />
+          </div>
+          <p className='text-text-faint text-label'>
+            {t('borrowers.readAt', { time: model.formatDate(lastRead * 1000, { timeStyle: 'medium' }) })}
+          </p>
         </div>
 
         <Section title={t('borrowers.rounds.title')} subtitle={t('borrowers.rounds.subtitle')}>
@@ -402,104 +567,146 @@ const BorrowersPage = observer(({ model }: Props) => {
         </Section>
 
         <Section title={t('borrowers.auction.title')} subtitle={t('borrowers.auction.subtitle')}>
-          {closeAt != null && (
-            <div className='text-sm'>
-              <p className='text-text font-medium'>
-                {now < closeAt
-                  ? t('borrowers.auction.closesIn', { time: countdown(closeAt - now) })
-                  : t('borrowers.auction.closed')}
-              </p>
-              <p className='text-text-faint text-label pt-1'>
-                {t('borrowers.auction.closesAt', { date: dateTime(BigInt(closeAt)) })}
-              </p>
-              <p className='text-text-faint text-label'>{t('borrowers.auction.softClose')}</p>
+          <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'>
+            <div className='min-w-0'>
+              {open == null || open.bids.length === 0 ? (
+                <p className='text-text-muted text-sm'>
+                  {open == null
+                    ? t('borrowers.auction.emptyNone')
+                    : t('borrowers.auction.empty', { date: dateTime(open.since) })}
+                </p>
+              ) : (
+                <DataTable
+                  rows={open.bids}
+                  rowKey={(row) => String(row.key)}
+                  columns={[
+                    {
+                      label: t('borrowers.col.borrower'),
+                      render: (row, index) => (
+                        <span className='flex flex-row items-baseline gap-2'>
+                          <span className='text-text-faint num text-sm' aria-label={t('borrowers.col.rank')}>
+                            {index + 1}
+                          </span>
+                          <AddressLink hash={row.key} />
+                        </span>
+                      ),
+                    },
+                    { label: t('borrowers.col.loan'), render: (row) => gram(row.loan) },
+                    {
+                      label: t('borrowers.col.seatFee'),
+                      render: (row) => (row.seatFee == null ? '—' : gram(row.seatFee)),
+                    },
+                    {
+                      label: t('borrowers.col.seatRate'),
+                      render: (row) => <span className='text-positive'>{rate(row.seatFee, row.rateBase)}</span>,
+                    },
+                    { label: t('borrowers.col.collateral'), render: (row) => gram(row.collateral) },
+                  ]}
+                />
+              )}
             </div>
-          )}
-          {open == null || open.bids.length === 0 ? (
-            <p className='text-text-muted text-sm'>
-              {open == null
-                ? t('borrowers.auction.emptyNone')
-                : t('borrowers.auction.empty', { date: dateTime(open.since) })}
-            </p>
+            <div className='bg-surface-raised border-border-strong rounded-tile order-first flex min-w-0 flex-col gap-4 border p-4 sm:p-5 lg:order-none'>
+              {closeAt != null && (
+                <div className='flex flex-col gap-1'>
+                  {now < closeAt ? (
+                    <>
+                      <div className='text-caption text-text-muted font-semibold tracking-wide uppercase'>
+                        {t('borrowers.auction.closesInLabel')}
+                      </div>
+                      <div className='font-display font-heading num text-display-sm whitespace-nowrap'>
+                        {countdown(closeAt - now)}
+                      </div>
+                    </>
+                  ) : (
+                    <p className='text-text text-sm font-medium'>{t('borrowers.auction.closed')}</p>
+                  )}
+                  <p className='text-text-faint text-label'>
+                    {t('borrowers.auction.closesAt', { date: dateTime(BigInt(closeAt)) })}
+                  </p>
+                  <p className='text-text-faint text-label'>{t('borrowers.auction.softClose')}</p>
+                </div>
+              )}
+              <div className='grid grid-cols-2 gap-3'>
+                {highest != null &&
+                  tile(t('borrowers.auction.highestRate'), perMillion(Number(highest) / 100, { min: 2, max: 2 }))}
+                {minSeat != null && tile(t('borrowers.auction.minRate'), perMillion(minSeat, { min: 2, max: 2 }))}
+                {tile(t('borrowers.auction.requested'), compactGram(requested))}
+                {tile(t('borrowers.auction.available'), capacity != null ? '≈ ' + compactGram(capacity) : '—')}
+                {tile(t('borrowers.auction.bids'), model.formatNumber(open?.bids.length ?? 0))}
+                {tile(
+                  t('borrowers.auction.demand'),
+                  demand != null
+                    ? t('borrowers.auction.ratio', {
+                        value: model.formatNumber(demand, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+                      })
+                    : '—',
+                )}
+              </div>
+              {demand != null && (
+                <div className='flex flex-col gap-2'>
+                  <div
+                    className='bg-border rounded-bar h-2 overflow-hidden'
+                    role='img'
+                    aria-label={model.formatPercent(Math.min(1, demand), 0)}
+                  >
+                    <div className='bg-accent-fill h-full' style={{ width: Math.min(100, demand * 100) + '%' }}></div>
+                  </div>
+                  <p className='text-label text-text-muted'>
+                    {t('borrowers.auction.barLabel', { percent: model.formatPercent(demand, 0) })}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </Section>
+
+        <Section title={t('borrowers.loans.title')} subtitle={t('borrowers.loans.subtitle')}>
+          {loanRows.length === 0 ? (
+            <p className='text-text-muted text-sm'>{t('borrowers.rounds.noLoans')}</p>
           ) : (
             <DataTable
-              rows={open.bids}
-              rowKey={(row) => String(row.key)}
+              rows={loanRows}
+              rowKey={(r) => String(r.round.since) + ':' + String(r.row.key) + ':' + (r.row.phase ?? '')}
+              group={(r) => String(r.round.since)}
               columns={[
+                { label: t('borrowers.col.borrower'), render: (r) => <AddressLink hash={r.row.key} /> },
+                { label: t('borrowers.col.loan'), render: (r) => gram(r.row.loan) },
+                { label: t('borrowers.col.topUp'), render: (r) => gram(r.row.topUp) },
+                { label: t('borrowers.col.collateral'), render: (r) => gram(r.row.collateral) },
                 {
-                  label: t('borrowers.col.borrower'),
-                  render: (row, index) => (
-                    <span className='flex flex-row items-baseline gap-2'>
-                      <span className='text-text-faint num text-sm' aria-label={t('borrowers.col.rank')}>
-                        {index + 1}
-                      </span>
-                      <AddressLink hash={row.key} />
-                    </span>
-                  ),
+                  label: t('borrowers.col.seatFee'),
+                  render: (r) => (r.row.seatFee == null ? '—' : gram(r.row.seatFee)),
                 },
-                { label: t('borrowers.col.loan'), render: (row) => gram(row.loan) },
-                { label: t('borrowers.col.seatFee'), render: (row) => (row.seatFee == null ? '—' : gram(row.seatFee)) },
                 {
                   label: t('borrowers.col.seatRate'),
-                  render: (row) => <span className='text-positive'>{rate(row.seatFee, row.rateBase)}</span>,
+                  render: (r) => <span className='text-positive'>{rate(r.row.seatFee, r.row.rateBase)}</span>,
                 },
-                { label: t('borrowers.col.collateral'), render: (row) => gram(row.collateral) },
+                { label: t('borrowers.col.poolFloor'), render: (r) => gram(r.row.poolFloor) },
+                {
+                  label: t('borrowers.col.status'),
+                  cardTop: true,
+                  render: (r) => {
+                    const status = loanStatusOf(r.round.state)
+                    return status == null ? null : (
+                      <span
+                        className={
+                          'inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ' +
+                          STATUS_CLASS[status]
+                        }
+                        title={t('borrowers.status.' + status + '.tip')}
+                      >
+                        {t('borrowers.status.' + status)}
+                      </span>
+                    )
+                  },
+                },
               ]}
             />
           )}
         </Section>
 
-        <Section title={t('borrowers.loans.title')} subtitle={t('borrowers.loans.subtitle')}>
-          {loanRounds.every((r) => r.loans.length === 0) ? (
-            <p className='text-text-muted text-sm'>{t('borrowers.rounds.noLoans')}</p>
-          ) : (
-            loanRounds
-              .filter((r) => r.loans.length > 0)
-              .map((round) => (
-                <div key={String(round.since)} className='flex min-w-0 flex-col gap-2'>
-                  <h3 className='text-text text-sm font-semibold'>
-                    {t('borrowers.loans.round', { date: dateTime(round.since) })}
-                    <span className='text-text-muted font-normal'>
-                      {' '}
-                      · {t('borrowers.state.' + (STATE_KEYS[round.state] ?? 'open'))}
-                    </span>
-                  </h3>
-                  <DataTable
-                    rows={round.loans}
-                    rowKey={(row) => String(row.key)}
-                    columns={[
-                      {
-                        label: t('borrowers.col.borrower'),
-                        render: (row) => (
-                          <span className='flex flex-row flex-wrap items-baseline gap-2'>
-                            <AddressLink hash={row.key} />
-                            {row.phase === 'recovering' && (
-                              <span className='text-text-faint text-xs'>{t('borrowers.loans.recovering')}</span>
-                            )}
-                          </span>
-                        ),
-                      },
-                      { label: t('borrowers.col.loan'), render: (row) => gram(row.loan) },
-                      { label: t('borrowers.col.topUp'), render: (row) => gram(row.topUp) },
-                      { label: t('borrowers.col.collateral'), render: (row) => gram(row.collateral) },
-                      {
-                        label: t('borrowers.col.seatFee'),
-                        render: (row) => (row.seatFee == null ? '—' : gram(row.seatFee)),
-                      },
-                      {
-                        label: t('borrowers.col.seatRate'),
-                        render: (row) => <span className='text-positive'>{rate(row.seatFee, row.rateBase)}</span>,
-                      },
-                      { label: t('borrowers.col.poolFloor'), render: (row) => gram(row.poolFloor) },
-                    ]}
-                  />
-                </div>
-              ))
-          )}
-        </Section>
-
         <Section title={t('borrowers.terms.title')} subtitle={t('borrowers.terms.subtitle')}>
-          <div className='grid grid-cols-2 gap-3 lg:grid-cols-4'>
+          <div className='grid grid-cols-2 gap-3 lg:grid-cols-3'>
             {rewardShare != null && (
               <StatCard
                 value={model.formatPercent(Number(rewardShare) / 65535, 2)}
@@ -526,6 +733,12 @@ const BorrowersPage = observer(({ model }: Props) => {
                 caption={t('borrowers.terms.poolFloorRateCaption')}
               />
             )}
+            <StatCard
+              value={gram(state.deficit)}
+              label={t('borrowers.terms.deficit')}
+              caption={t('borrowers.terms.deficitCaption')}
+              warn={state.deficit > 0n}
+            />
           </div>
         </Section>
       </>
