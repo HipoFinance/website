@@ -212,6 +212,52 @@ export function highestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
   return best
 }
 
+// The lowest seat rate among rows, in the same hundredths as highestSeatRateHundredths. Undefined when no row
+// has a seat fee.
+export function lowestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
+  let best: bigint | undefined
+  for (const row of rows) {
+    const rate = seatRateHundredths(row.seatFee, row.rateBase)
+    if (rate != null && (best == null || rate < best)) {
+      best = rate
+    }
+  }
+  return best
+}
+
+// The active loans' order: the most GRAM lent (loan + top-up) first, on a tie the lower address. Returns a
+// negative number when `a` goes first.
+export function compareByLent(a: LoanRow, b: LoanRow): number {
+  if (a.rateBase !== b.rateBase) {
+    return a.rateBase > b.rateBase ? -1 : 1
+  }
+  return a.key < b.key ? -1 : a.key > b.key ? 1 : 0
+}
+
+export function sortByLent<T extends { row: LoanRow }>(items: T[]): T[] {
+  return [...items].sort((a, b) => compareByLent(a.row, b.row))
+}
+
+// Which half of the auction box a reader sees. Live while a round takes bids (an open round exists), or while
+// the next round takes bids and nobody has bid yet (get_auction_close for it answers status 0); results
+// otherwise, from the decision until the next auction opens. With no open round and no answer yet it is
+// 'loading', so the box never shows results by guess.
+export type AuctionView = 'live' | 'results' | 'loading'
+
+export function auctionViewOf(hasOpenRound: boolean, nextRoundStatus: bigint | undefined): AuctionView {
+  if (hasOpenRound || nextRoundStatus === 0n) {
+    return 'live'
+  }
+  return nextRoundStatus == null ? 'loading' : 'results'
+}
+
+// "02d 19h 07m 23s": a countdown in whole seconds, never negative; days are always shown.
+export function formatCountdown(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds))
+  const two = (n: number) => String(n).padStart(2, '0')
+  return `${two(Math.floor(total / 86400))}d ${two(Math.floor((total % 86400) / 3600))}h ${two(Math.floor((total % 3600) / 60))}m ${two(total % 60)}s`
+}
+
 // ---------------------------------------------------------------------------------- next round capacity
 
 export interface ParticipationLike {

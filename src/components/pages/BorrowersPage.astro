@@ -1,8 +1,7 @@
 ---
-// The static copy of /borrowers/, below the live sections the island draws: where the rewards go, what
-// lending means for stakers and validators, how collateral works, the questions and the validator box. It is
-// in the page without JavaScript. The page is English-only (specs/borrowers-page-redesign.md), so its strings come
-// from the English catalog.
+// The static copy of /borrowers/, below the live sections the island draws: how each loan is settled, the two
+// sides of the marketplace, the questions and the validator box. It is in the page without JavaScript. The page
+// is English-only (specs/borrowers-page-third-layout.md), so its strings come from the English catalog.
 import { getT } from '../../i18n/t.ts'
 
 const { t, tHtml } = getT('en', ['borrowers'])
@@ -11,7 +10,6 @@ const terms = [
   'loan',
   'topUp',
   'collateral',
-  'seatFee',
   'seatRate',
   'minSeatRateText',
   'poolFloorText',
@@ -25,39 +23,36 @@ const steps = [1, 2, 3, 4, 5].map((n) => ({
   title: t(`borrowers.rewards.step${n}.title`),
   text: t(`borrowers.rewards.step${n}.text`),
 }))
-const who = ['stakers', 'validators'].map((key) => ({
+const who = [
+  { key: 'stakers', href: '/stake/' },
+  { key: 'validators', href: '/docs/introduction/how-does-hipo-work/validators/' },
+].map(({ key, href }) => ({
   title: t(`borrowers.who.${key}.title`),
-  sub: t(`borrowers.who.${key}.sub`),
-  items: [1, 2, 3].map((n) => t(`borrowers.who.${key}.${n}`)),
+  text: t(`borrowers.who.${key}.text`),
+  link: t(`borrowers.who.${key}.link`),
+  href,
 }))
-const facts = [1, 2, 3].map((n) => ({
-  title: t(`borrowers.collateral.fact${n}.title`),
-  text: t(`borrowers.collateral.fact${n}.text`),
+const questions = ['rank', 'close', 'topUp', 'small', 'runOff', 'fine', 'unelected'].map((key) => ({
+  q: t(`borrowers.faq.${key}.q`),
+  a: t(`borrowers.faq.${key}.a`),
 }))
-const questions = [
-  { q: t('borrowers.faq.how.q'), a: t('borrowers.faq.how.a') },
-  ...['runOff', 'fine', 'small', 'unelected'].map((key) => ({
-    q: t(`borrowers.faq.${key}.q`),
-    a: t(`borrowers.faq.${key}.a`),
-  })),
-  { q: t('borrowers.faq.rank.q'), a: t('borrowers.faq.rank.a') },
-  { q: t('borrowers.faq.topUp.q'), a: t('borrowers.faq.topUp.a') },
-]
+const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
 ---
 
 <div class='font-body text-text mx-auto flex w-full max-w-[1232px] flex-col gap-6 px-4 pt-4 pb-24 sm:px-6'>
   <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-rewards'>
-    <h2
-      id='borrowers-rewards'
-      class='font-display font-heading mb-2 text-xl'
-      set:text={t('borrowers.rewards.heading')}
-    />
+    <div class='flex flex-col gap-1 pb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4'>
+      <div class='min-w-0'>
+        <h2
+          id='borrowers-rewards'
+          class='font-display font-heading text-title'
+          set:text={t('borrowers.rewards.heading')}
+        />
+        <p class='text-text-muted' set:text={t('borrowers.rewards.intro')} />
+      </div>
+      <span class='text-text-faint text-label' set:text={t('borrowers.rewards.label')} />
+    </div>
     <div class='prose-borrowers'>
-      <p set:text={t('borrowers.rewards.intro')} />
-      <div
-        class='bg-surface-raised rounded-input text-small text-text p-3'
-        set:html={tHtml('borrowers.rewards.callout')}
-      />
       <ol class='grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5'>
         {
           steps.map((step) => (
@@ -71,60 +66,39 @@ const questions = [
           ))
         }
       </ol>
+      <div
+        class='bg-surface-raised rounded-input text-small text-text p-3'
+        set:html={tHtml('borrowers.rewards.callout')}
+      />
     </div>
   </section>
 
-  <div class='grid gap-4 md:grid-cols-2'>
-    {
-      who.map((card) => (
-        <section class='border-border bg-surface rounded-card min-w-0 border p-6'>
-          <h2 class='font-display font-heading text-xl'>{card.title}</h2>
-          <p class='text-text-muted text-small pb-3'>{card.sub}</p>
-          <ul class='text-text-muted flex flex-col gap-2'>
-            {card.items.map((item) => (
-              <li class='flex items-start gap-2'>
-                <span class='text-positive' aria-hidden='true'>
-                  ✓
-                </span>
-                <span class='min-w-0'>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-  </div>
-
-  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-collateral'>
-    <h2
-      id='borrowers-collateral'
-      class='font-display font-heading mb-2 text-xl'
-      set:text={t('borrowers.collateral.heading')}
-    />
-    <div class='grid gap-4 lg:grid-cols-2'>
-      <div class='prose-borrowers min-w-0'>
-        <p set:text={t('borrowers.collateral.intro')} />
-        <p
-          class='border-tone-warn-border bg-tone-warn-bg text-text rounded-e-input text-small border-s-4 p-3'
-          set:text={t('borrowers.collateral.warn')}
-        />
-      </div>
-      <div class='flex min-w-0 flex-col gap-3'>
-        {
-          facts.map((fact) => (
-            <div class='bg-surface-raised rounded-input p-3'>
-              <p class='text-text text-small font-semibold'>{fact.title}</p>
-              <p class='text-text-muted text-label'>{fact.text}</p>
-            </div>
-          ))
-        }
-      </div>
+  <section class='flex flex-col gap-4' aria-labelledby='borrowers-who'>
+    <div class='flex flex-col gap-1'>
+      <div class={eyebrow} set:text={t('borrowers.who.eyebrow')} />
+      <h2 id='borrowers-who' class='font-display font-heading text-title' set:text={t('borrowers.who.heading')} />
+    </div>
+    <div class='grid gap-4 md:grid-cols-2'>
+      {
+        who.map((card) => (
+          <article class='border-border bg-surface rounded-card flex min-w-0 flex-col gap-3 border p-6'>
+            <h3 class='font-display font-heading text-title-sm'>{card.title}</h3>
+            <p class='text-text-muted'>{card.text}</p>
+            <a href={card.href} class='text-accent mt-auto font-semibold underline-offset-2 hover:underline'>
+              {card.link}
+            </a>
+          </article>
+        ))
+      }
     </div>
   </section>
 
-  <section class='border-border bg-surface rounded-card border p-6' aria-labelledby='borrowers-faq'>
-    <h2 id='borrowers-faq' class='font-display font-heading mb-2 text-xl' set:text={t('borrowers.faq.heading')} />
-    <div>
+  <section class='flex flex-col gap-4' aria-labelledby='borrowers-faq'>
+    <div class='flex flex-col gap-1'>
+      <div class={eyebrow} set:text={t('borrowers.faq.eyebrow')} />
+      <h2 id='borrowers-faq' class='font-display font-heading text-title' set:text={t('borrowers.faq.heading')} />
+    </div>
+    <div class='border-border bg-surface rounded-card border px-6 py-2'>
       {
         questions.map((item) => (
           <details class='group border-border border-b py-3 last:border-b-0'>

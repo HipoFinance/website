@@ -20,6 +20,11 @@ import {
   shortAddress,
   loanStatusOf,
   highestSeatRateHundredths,
+  lowestSeatRateHundredths,
+  compareByLent,
+  sortByLent,
+  auctionViewOf,
+  formatCountdown,
   returningOf,
   nextRoundCapacity,
 } from '../src/components/app/borrowers/borrowers.ts'
@@ -311,6 +316,51 @@ test('highest seat rate over bids', () => {
   const rows = [rowOf(1n, request(1_000_000n, 90n)), rowOf(2n, request(1_000_000n, 100n)), rowOf(3n, request(5n, null))]
   assert.equal(highestSeatRateHundredths(rows), 10000n)
   assert.equal(highestSeatRateHundredths([rowOf(3n, request(5n, null))]), undefined)
+})
+
+test('lowest seat rate over rows', () => {
+  const rows = [rowOf(1n, request(1_000_000n, 90n)), rowOf(2n, request(1_000_000n, 100n)), rowOf(3n, request(5n, null))]
+  assert.equal(lowestSeatRateHundredths(rows), 9000n)
+  assert.equal(lowestSeatRateHundredths([rowOf(3n, request(5n, null))]), undefined)
+  assert.equal(lowestSeatRateHundredths([]), undefined)
+})
+
+test('sort by GRAM lent: loan plus top-up, highest first, then address', () => {
+  const items = [
+    { row: rowOf(5n, request(100n, 1n)) },
+    { row: rowOf(2n, request(100n, 1n, { accrueAmount: 50n * G })) },
+    { row: rowOf(1n, request(120n, 1n)) },
+    { row: rowOf(3n, request(150n, 1n)) },
+  ]
+  // lent: 100, 150 (100 + 50 top-up), 120, 150
+  assert.deepEqual(
+    sortByLent(items).map((i) => i.row.key),
+    [2n, 3n, 1n, 5n],
+  )
+  assert.ok(compareByLent(items[1].row, items[0].row) < 0)
+  assert.equal(compareByLent(items[0].row, items[0].row), 0)
+  // the input is not changed
+  assert.deepEqual(
+    items.map((i) => i.row.key),
+    [5n, 2n, 1n, 3n],
+  )
+})
+
+test('auction view: live with an open round or a status 0 probe, results otherwise, loading without an answer', () => {
+  assert.equal(auctionViewOf(true, undefined), 'live')
+  assert.equal(auctionViewOf(true, 2n), 'live')
+  assert.equal(auctionViewOf(false, 0n), 'live')
+  assert.equal(auctionViewOf(false, 1n), 'results')
+  assert.equal(auctionViewOf(false, 2n), 'results')
+  assert.equal(auctionViewOf(false, undefined), 'loading')
+})
+
+test('countdown format', () => {
+  assert.equal(formatCountdown(2 * 86400 + 19 * 3600 + 7 * 60 + 23), '02d 19h 07m 23s')
+  assert.equal(formatCountdown(0), '00d 00h 00m 00s')
+  assert.equal(formatCountdown(-5), '00d 00h 00m 00s')
+  assert.equal(formatCountdown(59.9), '00d 00h 00m 59s')
+  assert.equal(formatCountdown(100 * 86400), '100d 00h 00m 00s')
 })
 
 console.log(`\n${count} groups passed`)
