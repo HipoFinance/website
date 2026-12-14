@@ -70,7 +70,7 @@ const translators = new Map<string, Translator>()
 
 // Astro/build-time translator. Default namespaces: everything except 'app' (the island gets its
 // catalog through getAppCatalog) and 'blog' (English-only; the blog pages ask for it by name; so does
-// /borrowers/, whose 'borrowers' catalog is English-only too). English is always merged in as the fallback.
+// /borrowing/, whose 'borrowers' catalog is English-only too). English is always merged in as the fallback.
 export function getT(
   locale: Locale,
   namespaces: readonly string[] = NAMESPACES.filter(

@@ -5,7 +5,7 @@ interface Props {
   model: Model
 }
 
-// /borrowers/ is one lazy chunk, like the Club: its UI and its English catalog are fetched only when the
+// /borrowing/ is one lazy chunk, like the Club: its UI and its English catalog are fetched only when the
 // page renders, so every other page's island stays as it was. The fallback holds the page's height with
 // the placeholders the page's own skeleton uses, and carries no text (the catalog is in the chunk).
 const BorrowersPage = lazy(() => import('./borrowers/BorrowersPage.tsx'))

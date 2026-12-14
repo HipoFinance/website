@@ -29,7 +29,7 @@ import {
   type LoanStatus,
 } from './borrowers.ts'
 
-// The live part of /borrowers/ (specs/borrowers-page-third-layout.md): what the treasury stores about loans, read from
+// The live part of /borrowing/ (specs/borrowers-page-third-layout.md): what the treasury stores about loans, read from
 // the state the island already polls. Display only; nothing here sends a transaction. The page is
 // English-only, so its strings come from the English catalog directly, like the Club chunk's.
 const T = makeT('en', enBorrowers, enApp)

@@ -1,4 +1,4 @@
-// Display-only helpers for /borrowers/: they turn the treasury's stored loan requests into rows, a ranking
+// Display-only helpers for /borrowing/: they turn the treasury's stored loan requests into rows, a ranking
 // and totals, and format a rate. Nothing here sends anything or touches the chain. Every sum is bigint
 // nanoGRAM; a figure is converted for display only by the caller. A figure the treasury did not return
 // stays `undefined`, so the page hides it instead of showing 0.

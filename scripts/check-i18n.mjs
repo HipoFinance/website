@@ -40,7 +40,7 @@ const NOT_CATALOGS = new Set(['meta.json', 'docs-sidebar.json'])
 // Catalogs that exist in English only, for pages that have no `[locale]` twin (the blog; see
 // specs/blog-migration.md). The English file is still validated like any catalog, but its keys are not
 // a translation source: no locale is expected to carry them, and a copy under another locale is an error
-// rather than a translation, because nothing would ever render it. `borrowers` is the page /borrowers/,
+// rather than a translation, because nothing would ever render it. `borrowers` is the page /borrowing/,
 // English-only until it is linked (specs/borrowers-page.md).
 const ENGLISH_ONLY_NAMESPACES = new Set(['blog', 'borrowers'])
 // A key may end in a plural form (`_one`, `_other`, ...), picked at runtime with Intl.PluralRules.

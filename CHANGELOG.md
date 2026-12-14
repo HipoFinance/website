@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — The borrowing page moves to /borrowing/
+
+- The unlinked page is now at `/borrowing/` to match its title, "GRAM borrowing", at Behrang's request. `/borrowers/` is gone with no redirect, by his choice, since the page was never linked. The page id stays `borrowers` inside the code (route table, catalog, components); only the address changed, along with the sitemap filter and the JSON-LD url.
+- `tier.py` rated it tier 3 because the route table lives in `Model.ts`; two reviews (app and site lens) found no effect on any transaction and one stale JSON-LD url, fixed and re-checked. Not money-audited (no-go by Behrang).
+
 ## 2026-12-14 — The borrowers page, third layout (Milad's design)
 
 - `/borrowers/` now follows the design Milad sent, as Behrang asked: a plain hero with the time and block of the last read, cards with label, figure and caption, an auction box with a live state (countdown, bids, demand against capacity) and a results state (countdown to the next auction, winners), one loans table sorted by GRAM lent with filter chips, "What protects the pool?", the settlement order, cards for stakers and validators, questions and the validator box. Spec: `specs/borrowers-page-third-layout.md`.
