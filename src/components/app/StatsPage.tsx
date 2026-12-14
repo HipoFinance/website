@@ -164,7 +164,7 @@ const StatsPage = observer(({ model }: Props) => {
     return { text, direction: delta.direction }
   }
 
-  const stakedPoints: ChartPoint[] = chartsStore.series?.hipo_treasury_total_coins ?? []
+  const stakedPoints: ChartPoint[] = chartsStore.stakedPoints
   const holdersPoints: ChartPoint[] = chartsStore.series?.hipo_hton_holders_count ?? []
   const hpoHoldersPoints: ChartPoint[] = chartsStore.series?.hipo_hpo_holders_count ?? []
   const ratePoints: ChartPoint[] = chartsStore.series?.hipo_treasury_hton_rate ?? []
@@ -339,6 +339,7 @@ const StatsPage = observer(({ model }: Props) => {
           axisFormat={formatCompactAxis}
           deltaUnit='%'
           {...chartCommon}
+          domainEnd={chartsStore.stakedDomainEnd}
         />
         <LineChart
           title={t('app.statsPage.chartApy')}

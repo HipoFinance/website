@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-14 — Stats charts refresh on return to the tab, and the TVL chart ends on the live figure
+
+- User feedback: the TVL chart did not update while the summary did; switching 1M → 1W → 1M refreshed it. The main cause, each 5-minute refresh reading the 5-minute cache, was already fixed on 2026-11-14 (70d41c5).
+- On returning to a hidden tab, the charts now refetch at once when their data is more than 5 minutes old, since the cards already re-read on visibility.
+- The TVL chart ends on the live figure the TVL card shows (chain read, gauge fallback), like the HPO price chart. Before, the 1M line could end up to 2 h behind the card because of its 2-hour step. The card's delta uses the same points.
+- Left open: the other charts (APY, rate, holders, liquidity, prices) still end at their last grid point.
+- Not money-audited: display code only.
+
 ## 2026-12-14 — The deploy check fails when the site's own files do not load
 
 - On the night of 2026-12-13 readers got pages with no styles and the "Couldn't load the page" notice: GitHub Pages served the pages but not their `/_astro/` files, for hours, until Alireza re-ran the deploy twice (02:56 and 03:07 UTC). The cause stays unconfirmed. Every build that night produced the same 43 file names, and the deploy checks at 21:38 and 03:09 loaded the app's JavaScript from GitHub's runners, so the likeliest causes are files lost on Pages after 21:38, or a fault at some CDN locations, cleared by the redeploy.

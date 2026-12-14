@@ -42,6 +42,8 @@ export interface QueryRangeResult {
   start: number
   end: number
   series: SeriesMap
+  // Date.now() when the response arrived; a cache hit returns the cached value.
+  fetchedAt: number
 }
 
 export const STATS_RANGES: StatsRange[] = ['24h', '7d', '30d', '90d', '1y']
@@ -177,7 +179,7 @@ export async function queryRange(
     series[name] = points
   }
 
-  const result: QueryRangeResult = { start, end, series }
-  cache.set(range, { fetchedAt: Date.now(), result })
+  const result: QueryRangeResult = { start, end, series, fetchedAt: Date.now() }
+  cache.set(range, { fetchedAt: result.fetchedAt, result })
   return result
 }

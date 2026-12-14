@@ -16,27 +16,41 @@ export class ChartsStore {
   domainEnd = 0
   hoveredTs: number | null = null
   hpoLive: ChartPoint | undefined = undefined
+  stakedLive: ChartPoint | undefined = undefined
 
   private readonly model: Model
   private abortController?: AbortController
   private seq = 0
+  private lastFetchAt = 0
   private refreshTimer?: ReturnType<typeof setInterval>
   private readonly disposeReaction: () => void
   private readonly disposeLiveReaction: () => void
+  private readonly disposeStakedReaction: () => void
 
   constructor(model: Model) {
     this.model = model
 
     makeAutoObservable<
       ChartsStore,
-      'model' | 'abortController' | 'seq' | 'refreshTimer' | 'disposeReaction' | 'disposeLiveReaction'
+      | 'model'
+      | 'abortController'
+      | 'seq'
+      | 'lastFetchAt'
+      | 'refreshTimer'
+      | 'disposeReaction'
+      | 'disposeLiveReaction'
+      | 'disposeStakedReaction'
+      | 'onVisibilityChange'
     >(this, {
       model: false,
       abortController: false,
       seq: false,
+      lastFetchAt: false,
       refreshTimer: false,
       disposeReaction: false,
       disposeLiveReaction: false,
+      disposeStakedReaction: false,
+      onVisibilityChange: false,
     })
 
     this.disposeReaction = reaction(
@@ -57,6 +71,28 @@ export class ChartsStore {
       },
     )
 
+    // Not fired immediately, for the same reason as above. Keyed on the objects, which each read
+    // replaces, so an unchanged figure is still stamped as fresh. The precedence mirrors
+    // Model.statsStakedCompact, so the line ends on the card's number.
+    // The data function returns only the source the card uses, so a gauge refresh does not re-stamp a
+    // treasury state read long ago (block reads pause on /hpo/, /defi/ and in a hidden tab).
+    this.disposeStakedReaction = reaction(
+      () => this.model.treasuryState ?? (this.model.useGauge ? this.model.gauge : undefined),
+      () => {
+        const treasuryState = this.model.treasuryState
+        const tvl = this.model.gauge?.treasury?.current_tvl
+        let v: number | undefined
+        if (treasuryState != null) {
+          v = Number(treasuryState.totalCoins) / 1e9
+        } else if (this.model.useGauge && tvl != null) {
+          v = tvl / 1e9
+        }
+        if (v != null && Number.isFinite(v) && v > 0) {
+          this.stakedLive = { t: Math.floor(Date.now() / 1000), v }
+        }
+      },
+    )
+
     // Opening the Stats page constructs a fresh store, so this first load busts the module-level
     // cache: every visit shows fresh data. Range switches (the reaction above) still use the
     // cache to keep toggling back and forth cheap.
@@ -69,6 +105,17 @@ export class ChartsStore {
         this.load({ bustCache: true })
       }
     }, autoRefreshDelay)
+
+    // The headline cards re-read on visibility (Model.resume), so without this the chart lags them by
+    // up to the interval. Only when the data is older than the interval, so a quick tab switch does
+    // not refetch.
+    document.addEventListener('visibilitychange', this.onVisibilityChange)
+  }
+
+  private onVisibilityChange = () => {
+    if (!document.hidden && Date.now() - this.lastFetchAt >= autoRefreshDelay) {
+      this.load({ bustCache: true })
+    }
   }
 
   get step(): number {
@@ -83,14 +130,31 @@ export class ChartsStore {
 
   // Mirrors hpo-sparkline.ts so the two HPO charts end at the same point: the live price is appended
   // when newer than the last grid point and within 2.5 steps of it.
-  private get hpoLiveAppended(): ChartPoint | undefined {
-    const grid = this.series?.hipo_hpo_current_price ?? []
+  private liveAppended(grid: ChartPoint[], live: ChartPoint | undefined): ChartPoint | undefined {
     const last = grid[grid.length - 1]
-    const live = this.hpoLive
     if (live != null && last != null && live.t > last.t && live.t - last.t <= this.step * 2.5) {
       return live
     }
     return undefined
+  }
+
+  private get hpoLiveAppended(): ChartPoint | undefined {
+    return this.liveAppended(this.series?.hipo_hpo_current_price ?? [], this.hpoLive)
+  }
+
+  private get stakedLiveAppended(): ChartPoint | undefined {
+    return this.liveAppended(this.series?.hipo_treasury_total_coins ?? [], this.stakedLive)
+  }
+
+  get stakedPoints(): ChartPoint[] {
+    const grid = this.series?.hipo_treasury_total_coins ?? []
+    const live = this.stakedLiveAppended
+    return live == null ? grid : [...grid, live]
+  }
+
+  get stakedDomainEnd(): number {
+    const live = this.stakedLiveAppended
+    return live == null ? this.domainEnd : Math.max(this.domainEnd, live.t)
   }
 
   get hpoPoints(): ChartPoint[] {
@@ -134,6 +198,8 @@ export class ChartsStore {
           return
         }
         runInAction(() => {
+          // When the data was fetched, not when this call resolved: a cache hit returns older data.
+          this.lastFetchAt = result.fetchedAt
           this.series = result.series
           this.domainStart = result.start
           this.domainEnd = result.end
@@ -164,5 +230,7 @@ export class ChartsStore {
     }
     this.disposeReaction()
     this.disposeLiveReaction()
+    this.disposeStakedReaction()
+    document.removeEventListener('visibilitychange', this.onVisibilityChange)
   }
 }
