@@ -59,12 +59,16 @@ const GA_MEASUREMENT_ID = 'G-3VEWCJ55NM'
     // above is queued in dataLayer and sent when the script arrives, so only a visit that ends before
     // then goes uncounted. src/scripts/prefetch-when-settled.ts waits the same way.
     var started = false
+    var gtagRan = false
     function loadGtag() {
       if (started) return
       started = true
       var s = document.createElement('script')
       s.async = true
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID
+      s.onload = function () {
+        gtagRan = true
+      }
       document.head.appendChild(s)
     }
     function whenIdle() {
@@ -83,10 +87,15 @@ const GA_MEASUREMENT_ID = 'G-3VEWCJ55NM'
 
     // The page_view above covers the document load, which is all a normal page needs. Inside
     // the dApp, moving between /stake/, /unstake/, /rewards/, /stats/ and /defi/ — or between
-    // locales — is a ClientRouter swap with no document load, so GA would otherwise record the
-    // whole session as a single page view. `astro:after-swap` fires only on those swaps, never on
-    // first load, so there is no overlap with the first page view above.
+    // locales — is a ClientRouter swap with no document load. Once gtag.js has run, GA4's
+    // enhanced measurement counts those itself ("page changes based on browser history events"),
+    // so this handler only covers swaps made before then, which GA4 never sees (keep that setting
+    // on in GA4 admin, or later swaps go uncounted). Sending it after gtag.js had run counted each
+    // swap twice (checked 2026-12-15 on the slow-phone profile).
+    // `astro:after-swap` fires only on swaps, never on first load, so there is no overlap with the
+    // first page view above.
     document.addEventListener('astro:after-swap', function () {
+      if (gtagRan) return
       gtag('event', 'page_view', {
         page_location: window.location.href,
         page_title: document.title,

@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — Google Analytics counts each in-app page change once
+
+- Our own page view on an in-app page change (`astro:after-swap` in `src/components/Analytics.astro`) is now sent only until `gtag.js` has loaded. After that, GA4's own tracking of browser history counts the change, so each one was counted twice. Behrang chose the code fix over turning that GA4 setting off; the setting must now stay on, or later page changes go uncounted.
+- Dropping our handler entirely was tried first and lost one case: a page change in the first seconds, before `gtag.js` arrives, which GA4 never sees.
+- Checked on a local build on the simulated slow phone, with the hits blocked so none reached GA: a change at 2.5, 4.5 and 15 s, and two changes plus the back button, each page counted once; before the fix a change at 15 s counted the new page twice.
+- Review: tier 1, one code review, no confirmed failing case; its two open questions were checked on the same runs (GA's own page views carry the new page's title and `hipo_platform`).
+- From this deploy on, GA counts half as many page views from in-app page changes made after `gtag.js` loaded; the earlier figures were doubled.
+
 ## 2026-12-15 — App pages fetch their code at once and prefetch later
 
 - Each built app page now names the JavaScript files it needs in `<link rel="modulepreload">` tags, written by a new `hipo:modulepreload` build step (`src/integrations/modulepreload.mjs`): the island's static imports, the chain code (not on /defi/ and /hpo/), and the Borrowing or Club code on their own pages. The browser fetched them in about five rounds, each file only after the one before it. The build fails if it cannot find one of the named chunks. Spec: `specs/faster-app-page-loads.md`.
