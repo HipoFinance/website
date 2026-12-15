@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — Borrowing's auction box no longer counts as a layout shift
+
+- The auction box's loading placeholder and its live and results views are keyed (`BorrowersPage.tsx`), so React replaces the placeholder's `<div>` instead of reusing it for the view. Chrome scored the reused node as a 0.19 layout shift, from a wrong (0, 0) position, at about 3.5 s on a phone, although nothing visibly moved; it was the page's whole layout-shift score. Part of the speed pass Behrang asked for. No visible change.
+- Left open: a 0.17 shift at about 1.2 s on a slow phone, when IBM Plex Sans replaces the fallback face and the hero's subtitle goes from three lines to two. It comes from the variable body font (its file now lands just after the first paint there) and is handled in a separate change.
+
 ## 2026-12-15 — The "Hipo" wordmark is an SVG
 
 - The word "Hipo" beside the mascot (site header and footer, the app header and its static shell) is now an SVG outline of Fredoka 600 (`src/components/wordmark.ts`, drawn by `Wordmark.astro` and `app/Wordmark.tsx`) instead of text in the Fredoka font. The font was a 30 KB download on every page for four letters, and the word swapped from the fallback face when it landed. Part of the speed pass Behrang asked for.

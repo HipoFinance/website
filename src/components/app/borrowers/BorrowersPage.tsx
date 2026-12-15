@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { Activity, Clock, HandCoins, Layers } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
 import { makeT, type Catalog } from '../../../i18n/make-t.ts'
@@ -922,17 +922,20 @@ const BorrowersPage = observer(({ model }: Props) => {
               </div>
             </div>
             <div className='p-4 sm:p-6'>
+              {/* Keyed, so React replaces the placeholder instead of reusing its <div> for the view:
+                  Chrome scored the reused node as a 0.19 layout shift from a wrong (0, 0) position. */}
               {view === 'loading' ? (
                 <div
+                  key='loading'
                   className='bg-surface-raised rounded-tile h-48 motion-safe:animate-pulse'
                   role='status'
                   aria-busy='true'
                   aria-label={t('borrowers.loading')}
                 ></div>
               ) : view === 'live' ? (
-                liveView
+                <Fragment key='live'>{liveView}</Fragment>
               ) : (
-                resultsView
+                <Fragment key='results'>{resultsView}</Fragment>
               )}
             </div>
             <div className='border-border text-text-muted text-label flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-4 py-3 sm:px-6'>
