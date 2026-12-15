@@ -89,8 +89,7 @@
  * --font-body / --font-display are the Tailwind @theme tokens behind `font-body` and `font-display`
  * (global.css; `--font-fredoka` is an alias of --font-display and follows it). --sl-font is
  * Starlight's body face; the docs display face is --font-display itself (docs.css reads it). IBM Plex Sans /
- * Nunito stay in every stack for the Latin glyphs the script subsets above don't carry. The wordmark
- * (`--font-wordmark`) is never swapped: "Hipo" is Latin in every locale. */
+ * Nunito stay in every stack for the Latin glyphs the script subsets above don't carry. */
 
 html[lang='fa'] {
   --font-body: 'Vazirmatn Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;

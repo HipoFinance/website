@@ -76,29 +76,15 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Fredoka is kept for the "Hipo" wordmark alone (`font-wordmark`), which is always Latin, so only
-   the Latin subset is declared. docs.css carries the same rule. */
-@font-face {
-  font-family: 'Fredoka Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 700;
-  src: url('@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
-    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
   /* The faces: `font-body` (IBM Plex Sans) for text, `font-display` (Nunito) for headings and big
-     figures, `font-wordmark` (Fredoka) for the word "Hipo" beside the mascot and nothing else.
-     Tailwind 4 derives font-* utilities from the --font-* namespace. i18n-fonts.css swaps body and
-     display per locale; the wordmark is never swapped. `--font-fredoka` is the old name of
+     figures. The word "Hipo" beside the mascot is an SVG outline of Fredoka (src/components/
+     wordmark.ts), not text. Tailwind 4 derives font-* utilities from the --font-* namespace.
+     i18n-fonts.css swaps body and display per locale. `--font-fredoka` is the old name of
      --font-display, kept as an alias for one release (2026-11-08) — remove it after. */
   --font-body: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
   --font-fredoka: var(--font-display);
-  --font-wordmark: 'Fredoka Variable', ui-sans-serif, system-ui, sans-serif;
   /* The display weight, as the utility `font-heading`: Nunito 800, the wireframe's weight for every
      heading and big figure. i18n-fonts.css sets it to 600 for ar and fa, whose display faces (Cairo,
      Lalezar) are heavy already. The Club's `font-extrabold` is a fixed 800 in every locale. */

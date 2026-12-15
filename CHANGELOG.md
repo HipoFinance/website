@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The "Hipo" wordmark is an SVG
+
+- The word "Hipo" beside the mascot (site header and footer, the app header and its static shell) is now an SVG outline of Fredoka 600 (`src/components/wordmark.ts`, drawn by `Wordmark.astro` and `app/Wordmark.tsx`) instead of text in the Fredoka font. The font was a 30 KB download on every page for four letters, and the word swapped from the fallback face when it landed. Part of the speed pass Behrang asked for.
+- Same box as the text (48 by 32 px, baseline at 24 px), same colour in both schemes, and the link's accessible name is still "Hipo"; screenshots of the header and footer, desktop and phone, match the live site. The Fredoka `@font-face`, the `font-wordmark` token and the `@fontsource-variable/fredoka` package are removed. The outline was made with fontkit outside the repo; `wordmark.ts` says how to redo it.
+
 ## 2026-12-15 — One variable file for the body font
 
 - IBM Plex Sans now comes from `@fontsource-variable/ibm-plex-sans` (one file per script for all three weights the site uses, 400 to 600) instead of three static files for 400, 500 and 600 (`tokens.css`, `i18n-fonts.css`, `FontPreload.astro`; the old `@fontsource/ibm-plex-sans` package is removed). Only the 400 file was preloaded, so the 500 and 600 text (the FAQ's chips, the banner, buttons) arrived after the first paint and re-wrapped: Chrome scored that at 0.16 on FAQ and 0.10 on home and HPO. Part of the speed pass Behrang asked for.

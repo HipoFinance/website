@@ -1,0 +1,21 @@
+---
+// The word "Hipo" beside the mascot (see wordmark.ts). `fill` is the text colour, so it follows the
+// colour scheme like the text did. The accessible name is the word, as it was.
+import { WORDMARK_HEIGHT, WORDMARK_PATH, WORDMARK_WIDTH } from './wordmark'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<svg
+  class:list={['block', className]}
+  viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`}
+  width={WORDMARK_WIDTH}
+  height={WORDMARK_HEIGHT}
+  fill='currentColor'
+  role='img'
+  aria-label='Hipo'><path d={WORDMARK_PATH}></path></svg
+>

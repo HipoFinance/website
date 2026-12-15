@@ -36,8 +36,8 @@ const { locale } = Astro.props
 // Display face first, then body — the heading is both the LCP element and the biggest shift.
 // Locales absent from this map are the Latin ones (en de tr id pt es fr): Nunito (39 KB) + IBM Plex
 // Sans (46 KB, every weight; the budget was 60 KB with the 400 file alone, until 2026-12-15, when the
-// 500 and 600 text arriving later was found to move the first screen). The header's "Hipo" wordmark (Fredoka) is not preloaded:
-// it is one short word, and a third face would break the budget.
+// 500 and 600 text arriving later was found to move the first screen). The header's "Hipo" wordmark
+// is an SVG (src/components/wordmark.ts) and needs no font.
 const PER_LOCALE: Partial<Record<Locale, string[]>> = {
   fa: [vazirmatnArabic],
   ar: [cairoArabic], // Cairo is both the body and the display face for ar, so one file covers both.

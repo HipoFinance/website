@@ -14,6 +14,7 @@ import { getT } from '../i18n/t.ts'
 import LanguageSwitcher from './LanguageSwitcher.astro'
 import ShellIcon from './app/shell/ShellIcon.astro'
 import { clubBuilt } from '../data/club-flag.mjs'
+import Wordmark from './Wordmark.astro'
 
 interface Props {
   active?: 'faq' | 'docs'
@@ -56,7 +57,7 @@ const secondary = [
     <a href={localizedPath('/', locale)} class='flex flex-none items-center gap-2.5'>
       <img src='/images/hipo.svg' alt='' class='logo-on-dark size-9' />
       <img src='/images/hipo-light.svg' alt='' class='logo-on-light size-9' />
-      <span class='font-wordmark text-text text-2xl font-semibold'>Hipo</span>
+      <Wordmark class='text-text' />
     </a>
 
     <nav
