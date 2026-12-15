@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — Google Analytics loads after the page has settled
+
+- `gtag.js` (181 KB, the largest file a page loads) now waits for the `load` event, then on app pages for the app's first chain read (`hipo:app-ready`, a new one-time signal from `Model.ts`; at once on /defi/ and /hpo/), at most 10 s from navigation, then idle time. Behrang asked for faster Borrowing and Club pages; fetched at once, analytics took bandwidth from the app's own files on a slow phone. Spec: `specs/faster-app-page-loads.md`.
+- The page view is queued from the start and still sent; only a visit that ends before analytics loads goes uncounted. Applied to every page, as Behrang chose, for one consistent count. The 10 s cap is there because the HPO page's videos hold its `load` event back to about 18 s on a slow phone.
+- Changed during the build: the first version waited for `load` and idle alone, which gained only 0.1 to 0.2 s, because `load` fires before the 120 KB chain chunk has arrived. The spec carries the amendment, and its 6 s bound for the page-view hit was dropped: GA itself sends the hit about 8.7 s in today.
+- The first page view is now sent by hand with the address and title taken at page start (`send_page_view: false` on `config`). With gtag.js arriving seconds later, its automatic page view read the address at that moment, so a visitor who had moved on in the app was counted on the second page twice and never on the first; the review raised it and a slow-phone run confirmed it. Left open: once gtag.js has loaded, each in-app page change is counted twice (our `astro:after-swap` hit plus GA's own history tracking). The same happens on the live site today, and it is reported to Behrang, not fixed here.
+- Review: tier 3, because `Model.ts` is on the money map. One code review per lens, no confirmed failing case: the signal touches no amount, fee or destination, and a listener's error cannot reach the chain read. Not money-audited (no-go by Behrang).
+
 ## 2026-12-15 — The Stats borrowing link opens the website from the Mini App
 
 - In the Mini App, "Borrowing auction" at the end of Stats now opens the full /borrowing/ page in the browser, in the reader's language (/fa/borrowing/ for Persian), as Behrang asked: every other link in that row already leaves the Mini App, and the full page has the questions and the validator box. On the website the link is unchanged. Spec note: `specs/borrowing-in-mini-app.md`.

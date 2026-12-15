@@ -37,20 +37,55 @@ const GA_MEASUREMENT_ID = 'G-3VEWCJ55NM'
 
     gtag('js', new Date())
     // Parameters given to `config` ride along on every event sent to this measurement ID, so
-    // hipo_platform lands on the page_view below and on anything added later. It needs a matching
+    // hipo_platform lands on the page_views below and on anything added later. It needs a matching
     // event-scoped custom dimension in GA4 (Admin → Custom definitions) to appear in reports.
-    gtag('config', GA_MEASUREMENT_ID, { hipo_platform: platform })
+    //
+    // The first page view is sent by hand, with this page's address and title taken now: gtag.js
+    // loads seconds later (below), and its automatic page view would read the address at that moment.
+    // A visitor who had moved on through the ClientRouter by then was counted on the second page
+    // twice and never on the first (seen on the slow-phone profile, specs/faster-app-page-loads.md).
+    gtag('config', GA_MEASUREMENT_ID, { hipo_platform: platform, send_page_view: false })
+    gtag('event', 'page_view', {
+      page_location: window.location.href,
+      page_title: document.title || undefined,
+      hipo_platform: platform,
+    })
 
-    var s = document.createElement('script')
-    s.async = true
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID
-    document.head.appendChild(s)
+    // gtag.js (about 180 KB, the largest file a page loads) waits until the page has settled: the load
+    // event, then on an app page (one with the island) the app's first chain read, signalled by
+    // Model.ts as `hipo:app-ready`, or 10 s from navigation if that comes first; then idle time (at most 3 s; a 1 s
+    // timer where requestIdleCallback is missing). Fetched at once, it took bandwidth from the app's own
+    // files and reads and cost a slow phone about 0.6 s (specs/faster-app-page-loads.md). The page view
+    // above is queued in dataLayer and sent when the script arrives, so only a visit that ends before
+    // then goes uncounted. src/scripts/prefetch-when-settled.ts waits the same way.
+    var started = false
+    function loadGtag() {
+      if (started) return
+      started = true
+      var s = document.createElement('script')
+      s.async = true
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID
+      document.head.appendChild(s)
+    }
+    function whenIdle() {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(loadGtag, { timeout: 3000 })
+      else setTimeout(loadGtag, 1000)
+    }
+    function afterLoad() {
+      if (!document.querySelector('astro-island') || window.__hipoAppReady) return whenIdle()
+      window.addEventListener('hipo:app-ready', whenIdle, { once: true })
+    }
+    // At most 10 s from navigation in any case: the HPO page's videos hold its load event back to
+    // about 18 s on a slow phone, and a long docs page to about 10 s.
+    setTimeout(whenIdle, Math.max(0, 10000 - performance.now()))
+    if (document.readyState === 'complete') afterLoad()
+    else window.addEventListener('load', afterLoad, { once: true })
 
-    // `gtag('config', …)` reports one page_view on load, which is all a normal page needs. Inside
+    // The page_view above covers the document load, which is all a normal page needs. Inside
     // the dApp, moving between /stake/, /unstake/, /rewards/, /stats/ and /defi/ — or between
     // locales — is a ClientRouter swap with no document load, so GA would otherwise record the
     // whole session as a single page view. `astro:after-swap` fires only on those swaps, never on
-    // first load, so there is no overlap with the config hit above.
+    // first load, so there is no overlap with the first page view above.
     document.addEventListener('astro:after-swap', function () {
       gtag('event', 'page_view', {
         page_location: window.location.href,

@@ -287,6 +287,17 @@ const endpointProbeDelay = 60 * 1000
 // so a stale last block counts as the endpoint being down.
 const staleBlockAge = 10 * 60 * 1000
 
+// Tells the page that the app has its first figures: the first chain read is in, or the page reads nothing
+// from the chain. Google Analytics (Analytics.astro) and the viewport prefetch (prefetch-when-settled.ts)
+// wait for it on app pages, so that neither takes bandwidth from the app's own files and reads on a slow
+// phone (specs/faster-app-page-loads.md). Fired once per page load; ClientRouter swaps keep the flag.
+function signalAppReady() {
+  const w = window as Window & { __hipoAppReady?: boolean }
+  if (w.__hipoAppReady) return
+  w.__hipoAppReady = true
+  window.dispatchEvent(new Event('hipo:app-ready'))
+}
+
 // Both unset, or both set to the same account.
 function sameAddress(a: Address | undefined, b: Address | undefined): boolean {
   return a == null ? b == null : b != null && a.equals(b)
@@ -1314,6 +1325,9 @@ export class Model {
         void this.ensureChain()
       }
     })
+    if (this.activePage === 'defi' || this.activePage === 'hpo') {
+      signalAppReady()
+    }
 
     autorun(() => {
       this.connectTonEndpoint()
@@ -3110,6 +3124,7 @@ export class Model {
           this.setErrorMessage('')
         }
       })
+      signalAppReady()
     } catch {
       if (!sameAddress(address, this.address)) {
         return
