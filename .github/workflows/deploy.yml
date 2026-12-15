@@ -56,6 +56,15 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      # Pages publishes each build whole, so a deploy deletes the last build's hashed /_astro/ files,
+      # while a page's HTML can stay cached for up to ten minutes: a reader holding the old HTML got
+      # a page with no styles until it expired (seen 2026-12-15). This copies the files the live
+      # site still lists in its /_astro-manifest.txt into dist/_astro/, for a day after the deploy
+      # that removed them, and writes the new manifest. It never fails the build over an old file
+      # (see the script); its own deadline is 3 minutes, and the step's limit is a backstop.
+      - name: Keep the previous deploys' asset files
+        timeout-minutes: 6
+        run: node scripts/keep-previous-assets.mjs --dist=dist --base=https://hipo.finance
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — A deploy keeps the previous deploys' asset files online
+
+- After the build, `scripts/keep-previous-assets.mjs` (a new step in `deploy.yml`) reads the `/_astro-manifest.txt` the live site published, copies into `dist/_astro/` each file it lists that the new build no longer has, and writes the new manifest with the time each file left the build. A removed file stays online for a day after the deploy that removed it, however many deploys follow. Pages publishes each build whole and so deleted the last build's hashed CSS and JavaScript, while a page's HTML can stay cached for up to ten minutes; a reader holding the old HTML got a page without styles until it expired, seen once during today's deploys. Behrang asked for the fix.
+- It never fails or holds up the deploy over an old file: no manifest (fetched with a unique query so the CDN cannot answer with a copy from before the last deploy, and retried once), a failed or stalled download (20 s per try, body included, one retry), the size limits (400 files, 80 MB) or its 3-minute deadline are reported in the log and skipped, and the build ships as before; the step also has a 6-minute limit. Tested against a local stand-in site: a manifest that fails once, a file that stalls mid-body, the one-day limit, a missing file, unsafe names, and a file of the new build never being overwritten. The review's first round found the stall and the deploy-count limit, both fixed.
+- The first deploy with it finds no manifest and carries nothing; the protection starts with the deploy after it. Declined: also keeping old Pagefind search fragments, which change with the docs but are only read after a search.
+
 ## 2026-12-15 — The body font's fallback takes the same space as Plex
 
 - `--font-body` now lists, after IBM Plex Sans, a local Arial (Windows, macOS, iOS), Roboto (Android) and DejaVu Sans (Linux), each scaled with `size-adjust` and ascent and descent overrides to Plex's widths and line box (`tokens.css`). Text drawn before Plex lands then wraps as it will in Plex. On a slow phone the variable Plex file can land just after the first paint, and Borrowing's subtitle went from three lines to two: a 0.17 layout shift. Part of the speed pass Behrang asked for.
