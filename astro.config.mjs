@@ -13,6 +13,7 @@ import rehypeHeadingAnchors from './src/blog/rehype-heading-anchors.mjs'
 import rehypeResponsiveImages from './src/blog/rehype-responsive-images.mjs'
 import rehypeTableScroll from './src/blog/rehype-table-scroll.mjs'
 import rehypeDocsHomeCards from './src/i18n/rehype-docs-home-cards.mjs'
+import rehypeYoutubeFacade from './src/lib/rehype-youtube-facade.mjs'
 import modulepreload from './src/integrations/modulepreload.mjs'
 import prefetchWhenSettled from './src/integrations/prefetch-when-settled.mjs'
 
@@ -491,7 +492,14 @@ export default defineConfig({
     // Section links on blog headings, and responsive widths/sizes on blog body images; both a no-op
     // for every file outside src/content/blog/. The docs home's section cards
     // (specs/docs-home-landing.md); a no-op for every file but src/content/docs/[<locale>/]index.md.
-    rehypePlugins: [rehypeHeadingAnchors, rehypeTableScroll, rehypeResponsiveImages, rehypeDocsHomeCards],
+    // YouTube iframes become click-to-load facades (src/lib/youtube-facade.mjs).
+    rehypePlugins: [
+      rehypeHeadingAnchors,
+      rehypeTableScroll,
+      rehypeResponsiveImages,
+      rehypeDocsHomeCards,
+      rehypeYoutubeFacade,
+    ],
   },
 
   vite: {

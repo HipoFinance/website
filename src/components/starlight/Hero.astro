@@ -8,6 +8,7 @@
 import { isLocaleKey } from '../../i18n/registry.mjs'
 import { localizedPath } from '../../i18n/locale'
 import { getT } from '../../i18n/t'
+import { replaceYoutubeIframes } from '../../lib/youtube-facade.mjs'
 
 const HOW_IT_WORKS = '/docs/introduction/how-does-hipo-work/'
 
@@ -37,7 +38,9 @@ function sidebarLabel(key: string): string {
   throw new Error(`docs-sidebar.json has no label for "${key}"`)
 }
 
-const video = image !== undefined && 'html' in image ? image.html : undefined
+// The video's iframe becomes the click-to-load facade (src/lib/youtube-facade.mjs); it comes from
+// frontmatter, which the Markdown rehype step never sees.
+const video = image !== undefined && 'html' in image ? replaceYoutubeIframes(image.html) : undefined
 ---
 
 <div class='docs-hero'>

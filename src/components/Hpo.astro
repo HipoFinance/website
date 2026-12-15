@@ -5,6 +5,7 @@ import { getT } from '../i18n/t.ts'
 import { formatNumber, formatPercent, formatSignedPercent } from '../i18n/format.ts'
 import { hpoFaqAnchor } from './hpoFaq.ts'
 import AnchorLink from './AnchorLink.astro'
+import { youtubeFacadeHtml } from '../lib/youtube-facade.mjs'
 import { fetchStatsSeed } from '../data/stats.ts'
 import { fetchGauge, gaugeValues, hpoBurns, hpoSupply, HPO_MINTED, HPO_SECTION_KEYS } from '../data/gauge.ts'
 
@@ -760,25 +761,30 @@ const hpoFaq = await Promise.all(
     </h2>
     <div class='grid grid-cols-1 gap-6 lg:grid-cols-2'>
       <div class='border-border bg-surface rounded-card border p-4'>
-        <iframe
-          class='rounded-input aspect-video w-full'
-          src='https://www.youtube.com/embed/QYU-TWJK1yg'
-          title={t('hpo.watch.videoWhatIs')}
-          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-          allowfullscreen></iframe>
+        <Fragment
+          set:html={youtubeFacadeHtml({
+            src: 'https://www.youtube.com/embed/QYU-TWJK1yg',
+            title: t('hpo.watch.videoWhatIs'),
+            className: 'rounded-input aspect-video w-full',
+          })}
+        />
       </div>
       <div class='border-border bg-surface rounded-card border p-4'>
-        <iframe
-          class='rounded-input aspect-video w-full'
-          src='https://youtube.com/embed/ZHAlS4wystU?feature=share'
-          title={t('hpo.watch.videoHowToBuy')}
-          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-          allowfullscreen></iframe>
+        <Fragment
+          set:html={youtubeFacadeHtml({
+            src: 'https://youtube.com/embed/ZHAlS4wystU?feature=share',
+            title: t('hpo.watch.videoHowToBuy'),
+            className: 'rounded-input aspect-video w-full',
+          })}
+        />
       </div>
     </div>
   </section>
-  <!-- The Telegram Mini App shows no videos, and a hidden iframe still downloads, so the section is removed
-       as soon as it is parsed (html.tma is set by AppLayout's head probe). TmaApp removes it from the
+  <!-- The videos load only when tapped (src/lib/youtube-facade.mjs). -->
+  <script>
+    import '../scripts/youtube-facade.ts'
+  </script>
+  <!-- The Telegram Mini App shows no videos, so the section is removed as soon as it is parsed (html.tma is set by AppLayout's head probe). TmaApp removes it from the
        incoming document on an in-place switch, before the swap inserts it. -->
   <script is:inline>
     ;(function () {

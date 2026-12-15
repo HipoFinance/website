@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — YouTube videos load when tapped
+
+- Every YouTube embed on the site (two on `/hpo/`, the docs home's video, and the docs pages' embeds in every locale) now shows the video's still image with a play button, as a link to the video on YouTube; a tap swaps in the player, with autoplay (`src/lib/youtube-facade.mjs`, `src/lib/rehype-youtube-facade.mjs` for Markdown, `src/scripts/youtube-facade.ts`). The players cost 0.5 to 1.2 MB each on load, below the screen too. Part of the speed pass Behrang asked for.
+- Measured on a simulated slow phone: `/hpo/` from 3.1 MB to 0.65 MB and fully loaded at 2.5 s instead of 19 s; `/docs/` from 1.8 MB to 0.54 MB and 1.7 s instead of 9 s. The box keeps its size, so nothing moves on the tap.
+- The still is YouTube's 480 px image, or its 1280 px one on a wide or sharp screen; a video without the 1280 px still falls back to the 480 px one. Without JavaScript the link opens the video on YouTube. Declined: hosting the stills ourselves, which would add a download to every build for a 6 to 55 KB image.
+- A YouTube iframe in Markdown that the step cannot convert (inline in a paragraph, unquoted, self-closing) fails the build, so the player cannot slip back in. A playlist embed is not handled. Left open from the review: an iframe without a title gets a link with no accessible name; every embed has one today.
+
 ## 2026-12-15 — Calmer loading on the Borrowing and Club pages
 
 - Borrowing shows one loading layout from the static shell to the data: the Suspense fallback now carries the page's hero (its strings from a new `#borrowers-hero` tag in `AppLayout.astro`, since the catalog is in the lazy chunk) and the same skeleton as the shell and the page (`borrowers/BorrowersLoading.tsx`). Before, the title disappeared for a moment and the boxes changed size twice. Behrang asked for it after the speed work; he saw before-and-after screenshots first.

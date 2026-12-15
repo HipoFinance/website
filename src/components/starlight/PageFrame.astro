@@ -51,6 +51,9 @@ const { hasSidebar } = Astro.locals.starlightRoute
 </div>
 
 <script>
+  // YouTube videos in the docs load only when tapped (src/lib/youtube-facade.mjs).
+  import '../../scripts/youtube-facade.ts'
+
   // The docs bar's "Contents" button (Header.astro) opens and closes the menu panel below lg.
   const button = document.querySelector<HTMLButtonElement>('[data-docs-menu-toggle]')
   const nav = document.getElementById('hipo-docs-nav')

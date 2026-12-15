@@ -359,3 +359,44 @@ html.menu-open {
     border: 1px solid ButtonText;
   }
 }
+
+/* A YouTube video before it is tapped (src/lib/youtube-facade.mjs): its still image, cropped to the
+   16:9 box the iframe will fill, with a play button. The element also wears the iframe's own classes
+   (size, radius, border), so these rules only fill it. In `components`, so a utility still wins. */
+@layer components {
+  .yt-facade {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    aspect-ratio: 16 / 9;
+  }
+  .yt-facade img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .yt-facade-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.65);
+    transition: background-color 0.15s;
+  }
+  .yt-facade-play svg {
+    margin-left: 0.2rem; /* optical centre of the triangle; physical in RTL too */
+  }
+  .yt-facade:hover .yt-facade-play,
+  .yt-facade:focus-visible .yt-facade-play {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

@@ -521,7 +521,8 @@
     border-color: var(--color-accent);
     color: var(--color-text);
   }
-  .docs-hero-media iframe {
+  .docs-hero-media iframe,
+  .docs-hero-media .yt-facade {
     display: block;
     width: 100%;
     height: auto;
