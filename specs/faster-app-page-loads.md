@@ -165,7 +165,7 @@ each, median. Before a push, the local preview is measured. After a push, hipo.f
       request is still sent. A ClientRouter swap still sends one page view. (The first draft asked for
       the hit within 6 s; GA itself sends it about 8.7 s after navigation today on this profile, so that
       bound was wrong.)
-- [ ] No prefetch request before the page has settled. After that, the in-view tab links are fetched,
+- [x] No prefetch request before the page has settled. After that, the in-view tab links are fetched,
       and a tab tap then loads its document from cache (no new document request in the waterfall).
 - [x] Every app page in every released locale has modulepreload links. `/defi/` and `/hpo/` have no
       `chain` link, `/borrowing/` has `BorrowersPage` and `/club/` and its tab pages have `ClubPage`. No other page has any.
@@ -210,5 +210,9 @@ is a build of 04bd6b6, the code before this change, served the same way.
 Unthrottled, no page got slower (Borrowing 0.98 to 0.94 s, Club 1.15 s both, Stats 0.82 to 0.64 s).
 The prefetch criterion's second half (a tab tap served from cache) could not be checked locally,
 because Chrome does not cache responses under a certificate error, and before and after behaved the
-same there. It is checked on hipo.finance after push 2.
+same there. On hipo.finance after push 2 (69e2514) it holds: a tap on Stake from Stats loaded the
+document from the prefetch cache.
+
+Live on hipo.finance after both pushes, same profile, median of three: Borrowing 3.82 s, Club 3.89 s,
+Stats 3.96 s.
 
