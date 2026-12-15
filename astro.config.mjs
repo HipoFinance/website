@@ -13,6 +13,8 @@ import rehypeHeadingAnchors from './src/blog/rehype-heading-anchors.mjs'
 import rehypeResponsiveImages from './src/blog/rehype-responsive-images.mjs'
 import rehypeTableScroll from './src/blog/rehype-table-scroll.mjs'
 import rehypeDocsHomeCards from './src/i18n/rehype-docs-home-cards.mjs'
+import modulepreload from './src/integrations/modulepreload.mjs'
+import prefetchWhenSettled from './src/integrations/prefetch-when-settled.mjs'
 
 // Sitemap groups: the five dApp shell pages, the docs, and everything else (home, FAQ, HPO, verify,
 // vs, and any future top-level page) — in every indexable locale. The blog is English-only, so its
@@ -448,12 +450,13 @@ export default defineConfig({
   // ClientRouter holding the paint through the view transition, that whole round trip lands in
   // the tap's INP.
   //
-  // 'viewport' prefetches in-view links with `<link rel="prefetch">` after a 300 ms dwell, at low
-  // priority and off the idle queue. It is self-limiting on the connections where it would hurt:
-  // `canPrefetchUrl` refuses on a slow connection or when offline, and `elMatchesStrategy` turns
-  // the 'tap' strategy on automatically there instead — so a 3G visitor gets the touchstart head
-  // start rather than a sidebar's worth of speculative requests.
-  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  // The viewport prefetch (in-view links after a 300 ms dwell) now runs from
+  // src/scripts/prefetch-when-settled.ts, which starts it only once the page has loaded and gone
+  // idle: started at once, it took bandwidth from the app's own files and cost a slow phone about
+  // 0.6 s (specs/faster-app-page-loads.md). Astro's own default is 'tap', so a link touched before
+  // then still gets the touchstart head start. Astro's checks still apply to both: no prefetch on a
+  // slow (2g, save-data) connection or offline.
+  prefetch: { prefetchAll: true, defaultStrategy: 'tap' },
 
   // Meta-refresh stubs (with noindex) for the docs URLs that must keep resolving without being
   // pages: the four retired by the 2026-08 restructure (specs/docs-restructure.md § Merges) and
@@ -575,6 +578,8 @@ export default defineConfig({
     }),
     assertSitemapWritten(),
     warnSeoDescriptions(),
+    prefetchWhenSettled(),
+    modulepreload(),
     starlight({
       // Starlight's site title and logo are no longer rendered on docs pages (the site header replaces
       // them); `title` still feeds the <title> suffix, and `logo` is unused visually.

@@ -1,6 +1,6 @@
 # Faster app page loads on slow phones
 
-**Status:** approved (Behrang, Telegram msg 921: approved, analytics delay on every page); amended during the build, see Approach
+**Status:** implemented (approved by Behrang, Telegram msg 921, analytics delay on every page; amended during the build, see Approach)
 
 ## Goal
 
@@ -156,25 +156,25 @@ Rejected:
 Measured with the scratch scripts `waterfall.mjs` and `variant.mjs` on the slow-phone profile, three runs
 each, median. Before a push, the local preview is measured. After a push, hipo.finance is.
 
-- [ ] Content complete on `/borrowing/` ≤ 4.0 s and on `/club/` ≤ 4.2 s (today 5.1 to 5.3 s and 5.3 to
+- [x] Content complete on `/borrowing/` ≤ 4.0 s and on `/club/` ≤ 4.2 s (today 5.1 to 5.3 s and 5.3 to
       5.5 s), after both pushes.
-- [ ] `/stats/` and `/stake/` are no slower than today on the slow-phone profile, and no page is slower
+- [x] `/stats/` and `/stake/` are no slower than today on the slow-phone profile, and no page is slower
       on an unthrottled run (Borrowing today: 1.9 s).
-- [ ] `gtag/js` starts once the page has settled on every kind of page (landing, app, docs, 404), and
+- [x] `gtag/js` starts once the page has settled on every kind of page (landing, app, docs, 404), and
       never later than about 10 s plus idle. After push 1 on hipo.finance, a `g/collect` page-view
       request is still sent. A ClientRouter swap still sends one page view. (The first draft asked for
       the hit within 6 s; GA itself sends it about 8.7 s after navigation today on this profile, so that
       bound was wrong.)
 - [ ] No prefetch request before the page has settled. After that, the in-view tab links are fetched,
       and a tab tap then loads its document from cache (no new document request in the waterfall).
-- [ ] Every app page in every released locale has modulepreload links. `/defi/` and `/hpo/` have no
+- [x] Every app page in every released locale has modulepreload links. `/defi/` and `/hpo/` have no
       `chain` link, `/borrowing/` has `BorrowersPage` and `/club/` and its tab pages have `ClubPage`. No other page has any.
-- [ ] Each `_astro` file is fetched once per page load (no duplicates from the preload), and every listed
+- [x] Each `_astro` file is fetched once per page load (no duplicates from the preload), and every listed
       chunk is used on that page (no unused download).
-- [ ] The build fails with a clear message when a named chunk is missing. Checked by renaming the match
+- [x] The build fails with a clear message when a named chunk is missing. Checked by renaming the match
       pattern once.
-- [ ] Mini App unchanged: the `?tma=1` flow (Stats, the borrowing link, tabs, HPO) works on the preview.
-- [ ] `check-i18n`, both self-tests and `npm run build` pass.
+- [x] Mini App unchanged: the `?tma=1` flow (Stats, the borrowing link, tabs, HPO) works on the preview.
+- [x] `check-i18n`, both self-tests and `npm run build` pass.
 
 ## Risks & rollback
 
@@ -194,3 +194,21 @@ each, median. Before a push, the local preview is measured. After a push, hipo.f
   and the landing page still gains about 181 KB of bandwidth on a slow phone, which helps its images and
   fonts. Applying it only to app pages keeps the landing page's short visits counted. Recommendation:
   every page, for one consistent count.
+
+## Results (2026-12-15)
+
+Slow-phone profile, hipo.finance mapped to the local build in headless Chrome, median of three; "before"
+is a build of 04bd6b6, the code before this change, served the same way.
+
+| Page | Before | After |
+| --- | --- | --- |
+| Borrowing | 5.14 s | 3.73 s |
+| Club | 5.30 s | 3.93 s |
+| Stats | 4.51 s | 3.72 s |
+| Stake | 3.1 to 3.6 s | 2.5 s |
+
+Unthrottled, no page got slower (Borrowing 0.98 to 0.94 s, Club 1.15 s both, Stats 0.82 to 0.64 s).
+The prefetch criterion's second half (a tab tap served from cache) could not be checked locally,
+because Chrome does not cache responses under a certificate error, and before and after behaved the
+same there. It is checked on hipo.finance after push 2.
+

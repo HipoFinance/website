@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — App pages fetch their code at once and prefetch later
+
+- Each built app page now names the JavaScript files it needs in `<link rel="modulepreload">` tags, written by a new `hipo:modulepreload` build step (`src/integrations/modulepreload.mjs`): the island's static imports, the chain code (not on /defi/ and /hpo/), and the Borrowing or Club code on their own pages. The browser fetched them in about five rounds, each file only after the one before it. The build fails if it cannot find one of the named chunks. Spec: `specs/faster-app-page-loads.md`.
+- Background fetches of linked pages (the prefetch) now start once the page has settled, as analytics does (`src/scripts/prefetch-when-settled.ts`), and no longer 0.3 s after the page opens. Astro's own strategy is now `tap`, so a link touched before then still gets a head start. Links the app draws itself (the Club's tabs, for example) are now prefetched too, because the scan runs after the app has drawn them.
+- Measured with both changes on a simulated slow phone (Lighthouse's mobile settings, empty cache, median of three) against the code from before today: Borrowing 5.14 to 3.73 s, Club 5.30 to 3.93 s, Stats 4.51 to 3.72 s, Stake about 3.3 to 2.5 s; no page slower on a fast connection. The Mini App's tabs, HPO tab and borrowing link work as before.
+- Left open: a tab left open across a deploy downloads the new files once on its next in-app page change without using them (the stale-page reload still works); Borrowing's three placeholder layouts and Club's empty first frames are a separate change, to be shown with screenshots first.
+- Review: tier 1, one code review (static site), no confirmed failing case; its analytics finding was fixed in the analytics entry below.
+
 ## 2026-12-15 — Google Analytics loads after the page has settled
 
 - `gtag.js` (181 KB, the largest file a page loads) now waits for the `load` event, then on app pages for the app's first chain read (`hipo:app-ready`, a new one-time signal from `Model.ts`; at once on /defi/ and /hpo/), at most 10 s from navigation, then idle time. Behrang asked for faster Borrowing and Club pages; fetched at once, analytics took bandwidth from the app's own files on a slow phone. Spec: `specs/faster-app-page-loads.md`.
