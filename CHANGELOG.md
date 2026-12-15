@@ -9,6 +9,10 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The blog index loads its first cover first
+
+- The first card's cover on `/blog/` loads at once and at high priority (`priority` on `PostCard.astro`'s image, from `blog/index.astro`); the other covers and the related-post cards stay lazy. That cover is the index's largest paint on a phone, and lazy it came last: on a simulated slow phone it now paints at 1.2 s instead of 2.2 to 2.4 s. Part of the speed pass Behrang asked for. No visible change.
+
 ## 2026-12-15 — YouTube videos load when tapped
 
 - Every YouTube embed on the site (two on `/hpo/`, the docs home's video, and the docs pages' embeds in every locale) now shows the video's still image with a play button, as a link to the video on YouTube; a tap swaps in the player, with autoplay (`src/lib/youtube-facade.mjs`, `src/lib/rehype-youtube-facade.mjs` for Markdown, `src/scripts/youtube-facade.ts`). The players cost 0.5 to 1.2 MB each on load, below the screen too. Part of the speed pass Behrang asked for.

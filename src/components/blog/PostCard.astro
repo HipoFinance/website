@@ -1,7 +1,7 @@
 ---
 // One post in a listing — the /blog/ index and the related posts under an article. The whole card is
-// the link; the hero is lazy (a listing is never the page's largest paint above the fold on mobile
-// past the first card, and the index is a secondary page).
+// the link. The hero is lazy, except on the index's first card (`priority`): that cover is the index's
+// largest paint on a phone, and lazy it arrived last (2.2 s on a slow phone).
 import { Image } from 'astro:assets'
 import { formatPostDate, postPath, type Post } from '../../blog/posts.ts'
 
@@ -9,9 +9,11 @@ interface Props {
   post: Post
   // The heading level of the card title: h2 on the index, h3 under the article's "Related posts" h2.
   level?: 'h2' | 'h3'
+  // Load the hero at once and ahead of other images: the first card of the index only.
+  priority?: boolean
 }
 
-const { post, level = 'h2' } = Astro.props
+const { post, level = 'h2', priority = false } = Astro.props
 const Heading = level
 ---
 
@@ -25,6 +27,7 @@ const Heading = level
     widths={[400, 800]}
     sizes='(min-width: 768px) 360px, 100vw'
     class='aspect-[1200/630] w-full object-cover'
+    priority={priority}
   />
   <div class='flex min-w-0 flex-col gap-2 p-5'>
     <time datetime={post.data.publishedAt.toISOString().slice(0, 10)} class='text-text-muted text-label'>
