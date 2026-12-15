@@ -1,9 +1,9 @@
 ---
 // Static mirror of the hero of src/components/app/borrowers/BorrowersPage.tsx, plus a skeleton of the four
 // cards and the auction box, so the static HTML of /borrowing/ carries the page's <h1> and holds its height
-// until the island lands. The figures are read from the chain in the browser, so none is painted here (the
-// hero's "Last read" line appears only after a read, so it is absent here too). Classes are copied from the
-// React page and must stay copied; see ShellHeader.astro.
+// until the island lands. The figures are read from the chain in the browser, so none is painted here; a
+// placeholder bar holds the height of the hero's "Last read" line, as in the island's loading stages.
+// Classes are copied from the React page and must stay copied; see ShellHeader.astro.
 import { localeOf } from '../../../i18n/locale.ts'
 import { getT } from '../../../i18n/t.ts'
 
@@ -25,13 +25,19 @@ const { t } = getT(localeOf(Astro), ['borrowers'])
         <span class='bg-tone-success-fg size-2 rounded-full' aria-hidden='true'></span>
         {t('borrowers.hero.source')}
       </div>
+      <p class='text-text-muted text-label num' aria-hidden='true'>
+        <span class='bg-surface-raised inline-block w-40 max-w-full rounded-sm align-middle motion-safe:animate-pulse'
+          >&nbsp;</span
+        >
+      </p>
     </aside>
   </div>
   <div class='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4' aria-hidden='true'>
-    <div class='bg-surface rounded-card h-36'></div>
-    <div class='bg-surface rounded-card h-36'></div>
-    <div class='bg-surface rounded-card h-36'></div>
-    <div class='bg-surface rounded-card h-36'></div>
+    <div class='bg-surface rounded-card h-36 motion-safe:animate-pulse'></div>
+    <div class='bg-surface rounded-card h-36 motion-safe:animate-pulse'></div>
+    <div class='bg-surface rounded-card h-36 motion-safe:animate-pulse'></div>
+    <div class='bg-surface rounded-card h-36 motion-safe:animate-pulse'></div>
   </div>
-  <div class='bg-surface rounded-card h-72' aria-hidden='true'></div>
+  <div class='bg-surface rounded-card h-72 motion-safe:animate-pulse' aria-hidden='true'></div>
+  <p class='text-text-faint text-label' set:text={t('borrowers.footer')} />
 </div>

@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — Calmer loading on the Borrowing and Club pages
+
+- Borrowing shows one loading layout from the static shell to the data: the Suspense fallback now carries the page's hero (its strings from a new `#borrowers-hero` tag in `AppLayout.astro`, since the catalog is in the lazy chunk) and the same skeleton as the shell and the page (`borrowers/BorrowersLoading.tsx`). Before, the title disappeared for a moment and the boxes changed size twice. Behrang asked for it after the speed work; he saw before-and-after screenshots first.
+- The hero's "Last read" line keeps its height with a bar until the first read. The "GRAM available next round" figure shows a bar until its reads answer, success or failure, and no longer steps through "—" and "Not available" first.
+- Club shows its title, a placeholder for the link-status pill, the tab row and the first card from the first paint (`ShellClubTitle.astro`, and `ClubLoading` in `club/ClubTitle.tsx` for the island's two loading stages), with heights measured on the live page. Before, the shell had only the title, so the area below stayed empty for about 2.5 s.
+- The page's footer line is in the shell and the fallback too, so the bottom of the page does not jump when the data arrives.
+- The Mini App keeps its own placeholders. Left open: Chrome records a layout shift (0.19) at about 3.6 s from Borrowing's auction box, below the screen; nothing visibly moves, and it predates this change.
+
 ## 2026-12-15 — Google Analytics counts each in-app page change once
 
 - Our own page view on an in-app page change (`astro:after-swap` in `src/components/Analytics.astro`) is now sent only until `gtag.js` has loaded. After that, GA4's own tracking of browser history counts the change, so each one was counted twice. Behrang chose the code fix over turning that GA4 setting off; the setting must now stay on, or later page changes go uncounted.

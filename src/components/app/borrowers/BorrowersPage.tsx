@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
 import { makeT, type Catalog } from '../../../i18n/make-t.ts'
+import { SourceMetaPlaceholder } from './BorrowersLoading.tsx'
 import enApp from '../../../i18n/en/app.json'
 import enBorrowers from '../../../i18n/en/borrowers.json'
 import {
@@ -148,10 +149,10 @@ const StatCard = ({
   icon,
   title,
 }: {
-  value: string
+  value: ReactNode
   unit?: string
   label: string
-  caption: string
+  caption: ReactNode
   icon: ReactNode
   title?: string
 }) => (
@@ -298,6 +299,10 @@ const BorrowersPage = observer(({ model }: Props) => {
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000))
   // When the treasury state last changed (each read assigns a new object), reset when the tab is shown again.
   const [lastRead, setLastRead] = useState(() => Math.floor(Date.now() / 1000))
+  // The since each read behind the figure last answered for, win or lose, so a failed read ends the wait.
+  const [triedAuction, setTriedAuction] = useState<bigint | undefined>()
+  const [balanceTried, setBalanceTried] = useState<bigint | undefined>()
+  const [feeTried, setFeeTried] = useState<bigint | undefined>()
   const [picked, setPicked] = useState<{ base: AuctionView; view: PickedView } | undefined>()
   const [loanFilter, setLoanFilter] = useState<LoanStatus | 'all'>('all')
   const [fine, setFine] = useState<bigint | undefined>()
@@ -337,9 +342,14 @@ const BorrowersPage = observer(({ model }: Props) => {
       .then((value) => {
         if (askNow.current === askSince) {
           setAuctionRead({ since: askSince, value })
+          setTriedAuction(askSince)
         }
       })
-      .catch(() => undefined)
+      .catch(() => {
+        if (askNow.current === askSince) {
+          setTriedAuction(askSince)
+        }
+      })
   }, [askSince, lastBlock])
   useEffect(() => {
     return () => {
@@ -378,11 +388,13 @@ const BorrowersPage = observer(({ model }: Props) => {
       .then((res) => {
         if (!cancelled) {
           setBalance({ since: bidSince, block: lastBlock, value: BigInt(res.account.balance.coins) })
+          setBalanceTried(bidSince)
         }
       })
       .catch(() => {
         if (!cancelled) {
           setBalance(undefined)
+          setBalanceTried(bidSince)
         }
       })
     return () => {
@@ -405,11 +417,13 @@ const BorrowersPage = observer(({ model }: Props) => {
       .then((fees) => {
         if (!cancelled) {
           setRequestLoanFee({ since: bidSince, fee: fees.requestLoanFee })
+          setFeeTried(bidSince)
         }
       })
       .catch(() => {
         if (!cancelled) {
           setRequestLoanFee(undefined)
+          setFeeTried(bidSince)
         }
       })
     return () => {
@@ -506,6 +520,21 @@ const BorrowersPage = observer(({ model }: Props) => {
     } else if (bidSince != null && balance != null && lastCapacity.current?.since === bidSince) {
       capacity = lastCapacity.current.value
     }
+    // The probe or the reads behind the figure have not answered yet; a failed read ends the wait, so the card
+    // never pulses forever.
+    const capacityPending =
+      (open == null && askSince != null && auction == null && triedAuction !== askSince) ||
+      (bidSince != null && capacity == null && (balanceTried !== bidSince || feeTried !== bidSince))
+    const pendingBar = (width: string) => (
+      <span
+        className={
+          'bg-surface-raised inline-block max-w-full rounded-sm align-middle motion-safe:animate-pulse ' + width
+        }
+        aria-hidden='true'
+      >
+        {'\u00a0'}
+      </span>
+    )
     const requested = open == null ? 0n : open.bids.reduce((sum, row) => sum + row.loan, 0n)
     const highest = open == null ? undefined : highestSeatRateHundredths(open.bids)
     const demand =
@@ -543,7 +572,7 @@ const BorrowersPage = observer(({ model }: Props) => {
         {scheduled != null && <p className='text-text-faint text-label'>{scheduled}</p>}
       </div>
     )
-    const tile = (label: string, value: string, unit?: string) => (
+    const tile = (label: string, value: ReactNode, unit?: string) => (
       <div key={label} className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1 p-4'>
         <div className='text-label text-text-muted'>{label}</div>
         <div className='text-text num text-title-sm font-semibold'>
@@ -589,8 +618,8 @@ const BorrowersPage = observer(({ model }: Props) => {
               {tile(t('borrowers.auction.requested'), compact(requested), t('borrowers.unit.name'))}
               {tile(
                 t('borrowers.auction.available'),
-                capacity != null ? '≈ ' + compact(capacity) : NONE,
-                capacity != null ? t('borrowers.unit.name') : undefined,
+                capacityPending ? pendingBar('w-20') : capacity != null ? '≈ ' + compact(capacity) : NONE,
+                !capacityPending && capacity != null ? t('borrowers.unit.name') : undefined,
               )}
               {tile(
                 t('borrowers.auction.highestRate'),
@@ -823,16 +852,18 @@ const BorrowersPage = observer(({ model }: Props) => {
           />
           <StatCard
             icon={<Clock size={16} aria-hidden='true' />}
-            value={capacity != null ? '≈ ' + compact(capacity) : NONE}
-            unit={capacity != null ? t('borrowers.unit.name') : undefined}
-            title={capacity != null ? gram(capacity) : undefined}
+            value={capacityPending ? pendingBar('w-24') : capacity != null ? '≈ ' + compact(capacity) : NONE}
+            unit={!capacityPending && capacity != null ? t('borrowers.unit.name') : undefined}
+            title={!capacityPending && capacity != null ? gram(capacity) : undefined}
             label={t('borrowers.cards.available')}
             caption={
-              bidSince == null
-                ? t('borrowers.cards.availableNone')
-                : capacity == null || auction == null
-                  ? t('borrowers.unavailable')
-                  : t('borrowers.cards.availableCaption', { date: dateTime(auction.participateSince) })
+              capacityPending
+                ? pendingBar('w-32')
+                : bidSince == null
+                  ? t('borrowers.cards.availableNone')
+                  : capacity == null || auction == null
+                    ? t('borrowers.unavailable')
+                    : t('borrowers.cards.availableCaption', { date: dateTime(auction.participateSince) })
             }
           />
           <StatCard
@@ -1050,7 +1081,11 @@ const BorrowersPage = observer(({ model }: Props) => {
             <span className='bg-tone-success-fg size-2 rounded-full' aria-hidden='true'></span>
             {t('borrowers.hero.source')}
           </div>
-          {sourceMeta != null && <p className='text-text-muted text-label num'>{sourceMeta}</p>}
+          {sourceMeta != null ? (
+            <p className='text-text-muted text-label num'>{sourceMeta}</p>
+          ) : (
+            !failed && <SourceMetaPlaceholder />
+          )}
         </aside>
       </div>
       {body}

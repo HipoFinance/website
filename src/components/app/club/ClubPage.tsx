@@ -9,7 +9,7 @@ import RewardsTab from './RewardsTab.tsx'
 import FriendsTab from './FriendsTab.tsx'
 import CommunityTab from './CommunityTab.tsx'
 import Modals from './Modals.tsx'
-import ClubTitle from './ClubTitle.tsx'
+import { ClubLoading } from './ClubTitle.tsx'
 import { ClockIcon } from './icons.tsx'
 import { Button, Card, ErrorLine, Skeleton, TmaContext } from './ui.tsx'
 
@@ -293,20 +293,12 @@ const ClubPage = observer(({ model }: Props) => {
   }, [model])
 
   if (club === undefined) {
+    if (!failed) {
+      return <ClubLoading model={model} />
+    }
     return (
-      // The title stays outside the busy region, so a screen reader reads the page heading while the cards
-      // load; only the placeholder below it is marked busy.
       <div className='mx-auto flex w-full max-w-[1232px] flex-col gap-4 px-4 pt-2 pb-28 sm:px-6'>
-        {failed ? (
-          <p className='text-text-muted'>{model.t('app.reward.tryAgain')}</p>
-        ) : (
-          <>
-            {model.isTelegram ? <Skeleton className='h-11 max-w-md rounded-full' /> : <ClubTitle model={model} />}
-            <div aria-busy='true'>
-              <Skeleton className='h-24' />
-            </div>
-          </>
-        )}
+        <p className='text-text-muted'>{model.t('app.reward.tryAgain')}</p>
       </div>
     )
   }

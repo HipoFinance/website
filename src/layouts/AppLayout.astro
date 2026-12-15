@@ -91,6 +91,21 @@ const clubTitleJson =
         }).replace(/</g, '\\u003c')
       })()
     : undefined
+// The borrowing hero's strings for every locale including English: the loading stages before the Borrowing
+// chunk lands (BorrowersLoading.tsx) paint them from here. Same catalog as ShellBorrowers.astro.
+const borrowersHeroJson =
+  page === 'borrowers'
+    ? (() => {
+        const { t: borrowersT } = getT(locale, ['borrowers'])
+        return JSON.stringify({
+          eyebrow: borrowersT('borrowers.hero.eyebrow'),
+          title: borrowersT('borrowers.title'),
+          subtitle: borrowersT('borrowers.subtitle'),
+          source: borrowersT('borrowers.hero.source'),
+          footer: borrowersT('borrowers.footer'),
+        }).replace(/</g, '\\u003c')
+      })()
+    : undefined
 
 // Live protocol figures, fetched once per build (src/data/gauge.ts). They are rendered into the
 // static shell below AND inlined as JSON so the island can seed itself from the same payload —
@@ -279,6 +294,7 @@ const Wrapper = 'div'
       {clubCatalogJson && <script type='application/json' id='i18n-club' set:html={clubCatalogJson} />}
       {borrowersCatalogJson && <script type='application/json' id='i18n-borrowers' set:html={borrowersCatalogJson} />}
       {clubTitleJson && <script type='application/json' id='club-title' set:html={clubTitleJson} />}
+      {borrowersHeroJson && <script type='application/json' id='borrowers-hero' set:html={borrowersHeroJson} />}
       {
         /* The gauge payload the island seeds itself from (Model.readInlineGauge). Kept next to the
            catalog tag, inside the static shell, so a ClientRouter swap hands the persisted island a
