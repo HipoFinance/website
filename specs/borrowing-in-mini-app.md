@@ -2,6 +2,11 @@
 
 **Status:** implemented (approved by Behrang, Telegram msgs 902 and 908)
 
+> **Changed the same day, on Behrang's word:** the link at the end of Stats now opens the full
+> /borrowing/ page in the browser, like the other links in that row (`data-open-outside` in
+> `StatsPage.tsx`). The borrowing screen stays for a /borrowing/ URL opened inside the Mini App another
+> way, such as a shared link. The first acceptance criterion below describes the link before this change.
+
 ## Goal
 
 Mini App users can open the live part of the borrowing page from the Stats screen, read it in their

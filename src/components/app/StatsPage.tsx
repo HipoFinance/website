@@ -436,8 +436,15 @@ const StatsPage = observer(({ model }: Props) => {
         <a className='text-accent hover:text-accent-hover' href={model.localizedPath('/vs/')}>
           {t('app.statsPage.compareProtocols')} <span className='inline-block rtl:-scale-x-100'>→</span>
         </a>
-        {/* /borrowing/ is an island page, but a plain localized href like /vs/ above keeps this a normal link. */}
-        <a className='text-accent hover:text-accent-hover' href={model.localizedPath('/borrowing/')}>
+        {/* /borrowing/ is an island page, but a plain localized href like /vs/ above keeps this a normal link.
+            In the Mini App, data-open-outside sends it to the browser like the other links in this row, so
+            the reader gets the full page with its FAQ; TmaApp's borrowing screen still serves a /borrowing/
+            URL opened inside the Mini App another way. The attribute does nothing on the website. */}
+        <a
+          className='text-accent hover:text-accent-hover'
+          href={model.localizedPath('/borrowing/')}
+          data-open-outside=''
+        >
           {t('app.statsPage.borrowingAuction')} <span className='inline-block rtl:-scale-x-100'>→</span>
         </a>
       </div>

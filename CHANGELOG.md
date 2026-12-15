@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The Stats borrowing link opens the website from the Mini App
+
+- In the Mini App, "Borrowing auction" at the end of Stats now opens the full /borrowing/ page in the browser, in the reader's language (/fa/borrowing/ for Persian), as Behrang asked: every other link in that row already leaves the Mini App, and the full page has the questions and the validator box. On the website the link is unchanged. Spec note: `specs/borrowing-in-mini-app.md`.
+- Kept: the Mini App's borrowing screen, for a /borrowing/ URL opened inside the Mini App another way, such as a shared link.
+- Checked in the production build: in the `?tma=1` preview the tap opens /borrowing/ and /fa/borrowing/ in a new tab while the Mini App stays on Stats, and on the website the link still navigates to /borrowing/.
+
 ## 2026-12-15 — The borrowing page in the Mini App
 
 - The Mini App gets a borrowing screen, as Behrang chose: the live half of /borrowing/ (figures, auction, bids, active loans, what protects the pool), opened from the "Borrowing auction" link at the end of Stats, which the Mini App no longer hides. The header reads "Borrowing auction", no tab is lit, "← Stats" leads back, and "The full page on the website" opens /borrowing/ in the browser. Spec: `specs/borrowing-in-mini-app.md`.
