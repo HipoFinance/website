@@ -4163,6 +4163,10 @@
     "sourceHash": "8cabedde1bdd4913d265b9abfc928da23fb831be",
     "reviewed": false
   },
+  "docs-sidebar//docs/hipo-fund/quarterly-report-december-14-2026/": {
+    "sourceHash": "9ddf26cf2916a91c70e6f966c36eac03fda8c75c",
+    "reviewed": false
+  },
   "docs-sidebar//docs/hipo-fund/quarterly-report-december-18-2025/": {
     "sourceHash": "0229aae099fe04012b60051137f088069beeb67b",
     "reviewed": false
@@ -4360,7 +4364,7 @@
     "reviewed": false
   },
   "docs/hipo-fund.md": {
-    "sourceHash": "fd8be3d7868c239669155a92a75b68816d6b4e5b",
+    "sourceHash": "573107322cb087c4eabe4ba475b94c9601ead45e",
     "reviewed": false
   },
   "docs/hipo-fund/investment-policy-statement.md": {
@@ -4373,6 +4377,10 @@
   },
   "docs/hipo-fund/quarterly-report-august-24-2026.md": {
     "sourceHash": "c4cfc0fe141cd3ad8a0cddec51117e7b3f10a391",
+    "reviewed": false
+  },
+  "docs/hipo-fund/quarterly-report-december-14-2026.md": {
+    "sourceHash": "19ca24331c7ca6bd5d1ef2e780c8a28a11e3ff9a",
     "reviewed": false
   },
   "docs/hipo-fund/quarterly-report-december-18-2025.md": {

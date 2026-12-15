@@ -20,18 +20,18 @@ Todos los activos que mantiene están on-chain y cualquiera puede comprobarlos.
 
 ## 📊 Situación actual
 
-| Indicador                                         | Valor                                                                                                         |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Capital inicial (18 de abril de 2025)**         | 186.963,96 USD                                                                                                |
-| **Capital aportado desde entonces**               | 35.462 USD (claims de la Temporada 2 y la Temporada 3)                                                        |
-| **Último valor reportado (24 de agosto de 2026)** | 98.776,51 USD                                                                                                 |
-| **Rentabilidad desde el inicio (Modified Dietz)** | −57,7 %                                                                                                       |
-| **GRAM en el mismo periodo**                      | −49,8 %                                                                                                       |
-| **Último informe**                                | [Informe de agosto de 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                                 |
-| **Declaración de política de inversión**          | [Ratificada por votación de la DAO el 18 de septiembre de 2026](/docs/hipo-fund/investment-policy-statement/) |
+| Indicador                                            | Valor                                                                                                         |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Capital inicial (18 de abril de 2025)**            | 186.963,96 USD                                                                                                |
+| **Capital aportado desde entonces**                  | 35.462 USD (claims de la Temporada 2 y la Temporada 3)                                                        |
+| **Último valor reportado (14 de diciembre de 2026)** | 96.372,34 USD                                                                                                 |
+| **Rentabilidad desde el inicio (Modified Dietz)**    | −58,4 %                                                                                                       |
+| **GRAM en el mismo periodo**                         | −74,3 %                                                                                                       |
+| **Último informe**                                   | [Informe de diciembre de 2026](/docs/hipo-fund/quarterly-report-december-14-2026/)                            |
+| **Declaración de política de inversión**             | [Ratificada por votación de la DAO el 18 de septiembre de 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 El fondo está por debajo de su capital inicial, sobre todo por la caída del precio de GRAM en una cartera que
-estuvo fuertemente ligada a GRAM durante su primer año. La contabilidad completa está en el informe de agosto
+estuvo fuertemente ligada a GRAM durante su primer año. La contabilidad completa está en el informe de diciembre
 de 2026.
 
 La [**Declaración de política de inversión**](/docs/hipo-fund/investment-policy-statement/) establece las
@@ -60,7 +60,7 @@ billetera anterior resultara ser incorrecta. Las direcciones de la billetera ant
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) y
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Una
 billetera de Bitcoin puede dar una dirección nueva para cada depósito, así que si el BTC del fondo llega a repartirse
-entre más de una dirección, cada informe trimestral las enumera todas.
+entre más de una dirección, cada informe las enumera todas.
 
 La billetera original de firma única del fondo,
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG), se vació en septiembre de
@@ -142,8 +142,8 @@ elaboraron a mano. Sus saldos se han contrastado después con la cadena y cuadra
 convenciones de precio distintas, algo que se señala en el informe de agosto de 2026.
 
 **Informes periódicos**\
-Hipo Fund publica un informe cada trimestre. Todos los informes incluyen la rentabilidad desde el inicio y un
-índice de referencia. El próximo informe está previsto para **diciembre de 2026**.
+Hipo Fund publica un informe cada seis meses. Todos los informes incluyen la rentabilidad desde el inicio y un
+índice de referencia. El próximo informe está previsto para **agosto de 2027**.
 
 **Decisiones anunciadas**\
 Los cambios relevantes en la cartera se anuncian en los canales oficiales de Hipo, y los cambios en la

@@ -370,9 +370,10 @@ Glossary: https://hipo.finance/docs/glossary/
 Staking without the app: https://hipo.finance/docs/staking-without-the-app/
 Hipo Fund: https://hipo.finance/docs/hipo-fund/
 Hipo Fund Investment Policy Statement: https://hipo.finance/docs/hipo-fund/investment-policy-statement/
-Hipo Fund quarterly report (August 1, 2025): https://hipo.finance/docs/hipo-fund/quarterly-report-august-1-2025/
-Hipo Fund quarterly report (December 18, 2025): https://hipo.finance/docs/hipo-fund/quarterly-report-december-18-2025/
-Hipo Fund quarterly report (August 24, 2026): https://hipo.finance/docs/hipo-fund/quarterly-report-august-24-2026/
+Hipo Fund report (August 1, 2025): https://hipo.finance/docs/hipo-fund/quarterly-report-august-1-2025/
+Hipo Fund report (December 18, 2025): https://hipo.finance/docs/hipo-fund/quarterly-report-december-18-2025/
+Hipo Fund report (August 24, 2026): https://hipo.finance/docs/hipo-fund/quarterly-report-august-24-2026/
+Hipo Fund report (December 14, 2026): https://hipo.finance/docs/hipo-fund/quarterly-report-december-14-2026/
 Hipo incentive programs overview: https://hipo.finance/docs/giveaways-and-prizes/hipo-incentive-programs/
 TVL milestone rewards: https://hipo.finance/docs/giveaways-and-prizes/tvl-milestone-rewards/
 Hipo Gang: https://hipo.finance/docs/giveaways-and-prizes/hipo-gang/

@@ -24,15 +24,15 @@ Chaque actif qu’il détient se trouve on-chain et peut être vérifié par n�
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | **Capital initial (18 avril 2025)**                | 186 963,96 $                                                                                  |
 | **Capital apporté depuis**                         | 35 462 $ (réclamations des saisons 2 et 3)                                                    |
-| **Dernière valeur publiée (24 août 2026)**         | 98 776,51 $                                                                                   |
-| **Performance depuis la création (Dietz modifié)** | −57,7 %                                                                                       |
-| **GRAM sur la même période**                       | −49,8 %                                                                                       |
-| **Dernier rapport**                                | [Rapport d’août 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                       |
+| **Dernière valeur publiée (14 décembre 2026)**     | 96 372,34 $                                                                                   |
+| **Performance depuis la création (Dietz modifié)** | −58,4 %                                                                                       |
+| **GRAM sur la même période**                       | −74,3 %                                                                                       |
+| **Dernier rapport**                                | [Rapport de décembre 2026](/docs/hipo-fund/quarterly-report-december-14-2026/)                |
 | **Investment Policy Statement**                    | [Ratifié par vote de la DAO, 18 septembre 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 Le fonds est en dessous de son capital initial, principalement à cause de la baisse du prix du GRAM dans un
 portefeuille fortement lié au GRAM lors de sa première année. Le détail comptable complet figure dans le
-rapport d’août 2026.
+rapport de décembre 2026.
 
 Le [**Investment Policy Statement**](/docs/hipo-fund/investment-policy-statement/) (politique
 d’investissement) fixe les allocations cibles, les limites de risque, les exigences de liquidité et les
@@ -61,7 +61,7 @@ précédent s’est révélée incorrecte. Les adresses du portefeuille précéd
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) et
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Un
 portefeuille Bitcoin peut fournir une nouvelle adresse pour chaque dépôt : si les BTC du fonds se répartissent un
-jour sur plusieurs adresses, chaque rapport trimestriel les liste toutes.
+jour sur plusieurs adresses, chaque rapport les liste toutes.
 
 Le portefeuille d’origine du fonds, à signature unique —
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — a été vidé en septembre
@@ -143,8 +143,8 @@ assemblés à la main. Leurs soldes ont depuis été vérifiés contre la chaîn
 valorisations reposaient sur d’autres conventions de prix, ce que signale le rapport d’août 2026.
 
 **Un reporting régulier**\
-Le Hipo Fund publie un rapport chaque trimestre. Chaque rapport comprend la performance depuis la création et
-un indice de référence. Le prochain rapport est attendu en **décembre 2026**.
+Le Hipo Fund publie un rapport tous les six mois. Chaque rapport comprend la performance depuis la création et
+un indice de référence. Le prochain rapport est attendu en **août 2027**.
 
 **Des décisions annoncées**\
 Les changements significatifs de portefeuille sont annoncés sur les canaux officiels de Hipo, et les

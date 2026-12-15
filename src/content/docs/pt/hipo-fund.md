@@ -20,19 +20,19 @@ Todos os ativos que ele guarda ficam on-chain e podem ser verificados por qualqu
 
 ## 📊 Situação atual
 
-| Indicador                                         | Valor                                                                                                   |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Capital inicial (18 de abril de 2025)**         | US$ 186.963,96                                                                                          |
-| **Capital aportado desde então**                  | US$ 35.462 (resgates da Temporada 2 e da Temporada 3)                                                   |
-| **Último valor informado (24 de agosto de 2026)** | US$ 98.776,51                                                                                           |
-| **Retorno desde o início (Modified Dietz)**       | −57,7 %                                                                                                 |
-| **GRAM no mesmo período**                         | −49,8 %                                                                                                 |
-| **Último relatório**                              | [relatório de agosto de 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                         |
-| **Política de Investimento**                      | [Ratificada por votação da DAO em 18 de setembro de 2026](/docs/hipo-fund/investment-policy-statement/) |
+| Indicador                                           | Valor                                                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Capital inicial (18 de abril de 2025)**           | US$ 186.963,96                                                                                          |
+| **Capital aportado desde então**                    | US$ 35.462 (resgates da Temporada 2 e da Temporada 3)                                                   |
+| **Último valor informado (14 de dezembro de 2026)** | US$ 96.372,34                                                                                           |
+| **Retorno desde o início (Modified Dietz)**         | −58,4 %                                                                                                 |
+| **GRAM no mesmo período**                           | −74,3 %                                                                                                 |
+| **Último relatório**                                | [relatório de dezembro de 2026](/docs/hipo-fund/quarterly-report-december-14-2026/)                     |
+| **Política de Investimento**                        | [Ratificada por votação da DAO em 18 de setembro de 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 O fundo está abaixo do seu capital inicial, principalmente por causa da queda do preço do GRAM sobre uma
 carteira que, no primeiro ano, era fortemente atrelada ao GRAM. A contabilidade completa está no relatório de
-agosto de 2026.
+dezembro de 2026.
 
 A [**Política de Investimento**](/docs/hipo-fund/investment-policy-statement/) (Investment Policy Statement) define
 alocações-alvo, limites de risco, requisitos de liquidez e regras de rebalanceamento. Os holders de HPO a
@@ -59,7 +59,7 @@ anterior se revelou incorreta. Os endereços da carteira anterior agora estão v
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) e
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Uma
 carteira de Bitcoin pode gerar um endereço novo para cada depósito, então, se os BTC do fundo algum dia estiverem em mais
-de um endereço, cada relatório trimestral lista todos eles.
+de um endereço, cada relatório lista todos eles.
 
 A carteira original de assinatura única do fundo —
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — foi esvaziada em setembro de
@@ -142,8 +142,8 @@ montados à mão. Desde então, seus saldos foram conferidos contra a blockchain
 convenções de preço diferentes, o que está registrado no relatório de agosto de 2026.
 
 **Relatórios periódicos**\
-O Hipo Fund publica um relatório a cada trimestre. Todo relatório traz o desempenho desde o início e um
-benchmark. O próximo relatório está previsto para **dezembro de 2026**.
+O Hipo Fund publica um relatório a cada seis meses. Todo relatório traz o desempenho desde o início e um
+benchmark. O próximo relatório está previsto para **agosto de 2027**.
 
 **Decisões anunciadas**\
 Mudanças relevantes na carteira são anunciadas nos canais oficiais do Hipo, e mudanças na estratégia do fundo

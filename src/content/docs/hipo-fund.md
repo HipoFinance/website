@@ -20,18 +20,18 @@ Every asset it holds sits on-chain and can be checked by anyone.
 
 ## 📊 Current status
 
-| Measure                                     | Value                                                                                   |
-| ------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Opening capital (April 18, 2025)**        | $186,963.96                                                                             |
-| **Capital contributed since**               | $35,462 (Season 2 and Season 3 claims)                                                  |
-| **Latest reported value (August 24, 2026)** | $98,776.51                                                                              |
-| **Return since inception (Modified Dietz)** | −57.7%                                                                                  |
-| **GRAM over the same period**               | −49.8%                                                                                  |
-| **Latest report**                           | [August 2026 report](/docs/hipo-fund/quarterly-report-august-24-2026/)                  |
-| **Investment Policy Statement**             | [Ratified by DAO vote, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |
+| Measure                                       | Value                                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Opening capital (April 18, 2025)**          | $186,963.96                                                                             |
+| **Capital contributed since**                 | $35,462 (Season 2 and Season 3 claims)                                                  |
+| **Latest reported value (December 14, 2026)** | $96,372.34                                                                              |
+| **Return since inception (Modified Dietz)**   | −58.4%                                                                                  |
+| **GRAM over the same period**                 | −74.3%                                                                                  |
+| **Latest report**                             | [December 2026 report](/docs/hipo-fund/quarterly-report-december-14-2026/)              |
+| **Investment Policy Statement**               | [Ratified by DAO vote, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 The fund is below its opening capital, driven mainly by the fall in the GRAM price across a portfolio that
-was heavily GRAM-linked in its first year. The full accounting is in the August 2026 report.
+was heavily GRAM-linked in its first year. The full accounting is in the December 2026 report.
 
 The [**Investment Policy Statement**](/docs/hipo-fund/investment-policy-statement/) sets out target
 allocations, risk limits, liquidity requirements and rebalancing rules. HPO holders ratified it by DAO vote on
@@ -58,7 +58,7 @@ out to be incorrect. The previous wallet's addresses are now empty:
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) and
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). A
 Bitcoin wallet can give a fresh address for each deposit, so if the fund's BTC ever spans more than one address, each
-quarterly report lists them all.
+report lists them all.
 
 The fund's original single-signature wallet —
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — was emptied in September
@@ -136,8 +136,8 @@ assembled by hand. Their balances have since been checked against the chain and 
 used different pricing conventions, which is noted in the August 2026 report.
 
 **Regular reporting**\
-Hipo Fund publishes a report every quarter. Every report includes performance since inception and a
-benchmark. The next report is due in **December 2026**.
+Hipo Fund publishes a report every six months. Every report includes performance since inception and a
+benchmark. The next report is due in **August 2027**.
 
 **Announced decisions**\
 Material portfolio changes are announced in Hipo's official channels, and changes to the fund's strategy go

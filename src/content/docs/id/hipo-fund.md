@@ -20,18 +20,18 @@ Setiap aset yang dipegangnya berada on-chain dan dapat diperiksa oleh siapa pun.
 
 ## 📊 Status saat ini
 
-| Metrik                                               | Nilai                                                                                                        |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Modal awal (18 April 2025)**                       | $186.963,96                                                                                                  |
-| **Modal yang disetorkan sejak itu**                  | $35.462 (klaim Season 2 dan Season 3)                                                                        |
-| **Nilai terakhir yang dilaporkan (24 Agustus 2026)** | $98.776,51                                                                                                   |
-| **Imbal hasil sejak awal (Modified Dietz)**          | −57,7%                                                                                                       |
-| **GRAM pada periode yang sama**                      | −49,8%                                                                                                       |
-| **Laporan terbaru**                                  | [Laporan Agustus 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                                     |
-| **Investment Policy Statement**                      | [Diratifikasi melalui pemungutan suara DAO, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |
+| Metrik                                                | Nilai                                                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Modal awal (18 April 2025)**                        | $186.963,96                                                                                                  |
+| **Modal yang disetorkan sejak itu**                   | $35.462 (klaim Season 2 dan Season 3)                                                                        |
+| **Nilai terakhir yang dilaporkan (14 Desember 2026)** | $96.372,34                                                                                                   |
+| **Imbal hasil sejak awal (Modified Dietz)**           | −58,4%                                                                                                       |
+| **GRAM pada periode yang sama**                       | −74,3%                                                                                                       |
+| **Laporan terbaru**                                   | [Laporan Desember 2026](/docs/hipo-fund/quarterly-report-december-14-2026/)                                  |
+| **Investment Policy Statement**                       | [Diratifikasi melalui pemungutan suara DAO, 18 September 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 Dana ini berada di bawah modal awalnya, terutama karena penurunan harga GRAM pada portofolio yang sangat
-terkait GRAM di tahun pertamanya. Perhitungan lengkapnya ada di laporan Agustus 2026.
+terkait GRAM di tahun pertamanya. Perhitungan lengkapnya ada di laporan Desember 2026.
 
 [**Investment Policy Statement**](/docs/hipo-fund/investment-policy-statement/) menetapkan alokasi target, batas risiko, kebutuhan likuiditas, dan aturan rebalancing. Pemegang HPO meratifikasinya melalui pemungutan suara DAO pada 18 September 2026, dan Hipo Fund dikelola berdasarkan kebijakan ini.
 
@@ -56,7 +56,7 @@ sebelumnya ternyata tidak benar. Alamat-alamat dompet sebelumnya kini kosong:
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp), dan
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7).
 Dompet Bitcoin dapat memberikan alamat baru untuk setiap setoran, jadi jika BTC milik dana ini suatu saat tersebar di
-lebih dari satu alamat, setiap laporan kuartalan mencantumkan semuanya.
+lebih dari satu alamat, setiap laporan mencantumkan semuanya.
 
 Dompet asli dana ini yang bertanda tangan tunggal —
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — dikosongkan pada September
@@ -136,8 +136,8 @@ secara manual. Saldonya sejak itu telah dicocokkan dengan chain dan hasilnya ses
 konvensi harga yang berbeda, yang dicatat dalam laporan Agustus 2026.
 
 **Pelaporan berkala**\
-Hipo Fund menerbitkan laporan setiap kuartal. Setiap laporan memuat kinerja sejak awal dan sebuah benchmark.
-Laporan berikutnya dijadwalkan pada **Desember 2026**.
+Hipo Fund menerbitkan laporan setiap enam bulan. Setiap laporan memuat kinerja sejak awal dan sebuah benchmark.
+Laporan berikutnya dijadwalkan pada **Agustus 2027**.
 
 **Keputusan yang diumumkan**\
 Perubahan portofolio yang material diumumkan di kanal resmi Hipo, dan perubahan strategi dana dibawa ke

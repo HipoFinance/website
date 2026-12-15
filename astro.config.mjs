@@ -251,6 +251,10 @@ const docsSidebar = [
         label: 'Report: August 2026',
         link: '/docs/hipo-fund/quarterly-report-august-24-2026/',
       },
+      {
+        label: 'Report: December 2026',
+        link: '/docs/hipo-fund/quarterly-report-december-14-2026/',
+      },
     ],
   },
   {

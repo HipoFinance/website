@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — December 2026 Hipo Fund report in the docs
+
+- New page `/docs/hipo-fund/quarterly-report-december-14-2026/`, from the report built on the 14 Dec 12:00 UTC snapshot; links to hipo.finance pages made site-relative.
+- Sidebar entry "Report: December 2026", and the overview's status table now shows the December value, return (−58.4%), GRAM benchmark (−74.3%) and link.
+- The overview now says reports come every six months, not every quarter, with the next due in August 2027; the report's first heading is "At a glance", so the page contents list doesn't show "Overview" twice.
+- The report's own wording says "this period", "disclosed in each report" and "the regular report" where it said "this quarter", "each quarter" and "the quarterly report"; IPS terms (quarterly Aave test, four quarters, one quarter) stay.
+- `public/llms.txt` lists the December report, and its report labels no longer say "quarterly" (the URLs keep their `quarterly-report-` slugs).
+- Translated into all ten released locales (page, sidebar label, overview edits), hashes updated; machine translations, not yet reviewed by native speakers. In Persian the tranches are "قسط", so they don't read like IPS sections ("بخش").
+
 ## 2026-12-14 — August 2026 Hipo Fund report: claim dates and values from the chain
 
 - The English August 2026 report now dates the Season 2 claim to July 2025 (paid on 11, 13 and 19 Jul), not August, and values each claim at the GRAM price for the hour it arrived. Season 2 is $29,264 (was ~$31,557) and Season 3 $6,198 (was ~$5,535). Total capital contributed is $222,425 (was ~$224,056) and the return since inception −57.7% (was −58.4%). A dated correction note at the top says what changed.

@@ -20,19 +20,19 @@ Jedes Asset, das er hält, liegt on-chain und lässt sich von jedem überprüfen
 
 ## 📊 Aktueller Stand
 
-| Kennzahl                                       | Wert                                                                                               |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Anfangskapital (18. April 2025)**            | 186.963,96 $                                                                                       |
-| **Seither eingebrachtes Kapital**              | 35.462 $ (Claims aus Saison 2 und Saison 3)                                                        |
-| **Zuletzt berichteter Wert (24. August 2026)** | 98.776,51 $                                                                                        |
-| **Rendite seit Auflegung (Modified Dietz)**    | −57,7 %                                                                                            |
-| **GRAM im selben Zeitraum**                    | −49,8 %                                                                                            |
-| **Aktueller Bericht**                          | [Bericht vom August 2026](/docs/hipo-fund/quarterly-report-august-24-2026/)                        |
-| **Investment Policy Statement**                | [Per DAO-Abstimmung ratifiziert, 18. September 2026](/docs/hipo-fund/investment-policy-statement/) |
+| Kennzahl                                         | Wert                                                                                               |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| **Anfangskapital (18. April 2025)**              | 186.963,96 $                                                                                       |
+| **Seither eingebrachtes Kapital**                | 35.462 $ (Claims aus Saison 2 und Saison 3)                                                        |
+| **Zuletzt berichteter Wert (14. Dezember 2026)** | 96.372,34 $                                                                                        |
+| **Rendite seit Auflegung (Modified Dietz)**      | −58,4 %                                                                                            |
+| **GRAM im selben Zeitraum**                      | −74,3 %                                                                                            |
+| **Aktueller Bericht**                            | [Bericht vom Dezember 2026](/docs/hipo-fund/quarterly-report-december-14-2026/)                    |
+| **Investment Policy Statement**                  | [Per DAO-Abstimmung ratifiziert, 18. September 2026](/docs/hipo-fund/investment-policy-statement/) |
 
 Der Fonds liegt unter seinem Anfangskapital. Der Hauptgrund ist der Rückgang des GRAM-Preises in einem
 Portfolio, das im ersten Jahr stark an GRAM gebunden war. Die vollständige Rechnung steht im Bericht vom
-August 2026.
+Dezember 2026.
 
 Das [**Investment Policy Statement**](/docs/hipo-fund/investment-policy-statement/) (Anlagerichtlinie) legt
 Zielallokationen, Risikogrenzen, Liquiditätsanforderungen und Rebalancing-Regeln fest. Die HPO-Inhaber haben es am 18. September 2026 per
@@ -60,7 +60,7 @@ bisherigen Wallet als fehlerhaft herausgestellt hatte. Die Adressen der bisherig
 [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) und
 [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Eine
 Bitcoin-Wallet kann für jede Einzahlung eine neue Adresse ausgeben. Verteilt sich das BTC des Fonds also einmal auf
-mehr als eine Adresse, führt jeder Quartalsbericht sie alle auf.
+mehr als eine Adresse, führt jeder Bericht sie alle auf.
 
 Die ursprüngliche Einzelsignatur-Wallet des Fonds —
 [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — wurde im September 2026
@@ -143,8 +143,8 @@ wurden von Hand zusammengestellt. Ihre Guthaben wurden seither gegen die Chain g
 ihre Bewertungen folgten anderen Preiskonventionen, worauf der Bericht vom August 2026 hinweist.
 
 **Regelmäßige Berichte**\
-Der Hipo Fund veröffentlicht jedes Quartal einen Bericht. Jeder Bericht enthält die Wertentwicklung seit
-Auflegung und einen Benchmark. Der nächste Bericht ist für **Dezember 2026** vorgesehen.
+Der Hipo Fund veröffentlicht alle sechs Monate einen Bericht. Jeder Bericht enthält die Wertentwicklung seit
+Auflegung und einen Benchmark. Der nächste Bericht ist für **August 2027** vorgesehen.
 
 **Angekündigte Entscheidungen**\
 Wesentliche Änderungen am Portfolio werden in den offiziellen Kanälen von Hipo angekündigt, und Änderungen an

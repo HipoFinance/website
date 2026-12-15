@@ -21,13 +21,13 @@ Tuttuğu her varlık zincir üstündedir ve herkes tarafından doğrulanabilir.
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **Açılış sermayesi (18 Nisan 2025)**           | 186.963,96 $                                                                             |
 | **O tarihten bu yana eklenen sermaye**         | 35.462 $ (Sezon 2 ve Sezon 3 claim'leri)                                                 |
-| **Son raporlanan değer (24 Ağustos 2026)**     | 98.776,51 $                                                                              |
-| **Kuruluştan bu yana getiri (Modified Dietz)** | −%57,7                                                                                   |
-| **Aynı dönemde GRAM**                          | −%49,8                                                                                   |
-| **Son rapor**                                  | [Ağustos 2026 raporu](/docs/hipo-fund/quarterly-report-august-24-2026/)                  |
+| **Son raporlanan değer (14 Aralık 2026)**      | 96.372,34 $                                                                              |
+| **Kuruluştan bu yana getiri (Modified Dietz)** | −%58,4                                                                                   |
+| **Aynı dönemde GRAM**                          | −%74,3                                                                                   |
+| **Son rapor**                                  | [Aralık 2026 raporu](/docs/hipo-fund/quarterly-report-december-14-2026/)                 |
 | **Yatırım Politikası Beyanı**                  | [DAO oylamasıyla onaylandı, 18 Eylül 2026](/docs/hipo-fund/investment-policy-statement/) |
 
-Fon, açılış sermayesinin altında; bunun başlıca nedeni, ilk yılında büyük ölçüde GRAM'a bağlı olan bir portföyde GRAM fiyatının düşmesidir. Ayrıntılı hesap Ağustos 2026 raporundadır.
+Fon, açılış sermayesinin altında; bunun başlıca nedeni, ilk yılında büyük ölçüde GRAM'a bağlı olan bir portföyde GRAM fiyatının düşmesidir. Ayrıntılı hesap Aralık 2026 raporundadır.
 
 [**Yatırım Politikası Beyanı**](/docs/hipo-fund/investment-policy-statement/), hedef dağılımları, risk limitlerini, likidite gereksinimlerini ve yeniden dengeleme kurallarını ortaya koyar. HPO sahipleri bu beyanı 18 Eylül 2026'da DAO oylamasıyla onayladı ve Hipo Fund artık bu beyana göre yönetiliyor.
 
@@ -45,7 +45,7 @@ Hipo Fund'ın beklemedeki her varlığı 3 imzadan 2'sini gerektiren bir multisi
 
 Ethereum cüzdanı bir Safe'tir; aynı adrese ve aynı imza sahiplerine sahip aynı Safe, Base üzerinde de bulunur.
 
-Önceki cüzdandaki üç anahtardan birinin hatalı olduğu ortaya çıkınca fon, 27 Eylül 2026'da yeni bir Bitcoin cüzdanına geçti. Önceki cüzdanın adresleri artık boş: [`bc1qzuwj…qk2w`](https://mempool.space/address/bc1qzuwj3wm88qhnpw7zw4kyk0jdmph0v7h7m7z2dstttx4mzm7hm4es43qk2w), [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) ve [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Bir Bitcoin cüzdanı her yatırma için yeni bir adres verebilir; bu yüzden fonun BTC'si bir gün birden fazla adrese yayılırsa, her üç aylık rapor bu adreslerin hepsini listeler.
+Önceki cüzdandaki üç anahtardan birinin hatalı olduğu ortaya çıkınca fon, 27 Eylül 2026'da yeni bir Bitcoin cüzdanına geçti. Önceki cüzdanın adresleri artık boş: [`bc1qzuwj…qk2w`](https://mempool.space/address/bc1qzuwj3wm88qhnpw7zw4kyk0jdmph0v7h7m7z2dstttx4mzm7hm4es43qk2w), [`bc1qqz9m…g3jp`](https://mempool.space/address/bc1qqz9mds6pfak0sg8l79h28nf6cwvaasl08zh6xc8jwl3sthmtzhgqfgg3jp) ve [`bc1qce5f…c3w7`](https://mempool.space/address/bc1qce5ftgna5g34kaup44ucvlmu5wtj9cyxuf507n2l8apnxrma9rcqdec3w7). Bir Bitcoin cüzdanı her yatırma için yeni bir adres verebilir; bu yüzden fonun BTC'si bir gün birden fazla adrese yayılırsa, her rapor bu adreslerin hepsini listeler.
 
 Fonun ilk tek imzalı cüzdanı — [`UQBwGlrp…DdLfG`](https://tonviewer.com/UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG) — Eylül 2026'da boşaltıldı ve beklemede hiçbir fon varlığı tutmuyor. Bir saklama yeri değildir, ancak varlıklar Yatırım Politikası Beyanı'nın [Bölüm 4.1](/docs/hipo-fund/investment-policy-statement/#41-varlıkları-zincirler-arasında-taşımak)'ine göre zincirler arasında taşınırken kısa bir aktarma durağı olarak kullanılabilir; varlıklar bu cüzdandan geçerken onları tek bir anahtar kontrol eder. Ayrıca TON multisig'inin teklif sunan (proposer) tarafı olmaya devam ediyor: bir işlem önerebilir, ancak bir işlemi yürütmek yine üç imza sahibinden ikisini gerektirir.
 
@@ -102,7 +102,7 @@ Ağustos 2026'dan itibaren raporlar [`scripts/hipo-fund-snapshot.mjs`](https://g
 [Ağustos 2025](/docs/hipo-fund/quarterly-report-august-1-2025/) ve [Aralık 2025](/docs/hipo-fund/quarterly-report-december-18-2025/) raporları betikten öncedir ve elle derlenmiştir. Bakiyeleri o zamandan bu yana zincirle karşılaştırıldı ve tutuyor; değerlemeleri farklı fiyatlama kuralları kullandı ve bu, Ağustos 2026 raporunda belirtiliyor.
 
 **Düzenli raporlama**\
-Hipo Fund her çeyrekte bir rapor yayımlar. Her rapor, kuruluştan bu yana performansı ve bir karşılaştırma ölçütünü içerir. Bir sonraki rapor **Aralık 2026**'da yayımlanacak.
+Hipo Fund altı ayda bir rapor yayımlar. Her rapor, kuruluştan bu yana performansı ve bir karşılaştırma ölçütünü içerir. Bir sonraki rapor **Ağustos 2027**'de yayımlanacak.
 
 **Duyurulan kararlar**\
 Portföyde yapılan önemli değişiklikler Hipo'nun resmî kanallarında duyurulur ve fonun stratejisindeki değişiklikler DAO oylamasına sunulur.
