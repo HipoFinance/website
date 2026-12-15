@@ -527,9 +527,9 @@ export default defineConfig({
         if (NOINDEX_BLOG_PATHS.has(new URL(page).pathname)) {
           return false
         }
-        // /borrowers/ is noindex and unlinked until it is approved (specs/borrowers-page.md); it is not in
+        // /borrowing/ is noindex and unlinked until it is approved (specs/borrowers-page.md); it is not in
         // APP_SECTIONS, so it would otherwise land in the `site` group.
-        if (new URL(page).pathname === '/borrowers/') {
+        if (new URL(page).pathname === '/borrowing/') {
           return false
         }
         // With the Club live, /rewards/ and /<locale>/rewards/ are noindex redirect pages to /club/.

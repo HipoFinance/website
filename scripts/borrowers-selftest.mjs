@@ -20,6 +20,11 @@ import {
   shortAddress,
   loanStatusOf,
   highestSeatRateHundredths,
+  lowestSeatRateHundredths,
+  compareLoans,
+  sortLoans,
+  auctionViewOf,
+  formatCountdown,
   returningOf,
   nextRoundCapacity,
 } from '../src/components/app/borrowers/borrowers.ts'
@@ -311,6 +316,57 @@ test('highest seat rate over bids', () => {
   const rows = [rowOf(1n, request(1_000_000n, 90n)), rowOf(2n, request(1_000_000n, 100n)), rowOf(3n, request(5n, null))]
   assert.equal(highestSeatRateHundredths(rows), 10000n)
   assert.equal(highestSeatRateHundredths([rowOf(3n, request(5n, null))]), undefined)
+})
+
+test('lowest seat rate over rows', () => {
+  const rows = [rowOf(1n, request(1_000_000n, 90n)), rowOf(2n, request(1_000_000n, 100n)), rowOf(3n, request(5n, null))]
+  assert.equal(lowestSeatRateHundredths(rows), 9000n)
+  assert.equal(lowestSeatRateHundredths([rowOf(3n, request(5n, null))]), undefined)
+  assert.equal(lowestSeatRateHundredths([]), undefined)
+})
+
+test('active loans: newest round first, then highest seat rate, then GRAM lent, then address', () => {
+  const older = { since: 100n }
+  const newer = { since: 200n }
+  const items = [
+    { round: older, row: rowOf(7n, request(100n, 9n)) },
+    { round: newer, row: rowOf(5n, request(100n, 5n)) },
+    // 6 GRAM over 150 lent (100 + 50 top-up) is a lower rate than 5 over 100
+    { round: newer, row: rowOf(2n, request(100n, 6n, { accrueAmount: 50n * G })) },
+    { round: newer, row: rowOf(1n, request(100n, 8n)) },
+    { round: newer, row: rowOf(4n, request(200n, 10n)) },
+    { round: newer, row: rowOf(3n, request(100n, 5n)) },
+    { round: newer, row: rowOf(9n, request(300n, undefined)) },
+  ]
+  // rates in the newer round: 8/100, 5/100 (keys 3, 4 at 10/200, 5), 6/150; no seat fee last; then the older round
+  assert.deepEqual(
+    sortLoans(items).map((i) => i.row.key),
+    [1n, 4n, 3n, 5n, 2n, 9n, 7n],
+  )
+  assert.ok(compareLoans({ since: 200n, row: items[1].row }, { since: 100n, row: items[0].row }) < 0)
+  assert.equal(compareLoans({ since: 200n, row: items[1].row }, { since: 200n, row: items[1].row }), 0)
+  // the input is not changed
+  assert.deepEqual(
+    items.map((i) => i.row.key),
+    [7n, 5n, 2n, 1n, 4n, 3n, 9n],
+  )
+})
+
+test('auction view: live with an open round or a status 0 probe, results otherwise, loading without an answer', () => {
+  assert.equal(auctionViewOf(true, undefined), 'live')
+  assert.equal(auctionViewOf(true, 2n), 'live')
+  assert.equal(auctionViewOf(false, 0n), 'live')
+  assert.equal(auctionViewOf(false, 1n), 'results')
+  assert.equal(auctionViewOf(false, 2n), 'results')
+  assert.equal(auctionViewOf(false, undefined), 'loading')
+})
+
+test('countdown format', () => {
+  assert.equal(formatCountdown(2 * 86400 + 19 * 3600 + 7 * 60 + 23), '02d 19h 07m 23s')
+  assert.equal(formatCountdown(0), '00d 00h 00m 00s')
+  assert.equal(formatCountdown(-5), '00d 00h 00m 00s')
+  assert.equal(formatCountdown(59.9), '00d 00h 00m 59s')
+  assert.equal(formatCountdown(100 * 86400), '100d 00h 00m 00s')
 })
 
 console.log(`\n${count} groups passed`)

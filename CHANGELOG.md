@@ -18,6 +18,25 @@ here — `git log` remains the complete record.
 - `public/llms.txt` lists the December report, and its report labels no longer say "quarterly" (the URLs keep their `quarterly-report-` slugs).
 - Translated into all ten released locales (page, sidebar label, overview edits), hashes updated; machine translations, not yet reviewed by native speakers. In Persian the tranches are "قسط", so they don't read like IPS sections ("بخش").
 
+## 2026-12-15 — The borrowing page: active loans by round, then seat rate
+
+- The active loans table on /borrowing/ lists the newest round first, and inside a round the highest seat rate first, as Behrang asked; before, it was sorted by GRAM lent. The rate is compared exactly (seat fee over loan plus top-up), so a row never sits below one with a lower displayed rate. Equal rates go by GRAM lent, then address, and a loan without a seat fee comes last in its round.
+- Review: one code review (tier 1) found no confirmed failing case.
+
+## 2026-12-14 — The borrowing page moves to /borrowing/
+
+- The unlinked page is now at `/borrowing/` to match its title, "GRAM borrowing", at Behrang's request. `/borrowers/` is gone with no redirect, by his choice, since the page was never linked. The page id stays `borrowers` inside the code (route table, catalog, components); only the address changed, along with the sitemap filter and the JSON-LD url.
+- `tier.py` rated it tier 3 because the route table lives in `Model.ts`; two reviews (app and site lens) found no effect on any transaction and one stale JSON-LD url, fixed and re-checked. Not money-audited (no-go by Behrang).
+
+## 2026-12-14 — The borrowers page, third layout (Milad's design)
+
+- `/borrowers/` now follows the design Milad sent, as Behrang asked: a plain hero with the time and block of the last read, cards with label, figure and caption, an auction box with a live state (countdown, bids, demand against capacity) and a results state (countdown to the next auction, winners), one loans table sorted by GRAM lent with filter chips, "What protects the pool?", the settlement order, cards for stakers and validators, questions and the validator box. Spec: `specs/borrowers-page-third-layout.md`.
+- Every figure is one colour, and the page says "seat rate" only, never "seat fee": the settlement step is now "Winning bid". The largest fine is read from the chain (`get_max_punishment`), which closes the item left open in the second layout; the deficit moved into the protection section.
+- Departures from the design, each because the chain says otherwise: "GRAM available next round" stays an estimate marked ≈ (not "confirmed") until the round is decided; no "Bid status" column or "Below minimum" count, since the treasury refuses a bid below the minimum; "Lowest winning seat rate" in place of a second "Winning bids", which always equals "Winning borrowers"; the round column shows the start time, since rounds have no number.
+- Left out: "Where borrowing creates value" (four lifetime totals), because the treasury forgets a round once it is settled; collecting them needs a job outside the page, likely in the gauge (open question 1 of the spec). Rounds in progress and Current terms are gone; the auction box, the Round and Status columns and the questions carry what they showed.
+- Corrected a fact the earlier copy had wrong: bidding closes 4 hours before the treasury chooses the loans (15 minutes before the election ends), not 4 hours before the election opens.
+- Reviewed by `team:code-reviewer`: no wrong figure; five small timing faults in the auction box (a flash of the results state while bids were open, an old tab choice coming back, a stale close for up to 30 s, a dropped slow read, no estimate before the first bid) fixed and re-checked. The live state of the box was not seen in a browser yet. Not money-audited: display only, not a candidate.
+
 ## 2026-12-14 — August 2026 Hipo Fund report: claim dates and values from the chain
 
 - The English August 2026 report now dates the Season 2 claim to July 2025 (paid on 11, 13 and 19 Jul), not August, and values each claim at the GRAM price for the hour it arrived. Season 2 is $29,264 (was ~$31,557) and Season 3 $6,198 (was ~$5,535). Total capital contributed is $222,425 (was ~$224,056) and the return since inception −57.7% (was −58.4%). A dated correction note at the top says what changed.

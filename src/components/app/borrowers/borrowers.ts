@@ -1,4 +1,4 @@
-// Display-only helpers for /borrowers/: they turn the treasury's stored loan requests into rows, a ranking
+// Display-only helpers for /borrowing/: they turn the treasury's stored loan requests into rows, a ranking
 // and totals, and format a rate. Nothing here sends anything or touches the chain. Every sum is bigint
 // nanoGRAM; a figure is converted for display only by the caller. A figure the treasury did not return
 // stays `undefined`, so the page hides it instead of showing 0.
@@ -210,6 +210,74 @@ export function highestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
     }
   }
   return best
+}
+
+// The lowest seat rate among rows, in the same hundredths as highestSeatRateHundredths. Undefined when no row
+// has a seat fee.
+export function lowestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
+  let best: bigint | undefined
+  for (const row of rows) {
+    const rate = seatRateHundredths(row.seatFee, row.rateBase)
+    if (rate != null && (best == null || rate < best)) {
+      best = rate
+    }
+  }
+  return best
+}
+
+// The active loans' order: the newest round first; inside a round the highest seat rate first, compared
+// exactly as seat fee / (loan + top-up), with a loan that has no seat fee last; then the most GRAM lent
+// (loan + top-up); on a tie the lower address. Returns a negative number when `a` goes first.
+export function compareLoans(a: { since: bigint; row: LoanRow }, b: { since: bigint; row: LoanRow }): number {
+  if (a.since !== b.since) {
+    return a.since > b.since ? -1 : 1
+  }
+  const feeA = a.row.rateBase > 0n ? a.row.seatFee : undefined
+  const feeB = b.row.rateBase > 0n ? b.row.seatFee : undefined
+  if (feeA == null || feeB == null) {
+    if (feeA != null) {
+      return -1
+    }
+    if (feeB != null) {
+      return 1
+    }
+  } else {
+    const left = feeA * b.row.rateBase
+    const right = feeB * a.row.rateBase
+    if (left !== right) {
+      return left > right ? -1 : 1
+    }
+  }
+  if (a.row.rateBase !== b.row.rateBase) {
+    return a.row.rateBase > b.row.rateBase ? -1 : 1
+  }
+  return a.row.key < b.row.key ? -1 : a.row.key > b.row.key ? 1 : 0
+}
+
+export function sortLoans<T extends { round: { since: bigint }; row: LoanRow }>(items: T[]): T[] {
+  return [...items].sort((a, b) =>
+    compareLoans({ since: a.round.since, row: a.row }, { since: b.round.since, row: b.row }),
+  )
+}
+
+// Which half of the auction box a reader sees. Live while a round takes bids (an open round exists), or while
+// the next round takes bids and nobody has bid yet (get_auction_close for it answers status 0); results
+// otherwise, from the decision until the next auction opens. With no open round and no answer yet it is
+// 'loading', so the box never shows results by guess.
+export type AuctionView = 'live' | 'results' | 'loading'
+
+export function auctionViewOf(hasOpenRound: boolean, nextRoundStatus: bigint | undefined): AuctionView {
+  if (hasOpenRound || nextRoundStatus === 0n) {
+    return 'live'
+  }
+  return nextRoundStatus == null ? 'loading' : 'results'
+}
+
+// "02d 19h 07m 23s": a countdown in whole seconds, never negative; days are always shown.
+export function formatCountdown(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds))
+  const two = (n: number) => String(n).padStart(2, '0')
+  return `${two(Math.floor(total / 86400))}d ${two(Math.floor((total % 86400) / 3600))}h ${two(Math.floor((total % 3600) / 60))}m ${two(total % 60)}s`
 }
 
 // ---------------------------------------------------------------------------------- next round capacity

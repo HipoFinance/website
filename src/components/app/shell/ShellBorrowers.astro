@@ -1,23 +1,36 @@
 ---
-// Static mirror of the title block of src/components/app/borrowers/BorrowersPage.tsx, plus a skeleton, so the
-// static HTML of /borrowers/ carries the page's <h1> and holds its height until the island lands. The figures
-// are read from the chain in the browser, so none is painted here. Classes are copied from the React page and
-// must stay copied; see ShellHeader.astro.
+// Static mirror of the hero of src/components/app/borrowers/BorrowersPage.tsx, plus a skeleton of the four
+// cards and the auction box, so the static HTML of /borrowing/ carries the page's <h1> and holds its height
+// until the island lands. The figures are read from the chain in the browser, so none is painted here (the
+// hero's "Last read" line appears only after a read, so it is absent here too). Classes are copied from the
+// React page and must stay copied; see ShellHeader.astro.
 import { getT } from '../../../i18n/t.ts'
 
 const { t } = getT('en', ['borrowers'])
 ---
 
-<div class='font-body text-text mx-auto flex w-full max-w-[1232px] min-w-0 flex-col gap-4 px-4 pt-6 pb-8 sm:px-6'>
-  <div class='pb-3'>
-    <h1 class='font-display sm:text-display font-heading mb-1.5 text-3xl' set:text={t('borrowers.title')} />
-    <p class='text-text-muted text-base' set:text={t('borrowers.subtitle')} />
+<div class='font-body text-text mx-auto flex w-full max-w-[1232px] min-w-0 flex-col gap-6 px-4 pt-6 pb-8 sm:px-6'>
+  <div class='flex flex-col gap-4 pb-3 md:flex-row md:items-end md:justify-between'>
+    <div class='min-w-0'>
+      <div
+        class='text-caption text-accent pb-2 font-semibold tracking-wide uppercase'
+        set:text={t('borrowers.hero.eyebrow')}
+      />
+      <h1 class='font-display sm:text-display font-heading mb-1.5 text-3xl' set:text={t('borrowers.title')} />
+      <p class='text-text-muted max-w-2xl text-base' set:text={t('borrowers.subtitle')} />
+    </div>
+    <aside class='border-border bg-surface rounded-control flex min-w-0 flex-col gap-1 border px-4 py-3 md:shrink-0'>
+      <div class='text-text text-small flex flex-row items-center gap-2 font-semibold'>
+        <span class='bg-tone-success-fg size-2 rounded-full' aria-hidden='true'></span>
+        {t('borrowers.hero.source')}
+      </div>
+    </aside>
   </div>
   <div class='grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4' aria-hidden='true'>
-    <div class='bg-surface rounded-card h-28'></div>
-    <div class='bg-surface rounded-card h-28'></div>
-    <div class='bg-surface rounded-card h-28'></div>
-    <div class='bg-surface rounded-card h-28'></div>
+    <div class='bg-surface rounded-card h-36'></div>
+    <div class='bg-surface rounded-card h-36'></div>
+    <div class='bg-surface rounded-card h-36'></div>
+    <div class='bg-surface rounded-card h-36'></div>
   </div>
-  <div class='bg-surface rounded-card h-56' aria-hidden='true'></div>
+  <div class='bg-surface rounded-card h-72' aria-hidden='true'></div>
 </div>

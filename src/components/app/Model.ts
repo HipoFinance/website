@@ -347,7 +347,7 @@ const routes: Route[] = [
   { path: '/stats/', activePage: 'stats' },
   { path: '/defi/', activePage: 'defi' },
   { path: '/hpo/', activePage: 'hpo' },
-  { path: '/borrowers/', activePage: 'borrowers' },
+  { path: '/borrowing/', activePage: 'borrowers' },
   ...(CLUB_ON
     ? ([
         { path: '/club/', activePage: 'club', clubTab: 'overview' },
