@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — One variable file for the body font
+
+- IBM Plex Sans now comes from `@fontsource-variable/ibm-plex-sans` (one file per script for all three weights the site uses, 400 to 600) instead of three static files for 400, 500 and 600 (`tokens.css`, `i18n-fonts.css`, `FontPreload.astro`; the old `@fontsource/ibm-plex-sans` package is removed). Only the 400 file was preloaded, so the 500 and 600 text (the FAQ's chips, the banner, buttons) arrived after the first paint and re-wrapped: Chrome scored that at 0.16 on FAQ and 0.10 on home and HPO. Part of the speed pass Behrang asked for.
+- Measured on a simulated slow phone, live against the new build: layout shift drops to 0 on home, HPO, the docs home, Stake, Stats, Club and Rewards; first paint is 0.2 to 0.4 s earlier on the app pages; all fonts are in 0.5 s sooner; 25 KB less font per page. The faces are declared in `tokens.css` with the weight range 400 to 600, not the package's 100 to 700, so `font-light` still draws at 400 and `font-bold` and `<strong>` at 600, as with the static files; text widths at 300 to 700 measure the same as on the live site.
+- The preload budget in `.claude/rules/styling.md` goes from ~60 KB to ~90 KB: Latin pages preload Nunito 39 KB and Plex 46 KB (ru and uk 50 KB in all).
+- Left open: Chrome's largest-paint time on `/stake/` measures later (1.3 s to 2.4 s, still under the 2.5 s "good" line). The shell's text is first painted while the larger file is still loading, and Chrome does not count that paint, only React's copy of it. The same effect runs the other way on Club and Rewards (3.4 s to 1.0 s) and Unstake (2.6 s to 2.3 s).
+
 ## 2026-12-15 — The blog index loads its first cover first
 
 - The first card's cover on `/blog/` loads at once and at high priority (`priority` on `PostCard.astro`'s image, from `blog/index.astro`); the other covers and the related-post cards stay lazy. That cover is the index's largest paint on a phone, and lazy it came last: on a simulated slow phone it now paints at 1.2 s instead of 2.2 to 2.4 s. Part of the speed pass Behrang asked for. No visible change.

@@ -93,16 +93,16 @@
  * (`--font-wordmark`) is never swapped: "Hipo" is Latin in every locale. */
 
 html[lang='fa'] {
-  --font-body: 'Vazirmatn Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Vazirmatn Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Lalezar', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
-  --sl-font: 'Vazirmatn Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --sl-font: 'Vazirmatn Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Arabic runs a different family from Persian: Cairo in both roles (see the section above). */
 html[lang='ar'] {
-  --font-body: 'Cairo Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Cairo Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Cairo Variable', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
-  --sl-font: 'Cairo Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --sl-font: 'Cairo Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* The display weight: 800 in the base (`--font-weight-heading` in tokens.css,

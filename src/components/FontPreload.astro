@@ -14,18 +14,18 @@
 // `crossorigin` is required even though the files are same-origin: font fetches are always made in
 // CORS mode, and a preload without it is a second, separate download rather than a warm cache hit.
 //
-// Two faces at most, and never more than ~60 KB: this is meant to arrive alongside the render-
+// Two faces at most, and never more than ~90 KB: this is meant to arrive alongside the render-
 // blocking stylesheet, not to compete with it. Where a locale's display face is too heavy to fit
 // that budget (Persian's Lalezar at 52 KB) only the body face is preloaded — it covers far more of
 // the first screen, and the headings still swap as they do today.
 import type { Locale } from '../i18n/locale.ts'
 
 import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url'
-import plexLatin400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url'
+import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url'
 import vazirmatnArabic from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url'
 import cairoArabic from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url'
 import nunitoCyrillic from '@fontsource-variable/nunito/files/nunito-cyrillic-wght-normal.woff2?url'
-import plexCyrillic400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2?url'
+import plexCyrillic from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-wght-normal.woff2?url'
 
 interface Props {
   locale: Locale
@@ -35,16 +35,17 @@ const { locale } = Astro.props
 
 // Display face first, then body — the heading is both the LCP element and the biggest shift.
 // Locales absent from this map are the Latin ones (en de tr id pt es fr): Nunito (39 KB) + IBM Plex
-// Sans 400 (22 KB), right at the budget. The header's "Hipo" wordmark (Fredoka) is not preloaded:
+// Sans (46 KB, every weight; the budget was 60 KB with the 400 file alone, until 2026-12-15, when the
+// 500 and 600 text arriving later was found to move the first screen). The header's "Hipo" wordmark (Fredoka) is not preloaded:
 // it is one short word, and a third face would break the budget.
 const PER_LOCALE: Partial<Record<Locale, string[]>> = {
   fa: [vazirmatnArabic],
   ar: [cairoArabic], // Cairo is both the body and the display face for ar, so one file covers both.
-  ru: [nunitoCyrillic, plexCyrillic400],
-  uk: [nunitoCyrillic, plexCyrillic400], // Same two faces as ru; Ukrainian adds no glyph outside them.
+  ru: [nunitoCyrillic, plexCyrillic],
+  uk: [nunitoCyrillic, plexCyrillic], // Same two faces as ru; Ukrainian adds no glyph outside them.
 }
 
-const faces = PER_LOCALE[locale] ?? [nunitoLatin, plexLatin400]
+const faces = PER_LOCALE[locale] ?? [nunitoLatin, plexLatin]
 ---
 
 {faces.map((href) => <link rel='preload' as='font' type='font/woff2' href={href} crossorigin />)}
