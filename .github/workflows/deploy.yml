@@ -62,9 +62,25 @@ jobs:
       # site still lists in its /_astro-manifest.txt into dist/_astro/, for a day after the deploy
       # that removed them, and writes the new manifest. It never fails the build over an old file
       # (see the script); its own deadline is 3 minutes, and the step's limit is a backstop.
+      # The last build's manifest also comes from the Actions cache: the CDN can hand out the live
+      # one up to ten minutes old, whatever the query string, so a deploy minutes after another would
+      # read the one from before it. A miss is fine; the script then uses the live manifest alone.
+      - name: Restore the last build's asset manifest
+        uses: actions/cache/restore@v6
+        with:
+          path: .astro-manifest/_astro-manifest.txt
+          key: astro-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: astro-manifest-
       - name: Keep the previous deploys' asset files
         timeout-minutes: 6
-        run: node scripts/keep-previous-assets.mjs --dist=dist --base=https://hipo.finance
+        run: node scripts/keep-previous-assets.mjs --dist=dist --base=https://hipo.finance --previous=.astro-manifest/_astro-manifest.txt
+      - name: Copy the new asset manifest for the next build
+        run: mkdir -p .astro-manifest && cp dist/_astro-manifest.txt .astro-manifest/_astro-manifest.txt
+      - name: Save the new asset manifest
+        uses: actions/cache/save@v6
+        with:
+          path: .astro-manifest/_astro-manifest.txt
+          key: astro-manifest-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

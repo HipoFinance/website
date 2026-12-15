@@ -7,11 +7,11 @@
 //
 // Run after `npm run build`, before the Pages artifact is uploaded (.github/workflows/deploy.yml):
 //
-//   node scripts/keep-previous-assets.mjs [--dist=dist] [--base=https://hipo.finance]
+//   node scripts/keep-previous-assets.mjs [--dist=dist] [--base=https://hipo.finance] [--previous=<manifest>]
 //
-// It reads the manifest the live site published (/_astro-manifest.txt: one `<removedAt> <file>` line
-// per file in /_astro/; removedAt is 0 for a file of that build, otherwise the Unix time in seconds of
-// the deploy that first lacked it), downloads each file this build lacks that was removed less than
+// It reads the manifest of the deploy before (/_astro-manifest.txt, from the live site and from the copy
+// the last build cached: one `<removedAt> <file>` line per file in /_astro/; removedAt is 0 for a file of
+// that build, otherwise the Unix time in seconds of the deploy that first lacked it), downloads each file this build lacks that was removed less than
 // KEEP_SECONDS ago into dist/_astro/, and writes the new manifest: this build's files at 0, carried
 // files with their time (a file removed by this deploy gets the current time). A removed file therefore
 // stays online for a day, however many deploys come in between.
@@ -34,7 +34,7 @@ const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/ // a flat, hashed file name; no path
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
-    const m = /^--(dist|base)=(.+)$/.exec(a)
+    const m = /^--(dist|base|previous)=(.+)$/.exec(a)
     if (!m) {
       console.error(`keep-previous-assets: unknown argument ${a}`)
       process.exit(2)
@@ -76,34 +76,49 @@ async function get(url) {
   }
 }
 
-// The previous manifest, as name → removedAt. A unique query string, so the CDN does not answer with a
-// copy cached before the last deploy (two deploys minutes apart would otherwise lose the newer one's
-// files); the hashed files need none. One retry, since a lost manifest loses the whole history.
+// The previous manifests, merged as name → removedAt (0 counts as now, and the later time wins, so a file
+// is never dropped earlier than either copy says). Two copies, because neither is enough alone:
+// - the one the last build left in the Actions cache (--previous), which the CDN cannot hold back. The
+//   CDN keeps the live manifest up to ten minutes and ignores the query string, so two deploys minutes
+//   apart would otherwise read the manifest from before the last one and lose that build's files;
+// - the live one, for a run with no cache (the first, or after the cache was evicted). Retried once.
+// A file listed by a build that never went live just fails to download and is skipped.
 const previous = new Map()
-for (let attempt = 1; attempt <= 2; attempt++) {
-  try {
-    const text = (await get(`${base}/${MANIFEST}?deploy=${Date.now()}`)).toString('utf8')
-    for (const line of text.split('\n')) {
-      const m = /^(\d+) (\S+)$/.exec(line.trim())
-      if (m && NAME.test(m[2])) {
-        previous.set(m[2], Number(m[1]))
-      }
-    }
-    console.log(`keep-previous-assets: the live manifest lists ${previous.size} files`)
-    break
-  } catch (error) {
-    console.warn(`keep-previous-assets: manifest, attempt ${attempt}: ${error.message}`)
-    if (attempt === 2) {
-      console.warn('keep-previous-assets: no previous manifest; carrying nothing')
+function merge(text, source) {
+  let count = 0
+  for (const line of text.split('\n')) {
+    const m = /^(\d+) (\S+)$/.exec(line.trim())
+    if (m && NAME.test(m[2])) {
+      const t = Number(m[1]) || now
+      previous.set(m[2], Math.max(previous.get(m[2]) ?? 0, t))
+      count++
     }
   }
+  console.log(`keep-previous-assets: ${source} lists ${count} files`)
+}
+if (args.previous) {
+  try {
+    merge(fs.readFileSync(args.previous, 'utf8'), 'the cached manifest')
+  } catch (error) {
+    console.warn(`keep-previous-assets: no cached manifest (${error.code ?? error.message})`)
+  }
+}
+for (let attempt = 1; attempt <= 2; attempt++) {
+  try {
+    merge((await get(`${base}/${MANIFEST}`)).toString('utf8'), 'the live manifest')
+    break
+  } catch (error) {
+    console.warn(`keep-previous-assets: live manifest, attempt ${attempt}: ${error.message}`)
+  }
+}
+if (previous.size === 0) {
+  console.warn('keep-previous-assets: no previous manifest; carrying nothing')
 }
 
 // What to carry: each listed file this build lacks, removed less than KEEP_SECONDS ago (or by this
 // deploy), newest first so the limits drop the oldest.
 const wanted = [...previous]
   .filter(([name]) => !own.has(name))
-  .map(([name, removedAt]) => [name, removedAt === 0 ? now : removedAt])
   .filter(([, removedAt]) => now - removedAt < KEEP_SECONDS)
   .sort((a, b) => b[1] - a[1])
 
