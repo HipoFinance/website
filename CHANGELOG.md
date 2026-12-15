@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The body font's fallback takes the same space as Plex
+
+- `--font-body` now lists, after IBM Plex Sans, a local Arial (Windows, macOS, iOS), Roboto (Android) and DejaVu Sans (Linux), each scaled with `size-adjust` and ascent and descent overrides to Plex's widths and line box (`tokens.css`). Text drawn before Plex lands then wraps as it will in Plex. On a slow phone the variable Plex file can land just after the first paint, and Borrowing's subtitle went from three lines to two: a 0.17 layout shift. Part of the speed pass Behrang asked for.
+- The numbers are measured with fontkit: the width of a sample of the site's English text in Plex 400 and 600 against Arimo (metric-compatible with Arial), Roboto and DejaVu Sans, regular and bold. The test browser here falls back to DejaVu Sans; with the faces, Borrowing's layout shift goes from 0.17 to 0.003, other pages stay at 0, and `/stake/`'s largest paint is back to 1.0 s. Arial and Roboto could not be rendered here, so their faces are checked by the arithmetic only. The faces cover only the characters Plex covers, so symbols Plex lacks (→, ≈) still come from the system font at their own size.
+- Left open: the display face (Nunito) has no matched fallback; no shift from it was measured.
+
 ## 2026-12-15 — Borrowing's auction box no longer counts as a layout shift
 
 - The auction box's loading placeholder and its live and results views are keyed (`BorrowersPage.tsx`), so React replaces the placeholder's `<div>` instead of reusing it for the view. Chrome scored the reused node as a 0.19 layout shift, from a wrong (0, 0) position, at about 3.5 s on a phone, although nothing visibly moved; it was the page's whole layout-shift score. Part of the speed pass Behrang asked for. No visible change.
