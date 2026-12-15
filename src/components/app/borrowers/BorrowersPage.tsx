@@ -21,7 +21,7 @@ import {
   rowsOf,
   seatRateHundredths,
   shortAddress,
-  sortByLent,
+  sortLoans,
   totalsOf,
   ratePerMillion,
   type AuctionView,
@@ -438,7 +438,7 @@ const BorrowersPage = observer(({ model }: Props) => {
     const minSeat = ratePerMillion(state.minSeatRate)
     const minSeatText =
       minSeat == null ? NONE : model.formatNumber(minSeat, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    const loanItems = sortByLent(
+    const loanItems = sortLoans(
       rounds.filter((r) => r.state !== 0).flatMap((r) => r.loans.map((row) => ({ round: r, row }))),
     )
     const activeLoans = allLoans.length

@@ -225,17 +225,39 @@ export function lowestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
   return best
 }
 
-// The active loans' order: the most GRAM lent (loan + top-up) first, on a tie the lower address. Returns a
-// negative number when `a` goes first.
-export function compareByLent(a: LoanRow, b: LoanRow): number {
-  if (a.rateBase !== b.rateBase) {
-    return a.rateBase > b.rateBase ? -1 : 1
+// The active loans' order: the newest round first; inside a round the highest seat rate first, compared
+// exactly as seat fee / (loan + top-up), with a loan that has no seat fee last; then the most GRAM lent
+// (loan + top-up); on a tie the lower address. Returns a negative number when `a` goes first.
+export function compareLoans(a: { since: bigint; row: LoanRow }, b: { since: bigint; row: LoanRow }): number {
+  if (a.since !== b.since) {
+    return a.since > b.since ? -1 : 1
   }
-  return a.key < b.key ? -1 : a.key > b.key ? 1 : 0
+  const feeA = a.row.rateBase > 0n ? a.row.seatFee : undefined
+  const feeB = b.row.rateBase > 0n ? b.row.seatFee : undefined
+  if (feeA == null || feeB == null) {
+    if (feeA != null) {
+      return -1
+    }
+    if (feeB != null) {
+      return 1
+    }
+  } else {
+    const left = feeA * b.row.rateBase
+    const right = feeB * a.row.rateBase
+    if (left !== right) {
+      return left > right ? -1 : 1
+    }
+  }
+  if (a.row.rateBase !== b.row.rateBase) {
+    return a.row.rateBase > b.row.rateBase ? -1 : 1
+  }
+  return a.row.key < b.row.key ? -1 : a.row.key > b.row.key ? 1 : 0
 }
 
-export function sortByLent<T extends { row: LoanRow }>(items: T[]): T[] {
-  return [...items].sort((a, b) => compareByLent(a.row, b.row))
+export function sortLoans<T extends { round: { since: bigint }; row: LoanRow }>(items: T[]): T[] {
+  return [...items].sort((a, b) =>
+    compareLoans({ since: a.round.since, row: a.row }, { since: b.round.since, row: b.row }),
+  )
 }
 
 // Which half of the auction box a reader sees. Live while a round takes bids (an open round exists), or while

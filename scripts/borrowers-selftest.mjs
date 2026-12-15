@@ -21,8 +21,8 @@ import {
   loanStatusOf,
   highestSeatRateHundredths,
   lowestSeatRateHundredths,
-  compareByLent,
-  sortByLent,
+  compareLoans,
+  sortLoans,
   auctionViewOf,
   formatCountdown,
   returningOf,
@@ -325,24 +325,30 @@ test('lowest seat rate over rows', () => {
   assert.equal(lowestSeatRateHundredths([]), undefined)
 })
 
-test('sort by GRAM lent: loan plus top-up, highest first, then address', () => {
+test('active loans: newest round first, then highest seat rate, then GRAM lent, then address', () => {
+  const older = { since: 100n }
+  const newer = { since: 200n }
   const items = [
-    { row: rowOf(5n, request(100n, 1n)) },
-    { row: rowOf(2n, request(100n, 1n, { accrueAmount: 50n * G })) },
-    { row: rowOf(1n, request(120n, 1n)) },
-    { row: rowOf(3n, request(150n, 1n)) },
+    { round: older, row: rowOf(7n, request(100n, 9n)) },
+    { round: newer, row: rowOf(5n, request(100n, 5n)) },
+    // 6 GRAM over 150 lent (100 + 50 top-up) is a lower rate than 5 over 100
+    { round: newer, row: rowOf(2n, request(100n, 6n, { accrueAmount: 50n * G })) },
+    { round: newer, row: rowOf(1n, request(100n, 8n)) },
+    { round: newer, row: rowOf(4n, request(200n, 10n)) },
+    { round: newer, row: rowOf(3n, request(100n, 5n)) },
+    { round: newer, row: rowOf(9n, request(300n, undefined)) },
   ]
-  // lent: 100, 150 (100 + 50 top-up), 120, 150
+  // rates in the newer round: 8/100, 5/100 (keys 3, 4 at 10/200, 5), 6/150; no seat fee last; then the older round
   assert.deepEqual(
-    sortByLent(items).map((i) => i.row.key),
-    [2n, 3n, 1n, 5n],
+    sortLoans(items).map((i) => i.row.key),
+    [1n, 4n, 3n, 5n, 2n, 9n, 7n],
   )
-  assert.ok(compareByLent(items[1].row, items[0].row) < 0)
-  assert.equal(compareByLent(items[0].row, items[0].row), 0)
+  assert.ok(compareLoans({ since: 200n, row: items[1].row }, { since: 100n, row: items[0].row }) < 0)
+  assert.equal(compareLoans({ since: 200n, row: items[1].row }, { since: 200n, row: items[1].row }), 0)
   // the input is not changed
   assert.deepEqual(
     items.map((i) => i.row.key),
-    [5n, 2n, 1n, 3n],
+    [7n, 5n, 2n, 1n, 4n, 3n, 9n],
   )
 })
 

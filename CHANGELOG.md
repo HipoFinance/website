@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The borrowing page: active loans by round, then seat rate
+
+- The active loans table on /borrowing/ lists the newest round first, and inside a round the highest seat rate first, as Behrang asked; before, it was sorted by GRAM lent. The rate is compared exactly (seat fee over loan plus top-up), so a row never sits below one with a lower displayed rate. Equal rates go by GRAM lent, then address, and a loan without a seat fee comes last in its round.
+- Review: one code review (tier 1) found no confirmed failing case.
+
 ## 2026-12-14 — The borrowing page moves to /borrowing/
 
 - The unlinked page is now at `/borrowing/` to match its title, "GRAM borrowing", at Behrang's request. `/borrowers/` is gone with no redirect, by his choice, since the page was never linked. The page id stays `borrowers` inside the code (route table, catalog, components); only the address changed, along with the sitemap filter and the JSON-LD url.
