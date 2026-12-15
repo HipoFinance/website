@@ -3,12 +3,12 @@ import { Activity, Clock, HandCoins, Layers } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
-import { makeT } from '../../../i18n/make-t.ts'
+import { makeT, type Catalog } from '../../../i18n/make-t.ts'
 import enApp from '../../../i18n/en/app.json'
 import enBorrowers from '../../../i18n/en/borrowers.json'
 import {
   auctionViewOf,
-  formatCountdown,
+  countdownParts,
   highestSeatRateHundredths,
   loanStatusOf,
   lowestSeatRateHundredths,
@@ -30,10 +30,47 @@ import {
 } from './borrowers.ts'
 
 // The live part of /borrowing/ (specs/borrowers-page-third-layout.md): what the treasury stores about loans, read from
-// the state the island already polls. Display only; nothing here sends a transaction. The page is
-// English-only, so its strings come from the English catalog directly, like the Club chunk's.
-const T = makeT('en', enBorrowers, enApp)
-const t = T.t
+// the state the island already polls. Display only; nothing here sends a transaction. The strings are the
+// English catalog under the locale's own #i18n-borrowers (inlined by AppLayout), like the Club's.
+let inlineText: string | null | undefined
+let inlineCatalog: Catalog = {}
+function readInlineBorrowersCatalog(): Catalog {
+  const text = document.getElementById('i18n-borrowers')?.textContent
+  if (text === inlineText) {
+    return inlineCatalog
+  }
+  inlineText = text
+  try {
+    inlineCatalog = text ? JSON.parse(text) : {}
+  } catch {
+    inlineCatalog = {}
+  }
+  return inlineCatalog
+}
+
+// The translator of the page's current locale. BorrowersPage sets it on every render, before its children
+// render, so the module-level `t` the helper components share always follows model.locale.
+let T = makeT('en', enBorrowers, enApp)
+const t = (key: string, params?: Record<string, string | number>): string => T.t(key, params)
+
+// "17h 07m 23s" in the locale's digits and unit letters, each part at least two digits. No days: a round is at most
+// about 18 hours, and a longer wait shows as more hours.
+function countdownText(model: Model, seconds: number): string {
+  const p = countdownParts(seconds)
+  const two = (n: number) =>
+    model.formatNumber(n, { minimumIntegerDigits: 2, maximumFractionDigits: 0, useGrouping: false })
+  return t('borrowers.countdown', {
+    h: two(p.h),
+    m: two(p.m),
+    s: two(p.s),
+  })
+}
+
+function translatorOf(model: Model) {
+  const locale = model.locale
+  const catalog: Catalog = { ...model.catalog, ...(locale === 'en' ? {} : readInlineBorrowersCatalog()) }
+  return makeT(locale, catalog, { ...enApp, ...enBorrowers })
+}
 
 interface Props {
   model: Model
@@ -131,7 +168,7 @@ const StatCard = ({
       aria-label={title}
     >
       {value}
-      {unit != null && <span className='text-text-muted text-label font-medium'>{unit}</span>}
+      {unit != null && <span className='text-text-muted text-label font-medium whitespace-nowrap'>{unit}</span>}
     </div>
     <div className='text-text-faint text-label'>{caption}</div>
   </div>
@@ -230,6 +267,7 @@ function DataTable<R>({ columns, rows, rowKey }: { columns: Column<R>[]; rows: R
 // ------------------------------------------------------------------------------------------ the page
 
 const BorrowersPage = observer(({ model }: Props) => {
+  T = translatorOf(model)
   const state = model.treasuryState
 
   const gram = (nano: bigint) => t('borrowers.unit.gram', { amount: model.formatNano(nano, 2) })
@@ -510,7 +548,8 @@ const BorrowersPage = observer(({ model }: Props) => {
         <div className='text-label text-text-muted'>{label}</div>
         <div className='text-text num text-title-sm font-semibold'>
           {value}
-          {unit != null && <span className='text-text-muted text-label ms-1.5 font-medium'>{unit}</span>}
+          {unit != null && ' '}
+          {unit != null && <span className='text-text-muted text-label font-medium'>{unit}</span>}
         </div>
       </div>
     )
@@ -527,7 +566,7 @@ const BorrowersPage = observer(({ model }: Props) => {
       if (auction != null && closeAt != null && now < closeAt) {
         countdown = countdownBox(
           t('borrowers.auction.closesIn'),
-          formatCountdown(closeAt - now),
+          countdownText(model, closeAt - now),
           t('borrowers.auction.softClose'),
           t('borrowers.auction.closesAt', { date: dateTime(BigInt(closeAt)) }),
         )
@@ -535,7 +574,7 @@ const BorrowersPage = observer(({ model }: Props) => {
         const chooseAt = Number(auction.participateSince)
         countdown = countdownBox(
           t('borrowers.auction.choosesIn'),
-          formatCountdown(chooseAt - now),
+          countdownText(model, chooseAt - now),
           t('borrowers.auction.closed'),
           t('borrowers.auction.choosesAt', { date: dateTime(auction.participateSince) }),
         )
@@ -581,7 +620,11 @@ const BorrowersPage = observer(({ model }: Props) => {
                   columns={[
                     {
                       label: t('borrowers.col.rank'),
-                      render: (_row, index) => <span className='text-text-muted num'>{'#' + (index + 1)}</span>,
+                      render: (_row, index) => (
+                        <span className='text-text-muted num'>
+                          {'#' + model.formatNumber(index + 1, { maximumFractionDigits: 0 })}
+                        </span>
+                      ),
                     },
                     {
                       label: t('borrowers.col.borrower'),
@@ -663,7 +706,7 @@ const BorrowersPage = observer(({ model }: Props) => {
         startsIn > 0
           ? countdownBox(
               t('borrowers.auction.nextOpensIn'),
-              formatCountdown(startsIn),
+              countdownText(model, startsIn),
               t('borrowers.auction.resultsNote'),
               t('borrowers.auction.opensAt', { date: dateTime(newest.since) }),
             )
@@ -897,7 +940,7 @@ const BorrowersPage = observer(({ model }: Props) => {
                         : 'border-border-strong text-text-muted')
                     }
                   >
-                    {label} <span className='num'>{count}</span>
+                    {label} <span className='num'>{model.formatNumber(count, { maximumFractionDigits: 0 })}</span>
                   </button>
                 ))}
               </div>
@@ -979,7 +1022,7 @@ const BorrowersPage = observer(({ model }: Props) => {
     state != null && !failed && lastBlock > 0
       ? t('borrowers.hero.sourceMeta', {
           time: model.formatDate(lastRead * 1000, { timeStyle: 'medium' }),
-          block: String(lastBlock),
+          block: model.formatNumber(lastBlock, { maximumFractionDigits: 0, useGrouping: false }),
         })
       : undefined
 

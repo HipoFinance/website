@@ -33,7 +33,7 @@ interface Props {
   // one: the canonical, og:url, hreflang alternates and x-default are built from it, in this page's
   // locale. The Club's tab pages set it (specs/club-tabs-canonical.md). Unset, they follow the request.
   canonicalPath?: string
-  // True for a page that must stay out of search results while it is unlinked (/borrowing/).
+  // True for a page that must stay out of search results (a blog post whose frontmatter sets noindex).
   noindex?: boolean
 }
 

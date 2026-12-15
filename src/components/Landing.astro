@@ -417,7 +417,17 @@ const why = [
           <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
             <img src={icon} alt='' class={iconClass} />
             <div class='font-display text-text font-heading text-[1.1875rem]'>{t(`landing.why.${key}.title`)}</div>
-            <div class='text-text-muted text-body leading-[1.55]'>{t(`landing.why.${key}.body`)}</div>
+            <div class='text-text-muted text-body leading-[1.55]'>
+              {t(`landing.why.${key}.body`)}
+              {key === 'apy' && (
+                <a
+                  href={localizedPath('/borrowing/', locale)}
+                  class='text-accent hover:text-accent-hover underline underline-offset-2'
+                >
+                  {t('landing.why.apy.link')}
+                </a>
+              )}
+            </div>
           </div>
         ))
       }

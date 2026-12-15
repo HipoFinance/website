@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-15 — The borrowing page launches: translated, linked and indexed
+
+- /borrowing/ now exists in all eleven locales (`src/pages/[locale]/borrowing/`, ten new `borrowers.json` catalogs), with the language switcher back in its header. The countdown shows hours, minutes and seconds only, as Behrang asked: an auction closes within about 18 hours, and a wait past a day would read as more hours ("26h 00m 05s"). Spec: `specs/borrowing-page-launch.md`.
+- Five links lead to it, all approved from screenshots: the last row of /stats/ (left out in the Mini App, which has no borrowing screen and would show the stake form), the footer, "See where it comes from" under the home page's "Highest APY" card, and one sentence each in the FAQ answer on choosing validators and in the docs page on validators.
+- Indexing starts with the links: the `noindex` is gone, the page sits in each locale's `app` sitemap file with a lastmod from its own catalog, hreflang covers every locale, and `public/llms.txt` lists it. `check-i18n` now covers `borrowers`; only `blog` stays English-only.
+- On phones, a unit could break inside a word ("G" / "RAM"); fixed. The two buttons of the validator box now wrap their labels on narrow screens and sit beside the text only from 1024px, where they keep one line (the Persian docs button had broken onto two); the review caught an earlier fix that made ru, es and pt scroll sideways at 320px. The glossary gained seat rate, collateral, fine, top-up, bid, deficit and burn floor, so each locale's page, FAQ and docs use one word for each.
+- Translations were not reviewed by native speakers, as usual for this site. Left open: the Mini App has no borrowing screen, so a `/borrowing/` URL opened inside it would show the English page text; nothing in the Mini App links there.
+- Review: one code review (tier 1) found the 320px overflow above; fixed and re-checked, no confirmed failing case left.
+
 ## 2026-12-15 — December 2026 Hipo Fund report in the docs
 
 - New page `/docs/hipo-fund/quarterly-report-december-14-2026/`, from the report built on the 14 Dec 12:00 UTC snapshot; links to hipo.finance pages made site-relative.

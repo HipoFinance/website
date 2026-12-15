@@ -60,6 +60,8 @@ const ROUTES = {
   club: { catalogs: ['club.json'], prose: ['shell/club'] },
   stats: { catalogs: [], prose: ['shell/stats'] },
   defi: { catalogs: [], prose: ['shell/defi'] },
+  // /borrowing/ (page id `borrowers`) keeps every string, its questions included, in its own catalog.
+  borrowing: { catalogs: ['borrowers.json'], prose: [] },
 }
 
 // Sections whose pages sit one level down, keyed by their first URL segment; every page under it

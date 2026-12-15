@@ -194,6 +194,7 @@
   "app.statsPage.marketCap": "Piyasa değeri",
   "app.statsPage.moreStats": "Daha fazla istatistik",
   "app.statsPage.compareProtocols": "Diğer protokollerle karşılaştırma",
+  "app.statsPage.borrowingAuction": "GRAM borçlanma açık artırması",
   "app.statsPage.onlyGoesUp": "sadece artar",
   "app.statsPage.price": "Fiyat",
   "app.statsPage.rateLabel": "hGRAM / GRAM oranı",

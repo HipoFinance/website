@@ -2,6 +2,10 @@
 
 **Status:** implemented
 
+The page moved to `/borrowing/`, and is translated, linked and indexed since its launch: see
+`specs/borrowing-page-launch.md`. The notes below on English-only, `noindex` and the sitemap describe the
+first, unlinked release.
+
 ## Goal
 
 A new page, `/borrowers/`, that shows who borrows Hipo's GRAM right now, on what terms, what they pay,

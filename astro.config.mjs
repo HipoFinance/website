@@ -19,7 +19,7 @@ import rehypeDocsHomeCards from './src/i18n/rehype-docs-home-cards.mjs'
 // group gets the one chunk `en-blog` (BLOG_CHUNK) instead of one per locale.
 const SITEMAP_GROUPS = ['site', 'app', 'docs']
 // `club` exists only with the Club flag on (src/data/club-flag.mjs); listing it while off changes nothing.
-const APP_SECTIONS = new Set(['stake', 'unstake', 'rewards', 'club', 'stats', 'defi'])
+const APP_SECTIONS = new Set(['stake', 'unstake', 'rewards', 'club', 'stats', 'defi', 'borrowing'])
 const BLOG_CHUNK = `${DEFAULT_LOCALE}-blog`
 
 // Blog posts whose frontmatter sets `noindex: true`, as `/blog/<slug>/` paths. The page itself carries
@@ -525,11 +525,6 @@ export default defineConfig({
           return false
         }
         if (NOINDEX_BLOG_PATHS.has(new URL(page).pathname)) {
-          return false
-        }
-        // /borrowing/ is noindex and unlinked until it is approved (specs/borrowers-page.md); it is not in
-        // APP_SECTIONS, so it would otherwise land in the `site` group.
-        if (new URL(page).pathname === '/borrowing/') {
           return false
         }
         // With the Club live, /rewards/ and /<locale>/rewards/ are noindex redirect pages to /club/.

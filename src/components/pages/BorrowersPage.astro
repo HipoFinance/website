@@ -1,10 +1,12 @@
 ---
 // The static copy of /borrowing/, below the live sections the island draws: how each loan is settled, the two
-// sides of the marketplace, the questions and the validator box. It is in the page without JavaScript. The page
-// is English-only (specs/borrowers-page-third-layout.md), so its strings come from the English catalog.
+// sides of the marketplace, the questions and the validator box. It is in the page without JavaScript. Its
+// strings come from the borrowers catalog of the page's locale (specs/borrowers-page-third-layout.md).
+import { localeOf, localizedPath } from '../../i18n/locale.ts'
 import { getT } from '../../i18n/t.ts'
 
-const { t, tHtml } = getT('en', ['borrowers'])
+const locale = localeOf(Astro)
+const { t, tHtml } = getT(locale, ['borrowers'])
 
 const terms = [
   'loan',
@@ -24,8 +26,8 @@ const steps = [1, 2, 3, 4, 5].map((n) => ({
   text: t(`borrowers.rewards.step${n}.text`),
 }))
 const who = [
-  { key: 'stakers', href: '/stake/' },
-  { key: 'validators', href: '/docs/introduction/how-does-hipo-work/validators/' },
+  { key: 'stakers', href: localizedPath('/stake/', locale) },
+  { key: 'validators', href: localizedPath('/docs/introduction/how-does-hipo-work/validators/', locale) },
 ].map(({ key, href }) => ({
   title: t(`borrowers.who.${key}.title`),
   text: t(`borrowers.who.${key}.text`),
@@ -131,7 +133,7 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
   </section>
 
   <section
-    class='border-border-strong bg-surface-raised rounded-card flex flex-col gap-4 border p-6 md:flex-row md:items-center md:justify-between'
+    class='border-border-strong bg-surface-raised rounded-card flex flex-col gap-4 border p-6 lg:flex-row lg:items-center lg:justify-between'
     aria-labelledby='borrowers-run'
   >
     <div class='prose-borrowers min-w-0'>
@@ -142,16 +144,16 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
       />
       <p set:html={tHtml('borrowers.run.text')} />
     </div>
-    <div class='flex flex-wrap gap-3'>
+    <div class='flex flex-wrap gap-3 lg:shrink-0'>
       <a
         href='https://github.com/HipoFinance/borrower'
         rel='noopener'
-        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-full px-5 py-2.5 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)]'
+        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover max-w-full rounded-full px-5 py-2.5 text-center font-semibold shadow-[0_6px_0_var(--color-accent-shadow)]'
         set:text={t('borrowers.run.program')}
       />
       <a
-        href='/docs/introduction/how-does-hipo-work/validators/'
-        class='border-border-strong text-text rounded-full border px-5 py-2.5 font-semibold'
+        href={localizedPath('/docs/introduction/how-does-hipo-work/validators/', locale)}
+        class='border-border-strong text-text max-w-full rounded-full border px-5 py-2.5 text-center font-semibold'
         set:text={t('borrowers.run.docs')}
       />
     </div>

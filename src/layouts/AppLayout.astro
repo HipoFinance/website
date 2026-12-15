@@ -11,7 +11,7 @@ import SkipLink from '../components/SkipLink.astro'
 import AppShell from '../components/app/shell/AppShell.astro'
 import type { ShellPage } from '../components/pages/shellJsonLd'
 import { dirOf, langOf, localeOf, localizedPath, stripLocale } from '../i18n/locale.ts'
-import { getAppCatalog, getClubCatalog, getT } from '../i18n/t.ts'
+import { getAppCatalog, getBorrowersCatalog, getClubCatalog, getT } from '../i18n/t.ts'
 import { appStats, fetchGauge, statsCards } from '../data/gauge.ts'
 import { fetchStatsSeed } from '../data/stats.ts'
 
@@ -70,6 +70,11 @@ const appCatalogJson = locale === 'en' ? undefined : JSON.stringify(getAppCatalo
 const clubCatalogJson =
   page === 'club' && locale !== 'en' ? JSON.stringify(getClubCatalog(locale)).replace(/</g, '\\u003c') : undefined
 
+// The borrowing page's own catalog, on that page only (the island bundles the English one).
+const borrowersCatalogJson =
+  page === 'borrowers' && locale !== 'en'
+    ? JSON.stringify(getBorrowersCatalog(locale)).replace(/</g, '\\u003c')
+    : undefined
 // The Club's title and the four tab subtitles, for every locale including English (whose Club strings
 // otherwise ship only in the lazy chunk): ClubTitle.tsx paints them while the Club loads, so the title
 // is in the page before the app is. Same build-time catalog as the shell's title (ShellClubTitle.astro).
@@ -272,6 +277,7 @@ const Wrapper = 'div'
         appCatalogJson && <script type='application/json' id='i18n-app' set:html={appCatalogJson} />
       }
       {clubCatalogJson && <script type='application/json' id='i18n-club' set:html={clubCatalogJson} />}
+      {borrowersCatalogJson && <script type='application/json' id='i18n-borrowers' set:html={borrowersCatalogJson} />}
       {clubTitleJson && <script type='application/json' id='club-title' set:html={clubTitleJson} />}
       {
         /* The gauge payload the island seeds itself from (Model.readInlineGauge). Kept next to the

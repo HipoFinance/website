@@ -194,6 +194,7 @@
   "app.statsPage.marketCap": "Capitalisation",
   "app.statsPage.moreStats": "Plus de stats",
   "app.statsPage.compareProtocols": "Comparer avec les autres protocoles",
+  "app.statsPage.borrowingAuction": "Enchère d’emprunt de GRAM",
   "app.statsPage.onlyGoesUp": "ne fait que monter",
   "app.statsPage.price": "Prix",
   "app.statsPage.rateLabel": "Taux hGRAM / GRAM",

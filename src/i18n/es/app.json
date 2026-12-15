@@ -194,6 +194,7 @@
   "app.statsPage.marketCap": "Cap. de mercado",
   "app.statsPage.moreStats": "Más estadísticas",
   "app.statsPage.compareProtocols": "Comparar con otros protocolos",
+  "app.statsPage.borrowingAuction": "Subasta de préstamos de GRAM",
   "app.statsPage.onlyGoesUp": "solo sube",
   "app.statsPage.price": "Precio",
   "app.statsPage.rateLabel": "Tasa hGRAM / GRAM",

@@ -194,6 +194,7 @@
   "app.statsPage.marketCap": "Kapitalisasi pasar",
   "app.statsPage.moreStats": "Statistik lainnya",
   "app.statsPage.compareProtocols": "Bandingkan dengan protokol lain",
+  "app.statsPage.borrowingAuction": "Lelang peminjaman GRAM",
   "app.statsPage.onlyGoesUp": "hanya bisa naik",
   "app.statsPage.price": "Harga",
   "app.statsPage.rateLabel": "Nilai tukar hGRAM / GRAM",

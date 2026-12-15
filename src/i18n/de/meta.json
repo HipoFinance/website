@@ -715,6 +715,10 @@
     "sourceHash": "807ce09615f1ad144abc9a5dc65450464704d7a4",
     "reviewed": false
   },
+  "app.statsPage.borrowingAuction": {
+    "sourceHash": "48e77864ef94d964fb8116c04c7a8707a3c48cc0",
+    "reviewed": false
+  },
   "app.statsPage.change24h": {
     "sourceHash": "3090f6af605a1e37cae3e565a0598c83c3be5c95",
     "reviewed": false
@@ -933,6 +937,670 @@
   },
   "app.wallet.pickerStuck": {
     "sourceHash": "806088adb3789f9dd356ff4cd9ed3f3b46776b1e",
+    "reviewed": false
+  },
+  "borrowers.addressLabel": {
+    "sourceHash": "ff04fae8d6d39b2fafd178c2cfc955f1cf4eb5bb",
+    "reviewed": false
+  },
+  "borrowers.auction.available": {
+    "sourceHash": "886ab869b9f82524508e83e5809b6520288d6a36",
+    "reviewed": false
+  },
+  "borrowers.auction.availableOf": {
+    "sourceHash": "d8203e865fac67af3da9263cca896c14929615d6",
+    "reviewed": false
+  },
+  "borrowers.auction.badgeLive": {
+    "sourceHash": "f118810a2dfaf04bc50fe4418c1adc090b0df80b",
+    "reviewed": false
+  },
+  "borrowers.auction.badgeResults": {
+    "sourceHash": "612e12d29278b5519294bc25cdaddffec6d0f1c6",
+    "reviewed": false
+  },
+  "borrowers.auction.barLabel": {
+    "sourceHash": "669d5c410cbee117cd9421a6035fa3b19ddde98c",
+    "reviewed": false
+  },
+  "borrowers.auction.bids": {
+    "sourceHash": "43136fbc06cbb206e3fbfa5a63dc370877e4bf65",
+    "reviewed": false
+  },
+  "borrowers.auction.bidsMeta": {
+    "sourceHash": "2858fada69504dcedf2f7a1ed0d59bd746d25f80",
+    "reviewed": false
+  },
+  "borrowers.auction.bidsTitle": {
+    "sourceHash": "b30469c29a29b3da8b0c9635d0bc46313a32879f",
+    "reviewed": false
+  },
+  "borrowers.auction.choosesAt": {
+    "sourceHash": "4e96ba0331e0af1d696b1be1a82cb3463896d8cd",
+    "reviewed": false
+  },
+  "borrowers.auction.choosesIn": {
+    "sourceHash": "2ca8caac4a1f8d1464e7e28dd9425c471de300c9",
+    "reviewed": false
+  },
+  "borrowers.auction.choosing": {
+    "sourceHash": "9b1e5f531c46db369e4aa3eb9319877e61c12278",
+    "reviewed": false
+  },
+  "borrowers.auction.closed": {
+    "sourceHash": "4693c9cd22fcfcd2b7e8a1c65999e01d6829bdd5",
+    "reviewed": false
+  },
+  "borrowers.auction.closesAt": {
+    "sourceHash": "c2b2bd238634f5a5955ebc760c6c6d296ee012e3",
+    "reviewed": false
+  },
+  "borrowers.auction.closesIn": {
+    "sourceHash": "801ca32e43e1188fbb27644d5a8eb1b4b63c9985",
+    "reviewed": false
+  },
+  "borrowers.auction.competition": {
+    "sourceHash": "78f7036bf920029e19bb99c54ba78799710a4779",
+    "reviewed": false
+  },
+  "borrowers.auction.demand": {
+    "sourceHash": "c392dae2d2b43dc91920aff7c6ef5695382b2ee3",
+    "reviewed": false
+  },
+  "borrowers.auction.empty": {
+    "sourceHash": "0e2dd90d07360f6825ecbb7ea4f75b07005ca426",
+    "reviewed": false
+  },
+  "borrowers.auction.emptyNone": {
+    "sourceHash": "e63f63ae9ab0206f2d28f2f1a715d67c423f19de",
+    "reviewed": false
+  },
+  "borrowers.auction.eyebrow": {
+    "sourceHash": "385904103f22efc7581ef4688ce539a7a9bdc33f",
+    "reviewed": false
+  },
+  "borrowers.auction.footer": {
+    "sourceHash": "580adf1c91e8827c1b960e3b281fa81634c82446",
+    "reviewed": false
+  },
+  "borrowers.auction.headLive": {
+    "sourceHash": "7e3194460a29c31931632df6f86bb34098f4838c",
+    "reviewed": false
+  },
+  "borrowers.auction.headLoading": {
+    "sourceHash": "05207104d5ecacea15ab7d57438206d14f366470",
+    "reviewed": false
+  },
+  "borrowers.auction.headResults": {
+    "sourceHash": "c9c3dddec0472eb0270b8ee0dd8890f0267e762e",
+    "reviewed": false
+  },
+  "borrowers.auction.highestRate": {
+    "sourceHash": "0aa6ed8748f9ab6590081740c84f4c1573bb50a4",
+    "reviewed": false
+  },
+  "borrowers.auction.highestWinning": {
+    "sourceHash": "60a34ea0570923b6f5cdc851947bd3b047e54bdd",
+    "reviewed": false
+  },
+  "borrowers.auction.lowestWinning": {
+    "sourceHash": "a1dec4acaf41657a2b4cb72bef18f17a54735d91",
+    "reviewed": false
+  },
+  "borrowers.auction.minRate": {
+    "sourceHash": "29a502a6d896b770e3d3f9ae2fbc9e877fd83e85",
+    "reviewed": false
+  },
+  "borrowers.auction.nextOpensIn": {
+    "sourceHash": "300a48bd9c7928d0b9f7c6143bcbdb61fe928510",
+    "reviewed": false
+  },
+  "borrowers.auction.noRound": {
+    "sourceHash": "fbab646c74a247c29d977cf31608ccc7b4b5ab18",
+    "reviewed": false
+  },
+  "borrowers.auction.noWinners": {
+    "sourceHash": "3fec66372413b4fb1845f792e1b306a52f38eb0a",
+    "reviewed": false
+  },
+  "borrowers.auction.opensAt": {
+    "sourceHash": "a33314b0c28cbd6dd51f00cbe71ddeef4b7f09ee",
+    "reviewed": false
+  },
+  "borrowers.auction.rateNote": {
+    "sourceHash": "bb29132bb605543d4cc52692cfd1fa852c8336f0",
+    "reviewed": false
+  },
+  "borrowers.auction.ratio": {
+    "sourceHash": "96c3f15028ecfe184a461d1ec4d181cfda57917d",
+    "reviewed": false
+  },
+  "borrowers.auction.requested": {
+    "sourceHash": "96aaa2073e34647cd0f715fbb54538b6249a1f52",
+    "reviewed": false
+  },
+  "borrowers.auction.requestedOf": {
+    "sourceHash": "a5b5f77cd9da1b5431f4af9f59a047deb7a040b4",
+    "reviewed": false
+  },
+  "borrowers.auction.resultsNote": {
+    "sourceHash": "809ee63157ae08510c7c72abec541ded50e2b326",
+    "reviewed": false
+  },
+  "borrowers.auction.roundStarted": {
+    "sourceHash": "84ee4b17bc483b51206efbe06badc16a25986008",
+    "reviewed": false
+  },
+  "borrowers.auction.rules": {
+    "sourceHash": "36b2b4ed4b156e4e712c2bd69aa900d16559e2cc",
+    "reviewed": false
+  },
+  "borrowers.auction.softClose": {
+    "sourceHash": "754cb5dbf840d48e77795e5e8dc847034b884656",
+    "reviewed": false
+  },
+  "borrowers.auction.tabLive": {
+    "sourceHash": "fd8e21fd275176ecbc832c3c28a59c2fd28019ca",
+    "reviewed": false
+  },
+  "borrowers.auction.tabResults": {
+    "sourceHash": "612e12d29278b5519294bc25cdaddffec6d0f1c6",
+    "reviewed": false
+  },
+  "borrowers.auction.tabsLabel": {
+    "sourceHash": "e7051d5c9b8eafea744b259d7cda3d0d8bf4c949",
+    "reviewed": false
+  },
+  "borrowers.auction.text": {
+    "sourceHash": "49bd823e3b5191ddb7fbc3ea6b74fd4f4a5e646e",
+    "reviewed": false
+  },
+  "borrowers.auction.title": {
+    "sourceHash": "4a0763535934dc12e9783d4f414cf4cd85382eff",
+    "reviewed": false
+  },
+  "borrowers.auction.totalLent": {
+    "sourceHash": "a6443254a8bcc93a8c3a0dc3dfa4c87625db81c9",
+    "reviewed": false
+  },
+  "borrowers.auction.winnersMeta": {
+    "sourceHash": "4b7eaabc4d419485f5480ff22a89bebd6ca5b491",
+    "reviewed": false
+  },
+  "borrowers.auction.winnersNote": {
+    "sourceHash": "7905042828ba40be9347744861c3c573165930ec",
+    "reviewed": false
+  },
+  "borrowers.auction.winnersTitle": {
+    "sourceHash": "df3b36c79da78c592d0e4a87bbca353c14136bc8",
+    "reviewed": false
+  },
+  "borrowers.auction.winning": {
+    "sourceHash": "df3b36c79da78c592d0e4a87bbca353c14136bc8",
+    "reviewed": false
+  },
+  "borrowers.cards.active": {
+    "sourceHash": "6fd501b0d5b9e24263cfe9768ced56a218889b99",
+    "reviewed": false
+  },
+  "borrowers.cards.activeCaption": {
+    "sourceHash": "64385968ce5a476011b52596f34e28a6858d5115",
+    "reviewed": false
+  },
+  "borrowers.cards.available": {
+    "sourceHash": "815cc1e573116d5c018266de0acedb919659bfcf",
+    "reviewed": false
+  },
+  "borrowers.cards.availableCaption": {
+    "sourceHash": "01208d63e2f1180404e81fa26d473793af049c05",
+    "reviewed": false
+  },
+  "borrowers.cards.availableNone": {
+    "sourceHash": "079ca446305c3429e38f83943f1c4787cbcd9b7a",
+    "reviewed": false
+  },
+  "borrowers.cards.lent": {
+    "sourceHash": "c32e3e6bbf495878c14251a51c836e5fc370aec8",
+    "reviewed": false
+  },
+  "borrowers.cards.lentCaption": {
+    "sourceHash": "92b733713c3ced91a3e479b7f75bbd9eedc92b9f",
+    "reviewed": false
+  },
+  "borrowers.cards.staked": {
+    "sourceHash": "bacd83215cfb352d02af78cb878da73c6e824186",
+    "reviewed": false
+  },
+  "borrowers.cards.stakedCaption": {
+    "sourceHash": "24ac45d769ed6a8f8945b7bd910fa1e4180ee851",
+    "reviewed": false
+  },
+  "borrowers.col.borrower": {
+    "sourceHash": "046298d1168911dd5086e4461135e95f1220932c",
+    "reviewed": false
+  },
+  "borrowers.col.collateral": {
+    "sourceHash": "fdf97693988dba578865d1f132108b3b39a9c717",
+    "reviewed": false
+  },
+  "borrowers.col.lent": {
+    "sourceHash": "a124d1c7741386043f59d0c77ecb8e0ba24f03b5",
+    "reviewed": false
+  },
+  "borrowers.col.rank": {
+    "sourceHash": "dd48a1149548f0b07ddec97e040571c91978fbab",
+    "reviewed": false
+  },
+  "borrowers.col.requested": {
+    "sourceHash": "c26bf60fed3744bb0049608ff95380b842c473a6",
+    "reviewed": false
+  },
+  "borrowers.col.round": {
+    "sourceHash": "ec7b59833520bb2b53fd4d44b3d581720b55c442",
+    "reviewed": false
+  },
+  "borrowers.col.seatRate": {
+    "sourceHash": "d34440ab1ccee7c439c28612635aad2d67ab0eee",
+    "reviewed": false
+  },
+  "borrowers.col.status": {
+    "sourceHash": "bae7d5be70820ed56467bd9a63744e23b47bd711",
+    "reviewed": false
+  },
+  "borrowers.col.topUp": {
+    "sourceHash": "f431840bb19c29940064fc9be372c94405ea3580",
+    "reviewed": false
+  },
+  "borrowers.col.totalLent": {
+    "sourceHash": "c2ed0536ecc386a1aed1c222aeeaa5af91ed264a",
+    "reviewed": false
+  },
+  "borrowers.col.winner": {
+    "sourceHash": "4e3adcfe37c3701d7f736553a4c722e7133e909e",
+    "reviewed": false
+  },
+  "borrowers.countdown": {
+    "sourceHash": "50c166fcb0971129be07322b3a3c91e04512681f",
+    "reviewed": false
+  },
+  "borrowers.error.message": {
+    "sourceHash": "121f89039af143b9328ec308eb63a8e4f53557e5",
+    "reviewed": false
+  },
+  "borrowers.error.retry": {
+    "sourceHash": "9f5cd8a2e8807d73efa02c844bfbca9fe552b283",
+    "reviewed": false
+  },
+  "borrowers.faq.close.a": {
+    "sourceHash": "625ca655ee983fb086297e4a6ecac9899e853227",
+    "reviewed": false
+  },
+  "borrowers.faq.close.q": {
+    "sourceHash": "a296e2d2f19b0a0a21723a843cbe0201a88317bd",
+    "reviewed": false
+  },
+  "borrowers.faq.eyebrow": {
+    "sourceHash": "d62219189fcc43b390d9598aad55965409ceffa5",
+    "reviewed": false
+  },
+  "borrowers.faq.fine.a": {
+    "sourceHash": "9ac9b38f81c58113b921bebdd3e4893e34770bc0",
+    "reviewed": false
+  },
+  "borrowers.faq.fine.q": {
+    "sourceHash": "241f6ea9ec5c4fc6e3ef53bbb0abfffdc92d9da7",
+    "reviewed": false
+  },
+  "borrowers.faq.heading": {
+    "sourceHash": "f07ac22a9e938c6666a19f6f6ddb015f1dbbaa47",
+    "reviewed": false
+  },
+  "borrowers.faq.rank.a": {
+    "sourceHash": "352e141ecf8a957c96775c35b2d202a0608b0fae",
+    "reviewed": false
+  },
+  "borrowers.faq.rank.q": {
+    "sourceHash": "b652e274cb6e866e853908421c790ded3af145b5",
+    "reviewed": false
+  },
+  "borrowers.faq.runOff.a": {
+    "sourceHash": "74507c39d91f23f2bf37d4ba7d319f2384046a34",
+    "reviewed": false
+  },
+  "borrowers.faq.runOff.q": {
+    "sourceHash": "356c049a98147869b9620de144689dbf99d6fb90",
+    "reviewed": false
+  },
+  "borrowers.faq.small.a": {
+    "sourceHash": "d05e2846ec7ca0960945a73ff17b4b9c688e45ad",
+    "reviewed": false
+  },
+  "borrowers.faq.small.q": {
+    "sourceHash": "60fe78095ccf4f9f4e74812cd56afe5b77e4d59d",
+    "reviewed": false
+  },
+  "borrowers.faq.terms.q": {
+    "sourceHash": "05ae7627b6eb9735647e3b32fe55ca230d3c3939",
+    "reviewed": false
+  },
+  "borrowers.faq.topUp.a": {
+    "sourceHash": "e83cbf6692feee9c937df197e6abb2be039b27dd",
+    "reviewed": false
+  },
+  "borrowers.faq.topUp.q": {
+    "sourceHash": "d207166f363da9958014d2765435240505ce943d",
+    "reviewed": false
+  },
+  "borrowers.faq.unelected.a": {
+    "sourceHash": "3302a3eee3824ee4b5a6c388ed7f9ed817d4f84d",
+    "reviewed": false
+  },
+  "borrowers.faq.unelected.q": {
+    "sourceHash": "e783fcaf2537c352e2dcea47e7e63cc35fcead11",
+    "reviewed": false
+  },
+  "borrowers.footer": {
+    "sourceHash": "1330047344d1458363e7c0c518b493c54237fc7f",
+    "reviewed": false
+  },
+  "borrowers.halted": {
+    "sourceHash": "2debaf31d94d13df8b9e3010c0ce19bdc00369e7",
+    "reviewed": false
+  },
+  "borrowers.hero.eyebrow": {
+    "sourceHash": "ab93f3c24f1db458dba9170c7aca1fade7437cc6",
+    "reviewed": false
+  },
+  "borrowers.hero.source": {
+    "sourceHash": "09db080be99a4cadbcba320d2fb4fc78824dc6e7",
+    "reviewed": false
+  },
+  "borrowers.hero.sourceMeta": {
+    "sourceHash": "3931a65de45fb84ef02799cc21e3144a66205f4d",
+    "reviewed": false
+  },
+  "borrowers.loading": {
+    "sourceHash": "c0ddf917d49e6739bd6ed647435740acd6a8ec59",
+    "reviewed": false
+  },
+  "borrowers.loans.all": {
+    "sourceHash": "6a72085653e4c5be8c7640c868ef787cbcf063d1",
+    "reviewed": false
+  },
+  "borrowers.loans.empty": {
+    "sourceHash": "a0d6ff13737d72f74f18a8a2b026194f85691e1a",
+    "reviewed": false
+  },
+  "borrowers.loans.eyebrow": {
+    "sourceHash": "848fcfbeb2d3d177bf8c432d9159b9743a7745d0",
+    "reviewed": false
+  },
+  "borrowers.loans.filters": {
+    "sourceHash": "02ee4eaaa7ec7a9da74beee8412ca7dc975e2d0e",
+    "reviewed": false
+  },
+  "borrowers.loans.footer": {
+    "sourceHash": "5900b035255c77b87d88f165f31d30aa9738c59d",
+    "reviewed": false
+  },
+  "borrowers.loans.sorted": {
+    "sourceHash": "a0df5693092fcfc4f52aa1bb6ee93e5b56caa5e8",
+    "reviewed": false
+  },
+  "borrowers.loans.text": {
+    "sourceHash": "f6bb3c153e6942c58f7e7aa492dc05f9e334bbc4",
+    "reviewed": false
+  },
+  "borrowers.loans.title": {
+    "sourceHash": "6fd501b0d5b9e24263cfe9768ced56a218889b99",
+    "reviewed": false
+  },
+  "borrowers.protect.collateral.text": {
+    "sourceHash": "f1086617f0ebd227533dd1f2e00380a8f8ed74c1",
+    "reviewed": false
+  },
+  "borrowers.protect.collateral.textFine": {
+    "sourceHash": "9c6cec098801b74bb87c9aa67a03d7f94d04c47d",
+    "reviewed": false
+  },
+  "borrowers.protect.collateral.title": {
+    "sourceHash": "d969bac29ca19056a593a6c0ae263c4bcf7a52b1",
+    "reviewed": false
+  },
+  "borrowers.protect.deficit": {
+    "sourceHash": "034c73b0f754971e8fad7fe580ed9a896e20f917",
+    "reviewed": false
+  },
+  "borrowers.protect.elector.text": {
+    "sourceHash": "ea75ea91bc1d76b05e1356b49e7fc4a9ea2535bd",
+    "reviewed": false
+  },
+  "borrowers.protect.elector.title": {
+    "sourceHash": "4e59e5c2da01a8887676af52a8d404750533dad9",
+    "reviewed": false
+  },
+  "borrowers.protect.eyebrow": {
+    "sourceHash": "5ed77739425d11d53346aec62ac5cdcd19cd67d4",
+    "reviewed": false
+  },
+  "borrowers.protect.title": {
+    "sourceHash": "1269507f0e5a961a48d1066dbe2c31361aa8d631",
+    "reviewed": false
+  },
+  "borrowers.rewards.callout": {
+    "sourceHash": "24165da72684c32c4f547510df01cca88a105ca9",
+    "reviewed": false
+  },
+  "borrowers.rewards.heading": {
+    "sourceHash": "43ff4c41f488f738f0b6559d7fe432c3083e763f",
+    "reviewed": false
+  },
+  "borrowers.rewards.intro": {
+    "sourceHash": "5f1f53caab454108089a946f36b65f5d7a426cbd",
+    "reviewed": false
+  },
+  "borrowers.rewards.label": {
+    "sourceHash": "e243e127e9ea5ee2781e0b3a937827fbf9371676",
+    "reviewed": false
+  },
+  "borrowers.rewards.step1.text": {
+    "sourceHash": "9218a0acd534d430f878b1ff4c0cd63fb2d0622e",
+    "reviewed": false
+  },
+  "borrowers.rewards.step1.title": {
+    "sourceHash": "92edb082c3ef6ad048975125ca09eb18420ec6c9",
+    "reviewed": false
+  },
+  "borrowers.rewards.step2.text": {
+    "sourceHash": "23fd8d8018645ca5dc8c925c69317382d36862f6",
+    "reviewed": false
+  },
+  "borrowers.rewards.step2.title": {
+    "sourceHash": "71685617eb0a388852b46daa4f3833ae59bbe241",
+    "reviewed": false
+  },
+  "borrowers.rewards.step3.text": {
+    "sourceHash": "5d33e5cabfd5d6a982b227277023db726768225f",
+    "reviewed": false
+  },
+  "borrowers.rewards.step3.title": {
+    "sourceHash": "55b5f13649f97b130b063894df94bab77d002b57",
+    "reviewed": false
+  },
+  "borrowers.rewards.step4.text": {
+    "sourceHash": "9e43e06352702d3dd507d675cf27faae09b37fd6",
+    "reviewed": false
+  },
+  "borrowers.rewards.step4.title": {
+    "sourceHash": "c3c863c30f85dde99af47650e4aa59ffb61b8b8d",
+    "reviewed": false
+  },
+  "borrowers.rewards.step5.text": {
+    "sourceHash": "f8e19a9e654ad7b14aac5e380344d469d65d7e59",
+    "reviewed": false
+  },
+  "borrowers.rewards.step5.title": {
+    "sourceHash": "f8b6f6ce3084fb8e3e47e7f9ed181fe312b7c09e",
+    "reviewed": false
+  },
+  "borrowers.run.docs": {
+    "sourceHash": "1b40e0b2150f749336b2279cec292272af44be5b",
+    "reviewed": false
+  },
+  "borrowers.run.heading": {
+    "sourceHash": "7568af544ea235da3a2d48c0553e71d25f3894af",
+    "reviewed": false
+  },
+  "borrowers.run.program": {
+    "sourceHash": "fffaba9bd91db870f6a45101d58d4d66aba274d7",
+    "reviewed": false
+  },
+  "borrowers.run.text": {
+    "sourceHash": "2673fc3e935ab77db5a145b0444bf5e3cdf48f88",
+    "reviewed": false
+  },
+  "borrowers.seo.description": {
+    "sourceHash": "31b8081a59bc7a58f237137f47c2e7381bc5b4b2",
+    "reviewed": false
+  },
+  "borrowers.seo.title": {
+    "sourceHash": "608b562deaee74a012c7eb5443c6e93a4c747557",
+    "reviewed": false
+  },
+  "borrowers.status.deciding": {
+    "sourceHash": "28142954da0057cb947483322d83f2fc604634b6",
+    "reviewed": false
+  },
+  "borrowers.status.deciding.tip": {
+    "sourceHash": "1e18be831d62ef494eaea10123ee069f3ecf0a60",
+    "reviewed": false
+  },
+  "borrowers.status.held": {
+    "sourceHash": "87807a0b144f30b77de1135caa0bcc395317fae0",
+    "reviewed": false
+  },
+  "borrowers.status.held.tip": {
+    "sourceHash": "fc45714456a7db1a99404645e5ec88002f9bad2e",
+    "reviewed": false
+  },
+  "borrowers.status.returning": {
+    "sourceHash": "89401b77ab3a972d436871c9f48ad8efe1266c50",
+    "reviewed": false
+  },
+  "borrowers.status.returning.tip": {
+    "sourceHash": "6faae73d82de498fc140878278a27805963be6bf",
+    "reviewed": false
+  },
+  "borrowers.status.validating": {
+    "sourceHash": "f61e59d62b7eeb5e38a0d9a680e088c1afbb6f1f",
+    "reviewed": false
+  },
+  "borrowers.status.validating.tip": {
+    "sourceHash": "089ad4a6c03c6345a065474b2d8e1d16a0b173b7",
+    "reviewed": false
+  },
+  "borrowers.status.won": {
+    "sourceHash": "b273fb28770817940a8c1ea6a33b69274996a898",
+    "reviewed": false
+  },
+  "borrowers.status.won.tip": {
+    "sourceHash": "0eed7a643a2791219de8ebe3d63ea16f5fd80548",
+    "reviewed": false
+  },
+  "borrowers.subtitle": {
+    "sourceHash": "016e8a14cec720c8fd24ca6393c8ce7e5babd87d",
+    "reviewed": false
+  },
+  "borrowers.terms.borrowerFeeText": {
+    "sourceHash": "30f196a64a9c1d607b2f3ba0125e25f45738af20",
+    "reviewed": false
+  },
+  "borrowers.terms.close": {
+    "sourceHash": "6e20d3fa8b0fec306623d97e55d288706e71b695",
+    "reviewed": false
+  },
+  "borrowers.terms.collateral": {
+    "sourceHash": "8cf9f31be07baaa565befbf9d53c6614ecfaf88e",
+    "reviewed": false
+  },
+  "borrowers.terms.deficitText": {
+    "sourceHash": "7c154bc917960c7917192ce1bbdd715ad587e33b",
+    "reviewed": false
+  },
+  "borrowers.terms.loan": {
+    "sourceHash": "9ef205581a2893f542e8ec0f3840ec0912cb8d7b",
+    "reviewed": false
+  },
+  "borrowers.terms.minSeatRateText": {
+    "sourceHash": "80fa7e905e70ec83d942ba8fcb5132794ce1c638",
+    "reviewed": false
+  },
+  "borrowers.terms.poolFloorText": {
+    "sourceHash": "e6d2b53a359e07f07d3cc465b9a52a627882630c",
+    "reviewed": false
+  },
+  "borrowers.terms.rewardShareText": {
+    "sourceHash": "3dc128665e5249b73ea44fac581951600a05b158",
+    "reviewed": false
+  },
+  "borrowers.terms.seatRate": {
+    "sourceHash": "bc644b2c59948a8268013e08210a9e5c3425fc01",
+    "reviewed": false
+  },
+  "borrowers.terms.topUp": {
+    "sourceHash": "2a76b21b5cbeebb93c6bfed5ffb66029477b48a2",
+    "reviewed": false
+  },
+  "borrowers.title": {
+    "sourceHash": "1b4e6b099b62608963076c6cee8f464a31ec4a2a",
+    "reviewed": false
+  },
+  "borrowers.unavailable": {
+    "sourceHash": "d1a17af19f5388af9d6596cc0ea7dbb1d739e255",
+    "reviewed": false
+  },
+  "borrowers.unit.gram": {
+    "sourceHash": "ec56273b3f8db7855ae1139a465c1c27ea52932a",
+    "reviewed": false
+  },
+  "borrowers.unit.name": {
+    "sourceHash": "28ede809b1cb9be35c9a4b9a3165b80786e49c0f",
+    "reviewed": false
+  },
+  "borrowers.unit.rate": {
+    "sourceHash": "60a1f283c2ece136a6adb09e6d8c9213cd2c29db",
+    "reviewed": false
+  },
+  "borrowers.who.eyebrow": {
+    "sourceHash": "745f0b1a3eae0d953c1d217be0f9daa1125caa3c",
+    "reviewed": false
+  },
+  "borrowers.who.heading": {
+    "sourceHash": "65402ac4b4077c78e2f52868a706a72d77dbbc35",
+    "reviewed": false
+  },
+  "borrowers.who.stakers.link": {
+    "sourceHash": "cd904d4cad696bfe407cd12b48ee3e7bdb562fc0",
+    "reviewed": false
+  },
+  "borrowers.who.stakers.text": {
+    "sourceHash": "6c884637d6bfc48925dff9479a966d9116273576",
+    "reviewed": false
+  },
+  "borrowers.who.stakers.title": {
+    "sourceHash": "e4ca805f93280c3015a970d3c759336c7ffe28c5",
+    "reviewed": false
+  },
+  "borrowers.who.validators.link": {
+    "sourceHash": "644c16a8a20e1200f0c908ee44918f78f7935f11",
+    "reviewed": false
+  },
+  "borrowers.who.validators.text": {
+    "sourceHash": "5cecdf6f24c1cdad0fba2e58e2811c73d742e2ed",
+    "reviewed": false
+  },
+  "borrowers.who.validators.title": {
+    "sourceHash": "17a9a7000e969649d5002c90b953f5d33a7d0218",
     "reviewed": false
   },
   "club.balances.changeWallet": {
@@ -4436,7 +5104,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/validators.md": {
-    "sourceHash": "a26df8925bb76be771c23b855e1a41b41108b745",
+    "sourceHash": "f0cb1226615324c6f9da66f7c1855aff56c6538c",
     "reviewed": false
   },
   "docs/introduction/liquid-staking.md": {
@@ -5215,6 +5883,10 @@
     "sourceHash": "19e79bfcf466fca544ce7492222f01a3e3bbe23f",
     "reviewed": false
   },
+  "landing.why.apy.link": {
+    "sourceHash": "ef98bdd983df50926c31c6ec35af7e08df82a558",
+    "reviewed": false
+  },
   "landing.why.apy.title": {
     "sourceHash": "2734a093b4385a4387902f69c481e680f01fef22",
     "reviewed": false
@@ -5400,7 +6072,7 @@
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/how-does-hipo-select-validators.md": {
-    "sourceHash": "014eb1d3397b85cbb8f27e111fe89deac62357fe",
+    "sourceHash": "b262c7d96e297cec6e328fa871db2bd2e5b6b5ad",
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/what-happens-if-a-validator-underperforms.md": {
@@ -5733,6 +6405,10 @@
   },
   "site.footer.blog": {
     "sourceHash": "0b9d2b2362bc33581ba11fddcb0cf0590ebd3a7a",
+    "reviewed": false
+  },
+  "site.footer.borrowing": {
+    "sourceHash": "9f5c5c049105183da7266e2fe1a76635ac1e5687",
     "reviewed": false
   },
   "site.footer.compare": {

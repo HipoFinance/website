@@ -121,7 +121,7 @@ const Header = observer(({ model }: Props) => {
         </nav>
 
         <div className='flex min-w-0 items-center gap-4 max-sm:gap-2'>
-          {model.activePage !== 'borrowers' && <LanguageSwitcher model={model} />}
+          <LanguageSwitcher model={model} />
 
           {model.isWalletConnected ? (
             // Below 22.5rem (360px at the default text size, wider when the reader's is larger) the row

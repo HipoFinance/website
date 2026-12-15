@@ -72,7 +72,7 @@ const mainItems: {
     </nav>
 
     <div class='flex min-w-0 items-center gap-4 max-sm:gap-2'>
-      {activePage !== 'borrowers' && <ShellLanguageSwitcher locale={locale} />}
+      <ShellLanguageSwitcher locale={locale} />
 
       <!-- `disabled` on both: these two are mirrors with no handler behind them, and until the
            island replaces them a tap does nothing at all. Left enabled they still registered as

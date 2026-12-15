@@ -4,9 +4,10 @@
 // until the island lands. The figures are read from the chain in the browser, so none is painted here (the
 // hero's "Last read" line appears only after a read, so it is absent here too). Classes are copied from the
 // React page and must stay copied; see ShellHeader.astro.
+import { localeOf } from '../../../i18n/locale.ts'
 import { getT } from '../../../i18n/t.ts'
 
-const { t } = getT('en', ['borrowers'])
+const { t } = getT(localeOf(Astro), ['borrowers'])
 ---
 
 <div class='font-body text-text mx-auto flex w-full max-w-[1232px] min-w-0 flex-col gap-6 px-4 pt-6 pb-8 sm:px-6'>

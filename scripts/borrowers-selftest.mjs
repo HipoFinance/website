@@ -24,7 +24,7 @@ import {
   compareLoans,
   sortLoans,
   auctionViewOf,
-  formatCountdown,
+  countdownParts,
   returningOf,
   nextRoundCapacity,
 } from '../src/components/app/borrowers/borrowers.ts'
@@ -362,11 +362,11 @@ test('auction view: live with an open round or a status 0 probe, results otherwi
 })
 
 test('countdown format', () => {
-  assert.equal(formatCountdown(2 * 86400 + 19 * 3600 + 7 * 60 + 23), '02d 19h 07m 23s')
-  assert.equal(formatCountdown(0), '00d 00h 00m 00s')
-  assert.equal(formatCountdown(-5), '00d 00h 00m 00s')
-  assert.equal(formatCountdown(59.9), '00d 00h 00m 59s')
-  assert.equal(formatCountdown(100 * 86400), '100d 00h 00m 00s')
+  assert.deepEqual(countdownParts(17 * 3600 + 7 * 60 + 23), { h: 17, m: 7, s: 23 })
+  assert.deepEqual(countdownParts(0), { h: 0, m: 0, s: 0 })
+  assert.deepEqual(countdownParts(-5), { h: 0, m: 0, s: 0 })
+  assert.deepEqual(countdownParts(59.9), { h: 0, m: 0, s: 59 })
+  assert.deepEqual(countdownParts(26 * 3600 + 5), { h: 26, m: 0, s: 5 })
 })
 
 console.log(`\n${count} groups passed`)

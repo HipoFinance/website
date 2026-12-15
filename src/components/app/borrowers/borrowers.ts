@@ -273,11 +273,14 @@ export function auctionViewOf(hasOpenRound: boolean, nextRoundStatus: bigint | u
   return nextRoundStatus == null ? 'loading' : 'results'
 }
 
-// "02d 19h 07m 23s": a countdown in whole seconds, never negative; days are always shown.
-export function formatCountdown(seconds: number): string {
+// A countdown in whole seconds as hour, minute and second parts; never negative, hours are not capped at 24.
+export function countdownParts(seconds: number): { h: number; m: number; s: number } {
   const total = Math.max(0, Math.floor(seconds))
-  const two = (n: number) => String(n).padStart(2, '0')
-  return `${two(Math.floor(total / 86400))}d ${two(Math.floor((total % 86400) / 3600))}h ${two(Math.floor((total % 3600) / 60))}m ${two(total % 60)}s`
+  return {
+    h: Math.floor(total / 3600),
+    m: Math.floor((total % 3600) / 60),
+    s: total % 60,
+  }
 }
 
 // ---------------------------------------------------------------------------------- next round capacity

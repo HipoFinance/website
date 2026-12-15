@@ -32,8 +32,8 @@ const Page = {
 }[page]
 
 const locale = localeOf(Astro)
-// /borrowing/ is English-only and unlinked: its title and description live in its own catalog, and the page
-// is noindex with no hreflang (specs/borrowers-page.md).
+// /borrowing/ takes its title and description from its own catalog (specs/borrowers-page.md,
+// specs/borrowing-page-launch.md).
 const borrowers = page === 'borrowers'
 const { t } = getT(locale, [borrowers ? 'borrowers' : 'seo'])
 const seoKey = page === 'club' ? `seo.club.${clubTab}` : borrowers ? 'borrowers.seo' : `seo.${page}`
@@ -48,14 +48,6 @@ const canonicalPath = page === 'club' && clubTab !== 'overview' ? '/club/' : und
 const jsonLd = await shellJsonLd({ page, title, description, locale, path })
 ---
 
-<Layout
-  title={title}
-  description={description}
-  page={page}
-  jsonLd={jsonLd}
-  canonicalPath={canonicalPath}
-  noindex={borrowers}
-  localized={borrowers ? false : undefined}
->
+<Layout title={title} description={description} page={page} jsonLd={jsonLd} canonicalPath={canonicalPath}>
   <Page />
 </Layout>

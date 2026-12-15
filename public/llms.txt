@@ -14,6 +14,7 @@ GitHub smart contracts: https://github.com/HipoFinance/contract
 MCP server (live protocol data for AI clients): https://mcp.hipo.finance/mcp
 HPO page: https://hipo.finance/hpo/
 Hipo vs other liquid staking (0% fee, realized yield): https://hipo.finance/vs/
+GRAM borrowing (validators' live seat-rate auction and active loans): https://hipo.finance/borrowing/
 DAO voting: https://ton.vote/EQBjc5x7yY4XaB4br1n2fOfw3XwrNN5IckvkQHb4vTH8YgTv
 
 ## Core identity

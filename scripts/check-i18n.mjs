@@ -40,9 +40,9 @@ const NOT_CATALOGS = new Set(['meta.json', 'docs-sidebar.json'])
 // Catalogs that exist in English only, for pages that have no `[locale]` twin (the blog; see
 // specs/blog-migration.md). The English file is still validated like any catalog, but its keys are not
 // a translation source: no locale is expected to carry them, and a copy under another locale is an error
-// rather than a translation, because nothing would ever render it. `borrowers` is the page /borrowing/,
-// English-only until it is linked (specs/borrowers-page.md).
-const ENGLISH_ONLY_NAMESPACES = new Set(['blog', 'borrowers'])
+// rather than a translation, because nothing would ever render it. Only `blog` is left; `borrowers`
+// (the page /borrowing/) is translated now that it is linked (specs/borrowing-page-launch.md).
+const ENGLISH_ONLY_NAMESPACES = new Set(['blog'])
 // A key may end in a plural form (`_one`, `_other`, ...), picked at runtime with Intl.PluralRules.
 const KEY_PATTERN = /^[a-z][a-z0-9]*(\.[a-z0-9][a-zA-Z0-9]*)+(_(zero|one|two|few|many|other))?$/
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/

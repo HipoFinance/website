@@ -69,8 +69,8 @@ function merged(locale: string, namespaces: readonly string[]): Catalog {
 const translators = new Map<string, Translator>()
 
 // Astro/build-time translator. Default namespaces: everything except 'app' (the island gets its
-// catalog through getAppCatalog) and 'blog' (English-only; the blog pages ask for it by name; so does
-// /borrowing/, whose 'borrowers' catalog is English-only too). English is always merged in as the fallback.
+// catalog through getAppCatalog) and 'blog' (English-only; the blog pages ask for it by name; so do /club/,
+// /compare/ and /borrowing/ for their own namespaces). English is always merged in as the fallback.
 export function getT(
   locale: Locale,
   namespaces: readonly string[] = NAMESPACES.filter(
@@ -96,4 +96,10 @@ export function getAppCatalog(locale: Locale): Catalog {
 // inlined on Club pages as #i18n-club and merged into /i18n/<locale>.json for the Mini App.
 export function getClubCatalog(locale: Locale): Catalog {
   return merged(locale, ['club'])
+}
+
+// The borrowing page's namespace for a locale, the locale's own keys only (the island bundles the English
+// one), inlined on /borrowing/ pages as #i18n-borrowers.
+export function getBorrowersCatalog(locale: Locale): Catalog {
+  return merged(locale, ['borrowers'])
 }

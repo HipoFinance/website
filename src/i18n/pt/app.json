@@ -194,6 +194,7 @@
   "app.statsPage.marketCap": "Capitalização de mercado",
   "app.statsPage.moreStats": "Mais estatísticas",
   "app.statsPage.compareProtocols": "Comparação com outros protocolos",
+  "app.statsPage.borrowingAuction": "Leilão de empréstimos de GRAM",
   "app.statsPage.onlyGoesUp": "só sobe",
   "app.statsPage.price": "Preço",
   "app.statsPage.rateLabel": "Taxa hGRAM/GRAM",

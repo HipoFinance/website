@@ -436,6 +436,13 @@ const StatsPage = observer(({ model }: Props) => {
         <a className='text-accent hover:text-accent-hover' href={model.localizedPath('/vs/')}>
           {t('app.statsPage.compareProtocols')} <span className='inline-block rtl:-scale-x-100'>→</span>
         </a>
+        {/* /borrowing/ is an island page, but a plain localized href like /vs/ above keeps this a normal link. */}
+        {/* The Mini App (TmaApp) has no borrowing screen, so the link would show the stake form there. */}
+        {!model.isTelegram && (
+          <a className='text-accent hover:text-accent-hover' href={model.localizedPath('/borrowing/')}>
+            {t('app.statsPage.borrowingAuction')} <span className='inline-block rtl:-scale-x-100'>→</span>
+          </a>
+        )}
       </div>
     </div>
   )
