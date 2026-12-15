@@ -24,6 +24,9 @@ const TmaHeader = observer(({ model }: Props) => {
     title = t('app.nav.defi')
   } else if (model.activePage === 'hpo') {
     title = t('app.nav.hpo')
+  } else if (model.activePage === 'borrowers') {
+    // The Stats link's own words, which every locale has in app.json (specs/borrowing-in-mini-app.md).
+    title = t('app.statsPage.borrowingAuction')
   }
 
   // Stake leaves its own <h1> out in the Mini App (StakeUnstake.tsx), and the Club's <h1> lives in its desktop

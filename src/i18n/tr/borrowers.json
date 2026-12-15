@@ -164,5 +164,6 @@
   "borrowers.run.text": "Hipo'nun borç alan programı her turda sizin yerinize teklif verir. <code>borrow.max_seat_rate</code> değerini, yani ödünç alınan her milyon GRAM için ödemeyi kabul ettiğiniz en yüksek tutarı belirleyene kadar hiçbir şey göndermez. README'si tekliflerin nasıl sıralandığını ve nasıl fiyatlanacağını anlatır.",
   "borrowers.run.program": "Borç alan programı",
   "borrowers.run.docs": "Validatör belgeleri",
-  "borrowers.footer": "Rakamlar, tarayıcınızda TON zincirindeki hazine sözleşmesinden okunur. Yaklaşık her 10 saniyede bir güncellenir."
+  "borrowers.footer": "Rakamlar, tarayıcınızda TON zincirindeki hazine sözleşmesinden okunur. Yaklaşık her 10 saniyede bir güncellenir.",
+  "borrowers.tma.website": "Web sitesindeki tam sayfa"
 }

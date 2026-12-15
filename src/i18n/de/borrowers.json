@@ -164,5 +164,6 @@
   "borrowers.run.text": "Hipos Borrower-Programm bietet in jeder Runde für Sie. Es sendet nichts, bis Sie <code>borrow.max_seat_rate</code> setzen, das Meiste, was Sie pro Million verliehene GRAM zu zahlen bereit sind. Seine README erklärt, wie Gebote gereiht werden und wie man eines bepreist.",
   "borrowers.run.program": "Borrower-Programm",
   "borrowers.run.docs": "Validator-Doku",
-  "borrowers.footer": "Die Zahlen werden in Ihrem Browser aus dem Treasury-Contract auf der TON-Chain gelesen. Sie aktualisieren sich etwa alle 10 Sekunden."
+  "borrowers.footer": "Die Zahlen werden in Ihrem Browser aus dem Treasury-Contract auf der TON-Chain gelesen. Sie aktualisieren sich etwa alle 10 Sekunden.",
+  "borrowers.tma.website": "Die vollständige Seite auf der Website"
 }

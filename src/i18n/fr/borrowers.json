@@ -164,5 +164,6 @@
   "borrowers.run.text": "Le programme d’emprunteur de Hipo enchérit pour toi à chaque cycle. Il n’envoie rien tant que tu n’as pas défini <code>borrow.max_seat_rate</code>, le maximum que tu acceptes de payer par million de GRAM prêtés. Son README explique comment les offres sont classées et comment en fixer le prix.",
   "borrowers.run.program": "Programme d’emprunteur",
   "borrowers.run.docs": "Documentation validateurs",
-  "borrowers.footer": "Les chiffres sont lus dans ton navigateur, depuis le contrat de trésorerie sur la chaîne TON. Ils se mettent à jour environ toutes les 10 secondes."
+  "borrowers.footer": "Les chiffres sont lus dans ton navigateur, depuis le contrat de trésorerie sur la chaîne TON. Ils se mettent à jour environ toutes les 10 secondes.",
+  "borrowers.tma.website": "La page complète sur le site"
 }

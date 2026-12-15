@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 import { isAppPath, Model } from '../Model'
 import { openOutside } from './telegram'
+import BorrowersLoader from '../BorrowersLoader.tsx'
 import TmaHeader from './TmaHeader.tsx'
 import TmaTabs from './TmaTabs.tsx'
 import StakeUnstake from '../StakeUnstake.tsx'
@@ -87,6 +88,12 @@ const TmaApp = observer(({ model }: Props) => {
     if (url.protocol !== 'https:' && url.protocol !== 'http:') {
       return
     }
+    // An app page meant for the browser, such as the full /borrowing/ page.
+    if (anchor.dataset.openOutside != null) {
+      event.preventDefault()
+      openOutside(model.tmaMode, url.href)
+      return
+    }
     if (url.origin === window.location.origin && isAppPath(url.pathname)) {
       return
     }
@@ -132,6 +139,9 @@ const TmaApp = observer(({ model }: Props) => {
     page = <ClubLoader model={model} />
   } else if (activePage === 'stats') {
     page = <StatsPage model={model} />
+  } else if (activePage === 'borrowers') {
+    // The live half only; the static half is hidden in the Mini App and reached through the website link (specs/borrowing-in-mini-app.md).
+    page = <BorrowersLoader model={model} />
   } else if (activePage === 'hpo') {
     // No React children: the effect above fills it.
     page = <div ref={hostRef} />

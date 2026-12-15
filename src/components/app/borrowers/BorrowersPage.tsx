@@ -1028,6 +1028,17 @@ const BorrowersPage = observer(({ model }: Props) => {
 
   return (
     <div className='font-body text-text mx-auto flex w-full max-w-[1232px] min-w-0 flex-col gap-6 px-4 pt-6 pb-8 sm:px-6'>
+      {model.isTelegram && (
+        <a
+          className='text-accent hover:text-accent-hover text-small self-start font-semibold'
+          href={model.localizedPath('/stats/')}
+        >
+          <span className='inline-block rtl:-scale-x-100' aria-hidden='true'>
+            ←
+          </span>{' '}
+          {t('app.nav.stats')}
+        </a>
+      )}
       <div className='flex flex-col gap-4 pb-3 md:flex-row md:items-end md:justify-between'>
         <div className='min-w-0'>
           <div className={eyebrowClass + ' pb-2'}>{t('borrowers.hero.eyebrow')}</div>
@@ -1044,6 +1055,18 @@ const BorrowersPage = observer(({ model }: Props) => {
       </div>
       {body}
       <p className='text-text-faint text-label'>{t('borrowers.footer')}</p>
+      {model.isTelegram && (
+        <a
+          data-open-outside=''
+          className='text-accent hover:text-accent-hover text-small self-start font-semibold'
+          href={window.location.origin + model.localizedPath('/borrowing/')}
+        >
+          {t('borrowers.tma.website')}{' '}
+          <span className='inline-block rtl:-scale-x-100' aria-hidden='true'>
+            ↗
+          </span>
+        </a>
+      )}
     </div>
   )
 })

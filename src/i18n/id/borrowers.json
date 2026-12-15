@@ -164,5 +164,6 @@
   "borrowers.run.text": "Program peminjam Hipo menawar untuk Anda di setiap putaran. Program tidak mengirim apa pun sampai Anda menetapkan <code>borrow.max_seat_rate</code>, jumlah tertinggi yang Anda setujui per sejuta GRAM yang dipinjamkan. README-nya menjelaskan cara penawaran diurutkan dan cara menentukan harganya.",
   "borrowers.run.program": "Program peminjam",
   "borrowers.run.docs": "Dokumen validator",
-  "borrowers.footer": "Angka dibaca di browser Anda dari kontrak treasury di chain TON. Diperbarui sekitar setiap 10 detik."
+  "borrowers.footer": "Angka dibaca di browser Anda dari kontrak treasury di chain TON. Diperbarui sekitar setiap 10 detik.",
+  "borrowers.tma.website": "Halaman lengkap di situs web"
 }

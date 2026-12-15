@@ -164,5 +164,6 @@
   "borrowers.run.text": "Hipo's borrower program bids for you each round. It sends nothing until you set <code>borrow.max_seat_rate</code>, the most you agree to pay per million GRAM lent. Its README explains how bids are ranked and how to price one.",
   "borrowers.run.program": "Borrower program",
   "borrowers.run.docs": "Validator docs",
-  "borrowers.footer": "Figures are read in your browser from the treasury contract on the TON chain. They update about every 10 seconds."
+  "borrowers.footer": "Figures are read in your browser from the treasury contract on the TON chain. They update about every 10 seconds.",
+  "borrowers.tma.website": "The full page on the website"
 }

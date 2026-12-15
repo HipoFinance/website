@@ -164,5 +164,6 @@
   "borrowers.run.text": "El programa de prestatarios de Hipo puja por ti en cada ronda. No envía nada hasta que fijas <code>borrow.max_seat_rate</code>, lo máximo que aceptas pagar por millón de GRAM prestado. Su README explica cómo se ordenan las pujas y cómo fijar el precio de una.",
   "borrowers.run.program": "Programa de prestatarios",
   "borrowers.run.docs": "Documentación para validadores",
-  "borrowers.footer": "Las cifras se leen en tu navegador del contrato de tesorería en la cadena TON. Se actualizan cada 10 segundos aproximadamente."
+  "borrowers.footer": "Las cifras se leen en tu navegador del contrato de tesorería en la cadena TON. Se actualizan cada 10 segundos aproximadamente.",
+  "borrowers.tma.website": "La página completa en el sitio web"
 }
