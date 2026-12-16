@@ -16,6 +16,7 @@ import rehypeDocsHomeCards from './src/i18n/rehype-docs-home-cards.mjs'
 import rehypeYoutubeFacade from './src/lib/rehype-youtube-facade.mjs'
 import modulepreload from './src/integrations/modulepreload.mjs'
 import prefetchWhenSettled from './src/integrations/prefetch-when-settled.mjs'
+import partytown from './src/integrations/partytown.mjs'
 
 // Sitemap groups: the five dApp shell pages, the docs, and everything else (home, FAQ, HPO, verify,
 // vs, and any future top-level page) — in every indexable locale. The blog is English-only, so its
@@ -587,6 +588,7 @@ export default defineConfig({
     assertSitemapWritten(),
     warnSeoDescriptions(),
     prefetchWhenSettled(),
+    partytown(),
     modulepreload(),
     starlight({
       // Starlight's site title and logo are no longer rendered on docs pages (the site header replaces

@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-16 — Google Analytics runs off the main thread
+
+- gtag.js now runs in a Partytown web worker (`@qwik.dev/partytown`, pinned to 1.0.6, MIT, no dependencies of its own; its files are served from our own `/~partytown/`, and its service worker's scope is that folder only). On a slow phone it was about 0.7 s of blocked main thread on every page. A/B on the slow-phone profile, five runs each, long-task time: home 860 → 329 ms, `/faq/` 865 → 289 ms, `/stake/` 1215 → 632 ms; first paint moved by +8, +32 and −4 ms. Pages are also about 0.8 KB gzipped smaller, because the comments of the inline script moved to the component's frontmatter.
+- `window.gtag` only queues now; the calls go to the worker through one forwarded function, `hipoGaDrain`. Forwarding `dataLayer.push` itself sent nothing, because gtag.js ignores entries that are not real `arguments` objects. Partytown's iframe and our scripts sit in `<html>`, out of reach of the ClientRouter's swaps, and carry `data-astro-exec` so the router does not run them a second time; both faults lost hits in testing or review. If Partytown's loader file fails to load, gtag.js loads on the page instead.
+- Hit counts checked locally through CDP, with nothing sent to Google: one page view per load and per in-app page change, early and late and on a slow phone, `wallet_connect`, `blog_scroll_75`, the Mini App's `hipo_platform`, and the fallback to the main thread when there is no service worker or the page is in an iframe (Telegram's web clients). The GA4 setting "page changes based on browser history events" must stay on, as before.
+- Declined: the `@astrojs/partytown` integration, which puts its snippet on every page and host; inlining Partytown's loader, which added about 60 ms to the home page's first paint. Left open, as a separate change: the dependency update (Astro 7 and the rest) that `npm audit` asks for. [Spec](specs/analytics-off-the-main-thread.md).
+
 ## 2026-12-16 — Persian pages preload their headline font
 
 - `FontPreload.astro` now preloads Lalezar (51 KB) beside Vazirmatn on Persian pages. Without it the headline face landed about 0.8 s after the first paint on a slow phone and moved the home page's hero and stat cards: a layout shift of 0.105, over Google's 0.1, the only page of 16 measured above it. A/B on the slow-phone profile, five runs each: 0.101–0.122 before, 0.045 after; first paint about 70 ms later (median 1020 → 1092 ms). The budget goes from about 90 KB to 96 KB for Persian only.
