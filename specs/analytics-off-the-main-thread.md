@@ -1,6 +1,6 @@
 # Google Analytics off the main thread
 
-**Status:** approved
+**Status:** implemented
 
 ## Goal
 
@@ -152,8 +152,9 @@ of `g/collect` hits, and again on the live site after the push.
 - [x] The service worker's scope is `/~partytown/` and no request outside it is answered by it
       (checked through CDP's `ServiceWorker` domain and the network log).
 - [x] The Telegram Mini App view (`?tma=1`) sends its page view with `hipo_platform=telegram_mini_app`.
-- [ ] After the push, GA4 Realtime shows page views from the live site within minutes (Behrang checks
-      in GA admin).
+- [x] After the push, GA4 Realtime shows page views from the live site within minutes (Behrang checks
+      in GA admin). Checked 2026-12-16 after 47fadef, with the history setting off: switching between
+      `/fa/stake/` and `/fa/unstake/` on a phone showed both pages, one user, 11 and 13 views.
 
 ## Risks & rollback
 
