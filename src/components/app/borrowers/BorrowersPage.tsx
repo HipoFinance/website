@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { Activity, Clock, HandCoins, Layers } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
 import { makeT, type Catalog } from '../../../i18n/make-t.ts'
@@ -122,8 +122,6 @@ const STATUS_CLASS: Record<string, string> = {
 const STATUS_ORDER: LoanStatus[] = ['won', 'validating', 'held', 'returning', 'deciding']
 
 // A value the treasury did not return.
-type PickedView = Exclude<AuctionView, 'loading'>
-
 const NONE = '—'
 
 // ------------------------------------------------------------------------------------------ pieces
@@ -303,7 +301,6 @@ const BorrowersPage = observer(({ model }: Props) => {
   const [triedAuction, setTriedAuction] = useState<bigint | undefined>()
   const [balanceTried, setBalanceTried] = useState<bigint | undefined>()
   const [feeTried, setFeeTried] = useState<bigint | undefined>()
-  const [picked, setPicked] = useState<{ base: AuctionView; view: PickedView } | undefined>()
   const [loanFilter, setLoanFilter] = useState<LoanStatus | 'all'>('all')
   const [fine, setFine] = useState<bigint | undefined>()
   useEffect(() => {
@@ -360,15 +357,12 @@ const BorrowersPage = observer(({ model }: Props) => {
   // The round that takes bids: the open one, or the next one when nobody has bid yet (status 0). Its capacity
   // estimate is read the same way, with no bids.
   const bidSince = openSince ?? (auction?.status === 0n ? askSince : undefined)
-  // Which half of the auction box shows by itself: loading until the probe answers when no round is open.
-  const auto: AuctionView =
+  // Which auction the box shows: the one taking bids, or the newest decided one until the next takes bids;
+  // loading until the probe answers when no round is open.
+  const view: AuctionView =
     open == null && askSince == null
       ? 'results'
       : auctionViewOf(open != null, open == null ? auction?.status : undefined)
-  // A reader's pick holds only while this stays the same.
-  useEffect(() => {
-    setPicked((current) => (current != null && current.base !== auto ? undefined : current))
-  }, [auto])
   // The reads behind "GRAM available next round": the treasury's balance and its request fee, only while a
   // round takes bids. The balance is read at every block the state is read at, and V is computed only from a
   // balance of the same block as the state, so a settling round's stake is never counted twice or not at all.
@@ -551,14 +545,7 @@ const BorrowersPage = observer(({ model }: Props) => {
       }
     }
 
-    // Which half of the auction box shows: the page's choice, or the reader's until the choice changes.
-    const view: AuctionView = picked != null && picked.base === auto ? picked.view : auto
-    const tabs: [PickedView, string][] = [
-      ['live', t('borrowers.auction.tabLive')],
-      ['results', t('borrowers.auction.tabResults')],
-    ]
-
-    const countdownBox = (label: string, big: string, note: string, scheduled?: string) => (
+    const countdownBox = (label: string, big: ReactNode, note: string, scheduled?: string) => (
       <div className='bg-surface-deep rounded-card flex min-w-0 flex-col gap-2 p-5 sm:p-6'>
         <span className='text-caption text-text-muted font-semibold tracking-wide uppercase'>{label}</span>
         <div
@@ -572,14 +559,17 @@ const BorrowersPage = observer(({ model }: Props) => {
         {scheduled != null && <p className='text-text-faint text-label'>{scheduled}</p>}
       </div>
     )
-    const tile = (label: string, value: ReactNode, unit?: string) => (
+    // A figure with its label; a long unit (the seat rate's) goes on a line of its own, so it never wraps
+    // inside the figure in a narrow tile.
+    const tile = (label: string, value: ReactNode, unit?: string, unitBelow = false) => (
       <div key={label} className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1 p-4'>
         <div className='text-label text-text-muted'>{label}</div>
         <div className='text-text num text-title-sm font-semibold'>
           {value}
-          {unit != null && ' '}
-          {unit != null && <span className='text-text-muted text-label font-medium'>{unit}</span>}
+          {unit != null && !unitBelow && ' '}
+          {unit != null && !unitBelow && <span className='text-text-muted text-label font-medium'>{unit}</span>}
         </div>
+        {unit != null && unitBelow && <div className='text-text-faint text-caption leading-snug'>{unit}</div>}
       </div>
     )
     const panelTitle = (title: string, meta: string) => (
@@ -589,219 +579,322 @@ const BorrowersPage = observer(({ model }: Props) => {
       </div>
     )
 
-    let liveView: ReactNode
-    {
-      let countdown: ReactNode
-      if (auction != null && closeAt != null && now < closeAt) {
-        countdown = countdownBox(
-          t('borrowers.auction.closesIn'),
-          countdownText(model, closeAt - now),
-          t('borrowers.auction.softClose'),
-          t('borrowers.auction.closesAt', { date: dateTime(BigInt(closeAt)) }),
-        )
-      } else if (auction != null && closeAt != null) {
-        const chooseAt = Number(auction.participateSince)
-        countdown = countdownBox(
-          t('borrowers.auction.choosesIn'),
-          countdownText(model, chooseAt - now),
-          t('borrowers.auction.closed'),
-          t('borrowers.auction.choosesAt', { date: dateTime(auction.participateSince) }),
-        )
-      } else {
-        countdown = countdownBox(t('borrowers.auction.closesIn'), NONE, t('borrowers.auction.softClose'))
+    // One auction at a time, and where it is in its cycle. Each round has one auction, held during the round
+    // before it:
+    //   bidding  - from the previous round's start, new bids until the close; the countdown runs to the close
+    //   frozen   - from the close until the loans are chosen, a borrower may only shrink its bid
+    //   choosing - the treasury is choosing the loans (the round is distributing)
+    //   decided  - the loans are chosen and the round has not started; when it starts, the next auction opens
+    //   started  - a decided round that has started with no next auction yet (not expected; shown plainly)
+    type Phase = 'bidding' | 'frozen' | 'choosing' | 'decided' | 'started'
+    let phase: Phase | undefined
+    let auctionSince: bigint | undefined
+    if (view === 'live') {
+      auctionSince = bidSince ?? askSince
+      phase = closeAt != null && now >= closeAt ? 'frozen' : 'bidding'
+    } else if (view === 'results' && newest != null) {
+      auctionSince = newest.since
+      phase = newest.state === 1 ? 'choosing' : Number(newest.since) > now ? 'decided' : 'started'
+    }
+    // Without the close, whether bidding is open or closed is not known: no pill and no current step, rather
+    // than "Bidding open" flipping to "Bidding closed" when the read lands, or staying wrong when it fails. The
+    // countdown pulses while the read is on its way and shows a dash once it has failed.
+    const closeUnknown = view === 'live' && closeAt == null
+    const closePending = closeUnknown && auction == null && triedAuction !== askSince
+    // The decided round the results describe: the auction's own in the decided phases, the one before it while
+    // the next auction takes bids.
+    const decided = newest != null && newest.state !== 1 ? newest : undefined
+    const previous = auctionSince == null ? undefined : rounds.filter((r) => r.since < auctionSince).pop()
+    const choosesAt = view === 'live' && auction != null && auction.status !== 2n ? auction.participateSince : undefined
+
+    // The steps of the cycle, each with the time it starts where the treasury tells it: bidding opens when the
+    // round before starts (one round length before, if nobody bid on that round and it is not in the list), the
+    // close and the choice come from get_auction_close (zero once the auction is past bidding), and the round's own
+    // start ends the cycle.
+    const stepIndex = { bidding: 0, frozen: 1, choosing: 2, decided: 2, started: 3 }[phase ?? 'bidding']
+    const steps: [string, bigint | undefined][] = [
+      [
+        t('borrowers.auction.stepBidding'),
+        auctionSince == null
+          ? undefined
+          : previous != null && auctionSince - previous.since <= 65536n
+            ? previous.since
+            : auctionSince - 65536n,
+      ],
+      [t('borrowers.auction.stepFrozen'), closeAt != null && view === 'live' ? BigInt(closeAt) : undefined],
+      [t('borrowers.auction.stepChosen'), choosesAt],
+      [t('borrowers.auction.stepStarts'), auctionSince],
+    ]
+    const timeline = (
+      <ol className='grid grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-4' aria-label={t('borrowers.auction.stepsLabel')}>
+        {steps.map(([label, at], index) => {
+          const done = !closeUnknown && index < stepIndex
+          const current = !closeUnknown && index === stepIndex
+          return (
+            <li
+              key={label}
+              aria-current={current ? 'step' : undefined}
+              className='flex min-w-0 flex-row items-start gap-3 sm:flex-col sm:gap-2'
+            >
+              <span className='flex flex-row items-center gap-2 sm:w-full'>
+                <span
+                  className={
+                    'grid size-5 shrink-0 place-items-center rounded-full border text-[0.6875rem] font-bold ' +
+                    (current
+                      ? 'bg-accent-fill text-on-accent border-transparent'
+                      : done
+                        ? 'border-border-strong bg-surface-raised text-text-muted'
+                        : 'border-border-control text-text-faint')
+                  }
+                  aria-hidden='true'
+                >
+                  {done ? '✓' : model.formatNumber(index + 1, { maximumFractionDigits: 0 })}
+                </span>
+                <span
+                  className={'hidden h-px flex-1 sm:block ' + (index === steps.length - 1 ? 'opacity-0' : 'bg-border')}
+                  aria-hidden='true'
+                ></span>
+              </span>
+              <span className='flex min-w-0 flex-col'>
+                <span
+                  className={
+                    'text-small ' + (current ? 'text-text font-semibold' : done ? 'text-text-muted' : 'text-text-faint')
+                  }
+                >
+                  {label}
+                </span>
+                <span className='text-text-faint text-label num'>{at != null && at > 0n ? dateTime(at) : NONE}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    )
+
+    // The countdown to the next step.
+    let countdown: ReactNode = null
+    if (phase === 'bidding') {
+      countdown =
+        closeAt != null
+          ? countdownBox(
+              t('borrowers.auction.closesIn'),
+              countdownText(model, closeAt - now),
+              t('borrowers.auction.softClose'),
+            )
+          : countdownBox(
+              t('borrowers.auction.closesIn'),
+              closePending ? pendingBar('w-40') : NONE,
+              t('borrowers.auction.softClose'),
+            )
+    } else if (phase === 'frozen' && choosesAt != null) {
+      countdown = countdownBox(
+        t('borrowers.auction.choosesIn'),
+        countdownText(model, Number(choosesAt) - now),
+        t('borrowers.auction.closed'),
+      )
+    } else if ((phase === 'choosing' || phase === 'decided') && auctionSince != null) {
+      countdown = countdownBox(
+        t('borrowers.auction.nextOpensIn'),
+        countdownText(model, Number(auctionSince) - now),
+        phase === 'choosing' ? t('borrowers.auction.choosingNote') : t('borrowers.auction.decidedNote'),
+      )
+    } else if (phase === 'started' && auctionSince != null) {
+      countdown = countdownBox(
+        t('borrowers.auction.roundStarted'),
+        dateTime(auctionSince),
+        t('borrowers.auction.resultsNote'),
+      )
+    }
+
+    // A jump to the active loans, filtered to one status: the winners of a decided round are listed there.
+    const showLoans = (status: LoanStatus) => (
+      <button
+        type='button'
+        className='text-accent text-small font-semibold underline-offset-2 hover:underline'
+        onClick={() => {
+          setLoanFilter(status)
+          document.getElementById('active-loans')?.scrollIntoView({
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'start',
+          })
+        }}
+      >
+        {t('borrowers.auction.seeLoans')}
+      </button>
+    )
+    const decidedFigures = (round: Round) => {
+      const wins = totalsOf(round.loans)
+      const low = lowestSeatRateHundredths(round.loans)
+      const high = highestSeatRateHundredths(round.loans)
+      return {
+        count: model.formatNumber(round.loans.length, { maximumFractionDigits: 0 }),
+        lent: compact(wins.lent),
+        rates:
+          low == null || high == null
+            ? NONE
+            : low === high
+              ? hundredths(low)
+              : hundredths(low) + '–' + hundredths(high),
       }
-      liveView = (
-        <div className='flex flex-col gap-5'>
+    }
+
+    let auctionMain: ReactNode = null
+    if (phase === 'bidding' || phase === 'frozen') {
+      auctionMain = (
+        <>
           <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'>
             {countdown}
-            <div className='grid grid-cols-2 gap-3'>
-              {tile(t('borrowers.auction.requested'), compact(requested), t('borrowers.unit.name'))}
-              {tile(
-                t('borrowers.auction.available'),
-                capacityPending ? pendingBar('w-20') : capacity != null ? '≈ ' + compact(capacity) : NONE,
-                !capacityPending && capacity != null ? t('borrowers.unit.name') : undefined,
-              )}
+            <div className='grid grid-cols-3 gap-3'>
+              <div className='bg-surface-raised rounded-tile col-span-3 flex min-w-0 flex-col gap-3 p-4'>
+                <div className='flex flex-row flex-wrap items-end justify-between gap-2'>
+                  <div className='flex min-w-0 flex-col gap-1'>
+                    <div className='text-label text-text-muted'>{t('borrowers.auction.demand')}</div>
+                    <div className='text-text num text-title-sm font-semibold'>
+                      {capacityPending ? pendingBar('w-16') : demand != null ? model.formatPercent(demand, 0) : NONE}
+                    </div>
+                  </div>
+                  <div className='text-text-muted num text-small'>
+                    {t('borrowers.auction.requestedOf', { amount: compactGram(requested) })}
+                    {' · '}
+                    {capacityPending
+                      ? pendingBar('w-20')
+                      : capacity != null
+                        ? t('borrowers.auction.availableOf', { amount: '≈\u00a0' + compactGram(capacity) })
+                        : t('borrowers.auction.availableOf', { amount: NONE })}
+                  </div>
+                </div>
+                <div
+                  className='bg-border rounded-bar h-2 overflow-hidden'
+                  role={demand != null ? 'img' : undefined}
+                  aria-label={
+                    demand != null
+                      ? t('borrowers.auction.barLabel', { percent: model.formatPercent(demand, 0) })
+                      : undefined
+                  }
+                >
+                  {demand != null && (
+                    <div className='bg-accent-fill h-full' style={{ width: Math.min(100, demand * 100) + '%' }}></div>
+                  )}
+                </div>
+              </div>
+              {tile(t('borrowers.auction.bids'), model.formatNumber(open?.bids.length ?? 0))}
               {tile(
                 t('borrowers.auction.highestRate'),
                 highest != null ? hundredths(highest) : NONE,
                 highest != null ? t('borrowers.unit.rate') : undefined,
+                true,
               )}
               {tile(
                 t('borrowers.auction.minRate'),
                 minSeatText,
                 minSeat != null ? t('borrowers.unit.rate') : undefined,
+                true,
               )}
             </div>
           </div>
-          <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'>
-            <div className='flex min-w-0 flex-col gap-3'>
-              {panelTitle(t('borrowers.auction.bidsTitle'), t('borrowers.auction.bidsMeta'))}
-              {open == null || open.bids.length === 0 ? (
-                <p className='text-text-muted text-sm'>
-                  {open == null
-                    ? t('borrowers.auction.emptyNone')
-                    : t('borrowers.auction.empty', { date: dateTime(open.since) })}
-                </p>
-              ) : (
-                <DataTable
-                  rows={open.bids}
-                  rowKey={(row) => String(row.key)}
-                  columns={[
-                    {
-                      label: t('borrowers.col.rank'),
-                      render: (_row, index) => (
-                        <span className='text-text-muted num'>
-                          {'#' + model.formatNumber(index + 1, { maximumFractionDigits: 0 })}
-                        </span>
-                      ),
-                    },
-                    {
-                      label: t('borrowers.col.borrower'),
-                      cardTop: true,
-                      render: (row) => <AddressLink hash={row.key} />,
-                    },
-                    { label: t('borrowers.col.requested'), render: (row) => short(row.loan) },
-                    {
-                      label: t('borrowers.col.seatRate'),
-                      render: (row) => rateCell(rateOf(row.seatFee, row.rateBase)),
-                    },
-                  ]}
-                />
-              )}
-            </div>
-            <aside className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-4 p-4 sm:p-5'>
-              <h4 className='text-text font-semibold'>{t('borrowers.auction.competition')}</h4>
-              {demand != null && (
-                <>
-                  <div className='flex flex-row flex-wrap items-end justify-between gap-2'>
-                    <div>
-                      <div className='font-display font-heading num text-text text-display-sm'>
-                        {model.formatPercent(demand, 0)}
-                      </div>
-                      <div className='text-text-muted text-label'>{t('borrowers.auction.demand')}</div>
-                    </div>
-                    <div className='text-text-muted num text-small font-medium'>
-                      {t('borrowers.auction.ratio', {
-                        value: model.formatNumber(demand, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
-                      })}
-                    </div>
-                  </div>
-                  <div
-                    className='bg-border rounded-bar h-2 overflow-hidden'
-                    role='img'
-                    aria-label={t('borrowers.auction.barLabel', { percent: model.formatPercent(demand, 0) })}
-                  >
-                    <div className='bg-accent-fill h-full' style={{ width: Math.min(100, demand * 100) + '%' }}></div>
-                  </div>
-                </>
-              )}
-              {capacity != null && (
-                <div className='text-text-muted text-label num flex flex-row flex-wrap justify-between gap-x-3'>
-                  <span>{t('borrowers.auction.requestedOf', { amount: compactGram(requested) })}</span>
-                  <span>{t('borrowers.auction.availableOf', { amount: '≈ ' + compactGram(capacity) })}</span>
-                </div>
-              )}
-              <dl className='text-small flex flex-col gap-2'>
-                {[
-                  [t('borrowers.auction.bids'), model.formatNumber(open?.bids.length ?? 0)],
-                  [
-                    t('borrowers.auction.highestRate'),
-                    highest != null ? hundredths(highest) + ' ' + t('borrowers.unit.rate') : NONE,
-                  ],
-                  [
-                    t('borrowers.auction.minRate'),
-                    minSeat != null ? minSeatText + ' ' + t('borrowers.unit.rate') : NONE,
-                  ],
-                ].map(([label, value]) => (
-                  <div key={label} className='flex flex-row flex-wrap justify-between gap-x-3'>
-                    <dt className='text-text-muted'>{label}</dt>
-                    <dd className='num text-text font-semibold'>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className='text-text-faint text-label'>{t('borrowers.auction.rateNote')}</p>
-            </aside>
+          <div className='flex min-w-0 flex-col gap-3'>
+            {panelTitle(t('borrowers.auction.bidsTitle'), t('borrowers.auction.bidsMeta'))}
+            {open == null || open.bids.length === 0 ? (
+              <p className='text-text-muted text-sm'>
+                {open == null
+                  ? t('borrowers.auction.emptyNone')
+                  : t('borrowers.auction.empty', { date: dateTime(open.since) })}
+              </p>
+            ) : (
+              <DataTable
+                rows={open.bids}
+                rowKey={(row) => String(row.key)}
+                columns={[
+                  {
+                    label: t('borrowers.col.rank'),
+                    render: (_row, index) => (
+                      <span className='text-text-muted num'>
+                        {'#' + model.formatNumber(index + 1, { maximumFractionDigits: 0 })}
+                      </span>
+                    ),
+                  },
+                  {
+                    label: t('borrowers.col.borrower'),
+                    cardTop: true,
+                    render: (row) => <AddressLink hash={row.key} />,
+                  },
+                  { label: t('borrowers.col.requested'), render: (row) => short(row.loan) },
+                  {
+                    label: t('borrowers.col.seatRate'),
+                    render: (row) => rateCell(rateOf(row.seatFee, row.rateBase)),
+                  },
+                ]}
+              />
+            )}
+            <p className='text-text-faint text-label'>{t('borrowers.auction.rateNote')}</p>
           </div>
+          {decided != null && (
+            <div className='bg-surface-raised rounded-tile flex min-w-0 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4'>
+              <div className='flex min-w-0 flex-col gap-1'>
+                <span className='text-label text-text-muted'>
+                  {t('borrowers.auction.lastTitle', { date: dateTime(decided.since) })}
+                </span>
+                <span className='text-small text-text num'>
+                  {(() => {
+                    const f = decidedFigures(decided)
+                    return t('borrowers.auction.lastLine', { count: f.count, lent: f.lent, rates: f.rates })
+                  })()}
+                </span>
+              </div>
+              {decided.loans.length > 0 &&
+                loanStatusOf(decided.state) != null &&
+                showLoans(loanStatusOf(decided.state)!)}
+            </div>
+          )}
+        </>
+      )
+    } else if (phase === 'choosing') {
+      auctionMain = (
+        <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'>
+          {countdown}
+          <p className='text-text-muted bg-surface-raised rounded-tile p-4 text-sm'>
+            {t('borrowers.auction.choosing')}
+          </p>
         </div>
       )
-    }
-
-    let resultsView: ReactNode
-    if (newest == null) {
-      resultsView = <p className='text-text-muted text-sm'>{t('borrowers.auction.noRound')}</p>
-    } else {
-      const startsIn = Number(newest.since) - now
-      const countdown =
-        startsIn > 0
-          ? countdownBox(
-              t('borrowers.auction.nextOpensIn'),
-              countdownText(model, startsIn),
-              t('borrowers.auction.resultsNote'),
-              t('borrowers.auction.opensAt', { date: dateTime(newest.since) }),
-            )
-          : countdownBox(
-              t('borrowers.auction.roundStarted'),
-              dateTime(newest.since),
-              t('borrowers.auction.resultsNote'),
-            )
-      const winners = newest.loans
-      const wins = totalsOf(winners)
-      const topRate = highestSeatRateHundredths(winners)
-      const lowRate = lowestSeatRateHundredths(winners)
-      resultsView = (
-        <div className='flex flex-col gap-5'>
-          <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'>
-            {countdown}
-            {newest.state !== 1 && (
-              <div className='grid grid-cols-2 gap-3'>
-                {tile(t('borrowers.auction.winning'), model.formatNumber(winners.length, { maximumFractionDigits: 0 }))}
-                {tile(t('borrowers.auction.totalLent'), compact(wins.lent), t('borrowers.unit.name'))}
-                {tile(
-                  t('borrowers.auction.highestWinning'),
-                  topRate != null ? hundredths(topRate) : NONE,
-                  topRate != null ? t('borrowers.unit.rate') : undefined,
-                )}
-                {tile(
-                  t('borrowers.auction.lowestWinning'),
-                  lowRate != null ? hundredths(lowRate) : NONE,
-                  lowRate != null ? t('borrowers.unit.rate') : undefined,
-                )}
+    } else if ((phase === 'decided' || phase === 'started') && decided != null) {
+      const f = decidedFigures(decided)
+      const status = loanStatusOf(decided.state)
+      auctionMain = (
+        <div className='grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'>
+          {countdown}
+          <div className='flex min-w-0 flex-col gap-3'>
+            <div className='grid grid-cols-3 gap-3'>
+              {tile(t('borrowers.auction.winning'), f.count)}
+              {tile(t('borrowers.auction.totalLent'), f.lent, t('borrowers.unit.name'), true)}
+              {tile(
+                t('borrowers.auction.winningRates'),
+                f.rates,
+                f.rates !== NONE ? t('borrowers.unit.rate') : undefined,
+                true,
+              )}
+            </div>
+            {decided.loans.length === 0 ? (
+              <p className='text-text-muted text-sm'>{t('borrowers.auction.noWinners')}</p>
+            ) : (
+              <div className='flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1'>
+                <span className='text-text-muted text-small'>{t('borrowers.auction.winnersThere')}</span>
+                {status != null && showLoans(status)}
               </div>
             )}
           </div>
-          {newest.state === 1 ? (
-            <p className='text-text-muted text-sm'>{t('borrowers.auction.choosing')}</p>
-          ) : (
-            <div className='flex min-w-0 flex-col gap-3'>
-              {panelTitle(t('borrowers.auction.winnersTitle'), t('borrowers.auction.winnersMeta'))}
-              {winners.length === 0 ? (
-                <p className='text-text-muted text-sm'>{t('borrowers.auction.noWinners')}</p>
-              ) : (
-                <DataTable
-                  rows={winners}
-                  rowKey={(row) => String(row.key) + ':' + (row.phase ?? '')}
-                  columns={[
-                    { label: t('borrowers.col.winner'), render: (row) => <AddressLink hash={row.key} /> },
-                    {
-                      label: t('borrowers.col.seatRate'),
-                      render: (row) => rateCell(rateOf(row.seatFee, row.rateBase)),
-                    },
-                    { label: t('borrowers.col.requested'), render: (row) => short(row.loan) },
-                    { label: t('borrowers.col.topUp'), render: (row) => gram(row.topUp) },
-                    {
-                      label: t('borrowers.col.totalLent'),
-                      render: (row) => <strong className='font-semibold'>{short(row.rateBase)}</strong>,
-                    },
-                  ]}
-                />
-              )}
-              <p className='border-tone-success-border bg-tone-success-bg text-tone-success-fg rounded-input text-small border p-3'>
-                {t('borrowers.auction.winnersNote')}
-              </p>
-            </div>
-          )}
         </div>
       )
+    } else if (view === 'results') {
+      auctionMain = <p className='text-text-muted text-sm'>{t('borrowers.auction.noRound')}</p>
+    }
+
+    const badge: Record<Phase, [string, string]> = {
+      bidding: ['borrowers.auction.badgeBidding', 'border-tone-success-border bg-tone-success-bg text-tone-success-fg'],
+      frozen: ['borrowers.auction.badgeFrozen', 'border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg'],
+      choosing: ['borrowers.auction.badgeChoosing', 'border-border-strong text-text-muted'],
+      decided: ['borrowers.auction.badgeDecided', 'border-border-strong text-text-muted'],
+      started: ['borrowers.auction.badgeDecided', 'border-border-strong text-text-muted'],
     }
 
     const counts = new Map<LoanStatus, number>()
@@ -881,45 +974,21 @@ const BorrowersPage = observer(({ model }: Props) => {
             text={t('borrowers.auction.text')}
           />
           <article className={cardClass}>
-            <div className='border-border flex flex-row flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-6'>
+            <div className='border-border flex flex-col gap-4 border-b px-4 py-4 sm:px-6'>
               <div className='flex min-w-0 flex-row flex-wrap items-center gap-3'>
                 <h3 className='font-display text-text font-heading text-title-sm'>
-                  {view === 'live'
-                    ? t('borrowers.auction.headLive')
-                    : view === 'results'
-                      ? t('borrowers.auction.headResults')
-                      : t('borrowers.auction.headLoading')}
+                  {phase === 'started' ? t('borrowers.auction.headResults') : t('borrowers.auction.headNext')}
                 </h3>
-                {view === 'loading' ? null : view === 'live' ? (
-                  <span className={pillClass + ' border-tone-success-border bg-tone-success-bg text-tone-success-fg'}>
-                    <span className='bg-tone-success-fg size-1.5 rounded-full' aria-hidden='true'></span>
-                    {t('borrowers.auction.badgeLive')}
-                  </span>
-                ) : (
-                  <span className={pillClass + ' border-border-strong text-text-muted'}>
-                    {t('borrowers.auction.badgeResults')}
+                {phase != null && !closeUnknown && (
+                  <span className={pillClass + ' ' + badge[phase][1]}>
+                    {phase === 'bidding' && (
+                      <span className='bg-tone-success-fg size-1.5 rounded-full' aria-hidden='true'></span>
+                    )}
+                    {t(badge[phase][0])}
                   </span>
                 )}
               </div>
-              <div role='group' aria-label={t('borrowers.auction.tabsLabel')} className='flex flex-row gap-2'>
-                {tabs.map(([key, label]) => (
-                  <button
-                    key={key}
-                    type='button'
-                    aria-pressed={view === key}
-                    disabled={view === 'loading'}
-                    onClick={() => setPicked({ base: auto, view: key })}
-                    className={
-                      'rounded-full border px-4 py-1.5 text-sm font-semibold ' +
-                      (view === key
-                        ? 'bg-accent-fill text-on-accent border-transparent'
-                        : 'border-border-strong text-text-muted')
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+              {phase != null && timeline}
             </div>
             <div className='p-4 sm:p-6'>
               {/* Keyed, so React replaces the placeholder instead of reusing its <div> for the view:
@@ -932,10 +1001,10 @@ const BorrowersPage = observer(({ model }: Props) => {
                   aria-busy='true'
                   aria-label={t('borrowers.loading')}
                 ></div>
-              ) : view === 'live' ? (
-                <Fragment key='live'>{liveView}</Fragment>
               ) : (
-                <Fragment key='results'>{resultsView}</Fragment>
+                <div key={view} className='flex flex-col gap-5'>
+                  {auctionMain}
+                </div>
               )}
             </div>
             <div className='border-border text-text-muted text-label flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-4 py-3 sm:px-6'>
@@ -952,7 +1021,11 @@ const BorrowersPage = observer(({ model }: Props) => {
           </article>
         </section>
 
-        <section className='flex min-w-0 flex-col gap-4' aria-label={t('borrowers.loans.title')}>
+        <section
+          id='active-loans'
+          className='flex min-w-0 scroll-mt-24 flex-col gap-4'
+          aria-label={t('borrowers.loans.title')}
+        >
           <SectionHead
             eyebrow={t('borrowers.loans.eyebrow')}
             title={t('borrowers.loans.title')}

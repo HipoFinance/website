@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-16 — Borrowing's auction is one pane
+
+- The "Current auction" and "Last auction" tabs on `/borrowing/` became one card, "Next round's auction", with a status pill (Bidding open, Bidding closed, Choosing loans, Loans chosen), a four-step timeline with each step's time, and one countdown to the next step. Behrang asked for it so a reader no longer switches tabs to find where the auction stands.
+- The cycle has three waits, not the two Behrang first suggested: bidding closes four hours before the loans are chosen, and only then does the round start and the next bidding open. Each gets its own countdown.
+- Repeats are gone: requested, available, the highest bid and the minimum seat rate each showed twice. The winners table is gone too, since Active loans already lists those loans; a button filters Active loans to them and scrolls there. While the next auction takes bids, one line keeps the last auction's figures (winning bids, GRAM lent, seat-rate range), the number a validator bids against.
+- Until the treasury's close time is read, or when that read fails, the card shows no pill and marks no step, so it never claims bidding is open while it is closed; the review found that case. "Bidding opens" falls back to one round length before the auction's round when nobody bid on the round before.
+- 22 strings that only the tabs used were removed from every locale; the new ones are translated into all ten released locales.
+
 ## 2026-12-15 — The asset manifest also passes through the Actions cache
 
 - `deploy.yml` restores the last build's `_astro-manifest.txt` from the Actions cache before `keep-previous-assets.mjs` runs and saves the new one after it; the script merges that copy with the live one (a file keeps the later of its two times). The CDN keeps the live manifest up to ten minutes and ignores the query string (a URL it had never seen came back as a hit, 67 s old), so the unique query the first version added did nothing, and a deploy minutes after another would have read the manifest from before it and dropped that build's files. Removed the query.

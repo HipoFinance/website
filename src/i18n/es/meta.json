@@ -943,20 +943,24 @@
     "sourceHash": "ff04fae8d6d39b2fafd178c2cfc955f1cf4eb5bb",
     "reviewed": false
   },
-  "borrowers.auction.available": {
-    "sourceHash": "886ab869b9f82524508e83e5809b6520288d6a36",
-    "reviewed": false
-  },
   "borrowers.auction.availableOf": {
     "sourceHash": "d8203e865fac67af3da9263cca896c14929615d6",
     "reviewed": false
   },
-  "borrowers.auction.badgeLive": {
-    "sourceHash": "f118810a2dfaf04bc50fe4418c1adc090b0df80b",
+  "borrowers.auction.badgeBidding": {
+    "sourceHash": "e4e97438c19d748db59432c9451d370aac90b17d",
     "reviewed": false
   },
-  "borrowers.auction.badgeResults": {
-    "sourceHash": "612e12d29278b5519294bc25cdaddffec6d0f1c6",
+  "borrowers.auction.badgeChoosing": {
+    "sourceHash": "cf69e07124a3c472a76518be0bc7567ce1f348aa",
+    "reviewed": false
+  },
+  "borrowers.auction.badgeDecided": {
+    "sourceHash": "ac1936f083eca4894e263e9cab8b59f401189ba8",
+    "reviewed": false
+  },
+  "borrowers.auction.badgeFrozen": {
+    "sourceHash": "1a61ddf958726d1f8828c1ab96cbfd5847136c62",
     "reviewed": false
   },
   "borrowers.auction.barLabel": {
@@ -975,10 +979,6 @@
     "sourceHash": "b30469c29a29b3da8b0c9635d0bc46313a32879f",
     "reviewed": false
   },
-  "borrowers.auction.choosesAt": {
-    "sourceHash": "4e96ba0331e0af1d696b1be1a82cb3463896d8cd",
-    "reviewed": false
-  },
   "borrowers.auction.choosesIn": {
     "sourceHash": "2ca8caac4a1f8d1464e7e28dd9425c471de300c9",
     "reviewed": false
@@ -987,20 +987,20 @@
     "sourceHash": "9b1e5f531c46db369e4aa3eb9319877e61c12278",
     "reviewed": false
   },
-  "borrowers.auction.closed": {
-    "sourceHash": "4693c9cd22fcfcd2b7e8a1c65999e01d6829bdd5",
+  "borrowers.auction.choosingNote": {
+    "sourceHash": "75596c2fe3daa4c13f5485a72a8fe4174473a099",
     "reviewed": false
   },
-  "borrowers.auction.closesAt": {
-    "sourceHash": "c2b2bd238634f5a5955ebc760c6c6d296ee012e3",
+  "borrowers.auction.closed": {
+    "sourceHash": "4693c9cd22fcfcd2b7e8a1c65999e01d6829bdd5",
     "reviewed": false
   },
   "borrowers.auction.closesIn": {
     "sourceHash": "801ca32e43e1188fbb27644d5a8eb1b4b63c9985",
     "reviewed": false
   },
-  "borrowers.auction.competition": {
-    "sourceHash": "78f7036bf920029e19bb99c54ba78799710a4779",
+  "borrowers.auction.decidedNote": {
+    "sourceHash": "3d452756138e3a661d4bdfba5b003b650f5b49ab",
     "reviewed": false
   },
   "borrowers.auction.demand": {
@@ -1023,12 +1023,8 @@
     "sourceHash": "580adf1c91e8827c1b960e3b281fa81634c82446",
     "reviewed": false
   },
-  "borrowers.auction.headLive": {
-    "sourceHash": "7e3194460a29c31931632df6f86bb34098f4838c",
-    "reviewed": false
-  },
-  "borrowers.auction.headLoading": {
-    "sourceHash": "05207104d5ecacea15ab7d57438206d14f366470",
+  "borrowers.auction.headNext": {
+    "sourceHash": "273253bffdcd505ee333851c90c3891a34667eae",
     "reviewed": false
   },
   "borrowers.auction.headResults": {
@@ -1039,12 +1035,12 @@
     "sourceHash": "0aa6ed8748f9ab6590081740c84f4c1573bb50a4",
     "reviewed": false
   },
-  "borrowers.auction.highestWinning": {
-    "sourceHash": "60a34ea0570923b6f5cdc851947bd3b047e54bdd",
+  "borrowers.auction.lastLine": {
+    "sourceHash": "a64fc33ecbbd7fa335befa408b1347af810e887d",
     "reviewed": false
   },
-  "borrowers.auction.lowestWinning": {
-    "sourceHash": "a1dec4acaf41657a2b4cb72bef18f17a54735d91",
+  "borrowers.auction.lastTitle": {
+    "sourceHash": "507b7ae955fa3e089660a680fce0060d913d104b",
     "reviewed": false
   },
   "borrowers.auction.minRate": {
@@ -1063,20 +1059,8 @@
     "sourceHash": "3fec66372413b4fb1845f792e1b306a52f38eb0a",
     "reviewed": false
   },
-  "borrowers.auction.opensAt": {
-    "sourceHash": "a33314b0c28cbd6dd51f00cbe71ddeef4b7f09ee",
-    "reviewed": false
-  },
   "borrowers.auction.rateNote": {
     "sourceHash": "bb29132bb605543d4cc52692cfd1fa852c8336f0",
-    "reviewed": false
-  },
-  "borrowers.auction.ratio": {
-    "sourceHash": "96c3f15028ecfe184a461d1ec4d181cfda57917d",
-    "reviewed": false
-  },
-  "borrowers.auction.requested": {
-    "sourceHash": "96aaa2073e34647cd0f715fbb54538b6249a1f52",
     "reviewed": false
   },
   "borrowers.auction.requestedOf": {
@@ -1095,24 +1079,36 @@
     "sourceHash": "36b2b4ed4b156e4e712c2bd69aa900d16559e2cc",
     "reviewed": false
   },
+  "borrowers.auction.seeLoans": {
+    "sourceHash": "e3139e332f0112a9d7dc88968f787b1774a88db8",
+    "reviewed": false
+  },
   "borrowers.auction.softClose": {
     "sourceHash": "754cb5dbf840d48e77795e5e8dc847034b884656",
     "reviewed": false
   },
-  "borrowers.auction.tabLive": {
-    "sourceHash": "fd8e21fd275176ecbc832c3c28a59c2fd28019ca",
+  "borrowers.auction.stepBidding": {
+    "sourceHash": "64cdde85acac1c8f2e96d6a2d4acc0d9ac4746e7",
     "reviewed": false
   },
-  "borrowers.auction.tabResults": {
-    "sourceHash": "612e12d29278b5519294bc25cdaddffec6d0f1c6",
+  "borrowers.auction.stepChosen": {
+    "sourceHash": "2f7a91b45e85461c45ea1867841ba8af20be5cee",
     "reviewed": false
   },
-  "borrowers.auction.tabsLabel": {
-    "sourceHash": "e7051d5c9b8eafea744b259d7cda3d0d8bf4c949",
+  "borrowers.auction.stepFrozen": {
+    "sourceHash": "a2d3407d5de35e2b611309371d6c5f6732173ed0",
+    "reviewed": false
+  },
+  "borrowers.auction.stepStarts": {
+    "sourceHash": "f46cb4d3c0776c53927536e42e832f69bb2d5162",
+    "reviewed": false
+  },
+  "borrowers.auction.stepsLabel": {
+    "sourceHash": "4ba3348ee8d398124f906f84c7aa61ff477ae79e",
     "reviewed": false
   },
   "borrowers.auction.text": {
-    "sourceHash": "49bd823e3b5191ddb7fbc3ea6b74fd4f4a5e646e",
+    "sourceHash": "16d26c11165cd18898fb76305da8aae8d9615edc",
     "reviewed": false
   },
   "borrowers.auction.title": {
@@ -1123,20 +1119,16 @@
     "sourceHash": "a6443254a8bcc93a8c3a0dc3dfa4c87625db81c9",
     "reviewed": false
   },
-  "borrowers.auction.winnersMeta": {
-    "sourceHash": "4b7eaabc4d419485f5480ff22a89bebd6ca5b491",
-    "reviewed": false
-  },
-  "borrowers.auction.winnersNote": {
-    "sourceHash": "7905042828ba40be9347744861c3c573165930ec",
-    "reviewed": false
-  },
-  "borrowers.auction.winnersTitle": {
-    "sourceHash": "df3b36c79da78c592d0e4a87bbca353c14136bc8",
+  "borrowers.auction.winnersThere": {
+    "sourceHash": "6522800f5f2a87bc9ca1b7d87363b9e2bea84cc2",
     "reviewed": false
   },
   "borrowers.auction.winning": {
     "sourceHash": "df3b36c79da78c592d0e4a87bbca353c14136bc8",
+    "reviewed": false
+  },
+  "borrowers.auction.winningRates": {
+    "sourceHash": "a6d5b01d0476d1eada550b0824fed8760c976e25",
     "reviewed": false
   },
   "borrowers.cards.active": {
@@ -1205,18 +1197,6 @@
   },
   "borrowers.col.status": {
     "sourceHash": "bae7d5be70820ed56467bd9a63744e23b47bd711",
-    "reviewed": false
-  },
-  "borrowers.col.topUp": {
-    "sourceHash": "f431840bb19c29940064fc9be372c94405ea3580",
-    "reviewed": false
-  },
-  "borrowers.col.totalLent": {
-    "sourceHash": "c2ed0536ecc386a1aed1c222aeeaa5af91ed264a",
-    "reviewed": false
-  },
-  "borrowers.col.winner": {
-    "sourceHash": "4e3adcfe37c3701d7f736553a4c722e7133e909e",
     "reviewed": false
   },
   "borrowers.countdown": {
