@@ -663,7 +663,12 @@ const BorrowersPage = observer(({ model }: Props) => {
                 >
                   {label}
                 </span>
-                <span className='text-text-faint text-label num'>{at != null && at > 0n ? dateTime(at) : NONE}</span>
+                {/* The treasury stops reporting the close and the choice once they have passed: a step that has
+                    happened (done or current) with no time shows none, rather than a dash that reads as
+                    "unknown". */}
+                {(at != null && at > 0n) || closeUnknown || index > stepIndex ? (
+                  <span className='text-text-faint text-label num'>{at != null && at > 0n ? dateTime(at) : NONE}</span>
+                ) : null}
               </span>
             </li>
           )

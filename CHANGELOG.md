@@ -9,6 +9,10 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-16 — The auction timeline drops the dash under steps that have passed
+
+- Once bidding ends, the treasury stops reporting the close and choice times, so "Bidding closes" and "Loans are chosen" showed "—" in the "Loans chosen" phase, which reads as "unknown". A step that has happened with no time now shows no line; upcoming steps, and every step while the close is still unknown, keep the dash. Seen on the live page this morning; the other live phase checked, "Bidding open" with no bids, needed nothing. "Choosing loans" lasts minutes and was not seen live.
+
 ## 2026-12-16 — Borrowing's auction is one pane
 
 - The "Current auction" and "Last auction" tabs on `/borrowing/` became one card, "Next round's auction", with a status pill (Bidding open, Bidding closed, Choosing loans, Loans chosen), a four-step timeline with each step's time, and one countdown to the next step. Behrang asked for it so a reader no longer switches tabs to find where the auction stands.
