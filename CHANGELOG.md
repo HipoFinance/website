@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-16 — Persian pages preload their headline font
+
+- `FontPreload.astro` now preloads Lalezar (51 KB) beside Vazirmatn on Persian pages. Without it the headline face landed about 0.8 s after the first paint on a slow phone and moved the home page's hero and stat cards: a layout shift of 0.105, over Google's 0.1, the only page of 16 measured above it. A/B on the slow-phone profile, five runs each: 0.101–0.122 before, 0.045 after; first paint about 70 ms later (median 1020 → 1092 ms). The budget goes from about 90 KB to 96 KB for Persian only.
+- The 0.045 left is Nunito, which draws the Latin words ("GRAM", "$") in Persian headings and still arrives late. Left open: preloading it too costs another 38 KB; drawing those words in IBM Plex Sans, which Persian pages load anyway, would save the 38 KB but changes how they look.
+
 ## 2026-12-16 — The auction timeline drops the dash under steps that have passed
 
 - Once bidding ends, the treasury stops reporting the close and choice times, so "Bidding closes" and "Loans are chosen" showed "—" in the "Loans chosen" phase, which reads as "unknown". A step that has happened with no time now shows no line; upcoming steps, and every step while the close is still unknown, keep the dash. Seen on the live page this morning; the other live phase checked, "Bidding open" with no bids, needed nothing. "Choosing loans" lasts minutes and was not seen live.

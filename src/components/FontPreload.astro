@@ -14,15 +14,16 @@
 // `crossorigin` is required even though the files are same-origin: font fetches are always made in
 // CORS mode, and a preload without it is a second, separate download rather than a warm cache hit.
 //
-// Two faces at most, and never more than ~90 KB: this is meant to arrive alongside the render-
-// blocking stylesheet, not to compete with it. Where a locale's display face is too heavy to fit
-// that budget (Persian's Lalezar at 52 KB) only the body face is preloaded — it covers far more of
-// the first screen, and the headings still swap as they do today.
+// Two faces at most, and about 90 KB: this is meant to arrive alongside the render-blocking
+// stylesheet, not to compete with it. Persian goes to 96 KB (Lalezar 51 KB + Vazirmatn 45 KB): with
+// the body face alone, Lalezar landed about 0.8 s after the first paint on a slow phone and moved the
+// home page's hero and stat cards, a layout shift of 0.105, over Google's 0.1 (2026-12-16).
 import type { Locale } from '../i18n/locale.ts'
 
 import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url'
 import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url'
 import vazirmatnArabic from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url'
+import lalezarArabic from '@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2?url'
 import cairoArabic from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url'
 import nunitoCyrillic from '@fontsource-variable/nunito/files/nunito-cyrillic-wght-normal.woff2?url'
 import plexCyrillic from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-wght-normal.woff2?url'
@@ -39,7 +40,7 @@ const { locale } = Astro.props
 // 500 and 600 text arriving later was found to move the first screen). The header's "Hipo" wordmark
 // is an SVG (src/components/wordmark.ts) and needs no font.
 const PER_LOCALE: Partial<Record<Locale, string[]>> = {
-  fa: [vazirmatnArabic],
+  fa: [lalezarArabic, vazirmatnArabic],
   ar: [cairoArabic], // Cairo is both the body and the display face for ar, so one file covers both.
   ru: [nunitoCyrillic, plexCyrillic],
   uk: [nunitoCyrillic, plexCyrillic], // Same two faces as ru; Ukrainian adds no glyph outside them.
