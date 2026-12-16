@@ -87,12 +87,13 @@ Keep `Analytics.astro` as the one place GA lives, and change how it loads gtag.j
    need no change. Forwarding `dataLayer.push` or `gtag` itself does not work: the worker gets the
    arguments as a plain array, and gtag.js ignores a dataLayer entry that is not a real `arguments`
    object (seen in the first build: no hit at all).
-3. At settled, three `text/partytown` scripts are added, then Partytown's snippet runs (config
-   `forward: ['hipoGaDrain']`, `sandboxParent: 'html'`). The first script builds `dataLayer` and
-   `gtag` where it runs and defines `hipoGaDrain(calls)`, which replays queued calls into them. The
-   second is gtag.js. The third dispatches `hipo:gtag-ran` on the page once `google_tag_manager`
-   exists, since Partytown runs its scripts in order. The page sends its queue through the forwarded `hipoGaDrain`. The settle gate
-   stays, because the download still competes with the app's own files.
+3. At settled, two `text/partytown` scripts are added, then Partytown's loader is fetched from
+   `/~partytown/partytown.js` (config `forward: ['hipoGaDrain']`, `sandboxParent: 'html'`, set as
+   `window.partytown`; inlined in every page it added about 60 ms to the home page's first paint).
+   The first script builds `dataLayer` and `gtag` where it runs and defines `hipoGaDrain(calls)`,
+   which replays queued calls into them. The second is gtag.js. The page sends its queue through the
+   forwarded `hipoGaDrain` once the loader has run. If the loader fails to load, gtag.js loads on the
+   page. The settle gate stays, because the download still competes with the app's own files.
 4. Partytown's hidden iframe and the scripts we add go in `<html>`, outside `<head>` and `<body>`. The
    ClientRouter replaces `<body>` on each swap, and the worker died with it (seen in the first build:
    no hits after a swap). It also removes from `<head>` what the new page lacks, and Partytown reads
@@ -101,10 +102,11 @@ Keep `Analytics.astro` as the one place GA lives, and change how it loads gtag.j
    the router ran the Partytown snippet again after a swap, which started a second worker without
    gtag.js and lost every hit in about half the slow-phone runs (seen in testing). The gtag.js
    script has no `async`, because Partytown runs async scripts after the others.
-5. Page views on swaps keep today's rule: ours only until gtag.js has run, because GA4's history
-   tracking still works from the worker (checked: a second page view with `dr=` came 5 s after ours).
-   "Has run" is `hipo:gtag-ran` in the worker, or `window.google_tag_manager` when Partytown's
-   fallback ran gtag.js on the page.
+5. Page views on swaps: ours on every swap, with the page swapped from as `page_referrer`, and the
+   GA4 setting "page changes based on browser history events" turned off (Behrang's choice,
+   2026-12-16). Leaving the swaps after gtag.js to that setting, as the first deploy did, lost both
+   swaps of a visit in 3 of 19 slow-phone runs on the live site: GA4 in the worker sometimes missed
+   them, for a reason not found.
 6. Without a service worker, Partytown's fallback runs the same three scripts on the page. The first
    one then reads the page's whole queue itself, so calls forwarded to a worker that never started
    are not lost. Inside an iframe (Telegram's web clients), where Partytown forwards nothing, gtag.js
@@ -166,8 +168,8 @@ of `g/collect` hits, and again on the live site after the push.
 
 ## Open questions
 
-- **GA4 admin setting.** GA's own history tracking still fires from the worker, so the setting "page
-  changes based on browser history events" must stay on, as before. Accepted 2026-12-16.
+- **GA4 admin setting.** "Page changes based on browser history events" is off since 2026-12-16; our
+  code counts every swap. Turned back on, each swap after gtag.js has run counts twice.
 - **Partytown's maintainers.** It moved from Builder.io to the QwikDev organisation (eight
   maintainers). If it is abandoned, the fallback still sends hits from the main thread, so the site
   keeps working as today. Accepted by Behrang on 2026-12-16, pinned to one version.

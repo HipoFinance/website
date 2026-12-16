@@ -48,23 +48,19 @@
 //   out of order. Each is marked `data-astro-exec`, as run, for the ClientRouter, which after a swap
 //   runs again every script without that mark: it started a second Partytown, which got the queued
 //   calls but not gtag.js (seen 2026-12-16).
-// - The third text/partytown script runs after gtag.js in the worker, and its `hipo:gtag-ran` event
-//   reaches the page. Where Partytown's fallback runs these on the page, gtag.js may still be
-//   downloading when it runs, so it checks; the swap handler then reads window.google_tag_manager itself.
 // - The loader, /~partytown/partytown.js, puts the hipoGaDrain stub in place as it runs; the calls
 //   queued until then go on its load event. If the loader itself fails to load, nothing would run the
 //   text/partytown scripts (Partytown's own fallback lives in that file), so gtag.js loads on the page,
 //   as in an iframe (found in review).
 // - Swap page views. The first page view covers the document load, which is all a normal page needs.
 //   Inside the dApp, moving between /stake/, /unstake/, /rewards/, /stats/ and /defi/ — or between
-//   locales — is a ClientRouter swap with no document load. Once gtag.js has run, GA4's enhanced
-//   measurement counts those itself ("page changes based on browser history events"), so the handler
-//   only covers swaps made before then, which GA4 never sees (keep that setting on in GA4 admin, or
-//   later swaps go uncounted). Sending it after gtag.js had run counted each swap twice (checked
-//   2026-12-15 on the slow-phone profile). In Partytown's worker GA4 sees the swaps too (checked
-//   2026-12-16); `hipo:gtag-ran` says when it has run there, and window.google_tag_manager when
-//   Partytown's fallback ran it on the page. `astro:after-swap` fires only on swaps, never on first
-//   load, so there is no overlap with the first page view.
+//   locales — is a ClientRouter swap with no document load. The handler sends a page view for every
+//   swap, and GA4's own "page changes based on browser history events" (Admin → Data streams →
+//   Enhanced measurement → Page views → Advanced) is OFF since 2026-12-16: with it on, each swap after
+//   gtag.js had run was counted twice. Leaving the swaps to that setting instead lost them: in
+//   Partytown's worker GA4 missed both swaps of a visit in 3 of 19 slow-phone runs on the live site.
+//   `astro:after-swap` fires only on swaps, never on first load, so there is no overlap with the
+//   first page view. It names the page swapped from as `page_referrer`, as GA4's own did.
 
 const GA_MEASUREMENT_ID = 'G-3VEWCJ55NM'
 
@@ -136,10 +132,6 @@ if (window.__hipoGaQueue != null) window.hipoGaDrain()`
     })
 
     var started = false
-    var gtagRan = false
-    document.addEventListener('hipo:gtag-ran', function () {
-      gtagRan = true
-    })
     function addScript(type, src, text) {
       var s = document.createElement('script')
       s.setAttribute('data-astro-exec', '')
@@ -152,9 +144,7 @@ if (window.__hipoGaQueue != null) window.hipoGaDrain()`
     var src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID
     function onPage() {
       addScript(null, null, DRAIN)
-      addScript(null, src).onload = function () {
-        gtagRan = true
-      }
+      addScript(null, src)
     }
     function loadGtag() {
       if (started) return
@@ -162,11 +152,6 @@ if (window.__hipoGaQueue != null) window.hipoGaDrain()`
       if (window.top === window) {
         addScript('text/partytown', null, DRAIN)
         addScript('text/partytown', src)
-        addScript(
-          'text/partytown',
-          null,
-          "if (window.google_tag_manager) document.dispatchEvent(new CustomEvent('hipo:gtag-ran'))",
-        )
         window.partytown = PARTYTOWN_CONFIG
         var loader = addScript(null, '/~partytown/partytown.js')
         loader.onload = flush
@@ -185,10 +170,13 @@ if (window.__hipoGaQueue != null) window.hipoGaDrain()`
     if (document.readyState === 'complete') afterLoad()
     else window.addEventListener('load', afterLoad, { once: true })
 
+    var lastUrl = window.location.href
     document.addEventListener('astro:after-swap', function () {
-      if (gtagRan || window.google_tag_manager) return
+      var from = lastUrl
+      lastUrl = window.location.href
       gtag('event', 'page_view', {
-        page_location: window.location.href,
+        page_location: lastUrl,
+        page_referrer: from,
         page_title: document.title,
         hipo_platform: platform,
       })

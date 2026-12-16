@@ -9,6 +9,10 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-16 — In-app page changes are counted by our code alone
+
+- After the deploy above, 3 of 19 slow-phone runs on the live site lost both page views of a Stake → Stats → Stake visit: once gtag.js had run, the swaps were left to GA4's "page changes based on browser history events", and GA4 in the worker sometimes missed them, for a reason not found. Our handler now sends a page view on every swap, with the page swapped from as `page_referrer`, and Behrang turned that GA4 setting off; the "GA has run" signal is gone. Declined: reverting to GA on the main thread, which gives the 0.55 s back.
+
 ## 2026-12-16 — Google Analytics runs off the main thread
 
 - gtag.js now runs in a Partytown web worker (`@qwik.dev/partytown`, pinned to 1.0.6, MIT, no dependencies of its own; its files are served from our own `/~partytown/`, and its service worker's scope is that folder only). On a slow phone it was about 0.7 s of blocked main thread on every page. A/B on the slow-phone profile, five runs each, long-task time: home 860 → 329 ms, `/faq/` 865 → 289 ms, `/stake/` 1215 → 632 ms; first paint moved by +8, +32 and −4 ms. Pages are also about 0.8 KB gzipped smaller, because the comments of the inline script moved to the component's frontmatter.
