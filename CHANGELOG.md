@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — CI takes the newest Node 22
+
+- The build steps in `deploy.yml` and `pr-build.yml` now set `check-latest: true`. Astro 7 needs Node 22.23.4 or later, and without it a runner could build on an older 22.x it had cached; the deploys so far happened to get 22.23.5. setup-node's version list has 22.24.0. If the list can't be fetched, setup-node falls back to the cached version, as before.
+- Left without it: the post-deploy smoke check, which runs only `scripts/render-check.mjs` with Node built-ins.
+
 ## 2026-12-17 — Persian and Arabic chart labels read in the right order
 
 - On `/fa/stats/` and `/ar/stats/` a staked figure such as "۱۱ میلیون GRAM" drew as "۱ میلیون۱ GRAM", in the chart headline and the table. The chart cards are `dir="ltr"` on purpose, and inside a left-to-right box Chrome splits the first digit off a right-to-left isolate that starts with a digit. An RLM after the FSI draws it correctly.
