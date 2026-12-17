@@ -21,11 +21,6 @@ here — `git log` remains the complete record.
 - `/bug-bounty/` now leaves out an attack whose loss to others is less than twice its cost to the attacker, with an example, and says why: several reports of paying to lower a round's rewards for everyone cost the attacker more than the stakers. Cheap griefing, such as the oversized bids of 2026-11, stays in scope at Medium.
 - The page no longer promises the daily HPO prices with each payment, only the price used.
 
-## 2026-12-17 — Bug bounty draft: attacks that cost the attacker more are out of scope
-
-- `/bug-bounty/` now leaves out an attack whose loss to others is less than twice its cost to the attacker, with an example, and says why: several reports of paying to lower a round's rewards for everyone cost the attacker more than the stakers. Cheap griefing, such as the oversized bids of 2026-11, stays in scope at Medium.
-- The page no longer promises the daily HPO prices with each payment, only the price used.
-
 ## 2026-12-17 — A draft bug bounty page for the team's review
 
 - New page `/bug-bounty/`: Hipo's bug bounty program, up to $100,000 for a critical bug, $5,000 for a high and $500 for a medium, paid in HPO only from a public bounty wallet, reviewed each December. English-only, like the blog, so it uses `BlogLayout`; the text is `src/components/bug-bounty/program.md`.
