@@ -32,8 +32,25 @@ Out of scope:
   documented role allows. Such a report is rated at most Medium.
 - findings in the published audits in [HipoFinance/audits](https://github.com/HipoFinance/audits), and
   issues already reported to Hipo. We tell you when a report is a duplicate, and of which report.
-- best-practice advice with no concrete attack, gas optimisations, and attacks whose only loss is the
-  attacker's own
+- best-practice advice with no concrete attack, and gas optimisations
+- attacks that cost the attacker more than they cost others, as below
+
+### Attacks that cost the attacker more than they cost others
+
+An attack is out of scope when the loss it causes others is less than twice what it costs the attacker.
+
+- **The attacker's cost** is everything spent and not recovered: fees, lost collateral, and rewards the
+  attacker's own coins give up.
+- **The loss to others** is what stakers, borrowers or the protocol lose, including rewards they would
+  have earned.
+
+For example, an attack that costs the attacker 1,000 GRAM and costs stakers 1,500 GRAM earns no reward.
+If it costs stakers 2,000 GRAM or more, it is rated by the severity rules below.
+
+We have received several reports where an attacker pays to lower other people's rewards for a round.
+The effect is real, but the attacker loses more than the stakers do and gains nothing from it, so we do
+not treat it as a bug. Cheap griefing stays in scope: an attack that costs a few GRAM in fees and makes
+stakers miss a round's rewards is rated Medium.
 
 ## Severity
 
@@ -55,15 +72,15 @@ exceptional critical report may be rewarded above the maximum, at the team's dis
 
 ## How rewards are paid
 
-- **In HPO only.** The dollar reward is divided by the average of Hipo's daily HPO price over the 30
-  days before the reward is fixed. It is the same price data that [hipo.finance/hpo](https://hipo.finance/hpo/)
-  shows, which Hipo computes from the chain. We send the daily prices with the payment.
+- **In HPO only.** The dollar reward is divided by the average HPO price over the 30 days before the
+  reward is fixed. The price comes from Hipo's own price data, computed from the chain, which
+  [hipo.finance/hpo](https://hipo.finance/hpo/) also shows. We send the price used with the payment.
 - **When the amount is fixed.** On the day the fix is live on mainnet, or on the day of the verdict when
   no contract change is needed.
 - **Up to $5,000 at once.** A reward above $5,000 is paid in 12 equal monthly parts, starting within 14
   days of the day the amount is fixed. The HPO amount is fixed once, on that day, and the parts are not
-  priced again. HPO trades in small pools, and a large amount cannot be sold
-  quickly at the listed price. Paying in parts keeps each part closer to what the pools can absorb.
+  priced again. HPO trades in small pools, and a large amount cannot be sold quickly at the listed
+  price. Paying in parts keeps each part closer to what the pools can absorb.
 - **To a TON address** that the researcher gives in the report.
 - **From the bounty wallet**, `address to be added`. It holds 26,000,000 HPO for the rewards of 2027,
   about $111,000 at the price when this page was written: one maximum critical reward and about $11,000
