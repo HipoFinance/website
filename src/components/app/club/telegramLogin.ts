@@ -184,7 +184,8 @@ export function telegramLogin(lang?: string): Promise<WidgetData | undefined> {
 /** The Mini App's launch data, for `clubauth {init_data}`; undefined outside a real Telegram webview. */
 export async function telegramInitData(): Promise<string | undefined> {
   try {
-    const WebApp = (await import('@twa-dev/sdk')).default
+    const { loadWebApp } = await import('../tma/webapp.ts')
+    const WebApp = await loadWebApp()
     return WebApp.initData === '' ? undefined : WebApp.initData
   } catch {
     return undefined

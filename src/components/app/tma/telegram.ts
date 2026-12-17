@@ -25,9 +25,9 @@
 
 export type TmaMode = 'off' | 'forced' | 'telegram'
 
-// Type-only reference to the SDK's WebApp: `import type` here compiles away, so the module itself
-// is still only ever pulled in by the dynamic import below.
-type TelegramWebApp = (typeof import('@twa-dev/sdk'))['default']
+// The SDK is loaded by loadWebApp (./webapp.ts), which imports it dynamically and finds the WebApp
+// whatever shape the bundler gives the CommonJS module; importing that small module loads no SDK.
+import { loadWebApp, type TelegramWebApp } from './webapp.ts'
 
 export const tmaClass = 'tma'
 
@@ -133,7 +133,7 @@ export async function telegramLanguageCode(mode: TmaMode): Promise<string | unde
     return undefined
   }
   try {
-    const WebApp = (await import('@twa-dev/sdk')).default
+    const WebApp = await loadWebApp()
     const code: unknown = WebApp.initDataUnsafe?.user?.language_code
     return typeof code === 'string' && code !== '' ? code : undefined
   } catch {
@@ -172,9 +172,9 @@ export function openOutside(mode: TmaMode, href: string): void {
         return
       }
     } else {
-      void import('@twa-dev/sdk').then(
-        (m) => {
-          if (!openInTelegram(m.default, href)) {
+      void loadWebApp().then(
+        (WebApp) => {
+          if (!openInTelegram(WebApp, href)) {
             window.open(href, '_blank', 'noopener')
           }
         },
@@ -207,7 +207,7 @@ export async function initTelegramChrome(mode: TmaMode): Promise<boolean> {
 
   let WebApp: TelegramWebApp
   try {
-    WebApp = (await import('@twa-dev/sdk')).default
+    WebApp = await loadWebApp()
   } catch (e) {
     // Chunk failed to load: keep the compact chrome (the launch params said this is a mini app)
     // and simply skip the Telegram-side calls.

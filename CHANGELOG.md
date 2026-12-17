@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — The Mini App finds Telegram's WebApp again after the Astro 7 move
+
+- Since the Astro 7 deploy (07:22 UTC), Mini App logins to the Club stopped: Vite 8 hands over the CommonJS `@twa-dev/sdk` with its exports object as `.default`, so `(await import('@twa-dev/sdk')).default` had no `initData`, no `clubauth {init_data}` was sent, and members without a stored session could not log in. The Telegram language, theme and link handling read the same wrong object.
+- New `loadWebApp()` in `src/components/app/tma/webapp.ts` takes the WebApp from `.default`, then `.default.default`, then `window.Telegram.WebApp`; the club login and the four calls in `tma/telegram.ts` go through it.
+- Checked on a local build with fake launch data in the URL: the Telegram language is applied and the Club sends `init_data`; the live site did neither. A real Telegram login can only be tried by hand after the deploy.
+- Left open: other CommonJS packages loaded through `.default` may have the same Vite 8 shape; not surveyed here.
+
 ## 2026-12-17 — Bug bounty draft: longer reply times, narrower scope, no hall of fame
 
 - `/bug-bounty/` now promises a receipt within 7 days and a verdict within 30 (were 3 working days and 14), so the team is not under pressure.
