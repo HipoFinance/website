@@ -555,6 +555,10 @@ export default defineConfig({
         if (NOINDEX_BLOG_PATHS.has(new URL(page).pathname)) {
           return false
         }
+        // The bug bounty page is noindex while the team reviews its draft (src/pages/bug-bounty.astro).
+        if (new URL(page).pathname === '/bug-bounty/') {
+          return false
+        }
         // With the Club live, /rewards/ and /<locale>/rewards/ are noindex redirect pages to /club/.
         if (clubBuilt()) {
           const parts = new URL(page).pathname.split('/').filter(Boolean)

@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — A draft bug bounty page for the team's review
+
+- New page `/bug-bounty/`: Hipo's bug bounty program, up to $100,000 for a critical bug, $5,000 for a high and $500 for a medium, paid in HPO only from a public bounty wallet, reviewed each December. English-only, like the blog, so it uses `BlogLayout`; the text is `src/components/bug-bounty/program.md`.
+- Kept hidden while the team reviews it: the page says it is a draft and not an offer, carries `noindex`, is left out of the sitemap in `astro.config.mjs`, and no page links to it.
+- Left open for the team: the contact address (`security@hipo.finance` is a placeholder), the bounty wallet's address, the critical minimum of $10,000, the reply times, and whether the HPO jetton and the burner come into scope. Translations, the links from the footer and the docs, and `public/llms.txt` follow once it is confirmed.
+
 ## 2026-12-17 — The site moves to Astro 7 (dependency update, step 2)
 
 - `astro` 6.4.8 to 7.5.2, `@astrojs/starlight` 0.40 to 0.43.3, `@astrojs/react` 5 to 7.1.10 and `sharp` 0.34 to 0.35.6, with Vite 8. Astro fixed its XSS, image and path advisories only in 7.x; they could not be triggered on our static pages, but 6.x gets no more fixes. Spec: `specs/dependency-update-astro-7.md`.

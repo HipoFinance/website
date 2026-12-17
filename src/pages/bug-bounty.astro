@@ -1,0 +1,45 @@
+---
+// /bug-bounty/: Hipo's bug bounty program. English-only, like the blog, so it uses BlogLayout, which marks
+// the page as having no translated twin. While the team reviews the draft the page is noindex, kept out
+// of the sitemap (astro.config.mjs) and linked from nowhere on the site.
+import Layout from '../layouts/BlogLayout.astro'
+import Prose from '../components/blog/Prose.astro'
+import { SITE } from '../components/pages/jsonLd.ts'
+import { Content } from '../components/bug-bounty/program.md'
+
+const title = 'Hipo Bug Bounty'
+const description =
+  'Hipo pays up to $100,000 in HPO for critical bugs in its liquid staking contracts on TON. Scope, severity, rewards and how to report.'
+const url = `${SITE}/bug-bounty/`
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url,
+  inLanguage: 'en',
+  isPartOf: { '@type': 'WebSite', name: 'Hipo', url: `${SITE}/` },
+}
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd} noindex={true} cta={false}>
+  <main id='main' class='mx-auto w-full max-w-[760px] px-6 pt-6 pb-16 md:px-12'>
+    <article class='min-w-0'>
+      <header class='mb-8 flex flex-col gap-4'>
+        <h1
+          class='font-display text-text sm:text-display font-heading text-[2.125rem] leading-[1.15] tracking-[-0.5px]'
+        >
+          {title}
+        </h1>
+        <p class='border-border bg-surface text-text rounded-2xl border px-[22px] py-[18px] text-base'>
+          <strong>Draft for review.</strong> This program is not active yet. Nothing on this page is an offer until Hipo announces
+          it.
+        </p>
+      </header>
+
+      <Prose>
+        <Content />
+      </Prose>
+    </article>
+  </main>
+</Layout>
