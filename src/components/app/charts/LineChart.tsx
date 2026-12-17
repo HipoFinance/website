@@ -260,6 +260,8 @@ const LineChart = ({
   const hintId = useId()
   // The spoken readout for keyboard moves only: pointer hover must not make a screen reader chatter.
   const [keyReadout, setKeyReadout] = useState('')
+  // The data table is built only while its <details> is open: 8 charts × ~360 rows, built closed, cost /stats/ over a second of main thread on a slow phone and were redrawn on every hover.
+  const [tableOpen, setTableOpen] = useState(false)
 
   useEffect(() => {
     const el = containerRef.current
@@ -817,34 +819,36 @@ const LineChart = ({
         {keyReadout}
       </p>
 
-      <details className='text-text-muted mt-2 text-xs'>
+      <details className='text-text-muted mt-2 text-xs' onToggle={(e) => setTableOpen(e.currentTarget.open)}>
         <summary className='text-text-faint hover:text-accent cursor-pointer'>{t('app.chart.showTable')}</summary>
-        <div tabIndex={0} className='mt-2 max-h-64 overflow-auto'>
-          <table className='w-full text-start tabular-nums'>
-            <thead>
-              <tr>
-                <th className='pe-4'>{t('app.chart.time')}</th>
-                {series.map((s) => (
-                  <th key={s.key} className='pe-4'>
-                    {s.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {tableRows.map((row) => (
-                <tr key={row.t}>
-                  <td className='num pe-4'>{tableTimeFormat(row.t)}</td>
-                  {row.values.map((v, i) => (
-                    <td key={series[i].key} className='num pe-4'>
-                      {v != null ? valueFormat(v) : '—'}
-                    </td>
+        {tableOpen && (
+          <div tabIndex={0} className='mt-2 max-h-64 overflow-auto'>
+            <table className='w-full text-start tabular-nums'>
+              <thead>
+                <tr>
+                  <th className='pe-4'>{t('app.chart.time')}</th>
+                  {series.map((s) => (
+                    <th key={s.key} className='pe-4'>
+                      {s.name}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {tableRows.map((row) => (
+                  <tr key={row.t}>
+                    <td className='num pe-4'>{tableTimeFormat(row.t)}</td>
+                    {row.values.map((v, i) => (
+                      <td key={series[i].key} className='num pe-4'>
+                        {v != null ? valueFormat(v) : '—'}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </details>
     </div>
   )

@@ -1,6 +1,6 @@
 # Dependency update: security fixes, then Astro 7
 
-**Status:** approved
+**Status:** implemented
 
 ## Goal
 
@@ -186,7 +186,7 @@ Step 2:
 
 - [x] `npm audit` lists no `astro`, `sharp`, `esbuild` or Starlight finding; what remains is
       listed in the changelog entry with the reason.
-- [ ] `npm run build` passes in CI on the new Node version.
+- [x] `npm run build` passes in CI on the new Node version (run 50000126766, Node 22.23.5).
 - [x] The same screenshots, in `en` and `fa` (RTL), match step 1's. Each difference is explained
       and, if visible, shown to Behrang before the push.
 - [x] Docs: search finds a word from a page, the phone Contents button opens and closes the menu,

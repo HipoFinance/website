@@ -9,6 +9,18 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Chart tables on /stats/ are built only when opened
+
+- Each chart's "Show table" box (`LineChart.tsx`) now builds its rows only while it is open. Closed, all 8 charts still built about 363 rows each, 10,136 elements on the page against 666 now, and rebuilt them on every hover because one hover moves the readout on every chart.
+- Measured on the slow-phone profile (4× CPU, 1.6 Mbit/s): main-thread blocking on load fell from 1.85–2.20 s to 0.96–1.33 s, and 20 pointer moves over a chart from about 5.6 s to 2.9 s of long tasks (slowest move about 390 ms to 210 ms). Screenshots closed and open, in English, Persian and dark, match the old build pixel for pixel.
+- Given up: find-in-page no longer finds a number inside a closed table.
+- Left open: the remaining hover cost is the 8 charts redrawing, a separate change; and on `/fa/stats/` a compact figure such as "11M GRAM" shows its digits split around the word, which was already so before this change.
+
+## 2026-12-17 — Bug bounty draft: attacks that cost the attacker more are out of scope
+
+- `/bug-bounty/` now leaves out an attack whose loss to others is less than twice its cost to the attacker, with an example, and says why: several reports of paying to lower a round's rewards for everyone cost the attacker more than the stakers. Cheap griefing, such as the oversized bids of 2026-11, stays in scope at Medium.
+- The page no longer promises the daily HPO prices with each payment, only the price used.
+
 ## 2026-12-17 — A draft bug bounty page for the team's review
 
 - New page `/bug-bounty/`: Hipo's bug bounty program, up to $100,000 for a critical bug, $5,000 for a high and $500 for a medium, paid in HPO only from a public bounty wallet, reviewed each December. English-only, like the blog, so it uses `BlogLayout`; the text is `src/components/bug-bounty/program.md`.
