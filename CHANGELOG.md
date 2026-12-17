@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Bug bounty draft: rules against wasted time and abuse
+
+- `/bug-bounty/` now requires a proof of concept that runs with `npx jest` in a clone of the contract repo and checks the loss, and closes a report without one, or whose claims do not match the code, with a short reply. Reports only by email, in English; other channels are not eligible.
+- New out-of-scope items: email, DNS and web-header reports (no reply), attacks needing control of the TON network, the governor's and halter's documented powers, a user hurting only their own funds, and issues the team already knew of by dated records. Only the deployed version counts.
+- Funds at risk for the 10% critical reward are what the attack can really take, not the whole pool by default. One root cause is one report; one appeal of a verdict; a demand, deadline or threat to publish ends the right to a reward; Hipo may change or end the program, and a report keeps the terms of the day it arrived.
+- Declined: identity checks before large payouts, and a published rule to stop replying to repeat senders of invalid reports.
+
 ## 2026-12-17 — Chart tables on /stats/ are built only when opened
 
 - Each chart's "Show table" box (`LineChart.tsx`) now builds its rows only while it is open. Closed, all 8 charts still built about 363 rows each, 10,136 elements on the page against 666 now, and rebuilt them on every hover because one hover moves the readout on every chart.

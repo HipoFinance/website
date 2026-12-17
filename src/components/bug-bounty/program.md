@@ -20,18 +20,25 @@ In scope are the Hipo contracts deployed on TON mainnet, with the code published
 - the wallet, loan, bill and collection contracts, which are deployed per user or per round from the
   treasury and the parent
 
-A bug counts only in the code that runs on mainnet when it is reported. Code in the repository that is
-not deployed yet is out of scope.
+A bug counts only in the code that runs on mainnet when it is reported: the version whose code hash the
+contract has on chain. Code in the repository that is not deployed yet, and older versions, are out of
+scope.
 
 Out of scope:
 
-- the website, the staking app, Hipo's servers, bots and data services
+- the website, the staking app, Hipo's servers, bots and data services, and our email and DNS
+  settings. We do not reply to reports about missing headers, email records or similar settings.
 - contracts Hipo does not run, such as DEX pools, the TON elector and TON itself
+- attacks that need control of the TON network: its configuration, its validators' consensus, or a
+  faked response from a node
 - validator software, including the borrowers' own programs
-- attacks that need the governor's or the halter's key, unless the key can do more harm than its
-  documented role allows. Such a report is rated at most Medium.
-- findings in the published audits in [HipoFinance/audits](https://github.com/HipoFinance/audits), and
-  issues already reported to Hipo. We tell you when a report is a duplicate, and of which report.
+- the governor's and the halter's documented powers, such as upgrading code or setting fees. Trusting
+  these roles is a design choice. An attack that needs one of their keys is out of scope, unless the key
+  can do more harm than its documented role allows. Such a report is rated at most Medium.
+- a user losing only their own funds by sending a message that no Hipo app sends
+- findings in the published audits in [HipoFinance/audits](https://github.com/HipoFinance/audits),
+  issues already reported to Hipo, and issues Hipo's team already knew of, as our records dated before
+  your report show. We tell you when a report is a duplicate, and of which report.
 - best-practice advice with no concrete attack, and gas optimisations
 - attacks that cost the attacker more than they cost others, as below
 
@@ -67,7 +74,9 @@ that costs stakers a round's rewards.
 A valid report below Medium earns no reward. It is credited by name in the hall of fame below.
 
 Hipo's team sets the severity and the amount, and explains the decision in its reply. The critical reward
-is 10% of the funds directly at risk when the report arrives, within the limits in the table. An
+is 10% of the funds directly at risk when the report arrives, within the limits in the table. Funds at
+risk are what the attack can really take or freeze, given the capital, the timing and the conditions it
+needs, not the whole pool by default. An
 exceptional critical report may be rewarded above the maximum, at the team's discretion.
 
 ## How rewards are paid
@@ -88,15 +97,22 @@ exceptional critical report may be rewarded above the maximum, at the team's dis
 
 ## Rules
 
-1. Report privately to `security@hipo.finance`. Do not open a public issue, post about the bug or tell
+1. Report privately by email to `security@hipo.finance`, in English. Reports sent through Telegram, X,
+   GitHub or any other channel are not eligible. Do not open a public issue, post about the bug or tell
    anyone else until it is fixed and Hipo agrees to the disclosure.
-2. Include a proof of concept that runs on `@ton/sandbox` against the deployed code, with the steps to
-   run it and the loss it shows.
-3. Never test on mainnet, never touch other people's funds, and never try to trick Hipo's team or users.
-4. One root cause earns one reward. When several people report the same bug, the first complete report
-   by the time it reached us is rewarded.
-5. Hipo's team members, its contractors and the auditors of the reported code are not eligible.
-6. Hipo may refuse a reward when a rule above was broken, or when the law does not allow the payment.
+2. Include a proof of concept: a test file that runs with `npx jest <your file>` in a clone of
+   [HipoFinance/contract](https://github.com/HipoFinance/contract) on `@ton/sandbox`, against the
+   deployed version, and checks the loss with numbers. A report without one that runs is closed with a
+   short reply.
+3. AI tools are fine, but check every claim against the code yourself. A report whose claims do not
+   match the code is closed with a short reply.
+4. Never test on mainnet, never touch other people's funds, and never try to trick Hipo's team or users.
+5. One root cause earns one reward, and several effects of one cause are one report. When several people
+   report the same bug, the first complete report by the time its email reached us is rewarded.
+6. A demand for payment, a deadline, or a threat to publish ends the right to a reward.
+7. You may ask once for a review of the verdict, with new evidence. After that the decision is final.
+8. Hipo's team members, its contractors and the auditors of the reported code are not eligible.
+9. Hipo may refuse a reward when a rule above was broken, or when the law does not allow the payment.
 
 ## What happens after a report
 
@@ -110,7 +126,8 @@ exceptional critical report may be rewarded above the maximum, at the team's dis
 ## Yearly review
 
 This program runs for 2027 and is reviewed each December: the amounts, the scope and the size of the
-bounty wallet. A change applies to reports received after it is published on this page.
+bounty wallet. Hipo may also change or end it at any other time. A report keeps the terms that were on
+this page on the day it arrived.
 
 ## Hall of fame
 
