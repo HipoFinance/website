@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Libraries move to their newest allowed versions (dependency update, step 1)
+
+- Every library except the wallet ones (TonConnect, the TON libraries, our SDK, the Telegram SDK) moved to its newest version within the ranges in `package.json`, and `npm audit fix` replaced vulnerable sub-libraries; only `package-lock.json` changed. Spec: `specs/dependency-update-astro-7.md`.
+- `npm audit` went from 25 findings (2 critical, 13 high) to 11 (1 critical, 3 high). Fixed: `vite` (critical, the dev server), `axios` 1.22.0 (high; it ships to visitors and carries the app's reads), `devalue`, `postcss`, `js-yaml`, `smol-toml`, `svgo`, `nanoid` and others.
+- Left for step 2 (Astro 7): `astro` (critical), `sharp`, `esbuild`, Starlight, and `css-what` under Astro's `svgo`. Left open: `zod` 3 under `@ton/ton`, which has no fix.
+- Checked against a build from before: every HTML, XML and RSS file is identical apart from asset names. Screenshots of ten pages at phone and desktop width in both colour schemes match pixel for pixel, except the help icon's "?" on `/stake/` (lucide-react 1.93 redraws it, a few pixels). lucide 1.93 also redraws `zap`, so the static app shell's copies of both icons (`ShellIcon.astro`) were updated to match, or the icons would change when the app loads. The app reads live figures, the wallet dialog opens, and in-app page changes send one page view each.
+
 ## 2026-12-16 — In-app page changes are counted by our code alone
 
 - After the deploy above, 3 of 19 slow-phone runs on the live site lost both page views of a Stake → Stats → Stake visit: once gtag.js had run, the swaps were left to GA4's "page changes based on browser history events", and GA4 in the worker sometimes missed them, for a reason not found. Our handler now sends a page view on every swap, with the page swapped from as `page_referrer`, and Behrang turned that GA4 setting off; the "GA has run" signal is gone. Declined: reverting to GA on the main thread, which gives the 0.55 s back.

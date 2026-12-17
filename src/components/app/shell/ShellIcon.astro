@@ -8,8 +8,9 @@
 // lucide-react), and it cannot import a React component, so the paths are copied from
 // lucide-react's icon nodes and the wrapper reproduces its defaultAttributes exactly — same
 // viewBox, fill, stroke, stroke-width and linecaps, same `lucide` class. Re-check these against
-// node_modules/lucide-react/dist/esm/icons/<name>.mjs when bumping lucide-react; a changed path
-// would show up as the icon shifting the moment the island mounts.
+// node_modules/lucide-react/dist/esm/icons/<name>.mjs when bumping lucide-react (circle-help is
+// an alias there: read circle-question-mark.mjs); a changed path would show up as the icon
+// shifting the moment the island mounts.
 interface Props {
   name: 'coins' | 'gift' | 'chart-line' | 'arrow-right' | 'clock' | 'zap' | 'check' | 'circle-help' | 'hpo'
   class?: string
@@ -41,11 +42,11 @@ const paths: Record<Exclude<Props['name'], 'hpo'>, string[]> = {
   check: ['<path d="M20 6 9 17l-5-5"/>'],
   'circle-help': [
     '<circle cx="12" cy="12" r="10"/>',
-    '<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>',
+    '<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/>',
     '<path d="M12 17h.01"/>',
   ],
   zap: [
-    '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>',
   ],
 }
 ---
