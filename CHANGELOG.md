@@ -14,7 +14,7 @@ here — `git log` remains the complete record.
 - Since the Astro 7 deploy (07:22 UTC), Mini App logins to the Club stopped: Vite 8 hands over the CommonJS `@twa-dev/sdk` with its exports object as `.default`, so `(await import('@twa-dev/sdk')).default` had no `initData`, no `clubauth {init_data}` was sent, and members without a stored session could not log in. The Telegram language, theme and link handling read the same wrong object.
 - New `loadWebApp()` in `src/components/app/tma/webapp.ts` takes the WebApp from `.default`, then `.default.default`, then `window.Telegram.WebApp`; the club login and the four calls in `tma/telegram.ts` go through it.
 - Checked on a local build with fake launch data in the URL: the Telegram language is applied and the Club sends `init_data`; the live site did neither. A real Telegram login can only be tried by hand after the deploy.
-- Left open: other CommonJS packages loaded through `.default` may have the same Vite 8 shape; not surveyed here.
+- Surveyed afterwards in the Vite 8 build: no other CommonJS import changes value. `@twa-dev/sdk` was the only one that sets `__esModule` and is read as a default import; the TON libraries, our SDK, `buffer` and React are imported by name, and TonConnect's CommonJS parts have no `__esModule`. The dev server was not checked.
 
 ## 2026-12-17 — Bug bounty draft: longer reply times, narrower scope, no hall of fame
 
