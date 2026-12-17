@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Bug bounty draft: costly attacks are Low, not out of scope
+
+- On `/bug-bounty/`, an attack whose loss to others is under twice its cost to the attacker is now rated Low (no reward, credit by name) instead of out of scope. The reward table has a Low row and the severity section defines Low.
+- The section title "Attacks that cost the attacker more than they cost others" is now "Costly attacks", and its first sentence states the 2× rule alone: the old title clashed with a rule that also covers attacks where others lose up to twice the attacker's cost.
+- The paragraph on who sets the severity gets its own heading, "How the team decides", so it no longer reads as part of the costly-attacks section.
+
 ## 2026-12-17 — The Mini App finds Telegram's WebApp again after the Astro 7 move
 
 - Since the Astro 7 deploy (07:22 UTC), Mini App logins to the Club stopped: Vite 8 hands over the CommonJS `@twa-dev/sdk` with its exports object as `.default`, so `(await import('@twa-dev/sdk')).default` had no `initData`, no `clubauth {init_data}` was sent, and members without a stored session could not log in. The Telegram language, theme and link handling read the same wrong object.

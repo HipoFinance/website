@@ -6,6 +6,7 @@ TON. A critical bug can earn up to **$100,000**, paid in HPO.
 | Critical | 10% of the funds at risk, at least $10,000 and up to $100,000 |
 | High     | up to $5,000                                                  |
 | Medium   | up to $500                                                    |
+| Low      | no reward, credit by name                                     |
 
 Rewards are set in US dollars and paid in HPO. The HPO for the rewards of 2027 is set aside in a public
 wallet, so anyone can check that the program is funded.
@@ -41,24 +42,6 @@ Out of scope:
   issues already reported to Hipo, and issues Hipo's team already knew of, as our records dated before
   your report show. We tell you when a report is a duplicate, and of which report.
 - best-practice advice with no concrete attack, and gas optimisations
-- attacks that cost the attacker more than they cost others, as below
-
-### Attacks that cost the attacker more than they cost others
-
-An attack is out of scope when the loss it causes others is less than twice what it costs the attacker.
-
-- **The attacker's cost** is everything spent and not recovered: fees, lost collateral, and rewards the
-  attacker's own coins give up.
-- **The loss to others** is what stakers, borrowers or the protocol lose, including rewards they would
-  have earned.
-
-For example, an attack that costs the attacker 1,000 GRAM and costs stakers 1,500 GRAM earns no reward.
-If it costs stakers 2,000 GRAM or more, it is rated by the severity rules below.
-
-We have received several reports where an attacker pays to lower other people's rewards for a round.
-The effect is real, but the attacker loses more than the stakers do and gains nothing from it, so we do
-not treat it as a bug. Cheap griefing stays in scope: an attack that costs a few GRAM in fees and makes
-stakers miss a round's rewards is rated Medium.
 
 ## Severity
 
@@ -72,14 +55,33 @@ borrower's collateral can be taken without cause.
 **Medium.** A bounded leak of value, a rare case where a staker or a borrower loses funds, or griefing
 that costs stakers a round's rewards.
 
-A valid report below Medium earns no reward. It is credited by name in the list of known findings in
+**Low.** A valid issue below Medium, and every costly attack as described below. A Low report earns no
+reward. It is credited by name in the list of known findings in
 [HipoFinance/audits](https://github.com/HipoFinance/audits), once it is fixed.
+
+### Costly attacks
+
+An attack is Low when the loss it causes others is less than twice what it costs the attacker.
+
+- **The attacker's cost** is everything spent and not recovered: fees, lost collateral, and rewards the
+  attacker's own coins give up.
+- **The loss to others** is what stakers, borrowers or the protocol lose, including rewards they would
+  have earned.
+
+For example, an attack that costs the attacker 1,000 GRAM and costs stakers 1,500 GRAM is Low. If it
+costs stakers 2,000 GRAM or more, it is rated by the rules above.
+
+We have received several reports where an attacker pays to lower other people's rewards for a round.
+The effect is real, but the attacker loses more than the stakers do and gains nothing from it, so such a
+report is Low. Cheap griefing is rated higher: an attack that costs a few GRAM in fees and makes
+stakers miss a round's rewards is Medium.
+
+### How the team decides
 
 Hipo's team sets the severity and the amount, and explains the decision in its reply. The critical reward
 is 10% of the funds directly at risk when the report arrives, within the limits in the table. Funds at
 risk are what the attack can really take or freeze, given the capital, the timing and the conditions it
-needs, not the whole pool by default. An
-exceptional critical report may be rewarded above the maximum, at the team's discretion.
+needs, not the whole pool by default. An exceptional critical report may be rewarded above the maximum, at the team's discretion.
 
 ## How rewards are paid
 
