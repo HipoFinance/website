@@ -21,9 +21,10 @@
 //
 // Facts this script exists to get right:
 //
-// 1. THE FUND HOLDS ASSETS ON FOUR CHAINS: TON (multisig hipofund.ton plus the legacy transit wallet
-//    UQBwGlrp…, which should read 0 and stays listed so a stray deposit shows up), an Ethereum and Base Safe, and
-//    Bitcoin. The December 18, 2025 report aggregated 9,000,000 HPO (multisig) + 23,524.435767 (legacy).
+// 1. THE FUND HOLDS ASSETS ON FOUR CHAINS: TON (multisig hipofund.ton; the legacy wallet UQBwGlrp… held fund
+//    assets until its `fundUntil` time, 2026-09-09 08:33:57 UTC, and is a transit wallet only since: it is no
+//    longer counted, but it is still read and printed in the Notes so a stray deposit shows up), an Ethereum and
+//    Base Safe, and Bitcoin. The December 18, 2025 report aggregated 9,000,000 HPO (multisig) + 23,524.435767 (legacy).
 // 2. aTOKENS ACCRUE WITHOUT EVENTS. They are read with balanceOf() at the block, never by summing Transfers.
 // 3. NEVER INVENT A NUMBER. Every value here is fetched, or it is printed as UNAVAILABLE and the process
 //    exits non-zero. There is no cache, no fallback price, no "approximately". A JSON-RPC error inside an HTTP
@@ -38,11 +39,22 @@ import { Address, Cell, beginCell } from '@ton/core'
 // ------------------------------------------------------------------------------------------------ constants
 
 // The wallets the fund holds TON assets in. The legacy one is documented on /docs/hipo-fund/ as the
-// "previous wallet" and should read 0 now; it stays listed so a stray deposit is counted and flagged.
+// "previous wallet". It held fund assets until `fundUntil` (unix seconds, 2026-09-09 08:33:57 UTC, when it sent
+// its last HPO and USDT to the multisig). When the TON block read is before that it is counted; at or after it, a
+// transit wallet: not in holdings, totals or the custody limit, but still read and printed in the Notes.
 const WALLETS = [
   { name: 'Multisig (hipofund.ton)', address: 'EQDa2GcC9KwiWIL6jmrGp2ulhC7hnNo8DUunEtkMKe4r_Dnr', multisig: true },
-  { name: 'Legacy wallet', address: 'UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG', multisig: false },
+  {
+    name: 'Legacy wallet',
+    address: 'UQBwGlrpvnLzWM1qOXW2DPe99mg1W5pcf2R_uxSeDiVDdLfG',
+    multisig: false,
+    fundUntil: 1788942837,
+  },
 ]
+
+// The HPO/hGRAM pools whose reserves give Hipo's HPO price (same formula as the gauge, actor/hpomarket.go).
+const STON_POOL = 'EQAqzDWPpbZbu2Prs3UCG9QFqOAOwuOf0JwweZ--owY4BEmz'
+const DEDUST_POOL = 'EQCXJu7zUBQILdzt1nIzz_NhDfVZ-FyEdnccFDYDPRaAqfqU'
 
 // The asset allowlist. Both wallets also receive spam jettons ("LOCKED GRAM", "GRAM AIRDROP", TONRAGE,
 // STAR) — assets are included by being on this list, never by a price or verification heuristic.
@@ -456,6 +468,90 @@ async function exchangeRate(seqno) {
     return unavailable('hGRAM exchange rate', 'totalTokens is zero')
   }
   return { totalCoins, totalTokens, rate: asNumber(totalCoins, 9) / asNumber(totalTokens, 9) }
+}
+
+// The jetton wallet of `owner` for `master`, derived on-chain (get_wallet_address). undefined = unavailable.
+async function jettonWalletOf(seqno, master, owner) {
+  const boc = beginCell().storeAddress(Address.parse(owner)).endCell().toBoc().toString('base64')
+  const derived = await runMethod(
+    seqno,
+    master,
+    'get_wallet_address',
+    [['tvm.Slice', boc]],
+    `jetton wallet of ${owner}`,
+  )
+  return derived ? Cell.fromBase64(derived[0][1].bytes).beginParse().loadAddress() : undefined
+}
+
+// Hipo's HPO price at the block: (hGRAM in both pools / HPO in both pools) x treasury rate x GRAM/USD. The token
+// order of each pool is derived from the chain, never assumed. Any failed read makes the whole price undefined.
+async function hpoPoolPrice(seqno, rate, gramUsd) {
+  const hpoMaster = ASSETS.find((a) => a.symbol === 'HPO').master
+  const hgramMaster = ASSETS.find((a) => a.symbol === 'hGRAM').master
+  const what = 'HPO price from the pools'
+  try {
+    // STON.fi v2: stack 1 router, 3 reserve0, 4 reserve1, 5 token0 wallet, 6 token1 wallet.
+    const ston = await runMethod(seqno, STON_POOL, 'get_pool_data', [], 'STON.fi pool data')
+    if (!ston) {
+      return ston === null ? unavailable(what, 'STON.fi get_pool_data did not run') : undefined
+    }
+    const addr = (entry) => Cell.fromBase64(entry[1].bytes).beginParse().loadAddress()
+    const router = addr(ston[1]).toString({ urlSafe: true })
+    const hpoWallet = await jettonWalletOf(seqno, hpoMaster, router)
+    const hgramWallet = await jettonWalletOf(seqno, hgramMaster, router)
+    if (!hpoWallet || !hgramWallet) {
+      return unavailable(what, 'router jetton wallets of HPO and hGRAM could not be derived')
+    }
+    const [s0, s1] = [BigInt(ston[3][1]), BigInt(ston[4][1])]
+    const [w0, w1] = [addr(ston[5]), addr(ston[6])]
+    let stonSide
+    if (w0.equals(hpoWallet) && w1.equals(hgramWallet)) {
+      stonSide = { hpo: s0, hgram: s1, order: 'token0 = HPO, token1 = hGRAM' }
+    } else if (w0.equals(hgramWallet) && w1.equals(hpoWallet)) {
+      stonSide = { hpo: s1, hgram: s0, order: 'token0 = hGRAM, token1 = HPO' }
+    } else {
+      return unavailable(what, 'STON.fi pool token wallets match neither HPO nor hGRAM at the router')
+    }
+
+    // DeDust: get_reserves -> [reserve0, reserve1]; get_assets -> two asset slices (4-bit type 1 = jetton,
+    // int8 workchain, 256-bit address).
+    const dedustReserves = await runMethod(seqno, DEDUST_POOL, 'get_reserves', [], 'DeDust pool reserves')
+    const dedustAssets = await runMethod(seqno, DEDUST_POOL, 'get_assets', [], 'DeDust pool assets')
+    if (!dedustReserves || !dedustAssets) {
+      return dedustReserves === undefined || dedustAssets === undefined
+        ? undefined
+        : unavailable(what, 'DeDust get_reserves or get_assets did not run')
+    }
+    const asset = (entry) => {
+      const slice = Cell.fromBase64(entry[1].bytes).beginParse()
+      if (slice.loadUint(4) !== 1) {
+        throw new Error('DeDust asset is not a jetton')
+      }
+      const workchain = slice.loadInt(8)
+      return new Address(workchain, Buffer.from(slice.loadUintBig(256).toString(16).padStart(64, '0'), 'hex'))
+    }
+    const [d0, d1] = [BigInt(dedustReserves[0][1]), BigInt(dedustReserves[1][1])]
+    const [a0, a1] = [asset(dedustAssets[0]), asset(dedustAssets[1])]
+    const [hpoM, hgramM] = [Address.parse(hpoMaster), Address.parse(hgramMaster)]
+    let dedustSide
+    if (a0.equals(hpoM) && a1.equals(hgramM)) {
+      dedustSide = { hpo: d0, hgram: d1, order: 'asset0 = HPO, asset1 = hGRAM' }
+    } else if (a0.equals(hgramM) && a1.equals(hpoM)) {
+      dedustSide = { hpo: d1, hgram: d0, order: 'asset0 = hGRAM, asset1 = HPO' }
+    } else {
+      return unavailable(what, 'DeDust pool assets match neither HPO nor hGRAM')
+    }
+
+    const hpoSum = stonSide.hpo + dedustSide.hpo
+    const hgramSum = stonSide.hgram + dedustSide.hgram
+    if (hpoSum <= 0n || hgramSum <= 0n) {
+      return unavailable(what, 'the pools hold no HPO or no hGRAM')
+    }
+    const ratio = asNumber(hgramSum, 9) / asNumber(hpoSum, 9)
+    return { seqno, ston: stonSide, dedust: dedustSide, hpoSum, hgramSum, ratio, usd: ratio * rate.rate * gramUsd }
+  } catch (error) {
+    return unavailable(what, error instanceof Error ? error.message : String(error))
+  }
 }
 
 // ------------------------------------------------------------------------------------------------ evm
@@ -968,6 +1064,8 @@ function ipsSection(rows, byWallet, btc, debtBase) {
   const tether = v.USDT
   const aave = v.aEthUSDC
   const hipo = v.hGRAM
+  // The legacy TON wallet, only while it was a fund wallet (TON block before its fundUntil). The retired Bitcoin addresses
+  // are not counted here: they belong to the previous 2-of-3 multisig, so they are not outside multisig custody.
   const outside = byWallet.legacyUsd
   const max = (op, value, limit) => ({
     value,
@@ -1001,7 +1099,7 @@ function ipsSection(rows, byWallet, btc, debtBase) {
       ...max('=', share(outside, fund), 0),
       usd: outside,
       op: '=',
-      note: 'legacy TON wallet',
+      note: byWallet.counted ? 'legacy TON wallet' : 'no fund wallet outside multisig (transit wallet not counted)',
     },
     {
       name: 'TON ecosystem (HPO + hGRAM + GRAM)',
@@ -1031,13 +1129,18 @@ async function snapshot(T, pins) {
     usdt: { value: 1.0, at: T },
   }
 
+  const hpoPool = ton && rate && prices.gram ? await hpoPoolPrice(ton.number, rate, prices.gram.value) : undefined
+
   const hpoMarketCap = await readHpoMarketCap()
 
   // TON wallets. A missing read makes the holding missing: there is no `?? 0n`.
   const holdings = new Map()
   const perWallet = []
   for (const wallet of WALLETS) {
-    const row = { wallet: wallet.name, address: wallet.address, multisig: wallet.multisig }
+    // Decided by the time of the TON block the balances are read at, not by T: the block can be a few seconds before T,
+    // and a wallet must be counted while the block still shows it holding fund assets.
+    const counted = wallet.fundUntil === undefined || (ton ? ton.time : T) < wallet.fundUntil
+    const row = { wallet: wallet.name, address: wallet.address, multisig: wallet.multisig, counted }
     if (ton === undefined) {
       row.GRAM = undefined
       for (const asset of ASSETS) {
@@ -1054,9 +1157,9 @@ async function snapshot(T, pins) {
   for (const symbol of ['GRAM', ...ASSETS.map((asset) => asset.symbol)]) {
     holdings.set(
       symbol,
-      perWallet.some((row) => row[symbol] === undefined)
+      perWallet.some((row) => row.counted && row[symbol] === undefined)
         ? undefined
-        : perWallet.reduce((sum, row) => sum + row[symbol], 0n),
+        : perWallet.filter((row) => row.counted).reduce((sum, row) => sum + row[symbol], 0n),
     )
   }
 
@@ -1072,7 +1175,7 @@ async function snapshot(T, pins) {
 
   const priceOf = {
     USDT: 1.0,
-    HPO: prices.hpo?.value,
+    HPO: hpoPool?.usd,
     hGRAM: rate && prices.gram ? rate.rate * prices.gram.value : undefined,
     GRAM: prices.gram?.value,
     BTC: prices.btc?.value,
@@ -1121,9 +1224,11 @@ async function snapshot(T, pins) {
       ['HPO', 9, priceOf.HPO],
       ['hGRAM', 9, priceOf.hGRAM],
     ]
-    byWallet = parts.every(([s, , p]) => legacy[s] !== undefined && p !== undefined)
-      ? { legacyUsd: parts.reduce((sum, [s, d, p]) => sum + asNumber(legacy[s], d) * p, 0) }
-      : undefined
+    byWallet = !legacy.counted
+      ? { legacyUsd: 0, counted: false }
+      : parts.every(([s, , p]) => legacy[s] !== undefined && p !== undefined)
+        ? { legacyUsd: parts.reduce((sum, [s, d, p]) => sum + asNumber(legacy[s], d) * p, 0), counted: true }
+        : undefined
   }
   const btcLegacy =
     btcRead && prices.btc
@@ -1134,6 +1239,13 @@ async function snapshot(T, pins) {
         }
       : undefined
   const ips = btcLegacy ? ipsSection(rows, byWallet, btcLegacy, ethRead.debtBase) : undefined
+
+  // The same total with CoinGecko's HPO price, as the comparison line.
+  const hpoRow = rows.find((row) => row.id === 'HPO')
+  const totalCoingecko =
+    total === undefined || hpoRow.raw === undefined || prices.hpo === undefined
+      ? undefined
+      : round2(total - hpoRow.usd + round2(asNumber(hpoRow.raw, 9) * prices.hpo.value))
 
   const blocks = { ton, ethereum: eth, base, bitcoin: btcBlock }
   const allBlocks = ton && eth && base && btcBlock
@@ -1147,6 +1259,8 @@ async function snapshot(T, pins) {
     reproduce,
     rate,
     prices,
+    hpoPool,
+    totalCoingecko,
     perWallet,
     evm: { ethereum: ethRead, base: baseRead },
     btc: btcRead,
@@ -1201,7 +1315,7 @@ function renderSnapshot(snap, label) {
     const cells = ['GRAM', ...ASSETS.map((asset) => asset.symbol)]
       .map((symbol) => `${symbol} ${row[symbol] === undefined ? 'UNAVAILABLE' : row[symbol].toString()}`)
       .join('  ')
-    out.push(`  TON ${row.wallet}: ${cells}`)
+    out.push(`  TON ${row.wallet}${row.counted ? '' : ' (transit wallet, not counted)'}: ${cells}`)
   }
   const e = snap.evm.ethereum
   const b = snap.evm.base
@@ -1241,6 +1355,8 @@ function renderPublishedComparison(snap, label) {
   })
   const delta = snap.total === undefined ? undefined : snap.total - AUGUST_2026.total
   const deltaPct = snap.total === undefined ? undefined : (snap.total / AUGUST_2026.total - 1) * 100
+  const deltaCg = snap.totalCoingecko === undefined ? undefined : snap.totalCoingecko - AUGUST_2026.total
+  const deltaCgPct = snap.totalCoingecko === undefined ? undefined : (snap.totalCoingecko / AUGUST_2026.total - 1) * 100
   const short = 'Aug'
   return [
     `### Comparison vs the ${AUGUST_2026.date} report (as published)`,
@@ -1251,6 +1367,7 @@ function renderPublishedComparison(snap, label) {
     ),
     '',
     `Total: ${usd(AUGUST_2026.total)} → ${usd(snap.total)} = ${delta === undefined ? 'UNAVAILABLE' : (delta < 0 ? '-' : '+') + usd(Math.abs(delta))} (${deltaPct === undefined ? 'UNAVAILABLE' : (deltaPct < 0 ? '' : '+') + group(deltaPct, 2) + '%'})`,
+    `Value on CoinGecko's HPO price only: ${usd(AUGUST_2026.total)} → ${usd(snap.totalCoingecko)} = ${deltaCg === undefined ? 'UNAVAILABLE' : (deltaCg < 0 ? '-' : '+') + usd(Math.abs(deltaCg))} (${deltaCgPct === undefined ? 'UNAVAILABLE' : (deltaCgPct < 0 ? '' : '+') + group(deltaCgPct, 2) + '%'})`,
   ].join('\n')
 }
 
@@ -1387,6 +1504,32 @@ function renderSources(snap) {
   }
   out.push('- USDT/USD and USDC/USD: 1.0000 exactly (methodology, not fetched)')
   out.push('')
+  out.push('Notes:')
+  const pool = snap.hpoPool
+  if (pool === undefined) {
+    out.push("- HPO price from Hipo's pools: UNAVAILABLE")
+  } else {
+    const side = (name, s) => `${name}: HPO ${units(s.hpo, 9)}, hGRAM ${units(s.hgram, 9)} (${s.order})`
+    out.push(`- HPO pool reads at TON seqno ${pool.seqno}:`)
+    out.push(`  ${side('STON.fi v2 ' + STON_POOL, pool.ston)}`)
+    out.push(`  ${side('DeDust ' + DEDUST_POOL, pool.dedust)}`)
+    out.push(`  Merged: ${units(pool.hgramSum, 9)} hGRAM / ${units(pool.hpoSum, 9)} HPO = ${pool.ratio} hGRAM per HPO`)
+    out.push(`  HPO price: $${pool.usd} = ratio x rate x GRAM/USD (used for the values above)`)
+  }
+  const cgHpo = snap.prices.hpo
+  out.push(
+    `- HPO price on CoinGecko: ${cgHpo === undefined ? 'UNAVAILABLE' : '$' + cgHpo.value} (comparison line only)`,
+  )
+  for (const row of snap.perWallet.filter((r) => !r.counted)) {
+    const cells = ['GRAM', ...ASSETS.map((asset) => asset.symbol)]
+      .map(
+        (symbol) =>
+          `${symbol} ${row[symbol] === undefined ? 'UNAVAILABLE' : units(row[symbol], symbol === 'USDT' ? 6 : 9)}`,
+      )
+      .join('  ')
+    out.push(`- Transit wallet (not fund assets) ${row.address}: ${cells}`)
+  }
+  out.push('')
   out.push('Calls made:')
   for (const source of sources) {
     out.push(`  ${source.call}`)
@@ -1477,6 +1620,29 @@ function jsonSnapshot(snap, label) {
         confirmations: snap.blocks.bitcoin.confirmations,
       },
     },
+    hpoPrice: {
+      hipoPools: snap.hpoPool && {
+        seqno: snap.hpoPool.seqno,
+        ston: {
+          pool: STON_POOL,
+          order: snap.hpoPool.ston.order,
+          hpo: big(snap.hpoPool.ston.hpo),
+          hgram: big(snap.hpoPool.ston.hgram),
+        },
+        dedust: {
+          pool: DEDUST_POOL,
+          order: snap.hpoPool.dedust.order,
+          hpo: big(snap.hpoPool.dedust.hpo),
+          hgram: big(snap.hpoPool.dedust.hgram),
+        },
+        hpoSum: big(snap.hpoPool.hpoSum),
+        hgramSum: big(snap.hpoPool.hgramSum),
+        hgramPerHpo: snap.hpoPool.ratio,
+        usd: snap.hpoPool.usd,
+      },
+      coingeckoUsd: snap.prices.hpo?.value,
+      totalOnCoingeckoHpo: snap.totalCoingecko,
+    },
     rate: snap.rate && { ...snap.rate, totalCoins: big(snap.rate.totalCoins), totalTokens: big(snap.rate.totalTokens) },
     prices: Object.fromEntries(
       Object.entries(snap.prices).map(([key, p]) => [
@@ -1488,6 +1654,7 @@ function jsonSnapshot(snap, label) {
       ton: snap.perWallet.map((row) => ({
         wallet: row.wallet,
         address: row.address,
+        counted: row.counted,
         GRAM: big(row.GRAM),
         ...Object.fromEntries(ASSETS.map((asset) => [asset.symbol, big(row[asset.symbol])])),
       })),

@@ -106,6 +106,12 @@ here — `git log` remains the complete record.
 - Until the treasury's close time is read, or when that read fails, the card shows no pill and marks no step, so it never claims bidding is open while it is closed; the review found that case. "Bidding opens" falls back to one round length before the auction's round when nobody bid on the round before.
 - 22 strings that only the tabs used were removed from every locale; the new ones are translated into all ten released locales.
 
+## 2026-12-15 — Hipo Fund snapshot: Hipo's HPO price at T, transit wallet not counted
+
+- `scripts/hipo-fund-snapshot.mjs` values HPO by Hipo's own formula, read from the chain at T: the summed HPO/hGRAM reserves of the STON.fi and DeDust pools, times the treasury rate, times GRAM/USD. CoinGecko's HPO price stays as a comparison line. Reading at T keeps a rerun reproducible; the live gauge figure was declined for that reason. Spec: `specs/hipo-fund-snapshot-hipo-price-and-transit-wallet.md`.
+- The legacy TON wallet is counted only for T before 2026-09-09 08:33:57 UTC, when it sent its last fund assets to the multisig; since then it is a transit wallet, printed in the Notes and left out of the total and the custody limit. The custody limit still does not count the retired Bitcoin addresses (old multisig).
+- Rerun for 14 Dec 2026: HPO $0.0038600, total $96,253.54, custody PASS; CoinGecko-only line $96,126.71, as published. The published December report ($96,372.34, Hipo's figure read at 13:02) is unchanged. Open: the IPS wording ("median of live sources") against this formula, for v1.1.
+
 ## 2026-12-15 — The asset manifest also passes through the Actions cache
 
 - `deploy.yml` restores the last build's `_astro-manifest.txt` from the Actions cache before `keep-previous-assets.mjs` runs and saves the new one after it; the script merges that copy with the live one (a file keeps the later of its two times). The CDN keeps the live manifest up to ten minutes and ignores the query string (a URL it had never seen came back as a hit, 67 s old), so the unique query the first version added did nothing, and a deploy minutes after another would have read the manifest from before it and dropped that build's files. Removed the query.
