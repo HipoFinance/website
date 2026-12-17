@@ -10,6 +10,7 @@ import { computeDelta, type Delta } from './charts/delta'
 import { deriveHgramPrice } from './charts/derived'
 import type { ChartPoint } from './charts/prometheus'
 import { nodes } from './Interpolate'
+import { dirOf } from '../../i18n/locale.ts'
 
 interface Props {
   model: Model
@@ -132,18 +133,27 @@ const StatsPage = observer(({ model }: Props) => {
   // Every figure goes through the Model's locale-aware wrappers (spec §E), so the charts follow the
   // page locale like the rest of the island: digits, separators, percent placement, compact
   // notation, calendar and time format.
+  // The chart cards are dir="ltr" (LineChart.tsx), so in fa and ar a label needs its own right-to-left
+  // isolate: unwrapped, a date or "۱۰ میلیون" reads in the wrong order. The RLM after the FSI is for
+  // Chrome, which splits the first digit off an isolate that starts with a digit inside a left-to-right
+  // box ("۱۱ میلیون GRAM" drew as "۱ میلیون۱ GRAM"). The shared isolate() is left as it is: in the
+  // right-to-left boxes elsewhere it draws correctly.
+  const rtl = dirOf(model.locale) === 'rtl'
+  const chartIsolate = (s: string) => (rtl ? '\u2068\u200f' + s + '\u2069' : s)
   const formatApy = (v: number) => model.formatPercent(v / 100)
-  const formatCompactAxis = (v: number, digits: number) => model.formatCompact(v, digits)
+  const formatCompactAxis = (v: number, digits: number) => chartIsolate(model.formatCompact(v, digits))
   const formatCount = (v: number) => model.formatNumber(v, { maximumFractionDigits: 0 })
-  const formatStakedValue = (v: number) => model.withUnit('app.model.gram', model.formatCompact(v, 1))
+  const formatStakedValue = (v: number) =>
+    model.t('app.model.gram', { amount: chartIsolate(model.formatCompact(v, 1)) })
   const formatRateValue = (v: number) => model.formatRate(v)
   const formatPrice = (v: number) => model.formatUsdPrice(v)
-  const xTickFormat = (ts: number) => formatXTick(model, range, ts)
-  const tableTimeFormat = (ts: number) => model.formatDate(ts * 1000, { dateStyle: 'medium', timeStyle: 'short' })
+  const xTickFormat = (ts: number) => chartIsolate(formatXTick(model, range, ts))
+  const tableTimeFormat = (ts: number) =>
+    chartIsolate(model.formatDate(ts * 1000, { dateStyle: 'medium', timeStyle: 'short' }))
   // The hovered sample's time at the precision its range actually has: a 1y chart samples once a day,
   // so printing 00:00 would claim a resolution the data does not have; a 24h window crosses midnight,
   // so the day can never be dropped either.
-  const hoverTimeFormat = (ts: number) => formatHoverTime(model, range, ts)
+  const hoverTimeFormat = (ts: number) => chartIsolate(formatHoverTime(model, range, ts))
   // "+3.2%" / "+0.4 pp": one decimal, explicit sign, as the chart legends always showed.
   const formatDelta = (delta: Delta) => {
     const digits = { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'always' as const }

@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Persian and Arabic chart labels read in the right order
+
+- On `/fa/stats/` and `/ar/stats/` a staked figure such as "۱۱ میلیون GRAM" drew as "۱ میلیون۱ GRAM", in the chart headline and the table. The chart cards are `dir="ltr"` on purpose, and inside a left-to-right box Chrome splits the first digit off a right-to-left isolate that starts with a digit. An RLM after the FSI draws it correctly.
+- The Persian axis labels, the hover time and the table's dates were not isolated at all, so inside those cards they read "million 10", "Aban 26" and "Azar 1405, 10:02, 26". `StatsPage.tsx` now wraps every chart label in an FSI and RLM isolate in fa and ar; English and the other left-to-right locales get the same strings as before.
+- Checked in headless Chrome against the live site at the same moment: English is pixel-identical; in fa and ar only the chart cards change, and each label now reads in the right order, measured by glyph position. `/fa/stake/`, `/fa/hpo/` and `/ar/stake/` are identical.
+- Declined: changing the shared `isolate()` in `src/i18n/format.ts`, which first looked like the place to fix it. It also formats the amount a multisig user retypes, and everywhere else it sits in right-to-left boxes, where it already draws correctly.
+
 ## 2026-12-17 — Bug bounty draft: rules against wasted time and abuse
 
 - `/bug-bounty/` now requires a proof of concept that runs with `npx jest` in a clone of the contract repo and checks the loss, and closes a report without one, or whose claims do not match the code, with a short reply. Reports only by email, in English; other channels are not eligible.
