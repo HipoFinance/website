@@ -28,6 +28,7 @@ Out of scope:
 
 - the website, the staking app, Hipo's servers, bots and data services, and our email and DNS
   settings. We do not reply to reports about missing headers, email records or similar settings.
+- the HPO jetton and the burner contract
 - contracts Hipo does not run, such as DEX pools, the TON elector and TON itself
 - attacks that need control of the TON network: its configuration, its validators' consensus, or a
   faked response from a node
@@ -71,7 +72,8 @@ borrower's collateral can be taken without cause.
 **Medium.** A bounded leak of value, a rare case where a staker or a borrower loses funds, or griefing
 that costs stakers a round's rewards.
 
-A valid report below Medium earns no reward. It is credited by name in the hall of fame below.
+A valid report below Medium earns no reward. It is credited by name in the list of known findings in
+[HipoFinance/audits](https://github.com/HipoFinance/audits), once it is fixed.
 
 Hipo's team sets the severity and the amount, and explains the decision in its reply. The critical reward
 is 10% of the funds directly at risk when the report arrives, within the limits in the table. Funds at
@@ -116,8 +118,8 @@ exceptional critical report may be rewarded above the maximum, at the team's dis
 
 ## What happens after a report
 
-- We confirm that the report arrived within 3 working days.
-- We send a verdict, with the severity, within 14 days, or tell you why we need longer.
+- We confirm that the report arrived within 7 days.
+- We send a verdict, with the severity, within 30 days, or tell you why we need longer.
 - We fix a confirmed bug as fast as its severity needs. A contract change on mainnet goes through Hipo's
   governance, so it can take a few weeks.
 - You may publish your write-up once the fix is live and we have agreed on the date. Hipo credits you by
@@ -128,10 +130,3 @@ exceptional critical report may be rewarded above the maximum, at the team's dis
 This program runs for 2027 and is reviewed each December: the amounts, the scope and the size of the
 bounty wallet. Hipo may also change or end it at any other time. A report keeps the terms that were on
 this page on the day it arrived.
-
-## Hall of fame
-
-Researchers whose reports were valid, with the year:
-
-- 2026: Andrei O ([X](https://x.com/nodrey01), [GitHub](https://github.com/aao056))
-- 2026: idrisoyit

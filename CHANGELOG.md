@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Bug bounty draft: longer reply times, narrower scope, no hall of fame
+
+- `/bug-bounty/` now promises a receipt within 7 days and a verdict within 30 (were 3 working days and 14), so the team is not under pressure.
+- The HPO jetton and the burner contract are out of scope.
+- The hall of fame is removed; valid reports are credited in the known-findings list of HipoFinance/audits once fixed.
+
 ## 2026-12-17 — CI takes the newest Node 22
 
 - The build steps in `deploy.yml` and `pr-build.yml` now set `check-latest: true`. Astro 7 needs Node 22.23.4 or later, and without it a runner could build on an older 22.x it had cached; the deploys so far happened to get 22.23.5. setup-node's version list has 22.24.0. If the list can't be fetched, setup-node falls back to the cached version, as before.
