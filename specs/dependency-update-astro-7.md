@@ -111,16 +111,21 @@ Decisions needed: see Open questions.
 
 **Step 2 (deploy 2).**
 
-- Upgrade `astro` to 7.5.x, `@astrojs/starlight` to 0.43.x, `@astrojs/react` to 7.1.x, `sharp` to
-  0.35.x, `prettier-plugin-astro` to 1.x, `@astrojs/check` to its Astro 7 version, and add
-  `@astrojs/markdown-remark`.
+- Upgrade `astro` to 7.5.x, `@astrojs/starlight` to 0.43.x, `@astrojs/react` to 7.1.x and `sharp` to
+  0.35.x, and add `@astrojs/markdown-remark`. `@astrojs/check` 0.9.12 is already its newest version.
+- Remove the `overrides: { vite: '^7' }` in `package.json` (added 2026-06-23, in e28a41d), which
+  holds Vite at 7 while Astro 7 needs Vite 8; npm cannot resolve the upgrade while it is there.
+- Re-resolve only the Astro family in the lock (Astro, its integrations, Vite, esbuild, Rollup):
+  delete their entries and let npm fill them in. A fresh lock would also have moved TonConnect to
+  5.0.4.
 - Keep v6 behaviour where it is one setting:
   - `markdown.processor: unified()`, so our plugins run unchanged;
   - `compressHTML: true`;
   - `scopedStyleStrategy: 'where'`, so Starlight's specificity stays the same;
   - `vite.build.cssTarget` set to the browsers we support (the guide's list:
     `['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4']`).
-- Raise the Node floor in `package.json` and CI to 22.23.4 or later.
+- Raise the Node floor in `package.json` to 22.23.4. CI keeps `node-version: 22`, which uses the
+  runner's cached 22.x (22.23.5 at the step 1 deploy).
 - Fix what the Rust compiler rejects.
 - Re-check each Starlight override against 0.43's source.
 - Update `.claude/rules/docs.md` and `AGENTS.md` ("Astro 6").
@@ -134,6 +139,8 @@ Rejected:
 
 Out of scope, each a later change of its own:
 
+- `prettier-plugin-astro` 1.x: it reformats 40 `.astro` files, and whitespace moved in a template
+  can change the page, so it is a formatting-only change of its own;
 - the wallet library majors (`@tonconnect/ui` 6, `@ton/crypto` 4);
 - `mobx` 7 and `mobx-react-lite` 5;
 - `typescript` 7.
@@ -156,9 +163,9 @@ Step 2:
   `engines.node`.
 - `astro.config.mjs`: `markdown.processor`, `compressHTML`, `scopedStyleStrategy`,
   `vite.build.cssTarget`.
-- `.github/workflows/deploy.yml`, `pr-build.yml`: Node version.
-- `src/components/starlight/*.astro`: only what 0.43 needs.
-- Any `.astro` file the Rust compiler rejects: close the tag or fix the nesting.
+- `src/components/starlight/*.astro`: nothing; the overrides do not use what 0.42 and 0.43 changed
+  (the menu toggle markup, the theme pickers' global API), and the docs checks below pass.
+- No `.astro` file needed a fix: the Rust compiler rejected nothing.
 - `.claude/rules/docs.md`, `AGENTS.md`: versions and notes.
 - `CHANGELOG.md`: entry.
 
@@ -177,24 +184,24 @@ Step 1:
 
 Step 2:
 
-- [ ] `npm audit` lists no `astro`, `sharp`, `esbuild` or Starlight finding; what remains is
+- [x] `npm audit` lists no `astro`, `sharp`, `esbuild` or Starlight finding; what remains is
       listed in the changelog entry with the reason.
 - [ ] `npm run build` passes in CI on the new Node version.
-- [ ] The same screenshots, in `en` and `fa` (RTL), match step 1's. Each difference is explained
+- [x] The same screenshots, in `en` and `fa` (RTL), match step 1's. Each difference is explained
       and, if visible, shown to Behrang before the push.
-- [ ] Docs: search finds a word from a page, the phone Contents button opens and closes the menu,
+- [x] Docs: search finds a word from a page, the phone Contents button opens and closes the menu,
       the sidebar keeps its open groups after a page change, and the light and dark code blocks
       follow the system setting.
-- [ ] Every Markdown plugin still applies: blog heading anchors, responsive blog images, the
+- [x] Every Markdown plugin still applies: blog heading anchors, responsive blog images, the
       table scroll wrapper, the docs home cards, YouTube facades, and localized links in a
       translated docs page.
-- [ ] In-app page changes in the dApp keep the island alive (no wallet reconnect), and the GA hit
+- [x] In-app page changes in the dApp keep the island alive (no wallet reconnect), and the GA hit
       count is one page view per swap with one Partytown worker (the `ga-count` check from
       `specs/analytics-off-the-main-thread.md`).
-- [ ] The Telegram Mini App view (`?tma=1`) renders and its tabs work.
-- [ ] `sitemap-index.xml` lists the same files as before, and `/blog/rss.xml` is unchanged except
+- [x] The Telegram Mini App view (`?tma=1`) renders and its tabs work.
+- [x] `sitemap-index.xml` lists the same files as before, and `/blog/rss.xml` is unchanged except
       dates.
-- [ ] The total size of `dist/_astro/*.js` sent for `/stake/` does not grow by more than 5%.
+- [x] The total size of `dist/_astro/*.js` sent for `/stake/` does not grow by more than 5%.
 
 ## Risks & rollback
 

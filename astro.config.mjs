@@ -3,6 +3,7 @@ import tailwind from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
+import { unified } from '@astrojs/markdown-remark'
 import { copyFileSync, existsSync, readFileSync, readdirSync } from 'node:fs'
 import { lastmodFor } from './src/data/lastmod.mjs'
 import { loadEnv } from 'vite'
@@ -445,6 +446,14 @@ export default defineConfig({
 
   trailingSlash: 'always',
 
+  // Astro 7 changed three defaults that would alter the built pages; these keep Astro 6's output
+  // (specs/dependency-update-astro-7.md). `true` is Astro 6's whitespace handling; the new default,
+  // 'jsx', treats whitespace between inline elements differently and was not checked here.
+  compressHTML: true,
+  // Starlight 0.43 follows this setting instead of forcing `where`; with Astro's `attribute`
+  // default its scoped styles gain specificity over our overrides in src/styles/docs.css.
+  scopedStyleStrategy: 'where',
+
   // Starlight sets `prefetch: { prefetchAll: true }` for the whole site if the config does not
   // (node_modules/@astrojs/starlight/index.ts), which leaves Astro's default strategy of 'hover'.
   // Astro's hover listener is `mouseenter`/`focusin` only, so on a touchscreen nothing was ever
@@ -488,23 +497,30 @@ export default defineConfig({
   },
 
   markdown: {
-    // Prefixes root-relative links in translated docs/prose Markdown with the entry's locale.
-    remarkPlugins: [remarkLocalizeLinks],
-    // Section links on blog headings, and responsive widths/sizes on blog body images; both a no-op
-    // for every file outside src/content/blog/. The docs home's section cards
-    // (specs/docs-home-landing.md); a no-op for every file but src/content/docs/[<locale>/]index.md.
-    // YouTube iframes become click-to-load facades (src/lib/youtube-facade.mjs).
-    rehypePlugins: [
-      rehypeHeadingAnchors,
-      rehypeTableScroll,
-      rehypeResponsiveImages,
-      rehypeDocsHomeCards,
-      rehypeYoutubeFacade,
-    ],
+    // Astro 7's default processor (Sätteri) does not run remark/rehype plugins; unified() does.
+    processor: unified({
+      // Prefixes root-relative links in translated docs/prose Markdown with the entry's locale.
+      remarkPlugins: [remarkLocalizeLinks],
+      // Section links on blog headings, and responsive widths/sizes on blog body images; both a no-op
+      // for every file outside src/content/blog/. The docs home's section cards
+      // (specs/docs-home-landing.md); a no-op for every file but src/content/docs/[<locale>/]index.md.
+      // YouTube iframes become click-to-load facades (src/lib/youtube-facade.mjs).
+      rehypePlugins: [
+        rehypeHeadingAnchors,
+        rehypeTableScroll,
+        rehypeResponsiveImages,
+        rehypeDocsHomeCards,
+        rehypeYoutubeFacade,
+      ],
+    }),
   },
 
   vite: {
     plugins: [tailwind()],
+    // Vite 8 minifies CSS with Lightning CSS, which drops vendor prefixes (such as
+    // -webkit-backdrop-filter) that its default target does not need. These are the browsers the
+    // site supports, from Astro's v7 upgrade guide.
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
   },
 
   integrations: [

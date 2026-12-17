@@ -9,6 +9,18 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — The site moves to Astro 7 (dependency update, step 2)
+
+- `astro` 6.4.8 to 7.5.2, `@astrojs/starlight` 0.40 to 0.43.3, `@astrojs/react` 5 to 7.1.10 and `sharp` 0.34 to 0.35.6, with Vite 8. Astro fixed its XSS, image and path advisories only in 7.x; they could not be triggered on our static pages, but 6.x gets no more fixes. Spec: `specs/dependency-update-astro-7.md`.
+- `npm audit` goes from 11 findings (1 critical) to 8 (none critical). Left open: `zod` 3 under `@ton/ton` and `css-what` under Astro's `svgo`, neither with a fixed release yet.
+- Four settings keep Astro 6's output where Astro 7 changed a default: `markdown.processor: unified()` (Astro 7's Sätteri does not run our six remark and rehype plugins), `compressHTML: true`, `scopedStyleStrategy: 'where'` (Starlight 0.43 stopped forcing it) and `vite.build.cssTarget` for Chrome 111, Firefox 114 and Safari 16.4, so Vite 8's CSS minifier keeps the vendor prefixes those need.
+- The `overrides: { vite: '^7' }` in `package.json` is removed: it held Vite at 7, and npm could not install Astro 7 with it. Only the Astro family was re-resolved in the lock, so TonConnect, the TON libraries, axios and React stay where step 1 left them. The Node floor is now 22.23.4, which Astro 7 needs. CI's `node-version: 22` uses the runner's cached 22.23.5, one patch above it; left open: `check-latest: true` on `setup-node`, so an older cached 22.x could not fail the build.
+- Checked against step 1's build: 19 pages in English and Persian, phone and desktop, light and dark, show no visible change; the differences are the market figures baked in at build time, AVIF stills re-encoded by sharp 0.35 and Starlight's redrawn heading-link icon. Docs search, the phone Contents button, the sidebar's saved groups, the code-block colours, every Markdown plugin, the sitemap and RSS files, the app island across page changes, the Mini App tabs and the analytics counts all check out. The `/stake/` JavaScript is 5% smaller (269 KB gzipped against 282 KB), and a warm build takes 27 s against 42 s.
+- Astro 7's Markdown pipeline keeps the `srcset` on the docs' YouTube stills, which Astro 6 dropped, so wide screens now get the 1280 px still the facade was written to offer.
+- sharp 0.35 encodes three small brand-kit files differently (the 32 and 64 px icons and `favicon.ico`), so `npm run brand-kit` would now produce a different ZIP; the ZIP is not rebuilt here, and AGENTS.md says a rebuild is byte-identical only with the same sharp version.
+- The Markdown plugins are passed to `unified({...})`, the form Astro 7 asks for; the old `markdown.remarkPlugins` keys still worked but warned.
+- Declined for now: `prettier-plugin-astro` 1.x, which reformats 40 `.astro` files and belongs in a formatting-only change; `@tonconnect/ui` 6, `@ton/crypto` 4, `mobx` 7 and `typescript` 7, each a change of its own.
+
 ## 2026-12-17 — Libraries move to their newest allowed versions (dependency update, step 1)
 
 - Every library except the wallet ones (TonConnect, the TON libraries, our SDK, the Telegram SDK) moved to its newest version within the ranges in `package.json`, and `npm audit fix` replaced vulnerable sub-libraries; only `package-lock.json` changed. Spec: `specs/dependency-update-astro-7.md`.
