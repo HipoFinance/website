@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "هنوز دور تعیین‌شده‌ای برای نمایش نیست.",
   "borrowers.auction.footer": "نرخ‌های جایگاه به GRAM به ازای هر ۱ میلیون GRAM وام‌داده‌شده‌اند.",
   "borrowers.auction.rules": "خواندن قوانین وام‌گیرنده ↗",
+  "borrowers.auction.howItWorks": "حراج چگونه کار می‌کند",
   "borrowers.col.rank": "رتبه",
   "borrowers.col.borrower": "وام‌گیرنده",
   "borrowers.col.requested": "درخواستی",

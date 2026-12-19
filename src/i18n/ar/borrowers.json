@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "لا توجد جولة محسومة لعرضها بعد.",
   "borrowers.auction.footer": "معدلات المقعد بوحدة GRAM لكل ١ مليون GRAM مُقرَض.",
   "borrowers.auction.rules": "قراءة قواعد المقترض ↗",
+  "borrowers.auction.howItWorks": "كيف يعمل المزاد",
   "borrowers.col.rank": "الترتيب",
   "borrowers.col.borrower": "المقترض",
   "borrowers.col.requested": "المطلوب",

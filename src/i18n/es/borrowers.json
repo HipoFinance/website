@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Aún no hay ninguna ronda decidida que mostrar.",
   "borrowers.auction.footer": "Las tasas de asiento se expresan en GRAM por cada 1M de GRAM prestado.",
   "borrowers.auction.rules": "Leer las reglas para prestatarios ↗",
+  "borrowers.auction.howItWorks": "Cómo funciona la subasta",
   "borrowers.col.rank": "Puesto",
   "borrowers.col.borrower": "Prestatario",
   "borrowers.col.requested": "Solicitado",

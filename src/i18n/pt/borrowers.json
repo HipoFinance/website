@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Ainda não há rodada decidida para mostrar.",
   "borrowers.auction.footer": "As taxas de assento são em GRAM por 1M de GRAM emprestado.",
   "borrowers.auction.rules": "Ler as regras para tomadores ↗",
+  "borrowers.auction.howItWorks": "Como funciona o leilão",
   "borrowers.col.rank": "Posição",
   "borrowers.col.borrower": "Tomador",
   "borrowers.col.requested": "Solicitado",

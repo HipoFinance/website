@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "No decided round to show yet.",
   "borrowers.auction.footer": "Seat rates are in GRAM per 1M GRAM lent.",
   "borrowers.auction.rules": "Read borrower rules ↗",
+  "borrowers.auction.howItWorks": "How the auction works",
   "borrowers.col.rank": "Rank",
   "borrowers.col.borrower": "Borrower",
   "borrowers.col.requested": "Requested",

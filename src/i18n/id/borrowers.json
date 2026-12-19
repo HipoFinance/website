@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Belum ada putaran yang diputuskan untuk ditampilkan.",
   "borrowers.auction.footer": "Tarif kursi dalam GRAM per 1 jt GRAM yang dipinjamkan.",
   "borrowers.auction.rules": "Baca aturan peminjam ↗",
+  "borrowers.auction.howItWorks": "Cara kerja lelang",
   "borrowers.col.rank": "Peringkat",
   "borrowers.col.borrower": "Peminjam",
   "borrowers.col.requested": "Diminta",

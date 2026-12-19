@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Aucun cycle décidé à afficher pour l’instant.",
   "borrowers.auction.footer": "Les taux de seat sont en GRAM pour 1M de GRAM prêtés.",
   "borrowers.auction.rules": "Lire les règles pour les emprunteurs ↗",
+  "borrowers.auction.howItWorks": "Comment fonctionne l’enchère",
   "borrowers.col.rank": "Rang",
   "borrowers.col.borrower": "Emprunteur",
   "borrowers.col.requested": "Demandé",

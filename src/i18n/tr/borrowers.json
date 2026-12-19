@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Gösterilecek belirlenmiş tur henüz yok.",
   "borrowers.auction.footer": "Koltuk oranları, ödünç alınan her 1M GRAM için GRAM cinsindendir.",
   "borrowers.auction.rules": "Borç alan kurallarını oku ↗",
+  "borrowers.auction.howItWorks": "Açık artırma nasıl işler",
   "borrowers.col.rank": "Sıra",
   "borrowers.col.borrower": "Borç alan",
   "borrowers.col.requested": "İstenen",

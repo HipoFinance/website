@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Noch keine entschiedene Runde zum Anzeigen.",
   "borrowers.auction.footer": "Seat-Sätze in GRAM pro 1 Mio. verliehene GRAM.",
   "borrowers.auction.rules": "Regeln für Kreditnehmer lesen ↗",
+  "borrowers.auction.howItWorks": "So funktioniert die Auktion",
   "borrowers.col.rank": "Rang",
   "borrowers.col.borrower": "Kreditnehmer",
   "borrowers.col.requested": "Angefragt",

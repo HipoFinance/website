@@ -190,6 +190,7 @@ const docsSidebar = [
         label: 'Validators & the Marketplace',
         link: '/docs/introduction/how-does-hipo-work/validators/',
       },
+      { label: 'Borrowing Auctions', link: '/docs/introduction/how-does-hipo-work/auctions/' },
       { label: 'Why Hipo', link: '/docs/introduction/advantages-of-hipo/' },
       { label: 'Rewards & APY', link: '/docs/introduction/hipo-rewards/' },
       { label: 'Glossary', link: '/docs/glossary/' },

@@ -1035,6 +1035,10 @@
     "sourceHash": "0aa6ed8748f9ab6590081740c84f4c1573bb50a4",
     "reviewed": false
   },
+  "borrowers.auction.howItWorks": {
+    "sourceHash": "81a8756e604fbcc4c5e0bfbb50a3da2ff1adb652",
+    "reviewed": false
+  },
   "borrowers.auction.lastLine": {
     "sourceHash": "a64fc33ecbbd7fa335befa408b1347af810e887d",
     "reviewed": false
@@ -4863,6 +4867,10 @@
     "sourceHash": "ab5fe81a90a15b52a9e4bf6e57eb823a46dd390d",
     "reviewed": false
   },
+  "docs-sidebar//docs/introduction/how-does-hipo-work/auctions/": {
+    "sourceHash": "56006ba8711bcfb8a94038f3abc7d7456bca7adc",
+    "reviewed": false
+  },
   "docs-sidebar//docs/introduction/how-does-hipo-work/unstaking/": {
     "sourceHash": "9d77b744083e977a38714a7ad4b2dcf6f04c9eb7",
     "reviewed": false
@@ -5081,6 +5089,10 @@
   },
   "docs/introduction/how-does-hipo-work.md": {
     "sourceHash": "9d31ffe6c2978f9f396b60eea56daea1a27328b1",
+    "reviewed": false
+  },
+  "docs/introduction/how-does-hipo-work/auctions.md": {
+    "sourceHash": "0d70a027809d41f5ac241987f3e5dc65a1794203",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/unstaking.md": {

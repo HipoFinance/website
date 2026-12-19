@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-19 — Docs: a page on the borrowing auctions, linked from /borrowing/
+
+- New page `/docs/introduction/how-does-hipo-work/auctions/` ("Borrowing Auctions", in the Start Here sidebar after Validators): validation rounds and why two of them overlap, the auction timeline from bidding to settlement, what a bid holds and when the treasury refuses one, the seat rate, how loans are chosen (ranking, tail fill, top-up), and what happens to a winning or losing bid. In English and the 10 other locales.
+- Written from the live treasury (code `bd1bec3c`, the December bundle deployed 2026-12-16), not from the code /borrowing/ was built against: the seat rate is the seat fee over the loan alone, nothing is accepted after the close, the first bid that does not fit can get the remainder, and a fine is taken from the reward before the collateral. A fact check against the contract caught the fines claim and a few gaps in the first draft before it shipped. Figures are dated December 19, 2026 and point to /borrowing/ for current values.
+- /borrowing/ gets a "How the auction works" link in the auction box footer, beside the borrower rules link.
+- Left open: /borrowing/ still says the seat rate counts the top-up (`rateBase` in `borrowers.ts`), that a borrower may shrink its bid after the close, that a bid that does not fit is skipped, and that a loan is lent whole. The numbers are right today because no live loan has a top-up. The validators page, the glossary and the /borrowing/ FAQ also say a fine comes out of the collateral first; in the live code the fine shrinks the reward before the split, so the pool's share shrinks with it, and the collateral pays only below the pool floor or past the whole reward. Both fixes are a separate change.
+
 ## 2026-12-19 — prettier-plugin-astro 1.x, formatting only
 
 - prettier-plugin-astro moved from 0.14.1 to 1.1.2, and `npx prettier --write "src/**/*.astro"` reformatted 35 files. No TON or wallet library moved in the lock file; the plugin brings its own `@astrojs/compiler-rs`.

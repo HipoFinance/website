@@ -1,0 +1,126 @@
+---
+title: 'Subastas de préstamos'
+description: 'Cómo los validadores toman prestado el GRAM en staking de Hipo: las rondas de validación y por qué dos de ellas se solapan, el calendario de la subasta, qué retiene una puja, la tasa de asiento, cómo se eligen los préstamos y qué pasa con una puja que gana o pierde.'
+---
+
+Hipo presta el GRAM de sus stakers a los validadores, una ronda de validación de TON cada vez. Quién lo toma prestado y cuánto recibe cada validador lo decide una subasta en el contrato de la tesorería. Cualquier validador puede pujar y nadie en Hipo elige a los ganadores. Puedes seguir la subasta actual y los préstamos en curso en la [página de préstamos](/borrowing/).
+
+Las cifras de esta página son los ajustes del contrato el 19 de diciembre de 2026. El gobernador puede cambiarlos; la página de préstamos siempre muestra los actuales.
+
+## Rondas de validación
+
+Los validadores de TON se eligen en una elección antes de cada ronda. Una ronda dura unas 18,2 horas. Cuando termina, la red conserva los stakes unas 9,1 horas más, por si se multa a un validador, y luego los libera.
+
+El GRAM de un préstamo sale de la tesorería unas 2,5 horas antes de que empiece su ronda y vuelve unas 27,3 horas después del inicio, así que está fuera unas 30 horas. Es más que una ronda. Por eso el pool funciona en dos mitades alternas: mientras una mitad está en staking en la ronda actual, la otra vuelve de la ronda anterior o sale hacia la siguiente. Cada GRAM se presta una de cada dos rondas.
+
+La tesorería lleva un registro aparte de cada ronda, que pasa por estas etapas:
+
+1. **Abierta**: se reúnen las pujas de la ronda.
+2. **Distribuyendo**: se eligen y se envían los préstamos.
+3. **En staking**: los stakes están en el elector de la red y la ronda aún no ha empezado.
+4. **Validando**: la ronda está en marcha.
+5. **Retenida**: la ronda terminó y la red aún retiene los stakes.
+6. **Recuperando**: se recoge y se liquida cada préstamo.
+7. **Quemando**: la ronda está liquidada. La tesorería quema los Bills de la ronda y borra su registro.
+
+Los mensajes que llevan una ronda de una etapa a la siguiente los puede enviar cualquiera, así que la subasta no depende de los servidores de Hipo.
+
+## El calendario de la subasta
+
+Cada ronda tiene una subasta, que se celebra durante la ronda anterior. Los tiempos se cuentan desde el inicio de la ronda:
+
+| Cuándo | Qué ocurre |
+|---|---|
+| Unas 18,2 horas antes | Empieza la ronda anterior y se abren las pujas para esta ronda. |
+| Unas 9,1 horas antes | Se abre la elección de TON para esta ronda. |
+| Unas 6,5 horas antes | Se cierran las pujas, 4 horas antes de que se elijan los préstamos. |
+| Unas 2,5 horas antes | La tesorería elige los préstamos y envía sus stakes al elector. Se reembolsan las pujas perdedoras. |
+| Unas 2,3 horas antes | Termina la elección de TON. |
+| Inicio | Empieza la ronda y se abren las pujas para la siguiente. |
+| Unas 18,2 horas después | Termina la ronda y la red retiene los stakes. |
+| Unas 27,3 horas después | Vuelven los stakes y se liquida cada préstamo. |
+
+**Cierre flexible.** Una puja en los últimos 15 minutos antes del cierre lo mueve a 15 minutos después de esa puja, pero nunca más allá del momento en que se eligen los préstamos. Si una ronda aún no tiene pujas, admite una primera hasta ese momento.
+
+**La ventana de decisión.** Cualquiera puede enviar el mensaje que elige los préstamos, durante una ventana de 10 minutos. Si nadie lo envía a tiempo, o si la elección de la red se cierra antes, el siguiente mensaje de ese tipo reembolsa en su lugar todas las pujas de la ronda.
+
+## Qué es una puja
+
+Un validador puja enviando un mensaje a la tesorería. Contiene:
+
+- el **préstamo**: cuánto GRAM quiere tomar prestado el validador;
+- la **comisión de asiento**: el total de GRAM que el validador ofrece pagar a Hipo por ese préstamo;
+- el **colateral**: el GRAM propio del validador, adjunto al mensaje y puesto en staking junto con el préstamo;
+- el mensaje de stake firmado del validador para la elección.
+
+Cada puja paga además una comisión de solicitud de unos 0,73 GRAM, que no se reembolsa. La parte de recompensa del validador, la comisión del prestatario y la tasa del mínimo del pool no forman parte de la puja: la tesorería copia sus ajustes actuales en la puja cuando llega.
+
+Cada dirección puede tener una puja por ronda. Enviar una puja nueva sustituye a la anterior y el colateral nuevo se suma al anterior, así que el colateral solo puede crecer y cada cambio vuelve a pagar la comisión de solicitud. Una puja no se puede retirar. En los últimos 15 minutos antes de que se elijan los préstamos, un cambio no puede bajar el préstamo ni la tasa de asiento. Después del cierre, la tesorería no acepta ninguna puja ni ningún cambio.
+
+La tesorería guarda como máximo 100 pujas por ronda. Cuando una puja nueva hace la número 101, la de menor rango se descarta de inmediato, incluso si es la nueva: recupera su colateral y pierde su comisión de solicitud.
+
+La tesorería rechaza una puja cuando:
+
+- no procede de una dirección de basechain;
+- el mensaje de stake firmado fija un factor máximo de stake inferior al de la red (ahora 4,5);
+- su tasa de asiento está por debajo de la tasa de asiento mínima, ahora 50 GRAM por millón de GRAM prestados;
+- su tasa de asiento es de 3.906,25 GRAM por millón o más (la comisión de asiento de un préstamo debe ser inferior a 1/256 del préstamo);
+- el préstamo es inferior a 700.000 GRAM;
+- el préstamo más el colateral supera el techo de stake, 4,5 veces el préstamo mínimo (ahora 3.150.000 GRAM), o es inferior al stake mínimo de la red (unos 300.001 GRAM);
+- el colateral no cubre el mínimo del pool, el mínimo de quema de 1 GRAM, la comisión de asiento y la mayor penalización que puede aplicar la red (ahora 101 GRAM);
+- la tesorería está detenida.
+
+Por ejemplo, una puja por un préstamo de 900.000 GRAM con una comisión de asiento de 46,8 GRAM necesita al menos 513 + 1 + 46,8 + 101 = 661,8 GRAM de colateral. Los 513 son el mínimo del pool: 570 GRAM por millón sobre 900.000 GRAM.
+
+## Tasa de asiento
+
+La tasa de asiento es la comisión de asiento de una puja dividida entre su préstamo, expresada en GRAM por millón de GRAM prestados. Una comisión de asiento de 100 GRAM sobre un préstamo de 1.000.000 GRAM es una tasa de asiento de 100 GRAM por millón; la misma comisión sobre 2.000.000 GRAM es de 50 por millón.
+
+- **Ordena las pujas.** Se atiende primero la tasa de asiento más alta.
+- **Tiene un mínimo.** El gobernador fija la tasa de asiento mínima, ahora 50 GRAM por millón. Una puja por debajo se rechaza.
+- **Se paga a Hipo, después del pool.** En la liquidación, la comisión de asiento viene después de la parte del pool y de la quema, así que nunca reduce lo que reciben los stakers.
+- **Cuenta solo el préstamo.** Un complemento, descrito más abajo, no paga comisión de asiento, así que un ganador con complemento paga su comisión de asiento sobre el préstamo que pidió.
+- **Su mínimo no cambia durante las pujas.** El gobernador solo puede cambiar la tasa de asiento mínima entre el cierre y el inicio de una ronda.
+
+Los validadores pujan solo por la tasa de asiento. Los ingresos propios del pool por un préstamo los fijan la parte de recompensa y el mínimo del pool, que son iguales para todos los prestatarios, así que la competencia entre validadores no cambia el APY de los stakers.
+
+## Cómo se eligen los préstamos
+
+**Cuánto puede prestar la ronda.** La tesorería parte de su saldo y aparta una reserva de almacenamiento, todo el colateral, las comisiones de solicitud y el GRAM reservado para unstakes pendientes. Después limita una ronda a unos dos tercios del GRAM que mantienen juntas esta ronda y la anterior, para que las dos mitades del pool tengan un tamaño parecido.
+
+**El orden.** Las pujas se ordenan por tasa de asiento, de mayor a menor. En caso de empate va primero el préstamo más pequeño (los préstamos se comparan en pasos de unos 1.100 GRAM) y después la dirección más baja.
+
+**El recorrido.** La tesorería recorre la lista:
+
+- una puja que cabe en lo que queda se presta completa;
+- la primera puja que no cabe recibe lo que queda, si es al menos el préstamo mínimo de 700.000 GRAM. Su mínimo del pool y su comisión de asiento se reducen a la parte que recibe, y después no queda nada;
+- si lo que queda es inferior al préstamo mínimo, esa puja se reembolsa, y normalmente también todas las que van por debajo, ya que ninguna puede ser menor que el préstamo mínimo.
+
+**El complemento.** Si queda GRAM después del recorrido, se reparte entre los ganadores en proporción a sus préstamos. El complemento de un préstamo es como máximo el propio préstamo, y el préstamo, el complemento y el colateral juntos se mantienen dentro del límite de stake. El complemento se pone en staking y gana recompensas junto con el préstamo, pero no paga comisión de asiento y no lo cubre el mínimo del pool.
+
+## Si una puja gana
+
+La tesorería crea un contrato de préstamo para el prestatario en la masterchain y le envía el préstamo, el complemento y el colateral. Ese contrato solo puede pasar el stake al elector de la red, pedirlo de vuelta y devolver el resultado a la tesorería. El prestatario nunca tiene el préstamo en su poder, así que no puede moverlo a ningún otro sitio.
+
+El prestatario opera el validador durante la ronda. Cuando el stake vuelve, la tesorería liquida el préstamo. La recompensa es lo que volvió menos el préstamo, el complemento, el colateral y una pequeña comisión de recuperación. Se paga en este orden:
+
+1. **La parte del pool**: la recompensa menos la parte de recompensa del prestatario (ahora 2,745 %), o el mínimo del pool si es mayor. Está limitada a la recompensa más el colateral.
+2. **La comisión del prestatario**: ahora la mitad de la parte de recompensa del prestatario, y al menos 1 GRAM, enviada a un burner que compra HPO y lo quema.
+3. **La comisión de asiento**: se paga a Hipo, de lo que queda.
+4. **El resto**: lo que quede, incluido lo que sobre del colateral, vuelve al prestatario.
+
+**Si multan al prestatario**, la red se queda con la multa de lo que devuelve, de modo que la recompensa es menor antes de repartirla y la parte del pool se reduce con ella. El mínimo del pool se mantiene: si la parte del pool de la recompensa que queda tras la multa es inferior al mínimo, la diferencia sale del colateral. Si la multa es mayor que toda la recompensa, la pérdida sale primero del colateral, y el mínimo del pool, el mínimo de quema y la comisión de asiento se pagan entonces con lo que quede de él. La parte de la pérdida que el colateral no pueda cubrir se suma al contador de déficit de la tesorería. La tasa de cambio de hGRAM no baja por ello, pero la pérdida es real: el saldo de la tesorería sigue corto hasta que el gobernador lo repone y borra el contador.
+
+**Si el prestatario no resulta elegido**, el elector devuelve el stake junto con el de todos los demás, en el momento habitual. El prestatario paga igualmente de su colateral el mínimo del pool, el mínimo de quema de 1 GRAM y la comisión de asiento, así que mantener un préstamo que no gana nada le cuesta dinero.
+
+## Si una puja pierde
+
+Una puja que no gana ningún préstamo recupera todo su colateral, que se envía justo después de elegir los préstamos, normalmente unas 2,5 horas antes de que empiece la ronda. La comisión de solicitud no se devuelve. Una puja que la tesorería rechaza al llegar rebota de inmediato, menos el gas de la red, si se envió como mensaje rebotable.
+
+## Quién fija las reglas
+
+El gobernador puede cambiar la tasa de asiento mínima y la tasa del mínimo del pool solo entre el cierre y el inicio de una ronda, así que un cambio se aplica desde la siguiente subasta. La dirección que recibe las comisiones de asiento se puede cambiar en cualquier momento. El gobernador puede cambiar la parte de recompensa y la comisión del prestatario en cualquier momento, y un cambio solo se aplica a las pujas hechas después. El préstamo mínimo, y con él el techo de stake, lo puede bajar el gobernador en cualquier momento, y lo pueden subir el gobernador o el halter, salvo entre el cierre y el inicio de una ronda. El halter también puede cambiar el tope que mantiene parecido el tamaño de las dos mitades del pool.
+
+## Cómo participar
+
+El [programa borrower](https://github.com/HipoFinance/borrower) de código abierto de Hipo puja por un validador en cada ronda. No envía nada hasta que el validador fija lo máximo que acepta pagar por millón de GRAM prestados. Su README explica cómo se ordenan las pujas y cómo fijar el precio de una. Para las salvaguardas del préstamo, consulta [Validadores y Marketplace](/docs/introduction/how-does-hipo-work/validators/).

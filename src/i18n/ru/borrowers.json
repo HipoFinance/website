@@ -70,6 +70,7 @@
   "borrowers.auction.noRound": "Решённого раунда для показа пока нет.",
   "borrowers.auction.footer": "Плата за место указана в GRAM на 1 млн GRAM в займе.",
   "borrowers.auction.rules": "Правила для заёмщиков ↗",
+  "borrowers.auction.howItWorks": "Как работает аукцион",
   "borrowers.col.rank": "Место",
   "borrowers.col.borrower": "Заёмщик",
   "borrowers.col.requested": "Запрошено",

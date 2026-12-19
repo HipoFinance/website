@@ -1014,14 +1014,22 @@ const BorrowersPage = observer(({ model }: Props) => {
             </div>
             <div className='border-border text-text-muted text-label flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-4 py-3 sm:px-6'>
               <span>{t('borrowers.auction.footer')}</span>
-              <a
-                href='https://github.com/HipoFinance/borrower'
-                target='_blank'
-                rel='noopener'
-                className='text-accent underline-offset-2 hover:underline'
-              >
-                {t('borrowers.auction.rules')}
-              </a>
+              <span className='flex flex-row flex-wrap gap-x-4 gap-y-1'>
+                <a
+                  href={model.localizedPath('/docs/introduction/how-does-hipo-work/auctions/')}
+                  className='text-accent underline-offset-2 hover:underline'
+                >
+                  {t('borrowers.auction.howItWorks')}
+                </a>
+                <a
+                  href='https://github.com/HipoFinance/borrower'
+                  target='_blank'
+                  rel='noopener'
+                  className='text-accent underline-offset-2 hover:underline'
+                >
+                  {t('borrowers.auction.rules')}
+                </a>
+              </span>
             </div>
           </article>
         </section>
