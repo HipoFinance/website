@@ -228,6 +228,8 @@ function nearestPoint(points: ChartPoint[], ts: number): ChartPoint | undefined 
   return best
 }
 
+const noPoints: ChartPoint[] = []
+
 const LineChart = ({
   title,
   series,
@@ -282,7 +284,7 @@ const LineChart = ({
   }, [])
 
   // Label widths taken before a web font arrived are wrong for it; draw again once fonts have loaded.
-  const [, setFontsLoaded] = useState(0)
+  const [fontsTick, setFontsLoaded] = useState(0)
   useEffect(() => {
     if (document.fonts == null) {
       return
@@ -295,86 +297,89 @@ const LineChart = ({
 
   useEffect(() => () => clearTimeout(touchDismissTimer.current), [])
 
-  const allValues = series.flatMap((s) => s.points.map((p) => p.v)).filter((v) => Number.isFinite(v))
-  const rawMin = allValues.length > 0 ? Math.min(...allValues) : 0
-  const rawMax = allValues.length > 0 ? Math.max(...allValues) : 1
-  const ticks = niceTicks(rawMin, rawMax, 4)
-  // Compact labels can collide on a narrow range (23,180 and 23,210 both print "23.2K"), so add
-  // fraction digits until every gridline reads differently; past 3 the collision is accepted.
-  const tickLabels = (() => {
-    if (axisFormat == null) return ticks.map((v) => valueFormat(v))
-    let labels: string[] = []
-    for (let digits = 1; digits <= 3; digits++) {
-      labels = ticks.map((v) => axisFormat(v, digits))
-      if (new Set(labels).size === labels.length) break
-    }
-    return labels
-  })()
-  // The gutter grows to fit the widest label: long compact forms such as "23,24 тыс." would
-  // otherwise be clipped at the card's edge.
-  // Accessibility round 6: the axis labels follow the reader's root font size (0.75rem, 12px at 16px),
-  // and the bands around them scale with it.
-  const scale = rootPx / 16
-  const labelPx = 0.75 * rootPx
-  const padding = { ...basePadding, top: basePadding.top * scale, bottom: basePadding.bottom * scale }
-  const labelFont = `${labelPx}px ${containerRef.current ? getComputedStyle(containerRef.current).fontFamily : 'sans-serif'}`
-  const padRight = Math.max(
-    padding.right,
-    Math.ceil(Math.max(0, ...tickLabels.map((l) => labelWidth(l, labelFont)))) + 6 + 4,
-  )
-
-  const plotWidth = Math.max(1, size.width - padding.left - padRight)
-  const plotHeight = Math.max(1, size.height - padding.top - padding.bottom)
-  const domainSpan = domainEnd - domainStart || 1
-
-  const xScale = (t: number) => padding.left + ((t - domainStart) / domainSpan) * plotWidth
-  const xInvert = (px: number) => domainStart + ((px - padding.left) / plotWidth) * domainSpan
-
-  const tickMin = ticks[0]
-  const tickMax = ticks[ticks.length - 1]
-  const tickSpan = tickMax - tickMin || Math.abs(tickMax) || 1
-  const yPad = tickSpan * 0.08
-  const yMin = tickMin - yPad
-  const yMax = tickMax + yPad
-  const yScale = (v: number) => padding.top + (1 - (v - yMin) / (yMax - yMin || 1)) * plotHeight
-
-  // Where an x label is drawn: the first label's centre is at least half its width in from the chart's
-  // edge, so it never starts left of it (a long first date such as "13 нояб." at the default size, or any
-  // first date at a large text size, was cut off), and at least 16px scaled, as before round 6.
-  const xLabelX = (t: number) =>
-    clamp(
-      xScale(t),
-      Math.max(padding.left + 16 * scale, labelWidth(xTickFormat(t), labelFont) / 2 + 1),
-      size.width - padRight - 16 * scale,
+  // Hover changes none of these, so a pointer move reuses the layout.
+  const layout = useMemo(() => {
+    const allValues = series.flatMap((s) => s.points.map((p) => p.v)).filter((v) => Number.isFinite(v))
+    const rawMin = allValues.length > 0 ? Math.min(...allValues) : 0
+    const rawMax = allValues.length > 0 ? Math.max(...allValues) : 1
+    const ticks = niceTicks(rawMin, rawMax, 4)
+    // Compact labels can collide on a narrow range (23,180 and 23,210 both print "23.2K"), so add
+    // fraction digits until every gridline reads differently; past 3 the collision is accepted.
+    const tickLabels = (() => {
+      if (axisFormat == null) return ticks.map((v) => valueFormat(v))
+      let labels: string[] = []
+      for (let digits = 1; digits <= 3; digits++) {
+        labels = ticks.map((v) => axisFormat(v, digits))
+        if (new Set(labels).size === labels.length) break
+      }
+      return labels
+    })()
+    // The gutter grows to fit the widest label: long compact forms such as "23,24 тыс." would
+    // otherwise be clipped at the card's edge.
+    // Accessibility round 6: the axis labels follow the reader's root font size (0.75rem, 12px at 16px),
+    // and the bands around them scale with it.
+    const scale = rootPx / 16
+    const labelPx = 0.75 * rootPx
+    const padding = { ...basePadding, top: basePadding.top * scale, bottom: basePadding.bottom * scale }
+    const labelFont = `${labelPx}px ${containerRef.current ? getComputedStyle(containerRef.current).fontFamily : 'sans-serif'}`
+    const padRight = Math.max(
+      padding.right,
+      Math.ceil(Math.max(0, ...tickLabels.map((l) => labelWidth(l, labelFont)))) + 6 + 4,
     )
-  // At the default root size the chart's width alone picks five labels or three, as before. Above it
-  // the count is the largest of five, three and two whose labels, where they are drawn, keep a gap of
-  // one label height between them: long dates ("13. Nov.") at a large text size do not fit three
-  // across a phone's chart.
-  const xTickCount = (() => {
-    const counts = size.width < 400 ? [3] : [5, 3]
-    if (scale <= 1) return counts[0]
-    const fits = (count: number) => {
-      const boxes = Array.from({ length: count }, (_, i) => {
-        const t = domainStart + (domainSpan * i) / (count - 1)
-        const half = labelWidth(xTickFormat(t), labelFont) / 2
-        const x = xLabelX(t)
-        return [x - half, x + half]
-      })
-      return boxes.every((b, i) => i === 0 || b[0] - boxes[i - 1][1] >= labelPx)
-    }
-    return counts.find(fits) ?? 2
-  })()
-  const xTicks = useMemo(() => {
-    const result: number[] = []
-    for (let i = 0; i < xTickCount; i++) {
-      result.push(domainStart + (domainSpan * i) / (xTickCount - 1))
-    }
-    return result
-  }, [domainStart, domainSpan, xTickCount])
 
-  const primaryPoints = series[0]?.points ?? []
-  const finitePrimary = primaryPoints.filter((p) => Number.isFinite(p.v))
+    const plotWidth = Math.max(1, size.width - padding.left - padRight)
+    const plotHeight = Math.max(1, size.height - padding.top - padding.bottom)
+    const domainSpan = domainEnd - domainStart || 1
+
+    const xScale = (t: number) => padding.left + ((t - domainStart) / domainSpan) * plotWidth
+    const xInvert = (px: number) => domainStart + ((px - padding.left) / plotWidth) * domainSpan
+
+    const tickMin = ticks[0]
+    const tickMax = ticks[ticks.length - 1]
+    const tickSpan = tickMax - tickMin || Math.abs(tickMax) || 1
+    const yPad = tickSpan * 0.08
+    const yMin = tickMin - yPad
+    const yMax = tickMax + yPad
+    const yScale = (v: number) => padding.top + (1 - (v - yMin) / (yMax - yMin || 1)) * plotHeight
+
+    // Where an x label is drawn: the first label's centre is at least half its width in from the chart's
+    // edge, so it never starts left of it (a long first date such as "13 нояб." at the default size, or any
+    // first date at a large text size, was cut off), and at least 16px scaled, as before round 6.
+    const xLabelX = (t: number) =>
+      clamp(
+        xScale(t),
+        Math.max(padding.left + 16 * scale, labelWidth(xTickFormat(t), labelFont) / 2 + 1),
+        size.width - padRight - 16 * scale,
+      )
+    // At the default root size the chart's width alone picks five labels or three, as before. Above it
+    // the count is the largest of five, three and two whose labels, where they are drawn, keep a gap of
+    // one label height between them: long dates ("13. Nov.") at a large text size do not fit three
+    // across a phone's chart.
+    const xTickCount = (() => {
+      const counts = size.width < 400 ? [3] : [5, 3]
+      if (scale <= 1) return counts[0]
+      const fits = (count: number) => {
+        const boxes = Array.from({ length: count }, (_, i) => {
+          const t = domainStart + (domainSpan * i) / (count - 1)
+          const half = labelWidth(xTickFormat(t), labelFont) / 2
+          const x = xLabelX(t)
+          return [x - half, x + half]
+        })
+        return boxes.every((b, i) => i === 0 || b[0] - boxes[i - 1][1] >= labelPx)
+      }
+      return counts.find(fits) ?? 2
+    })()
+    const xTicks: number[] = []
+    for (let i = 0; i < xTickCount; i++) {
+      xTicks.push(domainStart + (domainSpan * i) / (xTickCount - 1))
+    }
+    return { ticks, tickLabels, scale, labelPx, padding, padRight, plotWidth, xScale, xInvert, yScale, xLabelX, xTicks }
+  }, [series, valueFormat, axisFormat, size, rootPx, fontsTick, domainStart, domainEnd, xTickFormat])
+  const { ticks, tickLabels, scale, labelPx, padding, padRight, plotWidth, xScale, xInvert, yScale, xLabelX, xTicks } =
+    layout
+
+  const primaryPoints = series[0]?.points ?? noPoints
+  const finitePrimary = useMemo(() => primaryPoints.filter((p) => Number.isFinite(p.v)), [primaryPoints])
 
   const ariaLabel = useMemo(() => {
     if (finitePrimary.length === 0) {
@@ -565,6 +570,97 @@ const LineChart = ({
     })
   }, [series, inspecting, hoveredTs, maxGapSeconds, valueFormat])
 
+  const staticLayer = useMemo(
+    () => (
+      <>
+        {ticks.map((tick, i) => {
+          const y = yScale(tick)
+          return (
+            <g key={tick}>
+              <line
+                x1={padding.left}
+                x2={size.width - padRight}
+                y1={y}
+                y2={y}
+                stroke='var(--chart-grid)'
+                strokeWidth={1}
+              />
+              <text
+                x={size.width - padRight + 6}
+                y={y}
+                dy='0.32em'
+                fontSize={labelPx}
+                className='tabular-nums'
+                fill='var(--chart-ink)'
+              >
+                {tickLabels[i]}
+              </text>
+            </g>
+          )
+        })}
+
+        {xTicks.map((t) => (
+          <text
+            key={t}
+            x={xLabelX(t)}
+            y={size.height - 6 * scale}
+            fontSize={labelPx}
+            textAnchor='middle'
+            className='tabular-nums'
+            fill='var(--chart-ink)'
+          >
+            {xTickFormat(t)}
+          </text>
+        ))}
+
+        {areaFill != null && series[0] != null && (
+          <path
+            d={buildAreaPath(series[0].points, xScale, yScale, stepped, maxGapSeconds, size.height - padding.bottom)}
+            fill={areaFill}
+            stroke='none'
+          />
+        )}
+
+        {/* Back to front, so series[0] is drawn LAST and nothing is painted over it. It is the
+                      primary series everywhere else in this component — the accessible summary, the delta
+                      line, the area fill and keyboard navigation all read series[0] — and it was the one
+                      series a later line could hide. On /stats/ that is exactly what happened: the
+                      per-round APY, added second to sit UNDER the published average, was drawn on top of
+                      it instead (2026-09-21). Order in the array stays meaning-order; only paint order
+                      is reversed. */}
+        {painted.map((s) => (
+          <path
+            key={s.key}
+            d={buildPath(s.points, xScale, yScale, stepped, maxGapSeconds)}
+            fill='none'
+            stroke={s.color}
+            strokeWidth={2.5}
+            strokeLinejoin='round'
+          />
+        ))}
+
+        {/* Same reason as the paths above: the primary series' end dot on top. Its value used to be
+                      drawn here too; it now lives in the readout row under the title. */}
+        {painted.map((s) => {
+          const finite = s.points.filter((p) => Number.isFinite(p.v))
+          const last = finite[finite.length - 1]
+          if (last == null) {
+            return null
+          }
+          const x = xScale(last.t)
+          const y = yScale(last.v)
+          return (
+            <g key={s.key + '-last'}>
+              <circle cx={x} cy={y} r={5} className='fill-surface' />
+              <circle cx={x} cy={y} r={3} fill={s.color} />
+            </g>
+          )
+        })}
+      </>
+    ),
+    [layout, size, painted, areaFill, series, stepped, maxGapSeconds, xTickFormat],
+  )
+
   return (
     // physical on purpose: chart is dir="ltr" — SVG coordinates, the padding object, and the
     // pointer-derived tooltip position below stay physical regardless of page direction.
@@ -690,96 +786,7 @@ const LineChart = ({
               setKeyReadout('')
             }}
           >
-            {ticks.map((tick, i) => {
-              const y = yScale(tick)
-              return (
-                <g key={tick}>
-                  <line
-                    x1={padding.left}
-                    x2={size.width - padRight}
-                    y1={y}
-                    y2={y}
-                    stroke='var(--chart-grid)'
-                    strokeWidth={1}
-                  />
-                  <text
-                    x={size.width - padRight + 6}
-                    y={y}
-                    dy='0.32em'
-                    fontSize={labelPx}
-                    className='tabular-nums'
-                    fill='var(--chart-ink)'
-                  >
-                    {tickLabels[i]}
-                  </text>
-                </g>
-              )
-            })}
-
-            {xTicks.map((t) => (
-              <text
-                key={t}
-                x={xLabelX(t)}
-                y={size.height - 6 * scale}
-                fontSize={labelPx}
-                textAnchor='middle'
-                className='tabular-nums'
-                fill='var(--chart-ink)'
-              >
-                {xTickFormat(t)}
-              </text>
-            ))}
-
-            {areaFill != null && series[0] != null && (
-              <path
-                d={buildAreaPath(
-                  series[0].points,
-                  xScale,
-                  yScale,
-                  stepped,
-                  maxGapSeconds,
-                  size.height - padding.bottom,
-                )}
-                fill={areaFill}
-                stroke='none'
-              />
-            )}
-
-            {/* Back to front, so series[0] is drawn LAST and nothing is painted over it. It is the
-                primary series everywhere else in this component — the accessible summary, the delta
-                line, the area fill and keyboard navigation all read series[0] — and it was the one
-                series a later line could hide. On /stats/ that is exactly what happened: the
-                per-round APY, added second to sit UNDER the published average, was drawn on top of
-                it instead (2026-09-21). Order in the array stays meaning-order; only paint order
-                is reversed. */}
-            {painted.map((s) => (
-              <path
-                key={s.key}
-                d={buildPath(s.points, xScale, yScale, stepped, maxGapSeconds)}
-                fill='none'
-                stroke={s.color}
-                strokeWidth={2.5}
-                strokeLinejoin='round'
-              />
-            ))}
-
-            {/* Same reason as the paths above: the primary series' end dot on top. Its value used to be
-                drawn here too; it now lives in the readout row under the title. */}
-            {painted.map((s) => {
-              const finite = s.points.filter((p) => Number.isFinite(p.v))
-              const last = finite[finite.length - 1]
-              if (last == null) {
-                return null
-              }
-              const x = xScale(last.t)
-              const y = yScale(last.v)
-              return (
-                <g key={s.key + '-last'}>
-                  <circle cx={x} cy={y} r={5} className='fill-surface' />
-                  <circle cx={x} cy={y} r={3} fill={s.color} />
-                </g>
-              )
-            })}
+            {staticLayer}
 
             {showHairline && (
               <g>

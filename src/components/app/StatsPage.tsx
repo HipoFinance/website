@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 // no runtime binding, which breaks island hydration in dev.
 import { type Model, type StatsRange, type TokenStats } from './Model'
 import { ChartsStore } from './charts/ChartsStore'
-import LineChart, { type ChartSeriesInput } from './charts/LineChart'
+import LineChart, { type ChartSeriesInput, type LineChartProps } from './charts/LineChart'
 import RangeSelector from './charts/RangeSelector'
 import { computeDelta, type Delta } from './charts/delta'
 import { deriveHgramPrice } from './charts/derived'
@@ -115,6 +115,13 @@ const Section = observer(({ model, title, stats, showSupply, showHolders }: Sect
     </div>
   )
 })
+
+// Only this wrapper reads the hovered time, so a pointer move re-renders the charts and not the page. When
+// the page read it, every move rebuilt each series array and every chart redrew from scratch (about 145 ms
+// a move on a slow phone).
+const HoverLineChart = observer(({ store, ...props }: Omit<LineChartProps, 'hoveredTs'> & { store: ChartsStore }) => (
+  <LineChart {...props} hoveredTs={store.hoveredTs} />
+))
 
 const StatsPage = observer(({ model }: Props) => {
   const [chartsStore] = useState(() => new ChartsStore(model))
@@ -289,7 +296,7 @@ const StatsPage = observer(({ model }: Props) => {
     xTickFormat,
     tableTimeFormat,
     hoverTimeFormat,
-    hoveredTs: chartsStore.hoveredTs,
+    store: chartsStore,
     onHover: chartsStore.setHoveredTs,
     onRetry: chartsStore.retry,
   }
@@ -353,7 +360,7 @@ const StatsPage = observer(({ model }: Props) => {
       )}
 
       <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.chartTvl')}
           series={stakedSeries}
           areaFill={accentAreaFill}
@@ -362,7 +369,7 @@ const StatsPage = observer(({ model }: Props) => {
           deltaUnit='%'
           {...chartCommon}
         />
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.chartApy')}
           series={apySeries}
           stepped
@@ -371,7 +378,7 @@ const StatsPage = observer(({ model }: Props) => {
           {...chartCommon}
         />
         {liquidityPoints.length > 1 && (
-          <LineChart
+          <HoverLineChart
             title={t('app.statsPage.chartLiquidity')}
             caption={t('app.statsPage.chartLiquidityNote')}
             series={liquiditySeries}
@@ -383,7 +390,7 @@ const StatsPage = observer(({ model }: Props) => {
             {...chartCommon}
           />
         )}
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.activeStakers')}
           series={holdersSeries}
           valueFormat={formatCount}
@@ -391,7 +398,7 @@ const StatsPage = observer(({ model }: Props) => {
           deltaUnit='%'
           {...chartCommon}
         />
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.rateLabel')}
           series={rateSeries}
           areaFill={accentAreaFill}
@@ -399,7 +406,7 @@ const StatsPage = observer(({ model }: Props) => {
           deltaUnit='%'
           {...chartCommon}
         />
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.chartPrices')}
           caption={t('app.statsPage.chartPricesNote')}
           series={priceSeries}
@@ -407,14 +414,14 @@ const StatsPage = observer(({ model }: Props) => {
           deltaUnit='%'
           {...chartCommon}
         />
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.chartHpoPrice')}
           series={hpoSeries}
           valueFormat={formatPrice}
           deltaUnit='%'
           {...chartCommon}
         />
-        <LineChart
+        <HoverLineChart
           title={t('app.statsPage.chartHpoHolders')}
           series={hpoHoldersSeries}
           valueFormat={formatCount}

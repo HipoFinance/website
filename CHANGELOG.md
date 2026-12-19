@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Chart hover on /stats/ redraws only the hover layer
+
+- A pointer move over any chart re-rendered the whole stats page, which read the hovered time. Every series array was rebuilt, so all eight charts rebuilt their paths, gridlines and labels on each move. Now a small wrapper is the only reader of the hovered time, and each chart keeps its layout and static drawing until its data, size, fonts or formats change.
+- At 4× CPU slowdown, 20 pointer moves cost 0.3–0.56 s of long tasks instead of about 2.7 s, and the slowest move fell from 177–222 ms to 66–86 ms. Screenshots of live and this build at rest and while hovering (en desktop dark, en phone light, fa phone dark) differ only by single antialiasing steps at card corners.
+- Left as it was: the static drawing is still computed once while a chart is loading, against an empty series, which costs nothing measurable.
+
 ## 2026-12-17 — Docs: the pool floor is 570 GRAM per million since December 17
 
 - The Validators docs page said the pool floor was "about 586 GRAM per million GRAM lent at the start". The governor set it to 570 on 2026-12-17 17:13:43 UTC (`set_auction_floors_v2(570000, 700000, 0)`), so the page now says "570 GRAM per million GRAM lent since December 17, 2026", in English and the 10 locales (Arabic and Persian digits; the Persian date is 26 Azar 1405). Translation hashes refreshed for that page only.
