@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-19 — prettier-plugin-astro 1.x, formatting only
+
+- prettier-plugin-astro moved from 0.14.1 to 1.1.2, and `npx prettier --write "src/**/*.astro"` reformatted 35 files. No TON or wallet library moved in the lock file; the plugin brings its own `@astrojs/compiler-rs`.
+- `.prettierrc` sets `"astroCompressHTML": "html"` for `.astro` files. The plugin's default is Astro 7's `jsx` whitespace mode, but this site keeps `compressHTML: true`; with the default the reformat changed rendered whitespace in 711 built pages (" Earn now " in the banner link, for one).
+- With the option, builds before and after have the same content-hashed `/_astro/` files and the same 1,068 TON addresses in the same order, and the HTML differs only by whitespace browsers drop, a trailing `;` in style attributes and the live prices baked in at build time. 15 of 16 full-page screenshots were pixel-identical, the other off by one antialiasing pixel.
+- Done last, after the hover and HPO-row commits, because it reformats `Landing.astro` and the bug bounty page.
+
 ## 2026-12-17 — Home page: the three HPO figures share one row on phones
 
 - On the home page's HPO panel, "Holders" fell to a second row on every phone up to 412 px, because market cap, circulating supply and holders need about 305 px at 24 px with 28 px gaps. Below 640 px the figures are now 20 px with a 20 px gap, and each item starts at its narrowest (a label such as "Circulating supply" may wrap) and grows back to its natural width. In English all three fit on one row from 360 px; at 320 px "Holders" still wraps.

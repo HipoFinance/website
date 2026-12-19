@@ -40,61 +40,53 @@ const entries = locales.map((l) => ({
 }))
 ---
 
-{
-  show && (
-    <details data-i18n-switcher class:list={['group relative', className]}>
-      <summary
-        class='hover:text-accent flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden'
-        title={t('site.switcher.label')}
-      >
-        <span class='sr-only'>{t('site.switcher.label')}: </span>
-        <svg class='size-4 shrink-0' fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'>
-          <circle cx='12' cy='12' r='9' />
-          <path stroke-linecap='round' d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' />
-        </svg>
-        <span class:list={[bar && 'max-sm:sr-only']}>{LOCALES[locale].label}</span>
-        {bar && (
-          <span aria-hidden='true' class='sm:hidden'>
-            {localeCode(locale)}
-          </span>
-        )}
-        <svg
-          class='size-3 shrink-0 transition-transform group-open:rotate-180'
-          fill='none'
-          stroke='currentColor'
-          stroke-width='2'
-          viewBox='0 0 24 24'
-        >
-          <path stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6' />
-        </svg>
-      </summary>
-      <ul
+{show && <details data-i18n-switcher class:list={['group relative', className]}>
+  <summary
+    class='hover:text-accent flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden'
+    title={t('site.switcher.label')}
+  >
+    <span class='sr-only'>{t('site.switcher.label')}: </span>
+    <svg class='size-4 shrink-0' fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'>
+      <circle cx='12' cy='12' r='9' />
+      <path stroke-linecap='round' d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' />
+    </svg>
+    <span class:list={[bar && 'max-sm:sr-only']}>{LOCALES[locale].label}</span>
+    {bar && <span aria-hidden='true' class='sm:hidden'>
+      {localeCode(locale)}
+    </span>}
+    <svg
+      class='size-3 shrink-0 transition-transform group-open:rotate-180'
+      fill='none'
+      stroke='currentColor'
+      stroke-width='2'
+      viewBox='0 0 24 24'
+    >
+      <path stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6' />
+    </svg>
+  </summary>
+  <ul
+    class:list={[
+      'border-border bg-surface max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5',
+      'absolute top-full z-20 mt-2 shadow-lg',
+      bar ? 'end-0' : 'start-0',
+    ]}
+  >
+    {entries.map(({ locale: entry, lang, label, href, current }) => <li>
+      <a
+        href={href}
+        hreflang={lang}
+        lang={lang}
+        data-locale={entry}
+        aria-current={current ? 'page' : undefined}
         class:list={[
-          'border-border bg-surface max-h-[min(60vh,22rem)] min-w-40 overflow-y-auto rounded-xl border py-1.5',
-          'absolute top-full z-20 mt-2 shadow-lg',
-          bar ? 'end-0' : 'start-0',
+          'fc-chosen hover:bg-surface-deep hover:text-accent block px-4 py-2 text-sm',
+          current ? 'text-accent' : 'text-text-muted',
         ]}
       >
-        {entries.map(({ locale: entry, lang, label, href, current }) => (
-          <li>
-            <a
-              href={href}
-              hreflang={lang}
-              lang={lang}
-              data-locale={entry}
-              aria-current={current ? 'page' : undefined}
-              class:list={[
-                'fc-chosen hover:bg-surface-deep hover:text-accent block px-4 py-2 text-sm',
-                current ? 'text-accent' : 'text-text-muted',
-              ]}
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  )
-}
+        {label}
+      </a>
+    </li>)}
+  </ul>
+</details>}
 
 <LanguageSwitcherScript />

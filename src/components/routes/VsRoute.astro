@@ -182,19 +182,15 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
             </tr>
           </thead>
           <tbody>
-            {
-              VS_EXAMPLES.map((amount) => (
-                <tr class='border-border border-b last:border-0'>
-                  <td class='text-text num p-4'>{gram(amount)} GRAM</td>
-                  <td class='text-positive num p-4 text-end font-semibold' data-vs-live={`earn:${amount}`}>
-                    {live[`earn:${amount}`] ?? '—'}
-                  </td>
-                  <td class='text-positive num p-4 text-end' data-vs-live='fee'>
-                    {feeText ?? '—'}
-                  </td>
-                </tr>
-              ))
-            }
+            {VS_EXAMPLES.map((amount) => <tr class='border-border border-b last:border-0'>
+              <td class='text-text num p-4'>{gram(amount)} GRAM</td>
+              <td class='text-positive num p-4 text-end font-semibold' data-vs-live={`earn:${amount}`}>
+                {live[`earn:${amount}`] ?? '—'}
+              </td>
+              <td class='text-positive num p-4 text-end' data-vs-live='fee'>
+                {feeText ?? '—'}
+              </td>
+            </tr>)}
           </tbody>
         </table>
       </div>
@@ -233,42 +229,34 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
           <span class='text-text-muted text-body'>{t('vs.compare.stakeOn', { date: windowStart })}</span>
         </div>
         <div class='flex items-center gap-2 sm:ms-auto'>
-          {
-            STAKE_PRESETS.map((preset) => (
-              <button
-                type='button'
-                data-vs-stake={preset}
-                aria-pressed={preset === DEFAULT_STAKE ? 'true' : 'false'}
-                aria-label={`${compact(preset)} GRAM`}
-                class='fc-chosen border-border bg-surface text-text-muted hover:border-border-strong aria-pressed:bg-accent-fill aria-pressed:text-on-accent num text-label cursor-pointer rounded-full border px-3.5 py-1.5 font-medium whitespace-nowrap aria-pressed:border-transparent'
-              >
-                {compact(preset)}
-              </button>
-            ))
-          }
+          {STAKE_PRESETS.map((preset) => <button
+            type='button'
+            data-vs-stake={preset}
+            aria-pressed={preset === DEFAULT_STAKE ? 'true' : 'false'}
+            aria-label={`${compact(preset)} GRAM`}
+            class='fc-chosen border-border bg-surface text-text-muted hover:border-border-strong aria-pressed:bg-accent-fill aria-pressed:text-on-accent num text-label cursor-pointer rounded-full border px-3.5 py-1.5 font-medium whitespace-nowrap aria-pressed:border-transparent'
+          >
+            {compact(preset)}
+          </button>)}
         </div>
       </div>
 
       <div class='border-border bg-surface rounded-card mb-8 grid gap-6 border p-6 sm:grid-cols-3'>
-        {
-          outcome.others.map((other) => (
-            <div>
-              <div
-                class:list={[
-                  'font-display num font-heading text-[2.375rem] leading-none',
-                  other.extra >= 0 ? 'text-positive' : 'text-text',
-                ]}
-              >
-                <span data-vs-cell={`extra:${other.id}`}>{gram(other.extra)}</span>
-                <span class='text-title-sm'> GRAM</span>
-              </div>
-              <div class='text-text-muted mt-1.5 text-sm'>{t('vs.compare.extra', { name: NAMES[other.id] })}</div>
-              <div class='text-text-faint text-label'>
-                {gramUsd == null ? '' : <span data-vs-cell={`extraUsd:${other.id}`}>{usd(other.extra * gramUsd)}</span>}
-              </div>
-            </div>
-          ))
-        }
+        {outcome.others.map((other) => <div>
+          <div
+            class:list={[
+              'font-display num font-heading text-[2.375rem] leading-none',
+              other.extra >= 0 ? 'text-positive' : 'text-text',
+            ]}
+          >
+            <span data-vs-cell={`extra:${other.id}`}>{gram(other.extra)}</span>
+            <span class='text-title-sm'> GRAM</span>
+          </div>
+          <div class='text-text-muted mt-1.5 text-sm'>{t('vs.compare.extra', { name: NAMES[other.id] })}</div>
+          <div class='text-text-faint text-label'>
+            {gramUsd == null ? '' : <span data-vs-cell={`extraUsd:${other.id}`}>{usd(other.extra * gramUsd)}</span>}
+          </div>
+        </div>)}
         <div>
           <div class='font-display text-text num font-heading text-[2.375rem] leading-none'>
             <span data-vs-cell='hipoEnd'>{gram(outcome.hipoEnd)}</span>
@@ -291,13 +279,15 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
           <span class='text-text-muted text-label inline-flex items-center gap-2'>
             <i
               class='inline-block h-[3px] w-3.5 rounded-sm forced-color-adjust-none'
-              style='background: var(--color-series-a)'></i>
+              style="background: var(--color-series-a)"
+            ></i>
             {NAMES.tonstakers}
           </span>
           <span class='text-text-muted text-label inline-flex items-center gap-2'>
             <i
               class='inline-block h-[3px] w-3.5 rounded-sm forced-color-adjust-none'
-              style='background: var(--color-series-b)'></i>
+              style="background: var(--color-series-b)"
+            ></i>
             {NAMES.stakee}
           </span>
         </div>
@@ -352,22 +342,18 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
               </td>
               <td class='text-text-faint num p-4 text-end'>—</td>
             </tr>
-            {
-              outcome.others.map((other) => (
-                <tr class='border-border border-b last:border-0'>
-                  <td class='text-text p-4 font-medium'>{NAMES[other.id]}</td>
-                  <td class='text-text num p-4 text-end'>
-                    <span data-vs-cell={`end:${other.id}`}>{gram(other.end)}</span>
-                  </td>
-                  <td class='text-text-muted num p-4 text-end'>
-                    <span data-vs-cell={`earned:${other.id}`}>{gram(other.earned)}</span>
-                  </td>
-                  <td class='text-text-muted num p-4 text-end'>
-                    −<span data-vs-cell={`diff:${other.id}`}>{gram(other.extra)}</span>
-                  </td>
-                </tr>
-              ))
-            }
+            {outcome.others.map((other) => <tr class='border-border border-b last:border-0'>
+              <td class='text-text p-4 font-medium'>{NAMES[other.id]}</td>
+              <td class='text-text num p-4 text-end'>
+                <span data-vs-cell={`end:${other.id}`}>{gram(other.end)}</span>
+              </td>
+              <td class='text-text-muted num p-4 text-end'>
+                <span data-vs-cell={`earned:${other.id}`}>{gram(other.earned)}</span>
+              </td>
+              <td class='text-text-muted num p-4 text-end'>
+                −<span data-vs-cell={`diff:${other.id}`}>{gram(other.extra)}</span>
+              </td>
+            </tr>)}
           </tbody>
         </table>
       </div>
@@ -377,32 +363,26 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
         <h3 class='font-display text-text font-heading mb-2 text-lg'>{t('vs.compare.methodHeading')}</h3>
         <p class='text-text-muted text-body mb-4 leading-[1.6]'>{t('vs.compare.methodBody')}</p>
         <ul class='space-y-2'>
-          {
-            METHOD.map((item) => (
-              <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
-                <span class='text-text font-medium'>{item.name}</span>
-                <code class='min-w-0 font-mono break-all' dir='ltr'>
-                  {item.address}
-                </code>
-                <code class='text-text-faint font-mono' dir='ltr'>
-                  {item.getter}
-                </code>
-              </li>
-            ))
-          }
+          {METHOD.map((item) => <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
+            <span class='text-text font-medium'>{item.name}</span>
+            <code class='min-w-0 font-mono break-all' dir='ltr'>
+              {item.address}
+            </code>
+            <code class='text-text-faint font-mono' dir='ltr'>
+              {item.getter}
+            </code>
+          </li>)}
         </ul>
         <p class='text-text-faint text-label mt-4 leading-[1.6]'>
           {t('vs.compare.methodNote', { date: windowStart })}
         </p>
       </div>
       {
-        (
-          /* Links the two compare pages (SEO, 2026-12-04; every locale since specs/compare-pages-locales.md). */
-          <p
-            class='text-text-muted text-body [&_a]:text-accent [&_a:hover]:text-accent-hover mt-6 leading-[1.6] [&_a]:underline'
-            set:html={tHtml('vs.compare.compareLink')}
-          />
-        )
+        /* Links the two compare pages (SEO, 2026-12-04; every locale since specs/compare-pages-locales.md). */
+        <p
+          class='text-text-muted text-body [&_a]:text-accent [&_a:hover]:text-accent-hover mt-6 leading-[1.6] [&_a]:underline'
+          set:html={tHtml('vs.compare.compareLink')}
+        />
       }
     </section>
 
@@ -439,42 +419,32 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
             </tr>
           </thead>
           <tbody>
-            {
-              VS_EXAMPLES.map((amount) => (
-                <tr class='border-border border-b last:border-0'>
-                  <td class='text-text num p-4'>{gram(amount)} GRAM</td>
-                  <td class='text-text-muted num p-4 text-end'>≈ {gram(hpoPerYear(club, amount, 1))}</td>
-                  <td class='text-positive num p-4 text-end font-semibold'>
-                    ≈ {gram(hpoPerYear(club, amount, topLevel))}
-                  </td>
-                </tr>
-              ))
-            }
+            {VS_EXAMPLES.map((amount) => <tr class='border-border border-b last:border-0'>
+              <td class='text-text num p-4'>{gram(amount)} GRAM</td>
+              <td class='text-text-muted num p-4 text-end'>≈ {gram(hpoPerYear(club, amount, 1))}</td>
+              <td class='text-positive num p-4 text-end font-semibold'>≈ {gram(hpoPerYear(club, amount, topLevel))}</td>
+            </tr>)}
           </tbody>
         </table>
       </div>
 
-      {
-        boostLow !== undefined && boostHigh !== undefined && (
-          <p
-            class='text-text-muted [&_strong]:text-text text-body mt-4 max-w-[560px] leading-[1.6]'
-            set:html={tHtml('vs.hpo.worth', {
-              low: points(boostLow),
-              high: points(boostHigh),
-              top: gram(topLevel),
-            })}
-          />
-        )
-      }
+      {boostLow !== undefined && boostHigh !== undefined && (
+        <p
+          class='text-text-muted [&_strong]:text-text text-body mt-4 max-w-[560px] leading-[1.6]'
+          set:html={tHtml('vs.hpo.worth', {
+            low: points(boostLow),
+            high: points(boostHigh),
+            top: gram(topLevel),
+          })}
+        />
+      )}
 
       <p class='text-text-faint text-label mt-2 leading-[1.6]'>
-        {
-          t('vs.hpo.note', {
-            rate: String(club.rewardRate),
-            hours: formatNumber(locale, 24 / (club.roundsPerYear / 365), { maximumFractionDigits: 0 }),
-            rounds: formatNumber(locale, club.roundsPerYear, { maximumFractionDigits: 0 }),
-          })
-        }
+        {t('vs.hpo.note', {
+          rate: String(club.rewardRate),
+          hours: formatNumber(locale, 24 / (club.roundsPerYear / 365), { maximumFractionDigits: 0 }),
+          rounds: formatNumber(locale, club.roundsPerYear, { maximumFractionDigits: 0 }),
+        })}
       </p>
     </section>
 
@@ -530,7 +500,7 @@ const description = apyText == null ? t('seo.vs.description') : t('seo.vs.descri
 
     <section
       class='border-border rounded-card mb-14 border p-8 text-center'
-      style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+      style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
     >
       <h2 class='font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'>{t('vs.cta.heading')}</h2>
       <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('vs.cta.lead')}</p>

@@ -44,33 +44,31 @@ const tiles: { id: string; label: string; tooltip: string; value?: string; accen
 <div class='font-body text-text mx-auto w-full max-w-[1120px] px-6 pb-12'>
   <div class='mx-auto w-full max-w-[480px]'>
     <div class='grid grid-cols-1 gap-3 sm:grid-cols-3'>
-      {
-        tiles.map(({ id, label, tooltip, value, accent }) => (
-          <div class='border-border bg-surface rounded-card relative flex flex-col-reverse justify-end border px-5 py-4'>
-            <div>
-              <p class='text-text-muted text-sm' set:text={label} />
-              <button
-                type='button'
-                aria-label={label}
-                aria-describedby={id}
-                class='peer focus-visible:outline-accent text-text-muted hover:text-text absolute end-2 top-2 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
-              >
-                <ShellIcon name='circle-help' class='size-4' />
-              </button>
-              <p
-                id={id}
-                role='tooltip'
-                class='border-border bg-surface-deep text-text-muted absolute inset-x-0 top-full z-10 mt-1 hidden rounded-xl border p-4 text-xs font-normal shadow-xl peer-hover:block peer-focus:block'
-                set:text={tooltip}
-              />
-            </div>
-            <p
-              class={'font-display num font-heading text-2xl ' + (accent === true ? 'text-positive' : 'text-text')}
-              set:text={value ?? '—'}
-            />
-          </div>
-        ))
-      }
+      {tiles.map(({ id, label, tooltip, value, accent }) => <div
+        class='border-border bg-surface rounded-card relative flex flex-col-reverse justify-end border px-5 py-4'
+      >
+        <div>
+          <p class='text-text-muted text-sm' set:text={label} />
+          <button
+            type='button'
+            aria-label={label}
+            aria-describedby={id}
+            class='peer focus-visible:outline-accent text-text-muted hover:text-text absolute end-2 top-2 cursor-help rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-[-2px]'
+          >
+            <ShellIcon name='circle-help' class='size-4' />
+          </button>
+          <p
+            id={id}
+            role='tooltip'
+            class='border-border bg-surface-deep text-text-muted absolute inset-x-0 top-full z-10 mt-1 hidden rounded-xl border p-4 text-xs font-normal shadow-xl peer-hover:block peer-focus:block'
+            set:text={tooltip}
+          />
+        </div>
+        <p
+          class={'font-display num font-heading text-2xl ' + (accent === true ? 'text-positive' : 'text-text')}
+          set:text={value ?? '—'}
+        />
+      </div>)}
     </div>
 
     <div class='mt-4 flex flex-row justify-center'>

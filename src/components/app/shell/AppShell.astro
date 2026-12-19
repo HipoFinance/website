@@ -57,20 +57,16 @@ const isStakeForm = page === 'stake' || page === 'unstake'
 <!-- No min-h-screen on /hpo/: same as App.tsx, the HPO content follows below. Keep the two identical. -->
 <div class={page === 'hpo' ? 'flex flex-col' : 'flex min-h-screen flex-col'}>
   <ShellHeader locale={locale} activePage={activePage} />
-  {
-    page !== 'hpo' && (
-      <main id='main' class='flex flex-1 flex-col'>
-        {isStakeForm && (
-          <>
-            <ShellStakeForm locale={locale} tab={page === 'unstake' ? 'unstake' : 'stake'} />
-            <ShellStats locale={locale} stats={stats} />
-          </>
-        )}
-        {page === 'stats' && <ShellStatsPage locale={locale} cards={cards} seed={seed} />}
-        {page === 'club' && <ShellClubTitle />}
-        {page === 'borrowers' && <ShellBorrowers />}
-        {(page === 'rewards' || page === 'defi') && <ShellPageTitle locale={locale} page={page} />}
-      </main>
-    )
-  }
+  {page !== 'hpo' && <main id='main' class='flex flex-1 flex-col'>
+    {isStakeForm && (
+      <>
+        <ShellStakeForm locale={locale} tab={page === 'unstake' ? 'unstake' : 'stake'} />
+        <ShellStats locale={locale} stats={stats} />
+      </>
+    )}
+    {page === 'stats' && <ShellStatsPage locale={locale} cards={cards} seed={seed} />}
+    {page === 'club' && <ShellClubTitle />}
+    {page === 'borrowers' && <ShellBorrowers />}
+    {(page === 'rewards' || page === 'defi') && <ShellPageTitle locale={locale} page={page} />}
+  </main>}
 </div>

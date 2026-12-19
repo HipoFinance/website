@@ -28,16 +28,14 @@ const rendered = await Promise.all(cards.map(async (entry) => ({ entry, Content:
 <section aria-labelledby={`shell-${page}-heading`} class='font-body text-text mx-auto w-full max-w-3xl px-4 pt-8 pb-24'>
   <Heading id={`shell-${page}-heading`} class='font-display font-heading mb-6 text-center text-3xl'>{heading}</Heading>
 
-  {
-    rendered.map(({ entry, Content }, i) => (
-      <div class:list={['border-border bg-surface rounded-card border p-6', i < rendered.length - 1 && 'mb-6']}>
-        <CardHeading class='font-display font-heading mb-2 text-xl'>{entry.data.title}</CardHeading>
-        <div class='shell-card-body'>
-          <Content />
-        </div>
-      </div>
-    ))
-  }
+  {rendered.map(({ entry, Content }, i) => <div
+    class:list={['border-border bg-surface rounded-card border p-6', i < rendered.length - 1 && 'mb-6']}
+  >
+    <CardHeading class='font-display font-heading mb-2 text-xl'>{entry.data.title}</CardHeading>
+    <div class='shell-card-body'>
+      <Content />
+    </div>
+  </div>)}
 </section>
 
 <style>

@@ -31,7 +31,9 @@ const filteredHead = head.filter((entry) => {
 })
 ---
 
-{filteredHead.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+{filteredHead.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
 {isDraft && <meta name='robots' content='noindex, nofollow' />}
 
 {/* Starlight never renders SEO.astro, where every other section picks these three up. */}

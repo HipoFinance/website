@@ -52,55 +52,45 @@ const groups = sections.map((section) => ({
       >
         {t('faq.page.sections')}
       </span>
-      {
-        sections.map((section, i) => (
-          <a
-            href={`#${section.id}`}
-            class:list={[
-              'rounded-chip px-3 py-2',
-              i === 0 ? 'bg-surface text-text' : 'text-text-muted hover:bg-surface hover:text-text',
-            ]}
-          >
-            {section.nav}
-          </a>
-        ))
-      }
+      {sections.map((section, i) => <a
+        href={`#${section.id}`}
+        class:list={[
+          'rounded-chip px-3 py-2',
+          i === 0 ? 'bg-surface text-text' : 'text-text-muted hover:bg-surface hover:text-text',
+        ]}
+      >
+        {section.nav}
+      </a>)}
     </nav>
 
     <div class='flex min-w-0 flex-col gap-2'>
       <h1 class='font-display text-text sm:text-display font-heading mb-6 text-[2rem]'>{t('faq.page.title')}</h1>
 
-      {
-        groups.map((group, gi) => (
-          <section id={group.id} class='scroll-mt-6 pb-6'>
-            <h2 class='anchor-host font-display text-accent-display sm:text-section font-heading mb-4 text-2xl'>
-              {group.heading}
-              <AnchorLink anchor={group.id} />
-            </h2>
-            <div class='flex flex-col gap-3'>
-              {group.items.map(({ entry, anchor, Content }, i) => (
-                <div class='anchor-wrap relative'>
-                  <details
-                    id={anchor}
-                    open={gi === 0 && i === 0}
-                    class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
-                  >
-                    <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
-                      {entry.data.question}
-                    </summary>
-                    <div class='prose-answer text-text-muted text-body pt-3 leading-[1.6]'>
-                      <Content />
-                    </div>
-                  </details>
-                  <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
-                    <AnchorLink anchor={anchor} />
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))
-      }
+      {groups.map((group, gi) => <section id={group.id} class='scroll-mt-6 pb-6'>
+        <h2 class='anchor-host font-display text-accent-display sm:text-section font-heading mb-4 text-2xl'>
+          {group.heading}
+          <AnchorLink anchor={group.id} />
+        </h2>
+        <div class='flex flex-col gap-3'>
+          {group.items.map(({ entry, anchor, Content }, i) => <div class='anchor-wrap relative'>
+            <details
+              id={anchor}
+              open={gi === 0 && i === 0}
+              class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
+            >
+              <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
+                {entry.data.question}
+              </summary>
+              <div class='prose-answer text-text-muted text-body pt-3 leading-[1.6]'>
+                <Content />
+              </div>
+            </details>
+            <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
+              <AnchorLink anchor={anchor} />
+            </span>
+          </div>)}
+        </div>
+      </section>)}
     </div>
   </div>
 </faq>

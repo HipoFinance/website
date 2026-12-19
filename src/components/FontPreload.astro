@@ -49,4 +49,6 @@ const PER_LOCALE: Partial<Record<Locale, string[]>> = {
 const faces = PER_LOCALE[locale] ?? [nunitoLatin, plexLatin]
 ---
 
-{faces.map((href) => <link rel='preload' as='font' type='font/woff2' href={href} crossorigin />)}
+{faces.map((href) => (
+  <link rel='preload' as='font' type='font/woff2' href={href} crossorigin />
+))}

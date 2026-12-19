@@ -32,15 +32,15 @@ const { hasSidebar } = Astro.locals.starlightRoute
   <div class='mx-auto w-full max-w-[1280px] flex-1 px-6 md:px-12'>
     <slot name='header' />
     <div class='hipo-docs-grid'>
-      {
-        hasSidebar && (
-          <nav id='hipo-docs-nav' class='hipo-docs-nav print:hidden' aria-label={Astro.locals.t('hipo.docs.contents')}>
-            <div id='starlight__sidebar' class='hipo-docs-nav-pane'>
-              <slot name='sidebar' />
-            </div>
-          </nav>
-        )
-      }
+      {hasSidebar && <nav
+        id='hipo-docs-nav'
+        class='hipo-docs-nav print:hidden'
+        aria-label={Astro.locals.t('hipo.docs.contents')}
+      >
+        <div id='starlight__sidebar' class='hipo-docs-nav-pane'>
+          <slot name='sidebar' />
+        </div>
+      </nav>}
       <div class='hipo-docs-main min-w-0'><slot /></div>
     </div>
   </div>

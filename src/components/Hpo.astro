@@ -322,15 +322,15 @@ const hpoFaq = await Promise.all(
             data-aria={t('app.chart.ariaSummary')}
             data-aria-empty={t('app.chart.ariaNoData')}
             data-error={t('app.chart.loadError')}
-            data-empty={t('app.chart.noData')}></svg>
+            data-empty={t('app.chart.noData')}
+          ></svg>
           <p id='hpoSparklineHint' class='sr-only'>{t('app.chart.keysHint')}</p>
           <p id='hpoSparklineKeys' class='sr-only' role='status'></p>
           <p
             id='hpoSparklineNote'
             class='text-text-muted absolute inset-0 flex items-center justify-center text-sm'
             hidden
-          >
-          </p>
+          ></p>
         </div>
         <div
           id='hpoRange'
@@ -338,18 +338,14 @@ const hpoFaq = await Promise.all(
           aria-label={t('app.chart.rangeGroup')}
           class='bg-surface-deep text-caption -mt-1 inline-flex max-w-full flex-row flex-wrap gap-0.5 self-start rounded-full p-0.5 font-semibold'
         >
-          {
-            ranges.map((r) => (
-              <button
-                type='button'
-                data-range={r.key}
-                aria-pressed={r.key === defaultRange}
-                class='fc-chosen fc-button num text-text-muted aria-pressed:bg-accent-fill aria-pressed:text-on-accent not-aria-pressed:hover:text-accent cursor-pointer rounded-full px-3 py-1'
-              >
-                {r.label}
-              </button>
-            ))
-          }
+          {ranges.map((r) => <button
+            type='button'
+            data-range={r.key}
+            aria-pressed={r.key === defaultRange}
+            class='fc-chosen fc-button num text-text-muted aria-pressed:bg-accent-fill aria-pressed:text-on-accent not-aria-pressed:hover:text-accent cursor-pointer rounded-full px-3 py-1'
+          >
+            {r.label}
+          </button>)}
         </div>
 
         <!-- The same "Show table" as the Stats charts: one row per point the chart draws, filled by
@@ -375,18 +371,16 @@ const hpoFaq = await Promise.all(
         three abreast in a phone-width card, and squeezing them made the site-wide overflow-wrap split
         words. From sm up it is the three-column row, value over label. -->
         <div class='flex flex-col sm:flex-row sm:justify-between sm:gap-3'>
-          {
-            figures.map(({ id, value, label }) => (
-              <div class='border-border flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 border-t py-2.5 first:border-t-0 first:pt-0 last:pb-0 sm:block sm:border-t-0 sm:py-0'>
-                <div
-                  id={id}
-                  class='font-display text-title font-heading order-2 ms-auto shrink-0 whitespace-nowrap sm:whitespace-normal'
-                  set:text={value ?? '—'}
-                />
-                <div class='text-text-muted text-label order-1 min-w-0'>{t(label)}</div>
-              </div>
-            ))
-          }
+          {figures.map(({ id, value, label }) => <div
+            class='border-border flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 border-t py-2.5 first:border-t-0 first:pt-0 last:pb-0 sm:block sm:border-t-0 sm:py-0'
+          >
+            <div
+              id={id}
+              class='font-display text-title font-heading order-2 ms-auto shrink-0 whitespace-nowrap sm:whitespace-normal'
+              set:text={value ?? '—'}
+            />
+            <div class='text-text-muted text-label order-1 min-w-0'>{t(label)}</div>
+          </div>)}
         </div>
       </div>
 
@@ -406,15 +400,13 @@ const hpoFaq = await Promise.all(
       {t('hpo.utility.title')}<AnchorLink anchor='utility' />
     </h2>
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-      {
-        utility.map(({ icon, key }) => (
-          <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
-            <img src={icon} class='size-11' alt='' />
-            <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.utility.${key}.title`)}</div>
-            <p class='text-text-muted text-body leading-[1.55]'>{t(`hpo.utility.${key}.body`)}</p>
-          </div>
-        ))
-      }
+      {utility.map(({ icon, key }) => <div
+        class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'
+      >
+        <img src={icon} class='size-11' alt='' />
+        <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.utility.${key}.title`)}</div>
+        <p class='text-text-muted text-body leading-[1.55]'>{t(`hpo.utility.${key}.body`)}</p>
+      </div>)}
     </div>
   </section>
 
@@ -424,22 +416,20 @@ const hpoFaq = await Promise.all(
       <div>
         <h2 class='font-display font-heading mb-5 text-[2.5rem]'>{t('hpo.buy.title')}</h2>
         <div class='flex flex-col'>
-          {
-            buySteps.map((step, i) => (
-              <div
-                class={
-                  i < buySteps.length - 1
-                    ? 'border-border grid grid-cols-[56px_1fr] items-center gap-[18px] border-b py-[18px]'
-                    : 'grid grid-cols-[56px_1fr] items-center gap-[18px] py-[18px]'
-                }
-              >
-                <span class='bg-accent-fill text-on-accent font-display rounded-control font-heading inline-flex size-11 items-center justify-center text-[1.1875rem]'>
-                  {step.num}
-                </span>
-                <span class='text-[1rem] leading-[1.5]'>{step.text}</span>
-              </div>
-            ))
-          }
+          {buySteps.map((step, i) => <div
+            class={
+              i < buySteps.length - 1
+                ? 'border-border grid grid-cols-[56px_1fr] items-center gap-[18px] border-b py-[18px]'
+                : 'grid grid-cols-[56px_1fr] items-center gap-[18px] py-[18px]'
+            }
+          >
+            <span
+              class='bg-accent-fill text-on-accent font-display rounded-control font-heading inline-flex size-11 items-center justify-center text-[1.1875rem]'
+            >
+              {step.num}
+            </span>
+            <span class='text-[1rem] leading-[1.5]'>{step.text}</span>
+          </div>)}
         </div>
       </div>
       <div>
@@ -450,21 +440,19 @@ const hpoFaq = await Promise.all(
           <div class='flex flex-col items-center gap-7 sm:flex-row'>
             <div id='hpoTokenomicsChart' class='relative w-full max-w-[250px] shrink-0'>
               <svg viewBox='0 0 240 240' role='img' aria-label={chartLabel}>
-                {
-                  slices.map((s) => (
-                    <circle
-                      cx='120'
-                      cy='120'
-                      r='88'
-                      fill='none'
-                      stroke={s.color}
-                      stroke-width='33'
-                      pathLength='100'
-                      stroke-dasharray={s.dasharray}
-                      stroke-dashoffset={s.dashoffset}
-                    />
-                  ))
-                }
+                {slices.map((s) => (
+                  <circle
+                    cx='120'
+                    cy='120'
+                    r='88'
+                    fill='none'
+                    stroke={s.color}
+                    stroke-width='33'
+                    pathLength='100'
+                    stroke-dasharray={s.dasharray}
+                    stroke-dashoffset={s.dashoffset}
+                  />
+                ))}
               </svg>
               <div class='absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center'>
                 <div class='font-display font-heading text-[1.3125rem]'>{formatNumber(locale, HPO_MINTED)}</div>
@@ -472,18 +460,14 @@ const hpoFaq = await Promise.all(
               </div>
             </div>
             <ul class='text-body w-full space-y-2.5'>
-              {
-                slices.map((s) => (
-                  <li class='flex items-center gap-2.5'>
-                    <span
-                      class='inline-block size-3 shrink-0 rounded-full forced-color-adjust-none'
-                      style={`background:${s.color}`}
-                    />
-                    <span>{s.label}</span>
-                    <span class='text-text-muted ms-auto'>{s.pctText}</span>
-                  </li>
-                ))
-              }
+              {slices.map((s) => <li class='flex items-center gap-2.5'>
+                <span
+                  class='inline-block size-3 shrink-0 rounded-full forced-color-adjust-none'
+                  style={`background:${s.color}`}
+                />
+                <span>{s.label}</span>
+                <span class='text-text-muted ms-auto'>{s.pctText}</span>
+              </li>)}
             </ul>
           </div>
           <!-- Where the 1B are today. The bar's three segments are the shares of the minted supply,
@@ -502,89 +486,75 @@ const hpoFaq = await Promise.all(
             data-separator={t('hpo.tokenomics.chartSeparator')}
             data-labels={JSON.stringify(Object.fromEntries(sectionRows.map((row) => [row.key, row.label])))}
           >
-            {
-              supplyFigures.map((f) => (
-                <span
-                  id={`${f.id}Bar`}
-                  class={`h-full transition-[width] duration-[1.4s] motion-reduce:transition-none ${f.swatch}`}
-                  style={`width:${f.share ?? 0}%`}
-                  hidden={f.id === 'hpoSupplyHeld' && supply?.sections !== undefined}
-                />
-              ))
-            }
-            {
-              sectionRows.map((row) => (
-                <span
-                  id={`${row.id}Bar`}
-                  class='hatch h-full transition-[width] duration-[1.4s] motion-reduce:transition-none'
-                  style={`--hatch-color:${row.color};width:${row.section?.share ?? 0}%`}
-                  hidden={row.section === undefined}
-                />
-              ))
-            }
+            {supplyFigures.map((f) => (
+              <span
+                id={`${f.id}Bar`}
+                class={`h-full transition-[width] duration-[1.4s] motion-reduce:transition-none ${f.swatch}`}
+                style={`width:${f.share ?? 0}%`}
+                hidden={f.id === 'hpoSupplyHeld' && supply?.sections !== undefined}
+              />
+            ))}
+            {sectionRows.map((row) => (
+              <span
+                id={`${row.id}Bar`}
+                class='hatch h-full transition-[width] duration-[1.4s] motion-reduce:transition-none'
+                style={`--hatch-color:${row.color};width:${row.section?.share ?? 0}%`}
+                hidden={row.section === undefined}
+              />
+            ))}
           </div>
           <div class='mt-4 grid gap-3 sm:grid-cols-3'>
-            {
-              supplyFigures.map((f) => (
-                <div>
-                  <div class='font-display font-heading flex items-center gap-2 text-[1.1875rem]'>
-                    <span
-                      id={f.id === 'hpoSupplyHeld' ? 'hpoSupplyHeldSwatch' : undefined}
-                      class={`rounded-bar inline-block size-2.5 shrink-0 forced-color-adjust-none ${f.id === 'hpoSupplyHeld' && supply?.sections !== undefined ? 'hatch' : f.swatch}`}
-                      style={
-                        f.id === 'hpoSupplyHeld' && supply?.sections !== undefined
-                          ? `--hatch-color:${HELD_GREY}`
-                          : undefined
-                      }
-                    />
-                    <span>
-                      {f.flame && '🔥 '}
-                      <span
-                        id={f.id}
-                        data-burned={f.flame ? supply?.burnedExact : undefined}
-                        aria-hidden={f.flame ? 'true' : undefined}
-                      >
-                        {f.value ?? DASH}
-                      </span>
-                      {f.flame && (
-                        <span class='sr-only' id='hpoBurnedText'>
-                          {f.value ?? DASH}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                  <div class='text-text-muted text-label'>{t(f.label)}</div>
-                  <div class='text-text-faint text-caption'>
-                    <span id={`${f.id}Pct`}>{f.pct ?? DASH}</span> · {t(f.note)}
-                  </div>
-                </div>
-              ))
-            }
+            {supplyFigures.map((f) => <div>
+              <div class='font-display font-heading flex items-center gap-2 text-[1.1875rem]'>
+                <span
+                  id={f.id === 'hpoSupplyHeld' ? 'hpoSupplyHeldSwatch' : undefined}
+                  class={`rounded-bar inline-block size-2.5 shrink-0 forced-color-adjust-none ${f.id === 'hpoSupplyHeld' && supply?.sections !== undefined ? 'hatch' : f.swatch}`}
+                  style={
+                    f.id === 'hpoSupplyHeld' && supply?.sections !== undefined
+                      ? `--hatch-color:${HELD_GREY}`
+                      : undefined
+                  }
+                />
+                <span>
+                  {f.flame && '🔥 '}
+                  <span
+                    id={f.id}
+                    data-burned={f.flame ? supply?.burnedExact : undefined}
+                    aria-hidden={f.flame ? 'true' : undefined}
+                  >
+                    {f.value ?? DASH}
+                  </span>
+                  {f.flame && <span class='sr-only' id='hpoBurnedText'>
+                    {f.value ?? DASH}
+                  </span>}
+                </span>
+              </div>
+              <div class='text-text-muted text-label'>{t(f.label)}</div>
+              <div class='text-text-faint text-caption'>
+                <span id={`${f.id}Pct`}>{f.pct ?? DASH}</span> · {t(f.note)}
+              </div>
+            </div>)}
           </div>
           <ul
             id='hpoHeldSections'
             class='text-label mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2'
             hidden={supply?.sections === undefined}
           >
-            {
-              sectionRows.map((row) => (
-                <li class='flex flex-wrap items-center gap-2' hidden={row.section === undefined}>
-                  <span
-                    class='hatch rounded-bar inline-block size-2.5 shrink-0 forced-color-adjust-none'
-                    style={`--hatch-color:${row.color}`}
-                  />
-                  {/* The label starts from no width (basis-0) and grows to fill the row, never narrower
+            {sectionRows.map((row) => <li class='flex flex-wrap items-center gap-2' hidden={row.section === undefined}>
+              <span
+                class='hatch rounded-bar inline-block size-2.5 shrink-0 forced-color-adjust-none'
+                style={`--hatch-color:${row.color}`}
+              />
+              {/* The label starts from no width (basis-0) and grows to fill the row, never narrower
                       than its longest word; when that word and the figure do not fit side by side (a
                       large default text size, accessibility round 6), the figure moves to a line of its
                       own, still at the row's end. */}
-                  <span class='grow basis-0'>{row.label}</span>
-                  <span class='num text-text-muted ms-auto whitespace-nowrap'>
-                    <span id={row.id}>{row.section?.amount ?? DASH}</span> ·{' '}
-                    <span id={`${row.id}Pct`}>{row.section?.pct ?? DASH}</span>
-                  </span>
-                </li>
-              ))
-            }
+              <span class='grow basis-0'>{row.label}</span>
+              <span class='num text-text-muted ms-auto whitespace-nowrap'>
+                <span id={row.id}>{row.section?.amount ?? DASH}</span> ·{' '}
+                <span id={`${row.id}Pct`}>{row.section?.pct ?? DASH}</span>
+              </span>
+            </li>)}
           </ul>
           <!-- Where the burned HPO came from (specs/hpo-burn-breakdown.md). Shown only when the gauge's
           breakdown adds up to the burned figure above; the buy-and-burn row is live, the finished
@@ -600,43 +570,39 @@ const hpoFaq = await Promise.all(
               data-tx-label={t('hpo.tokenomics.burnTx')}
               data-labels={JSON.stringify(Object.fromEntries(burnRows.map((row) => [row.key, t(row.label)])))}
             >
-              {
-                burnRows.map((row) => (
-                  <li
-                    id={`${row.id}Row`}
-                    class='flex flex-wrap items-baseline gap-x-2'
-                    hidden={row.source === undefined}
-                  >
-                    <span class='bg-ember inline-block size-2 shrink-0 self-center rounded-full forced-color-adjust-none' />
-                    <span class='min-w-0'>{t(row.label)}</span>
-                    <span class='text-text-faint text-caption min-w-0'>{t(row.note)}</span>
-                    <span class='num ms-auto whitespace-nowrap'>
-                      <span id={row.id}>{row.source?.amount ?? DASH}</span>
-                    </span>
-                    <span
-                      id={`${row.id}Txs`}
-                      class='text-text-faint text-caption basis-full ps-4'
-                      hidden={!row.source?.transactions.length}
-                    >
-                      {t('hpo.tokenomics.burnTxs')}{' '}
-                      {row.source?.transactions.map((href, i) => (
-                        <>
-                          {i > 0 && ' · '}
-                          <a
-                            href={href}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            class='text-accent underline underline-offset-2'
-                            aria-label={t('hpo.tokenomics.burnTx', { n: i + 1 })}
-                          >
-                            {formatNumber(locale, i + 1)}
-                          </a>
-                        </>
-                      ))}
-                    </span>
-                  </li>
-                ))
-              }
+              {burnRows.map((row) => <li
+                id={`${row.id}Row`}
+                class='flex flex-wrap items-baseline gap-x-2'
+                hidden={row.source === undefined}
+              >
+                <span class='bg-ember inline-block size-2 shrink-0 self-center rounded-full forced-color-adjust-none' />
+                <span class='min-w-0'>{t(row.label)}</span>
+                <span class='text-text-faint text-caption min-w-0'>{t(row.note)}</span>
+                <span class='num ms-auto whitespace-nowrap'>
+                  <span id={row.id}>{row.source?.amount ?? DASH}</span>
+                </span>
+                <span
+                  id={`${row.id}Txs`}
+                  class='text-text-faint text-caption basis-full ps-4'
+                  hidden={!row.source?.transactions.length}
+                >
+                  {t('hpo.tokenomics.burnTxs')}{' '}
+                  {row.source?.transactions.map((href, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a
+                        href={href}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        class='text-accent underline underline-offset-2'
+                        aria-label={t('hpo.tokenomics.burnTx', { n: i + 1 })}
+                      >
+                        {formatNumber(locale, i + 1)}
+                      </a>
+                    </>
+                  ))}
+                </span>
+              </li>)}
             </ul>
           </div>
           <!-- The fully diluted value, price × total supply, beside the market cap it is so much larger than
@@ -648,16 +614,15 @@ const hpoFaq = await Promise.all(
             data-template={t('hpo.tokenomics.fdv')}
             hidden={supply?.fdv === undefined}
           >
-            {
-              supply?.fdv === undefined
-                ? ''
-                : t('hpo.tokenomics.fdv', { total: supply.total, fdv: supply.fdv, circulating: supply.circulating })
-            }
+            {supply?.fdv === undefined
+              ? ''
+              : t('hpo.tokenomics.fdv', { total: supply.total, fdv: supply.fdv, circulating: supply.circulating })}
           </p>
           <p class='text-text-muted text-body mt-5 leading-[1.55]'>
             {t('hpo.tokenomics.live')}
             {t('hpo.tokenomics.body')}
-            <a href={tokenomicsDocs} class='text-accent underline underline-offset-2'>{t('hpo.tokenomics.learnMore')}</a
+            <a href={tokenomicsDocs} class='text-accent underline underline-offset-2'
+              >{t('hpo.tokenomics.learnMore')}</a
             >
           </p>
         </div>
@@ -672,29 +637,25 @@ const hpoFaq = await Promise.all(
     </h2>
     <p class='text-text-muted mb-7 text-[1.125rem]'>{t('hpo.scarcity.subtitle')}</p>
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-      {
-        scarcity.map(({ icon, key, amount }) => (
-          <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
-            <img src={icon} class='size-11' alt='' />
-            <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.scarcity.${key}.title`)}</div>
-            <p class='text-text-muted text-body leading-[1.55]'>
-              {t(`hpo.scarcity.${key}.body`, amount === undefined ? undefined : { amount })}
-            </p>
-            {key === 'buyAndBurn' && (
-              <p
-                id='hpoBurnBuyCard'
-                class='text-body leading-[1.55]'
-                data-template={t('hpo.scarcity.buyAndBurn.amount')}
-                hidden={buyAndBurnAmount === undefined}
-              >
-                {buyAndBurnAmount === undefined
-                  ? ''
-                  : `🔥 ${t('hpo.scarcity.buyAndBurn.amount', { amount: buyAndBurnAmount })}`}
-              </p>
-            )}
-          </div>
-        ))
-      }
+      {scarcity.map(({ icon, key, amount }) => <div
+        class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'
+      >
+        <img src={icon} class='size-11' alt='' />
+        <div class='font-display font-heading text-[1.1875rem]'>{t(`hpo.scarcity.${key}.title`)}</div>
+        <p class='text-text-muted text-body leading-[1.55]'>
+          {t(`hpo.scarcity.${key}.body`, amount === undefined ? undefined : { amount })}
+        </p>
+        {key === 'buyAndBurn' && <p
+          id='hpoBurnBuyCard'
+          class='text-body leading-[1.55]'
+          data-template={t('hpo.scarcity.buyAndBurn.amount')}
+          hidden={buyAndBurnAmount === undefined}
+        >
+          {buyAndBurnAmount === undefined
+            ? ''
+            : `🔥 ${t('hpo.scarcity.buyAndBurn.amount', { amount: buyAndBurnAmount })}`}
+        </p>}
+      </div>)}
     </div>
     <p
       class='text-text-muted text-body mt-5'
@@ -799,27 +760,23 @@ const hpoFaq = await Promise.all(
       {t('hpo.faq.title')}<AnchorLink anchor='faq' />
     </h2>
     <div class='flex flex-col gap-4'>
-      {
-        hpoFaq.map(({ entry, anchor, Content }, i) => (
-          <div class='anchor-wrap relative'>
-            <details
-              id={anchor}
-              open={i === 0}
-              class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
-            >
-              <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
-                {t('hpo.faq.item', { n: formatNumber(locale, entry.data.order), question: entry.data.question ?? '' })}
-              </summary>
-              <div class='hpo-answer text-text-muted text-body flex flex-col gap-2.5 pt-3 leading-[1.6]'>
-                <Content />
-              </div>
-            </details>
-            <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
-              <AnchorLink anchor={anchor} />
-            </span>
+      {hpoFaq.map(({ entry, anchor, Content }, i) => <div class='anchor-wrap relative'>
+        <details
+          id={anchor}
+          open={i === 0}
+          class='border-border bg-surface scroll-mt-6 rounded-2xl border px-[22px] py-[18px]'
+        >
+          <summary class='anchor-host text-text text-lead cursor-pointer pe-8 font-medium'>
+            {t('hpo.faq.item', { n: formatNumber(locale, entry.data.order), question: entry.data.question ?? '' })}
+          </summary>
+          <div class='hpo-answer text-text-muted text-body flex flex-col gap-2.5 pt-3 leading-[1.6]'>
+            <Content />
           </div>
-        ))
-      }
+        </details>
+        <span class='anchor-row text-lead absolute end-[23px] top-[19px] flex h-lh items-center'>
+          <AnchorLink anchor={anchor} />
+        </span>
+      </div>)}
     </div>
   </section>
 
@@ -827,7 +784,7 @@ const hpoFaq = await Promise.all(
   <section class='py-12 pb-[72px]'>
     <div
       class='border-border flex flex-col items-start justify-between gap-8 rounded-[28px] border p-8 sm:flex-row sm:items-center sm:p-12'
-      style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)'
+      style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
     >
       <div class='flex max-w-[620px] flex-col gap-2.5'>
         <h2 class='font-display font-heading text-[2rem] wrap-anywhere max-[20rem]:hyphens-auto'>

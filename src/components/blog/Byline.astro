@@ -20,20 +20,17 @@ const day = (date: Date) => date.toISOString().slice(0, 10)
   <span>{t('blog.byline.by', { author })}</span>
   <span aria-hidden='true'>·</span>
   <span>
-    <span class='sr-only'>{t('blog.byline.published')} </span><time datetime={day(publishedAt)}
-      >{formatPostDate(publishedAt)}</time
-    >
+    <span class='sr-only'>{t('blog.byline.published')} </span
+    ><time datetime={day(publishedAt)}>{formatPostDate(publishedAt)}</time>
   </span>
-  {
-    updatedAt && (
-      <>
-        <span aria-hidden='true'>·</span>
-        <span>
-          <time datetime={day(updatedAt)}>{t('blog.byline.updated', { date: formatPostDate(updatedAt) })}</time>
-        </span>
-      </>
-    )
-  }
+  {updatedAt && (
+    <>
+      <span aria-hidden='true'>·</span>
+      <span>
+        <time datetime={day(updatedAt)}>{t('blog.byline.updated', { date: formatPostDate(updatedAt) })}</time>
+      </span>
+    </>
+  )}
   <span aria-hidden='true'>·</span>
   <span>{t('blog.byline.readingTime', { minutes })}</span>
 </p>

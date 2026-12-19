@@ -62,28 +62,26 @@ const suggestTargets = suggest
   }
 </script>
 
-{
-  suggest && (
-    <div
-      id='lang-suggest'
-      class='bg-surface text-text border-border hidden border-b'
-      data-page-locale={locale}
-      data-text={t('site.langSuggest.text')}
-      data-targets={JSON.stringify(suggestTargets)}
+{suggest && <div
+  id='lang-suggest'
+  class='bg-surface text-text border-border hidden border-b'
+  data-page-locale={locale}
+  data-text={t('site.langSuggest.text')}
+  data-targets={JSON.stringify(suggestTargets)}
+>
+  <div
+    class='text-body relative mx-auto flex max-w-[1280px] items-center justify-center gap-2 px-12 py-2.5 text-center font-medium'
+  >
+    <span id='lang-suggest-text'>🌐 </span>
+    <button
+      id='lang-suggest-dismiss'
+      class='text-text-muted hover:text-text absolute end-3 top-1/2 -translate-y-1/2 p-2'
+      aria-label={t('site.langSuggest.dismiss')}
     >
-      <div class='text-body relative mx-auto flex max-w-[1280px] items-center justify-center gap-2 px-12 py-2.5 text-center font-medium'>
-        <span id='lang-suggest-text'>🌐 </span>
-        <button
-          id='lang-suggest-dismiss'
-          class='text-text-muted hover:text-text absolute end-3 top-1/2 -translate-y-1/2 p-2'
-          aria-label={t('site.langSuggest.dismiss')}
-        >
-          ✕
-        </button>
-      </div>
-    </div>
-  )
-}
+      ✕
+    </button>
+  </div>
+</div>}
 
 <div id='site-banner' role='region' aria-label={t('site.banner.label')} class='bg-accent-fill text-on-accent'>
   <div

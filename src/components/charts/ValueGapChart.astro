@@ -67,53 +67,49 @@ const xLabel = (day: string) =>
     <!-- Rebuilt wholesale by vs-stake.js: the tick COUNT changes with the stake, so this group is
          replaced rather than patched. -->
     <g id='vsGapTicks'>
-      {
-        geo.ticks.map((tick) => (
-          <>
-            <line
-              x1='62'
-              x2={geo.width - 118}
-              y1={tick.y}
-              y2={tick.y}
-              stroke={tick.value === 0 ? 'var(--color-text-faint)' : 'var(--color-border)'}
-              stroke-width='1'
-            />
-            <text x='52' y={tick.y + 4} text-anchor='end' font-size='11' fill='var(--color-text-faint)'>
-              {tickLabel(tick.value)}
-            </text>
-          </>
-        ))
-      }
+      {geo.ticks.map((tick) => (
+        <>
+          <line
+            x1='62'
+            x2={geo.width - 118}
+            y1={tick.y}
+            y2={tick.y}
+            stroke={tick.value === 0 ? 'var(--color-text-faint)' : 'var(--color-border)'}
+            stroke-width='1'
+          />
+          <text x='52' y={tick.y + 4} text-anchor='end' font-size='11' fill='var(--color-text-faint)'>
+            {tickLabel(tick.value)}
+          </text>
+        </>
+      ))}
     </g>
 
     <g>
-      {
-        geo.xLabels.map((item) => (
-          <text x={item.x} y={geo.height - 14} text-anchor='middle' font-size='11' fill='var(--color-text-faint)'>
-            {xLabel(item.day)}
-          </text>
-        ))
-      }
+      {geo.xLabels.map((item) => <text
+        x={item.x}
+        y={geo.height - 14}
+        text-anchor='middle'
+        font-size='11'
+        fill='var(--color-text-faint)'
+      >
+        {xLabel(item.day)}
+      </text>)}
     </g>
 
-    {
-      geo.series.map((item) => (
-        <path d={item.area} data-vs-area={item.id} fill='var(--color-series-wash)' stroke='none' />
-      ))
-    }
-    {
-      geo.series.map((item) => (
-        <path
-          d={item.path}
-          data-vs-path={item.id}
-          fill='none'
-          stroke={stroke[item.id]}
-          stroke-width='2'
-          stroke-linejoin='round'
-          stroke-linecap='round'
-        />
-      ))
-    }
+    {geo.series.map((item) => (
+      <path d={item.area} data-vs-area={item.id} fill='var(--color-series-wash)' stroke='none' />
+    ))}
+    {geo.series.map((item) => (
+      <path
+        d={item.path}
+        data-vs-path={item.id}
+        fill='none'
+        stroke={stroke[item.id]}
+        stroke-width='2'
+        stroke-linejoin='round'
+        stroke-linecap='round'
+      />
+    ))}
     <!-- Hipo IS the zero line, so it carries the same direct label the other two do: a reference
          line no one has named is exactly what let the chart be read upside down. Its position does
          not move with the stake — zero is the top margin at every scale — so vs-stake.js leaves it
@@ -122,20 +118,19 @@ const xLabel = (day: string) =>
       Hipo
     </text>
 
-    {
-      geo.series.map((item) => (
-        <>
-          <text
-            data-vs-end={item.id}
-            x={item.endX + 10}
-            y={item.labelY - 3}
-            font-size='11.5'
-            font-weight='500'
-            fill={stroke[item.id]}
-          >
-            {names[item.id]}
-          </text>
-          {/* item.endValue is a positive shortfall magnitude; negate it and pass it through
+    {geo.series.map((item) => (
+      <>
+        <text
+          data-vs-end={item.id}
+          x={item.endX + 10}
+          y={item.labelY - 3}
+          font-size='11.5'
+          font-weight='500'
+          fill={stroke[item.id]}
+        >
+          {names[item.id]}
+        </text>
+        {/* item.endValue is a positive shortfall magnitude; negate it and pass it through
               formatNumber rather than hand-prefixing a minus sign. The y-axis ticks above do the
               same for the same reason: formatNumber renders the locale's own sign convention, e.g.
               Persian's U+200E + U+2212 and Arabic's U+061C + hyphen, which a hardcoded "−" would
@@ -144,22 +139,15 @@ const xLabel = (day: string) =>
               (geo.tickDigits), so the number under a protocol's name agrees with the gridlines it's
               read against. y is `labelY`, not `endY` — resolved above so two labels, or a label and
               "Hipo", never collide. */}
-          <text
-            data-vs-endval={item.id}
-            x={item.endX + 10}
-            y={item.labelY + 11}
-            font-size='10.5'
-            fill={stroke[item.id]}
-          >
-            {formatNumber(locale, -item.endValue, {
-              maximumFractionDigits: geo.tickDigits,
-              minimumFractionDigits: geo.tickDigits,
-            })}{' '}
-            GRAM
-          </text>
-        </>
-      ))
-    }
+        <text data-vs-endval={item.id} x={item.endX + 10} y={item.labelY + 11} font-size='10.5' fill={stroke[item.id]}>
+          {formatNumber(locale, -item.endValue, {
+            maximumFractionDigits: geo.tickDigits,
+            minimumFractionDigits: geo.tickDigits,
+          })}{' '}
+          GRAM
+        </text>
+      </>
+    ))}
   </svg>
 </div>
 

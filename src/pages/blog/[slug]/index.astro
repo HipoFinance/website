@@ -122,24 +122,23 @@ const jsonLd = {
         <Content />
       </Prose>
 
-      <div data-blog-scroll-sentinel aria-hidden='true' class='pointer-events-none absolute inset-x-0 top-3/4 h-px'>
-      </div>
+      <div
+        data-blog-scroll-sentinel
+        aria-hidden='true'
+        class='pointer-events-none absolute inset-x-0 top-3/4 h-px'
+      ></div>
     </article>
 
     <StakeCta />
 
-    {
-      related.length > 0 && (
-        <section class='mt-14'>
-          <h2 class='font-display text-text font-heading mb-5 text-2xl'>{t('blog.related.title')}</h2>
-          <div class='grid grid-cols-1 gap-5 sm:grid-cols-3'>
-            {related.map((other) => (
-              <PostCard post={other} level='h3' />
-            ))}
-          </div>
-        </section>
-      )
-    }
+    {related.length > 0 && <section class='mt-14'>
+      <h2 class='font-display text-text font-heading mb-5 text-2xl'>{t('blog.related.title')}</h2>
+      <div class='grid grid-cols-1 gap-5 sm:grid-cols-3'>
+        {related.map((other) => (
+          <PostCard post={other} level='h3' />
+        ))}
+      </div>
+    </section>}
   </main>
 
   <Tracking />

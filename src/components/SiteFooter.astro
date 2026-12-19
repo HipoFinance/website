@@ -58,32 +58,26 @@ const docsLinks = [
 
 <footer class='font-body bg-surface-deep text-text-faint mt-auto pb-20 lg:pb-0'>
   <div class='mx-auto w-full max-w-[1280px] px-6 py-10 md:px-12'>
-    {
-      /* The closing CTA, in place of the old "Join Hipo on Telegram" strip: that strip duplicated the
+    {/* The closing CTA, in place of the old "Join Hipo on Telegram" strip: that strip duplicated the
          home page's Hipo Community section, and both Telegram links survive in the Social column
          below. Suppressed on the app pages — "start staking" is noise at the bottom of the staking
          app itself. Also suppressed on a blog post page via `cta`, for the same reason: its own
-         StakeCta.astro already closes the post. */
-    }
-    {
-      !app && cta && (
-        <div
-          class='border-border rounded-card mb-10 flex flex-col items-start justify-between gap-4 border p-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8 sm:py-7'
-          style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
-        >
-          <div class='flex flex-col gap-2'>
-            <div class='font-display text-text font-heading text-xl sm:text-2xl'>{t('site.footer.ctaTitle')}</div>
-            <p class='text-text-muted text-body leading-[1.55]'>{t('site.footer.ctaBody')}</p>
-          </div>
-          <a
-            class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover shrink-0 rounded-full px-[30px] py-3.5 text-base font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
-            href={localizedPath('/stake/', locale)}
-          >
-            {t('site.footer.ctaButton')}
-          </a>
-        </div>
-      )
-    }
+         StakeCta.astro already closes the post. */}
+    {!app && cta && <div
+      class='border-border rounded-card mb-10 flex flex-col items-start justify-between gap-4 border p-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8 sm:py-7'
+      style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
+    >
+      <div class='flex flex-col gap-2'>
+        <div class='font-display text-text font-heading text-xl sm:text-2xl'>{t('site.footer.ctaTitle')}</div>
+        <p class='text-text-muted text-body leading-[1.55]'>{t('site.footer.ctaBody')}</p>
+      </div>
+      <a
+        class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover shrink-0 rounded-full px-[30px] py-3.5 text-base font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+        href={localizedPath('/stake/', locale)}
+      >
+        {t('site.footer.ctaButton')}
+      </a>
+    </div>}
 
     <div class='flex flex-col gap-10 sm:flex-row sm:justify-between'>
       <div class='max-w-sm'>
@@ -98,46 +92,34 @@ const docsLinks = [
       <div class='flex flex-row flex-wrap gap-x-16 gap-y-8'>
         <div>
           <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.social')}</h2>
-          {
-            socialLinks.map(({ href, label, external = true, hreflang }) => (
-              <a
-                class='hover:text-accent mt-3 block text-sm'
-                href={href}
-                hreflang={hreflang}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-              >
-                {label}
-              </a>
-            ))
-          }
+          {socialLinks.map(({ href, label, external = true, hreflang }) => <a
+            class='hover:text-accent mt-3 block text-sm'
+            href={href}
+            hreflang={hreflang}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+          >
+            {label}
+          </a>)}
         </div>
 
         <div>
           <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.docs')}</h2>
-          {
-            docsLinks.map(({ href, label, external }) => (
-              <a
-                class='hover:text-accent mt-3 block text-sm'
-                href={href}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'noopener noreferrer' : undefined}
-              >
-                {label}
-              </a>
-            ))
-          }
+          {docsLinks.map(({ href, label, external }) => <a
+            class='hover:text-accent mt-3 block text-sm'
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+          >
+            {label}
+          </a>)}
         </div>
 
         <div>
           <h2 class='text-text-muted text-sm font-medium'>{t('site.footer.compareHeading')}</h2>
-          {
-            compareLinks.map(({ href, label }) => (
-              <a class='hover:text-accent mt-3 block text-sm' href={href}>
-                {label}
-              </a>
-            ))
-          }
+          {compareLinks.map(({ href, label }) => <a class='hover:text-accent mt-3 block text-sm' href={href}>
+            {label}
+          </a>)}
         </div>
       </div>
     </div>

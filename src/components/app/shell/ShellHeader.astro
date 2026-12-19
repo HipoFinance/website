@@ -60,16 +60,14 @@ const mainItems: {
       aria-label={t('app.header.siteNav')}
       class='text-text-muted text-body hidden items-center gap-6 font-medium lg:flex'
     >
-      {
-        mainItems.map(({ href, label, appPage }) => (
-          <a
-            href={localizedPath(href, locale)}
-            class={'fc-chosen ' + (appPage != null && appPage === activePage ? 'text-accent' : 'hover:text-accent')}
-            aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
-            set:text={t(label)}
-          />
-        ))
-      }
+      {mainItems.map(({ href, label, appPage }) => (
+        <a
+          href={localizedPath(href, locale)}
+          class={'fc-chosen ' + (appPage != null && appPage === activePage ? 'text-accent' : 'hover:text-accent')}
+          aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
+          set:text={t(label)}
+        />
+      ))}
     </nav>
 
     <div class='flex min-w-0 items-center gap-4 max-sm:gap-2'>
@@ -114,21 +112,17 @@ const mainItems: {
     aria-label={t('app.header.appSections')}
     class='border-border bg-surface-deep fixed start-0 end-0 bottom-0 z-10 flex w-full flex-row border-t select-none lg:hidden'
   >
-    {
-      mainItems.map(({ href, label, appPage, icon }) => (
-        <a
-          href={localizedPath(href, locale)}
-          aria-label={t(label)}
-          aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
-          class={
-            'fc-chosen flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
-            (appPage != null && appPage === activePage ? 'text-accent' : 'text-text-muted hover:text-accent')
-          }
-        >
-          <ShellIcon name={icon} class='size-[18px]' />
-          <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={t(label)} />
-        </a>
-      ))
-    }
+    {mainItems.map(({ href, label, appPage, icon }) => <a
+      href={localizedPath(href, locale)}
+      aria-label={t(label)}
+      aria-current={appPage != null && appPage === activePage ? 'page' : undefined}
+      class={
+        'fc-chosen flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+        (appPage != null && appPage === activePage ? 'text-accent' : 'text-text-muted hover:text-accent')
+      }
+    >
+      <ShellIcon name={icon} class='size-[18px]' />
+      <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={t(label)} />
+    </a>)}
   </nav>
 </header>

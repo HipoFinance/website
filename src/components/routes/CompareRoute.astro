@@ -284,13 +284,11 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
         <div class='border-border bg-surface rounded-card relative border py-5 ps-[96px] pe-6'>
           <dt class='text-text-muted mb-1 text-sm'>
             <ProtocolLogo id={protocol} size='size-14' class='absolute start-6 top-1/2 -translate-y-1/2' />
-            {
-              !isTelegram
-                ? t('compare.hero.measured')
-                : tgEstimate !== undefined
-                  ? t('compare.hero.tonviewer', { date: fmtDay(tgEstimate.readOn) })
-                  : t('compare.hero.announced')
-            }
+            {!isTelegram
+              ? t('compare.hero.measured')
+              : tgEstimate !== undefined
+                ? t('compare.hero.tonviewer', { date: fmtDay(tgEstimate.readOn) })
+                : t('compare.hero.announced')}
           </dt>
           <dd class='font-display text-text num text-display-sm font-heading'>
             {isTelegram ? (tgEstimate !== undefined ? pct(tgEstimate.apy) : announcedText) : pct(x30?.apy)}
@@ -300,47 +298,39 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
 
       <p class='text-text-faint text-label leading-[1.6]'>{t('compare.hero.asOf', { date: asOf })}</p>
 
-      {
-        pitch?.kind === 'neutral' && (
-          <p class='text-text-muted text-lead max-w-[600px] leading-[1.6]' set:html={pitch.text} />
-        )
-      }
-      {
-        pitch?.kind === 'lead' && (
-          <div
-            class='border-border rounded-card border p-6 sm:p-8'
-            style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
-          >
-            <p
-              class='font-display text-text font-heading [&_strong]:text-accent-display text-title-sm sm:text-section leading-[1.25]'
-              set:html={pitch.question}
+      {pitch?.kind === 'neutral' && (
+        <p class='text-text-muted text-lead max-w-[600px] leading-[1.6]' set:html={pitch.text} />
+      )}
+      {pitch?.kind === 'lead' && <div
+        class='border-border rounded-card border p-6 sm:p-8'
+        style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
+      >
+        <p
+          class='font-display text-text font-heading [&_strong]:text-accent-display text-title-sm sm:text-section leading-[1.25]'
+          set:html={pitch.question}
+        />
+        <p
+          class='text-text-muted [&_strong]:text-text text-lead mt-3 max-w-[600px] leading-[1.6]'
+          set:html={pitch.answer}
+        />
+        <ul class='mt-6 grid gap-3 sm:grid-cols-3'>
+          {pitch.facts.map((fact) => <li class='bg-surface border-border rounded-tile flex flex-col gap-1.5 border p-5'>
+            <span class='font-display text-positive num font-heading text-[2rem] leading-none'>
+              {fact.figure}
+            </span>
+            <span
+              class='text-text-muted text-small [&_a]:text-accent leading-[1.5] [&_a]:underline'
+              set:html={fact.label}
             />
-            <p
-              class='text-text-muted [&_strong]:text-text text-lead mt-3 max-w-[600px] leading-[1.6]'
-              set:html={pitch.answer}
-            />
-            <ul class='mt-6 grid gap-3 sm:grid-cols-3'>
-              {pitch.facts.map((fact) => (
-                <li class='bg-surface border-border rounded-tile flex flex-col gap-1.5 border p-5'>
-                  <span class='font-display text-positive num font-heading text-[2rem] leading-none'>
-                    {fact.figure}
-                  </span>
-                  <span
-                    class='text-text-muted text-small [&_a]:text-accent leading-[1.5] [&_a]:underline'
-                    set:html={fact.label}
-                  />
-                </li>
-              ))}
-            </ul>
-            <a
-              href={localizedPath('/stake/', locale)}
-              class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
-            >
-              {t('compare.cta.button')}
-            </a>
-          </div>
-        )
-      }
+          </li>)}
+        </ul>
+        <a
+          href={localizedPath('/stake/', locale)}
+          class='fc-button bg-accent-fill text-on-accent hover:bg-accent-fill-hover text-body mt-6 inline-block rounded-full px-7 py-3 font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+        >
+          {t('compare.cta.button')}
+        </a>
+      </div>}
     </section>
 
     <section class='pb-14'>
@@ -352,115 +342,89 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
               <th class='text-text-faint px-3 py-3 text-xs font-medium tracking-wider uppercase sm:p-4'>
                 {t('compare.table.colMeasure')}
               </th>
-              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
-                ><ProtocolLogo id='hipo' /></th
-              >
-              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'
-                ><ProtocolLogo id={protocol} /></th
-              >
+              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'>
+                <ProtocolLogo id='hipo' />
+              </th>
+              <th class='text-text-faint px-3 py-3 text-end text-xs font-medium tracking-wider uppercase sm:p-4'>
+                <ProtocolLogo id={protocol} />
+              </th>
             </tr>
           </thead>
           <tbody>
-            {
-              rows.map((row) => (
-                <tr class='border-border border-b last:border-0'>
-                  <td class='text-text-muted px-3 py-3 sm:p-4'>{row.label}</td>
-                  <td class='text-positive num px-3 py-3 text-end font-semibold sm:p-4'>{row.hipo}</td>
-                  <td class='text-text num px-3 py-3 text-end sm:p-4'>{row.other}</td>
-                </tr>
-              ))
-            }
+            {rows.map((row) => <tr class='border-border border-b last:border-0'>
+              <td class='text-text-muted px-3 py-3 sm:p-4'>{row.label}</td>
+              <td class='text-positive num px-3 py-3 text-end font-semibold sm:p-4'>{row.hipo}</td>
+              <td class='text-text num px-3 py-3 text-end sm:p-4'>{row.other}</td>
+            </tr>)}
           </tbody>
         </table>
       </div>
       <p class='text-text-faint text-label mt-3 leading-[1.6]'>{t('compare.table.note')}</p>
-      {
-        showWindowNote && (
-          <p class='text-text-faint text-label mt-1 leading-[1.6]'>{t('compare.tonstakers.table.windowNote')}</p>
-        )
-      }
+      {showWindowNote && <p class='text-text-faint text-label mt-1 leading-[1.6]'>
+        {t('compare.tonstakers.table.windowNote')}
+      </p>}
 
       <div class='border-border rounded-card mt-6 border p-6'>
         <h3 class='font-display text-text font-heading mb-2 text-lg'>{t('compare.method.heading')}</h3>
         <p class={`${prose} text-body mb-4`} set:html={tHtml('compare.method.body')} />
         <ul class='space-y-2'>
-          {
-            method.map((item) => (
-              <li class='text-text-muted text-label flex flex-wrap items-center gap-x-2'>
-                <ProtocolLogo id={item.id} size='size-5' />
-                <code class='min-w-0 font-mono break-all' dir='ltr'>
-                  {item.address}
-                </code>
-                <code class='text-text-faint font-mono' dir='ltr'>
-                  {item.getter}
-                </code>
-              </li>
-            ))
-          }
+          {method.map((item) => <li class='text-text-muted text-label flex flex-wrap items-center gap-x-2'>
+            <ProtocolLogo id={item.id} size='size-5' />
+            <code class='min-w-0 font-mono break-all' dir='ltr'>
+              {item.address}
+            </code>
+            <code class='text-text-faint font-mono' dir='ltr'>
+              {item.getter}
+            </code>
+          </li>)}
         </ul>
-        {
-          isTelegram && (
-            <div class='mt-6'>
-              <h4 class='font-display text-text font-heading mb-2 text-base'>{t('compare.telegram.sourceHeading')}</h4>
-              <p class={`${prose} text-body mb-3`} set:html={tHtml('compare.telegram.sourceBody')} />
-              <ul class='mb-3 space-y-2'>
-                {[
-                  { name: t('compare.telegram.poolLabel'), address: TELEGRAM_POOL },
-                  { name: t('compare.telegram.tokenLabel'), address: TELEGRAM_JETTON },
-                ].map((item) => (
-                  <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
-                    <span class='text-text font-medium'>{item.name}</span>
-                    <a
-                      href={`https://tonviewer.com/${item.address}`}
-                      rel='noopener'
-                      class='text-accent hover:text-accent-hover min-w-0 font-mono break-all underline'
-                      dir='ltr'
-                    >
-                      {item.address}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p
-                class={`${prose} text-body mb-3`}
-                set:html={tHtml(
-                  tgEstimate !== undefined ? 'compare.telegram.sourceTonviewer' : 'compare.telegram.sourceFallback',
-                )}
-              />
-              <p class={`${prose} text-body mb-3`}>{t('compare.telegram.announcedReports')}</p>
-              <ul class='space-y-1.5'>
-                {TELEGRAM.sources.map((source) => (
-                  <li class='text-label'>
-                    <a
-                      href={source.url}
-                      rel='noopener'
-                      class='text-accent hover:text-accent-hover break-words underline'
-                    >
-                      {source.name}
-                    </a>
-                    <span class='text-text-faint'> ({fmtDay(TELEGRAM.announcedOn)})</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
+        {isTelegram && <div class='mt-6'>
+          <h4 class='font-display text-text font-heading mb-2 text-base'>{t('compare.telegram.sourceHeading')}</h4>
+          <p class={`${prose} text-body mb-3`} set:html={tHtml('compare.telegram.sourceBody')} />
+          <ul class='mb-3 space-y-2'>
+            {[
+              { name: t('compare.telegram.poolLabel'), address: TELEGRAM_POOL },
+              { name: t('compare.telegram.tokenLabel'), address: TELEGRAM_JETTON },
+            ].map((item) => <li class='text-text-muted text-label flex flex-wrap items-baseline gap-x-2'>
+              <span class='text-text font-medium'>{item.name}</span>
+              <a
+                href={`https://tonviewer.com/${item.address}`}
+                rel='noopener'
+                class='text-accent hover:text-accent-hover min-w-0 font-mono break-all underline'
+                dir='ltr'
+              >
+                {item.address}
+              </a>
+            </li>)}
+          </ul>
+          <p
+            class={`${prose} text-body mb-3`}
+            set:html={tHtml(
+              tgEstimate !== undefined ? 'compare.telegram.sourceTonviewer' : 'compare.telegram.sourceFallback',
+            )}
+          />
+          <p class={`${prose} text-body mb-3`}>{t('compare.telegram.announcedReports')}</p>
+          <ul class='space-y-1.5'>
+            {TELEGRAM.sources.map((source) => <li class='text-label'>
+              <a href={source.url} rel='noopener' class='text-accent hover:text-accent-hover break-words underline'>
+                {source.name}
+              </a>
+              <span class='text-text-faint'> ({fmtDay(TELEGRAM.announcedOn)})</span>
+            </li>)}
+          </ul>
+        </div>}
       </div>
     </section>
 
     <section class='pb-14'>
       <h2 class={h2}>{t(`compare.${protocol}.why.heading`)}</h2>
       <ul class='grid gap-3 md:grid-cols-2'>
-        {
-          why.map((key) => (
-            <li class='border-border bg-surface rounded-card border p-6'>
-              <strong class='font-display text-text font-heading mb-1 block text-lg'>
-                {t(`compare.why.${key}Heading`)}
-              </strong>
-              <span class={`${prose} text-body`} set:html={tHtml(`compare.why.${key}Body`)} />
-            </li>
-          ))
-        }
+        {why.map((key) => <li class='border-border bg-surface rounded-card border p-6'>
+          <strong class='font-display text-text font-heading mb-1 block text-lg'>
+            {t(`compare.why.${key}Heading`)}
+          </strong>
+          <span class={`${prose} text-body`} set:html={tHtml(`compare.why.${key}Body`)} />
+        </li>)}
       </ul>
     </section>
 
@@ -475,48 +439,40 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
           class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
           set:html={tHtml('compare.cost.gas')}
         />
-        {
-          !isTelegram && (
-            <li
-              class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
-              set:html={tHtml('compare.tonstakers.cost.instant')}
-            />
-          )
-        }
-      </ul>
-      {
-        !isTelegram && (
-          <p class={`${prose} text-body mt-4 max-w-[600px]`} set:html={tHtml('compare.tonstakers.cost.advice')} />
-        )
-      }
-      {
-        paybackDays !== undefined ? (
-          <p
-            class={`${prose} text-lead mt-4 max-w-[600px]`}
-            set:html={tHtml(paybackKey, { days: formatNumber(locale, paybackDays, { maximumFractionDigits: 0 }) })}
+        {!isTelegram && (
+          <li
+            class={`${prose} border-border bg-surface rounded-card text-body border p-5`}
+            set:html={tHtml('compare.tonstakers.cost.instant')}
           />
-        ) : measured || forceNoLead ? (
-          <p class='text-text-muted text-lead mt-4 max-w-[600px] leading-[1.6]'>{t('compare.cost.noPayback')}</p>
-        ) : null
-      }
+        )}
+      </ul>
+      {!isTelegram && (
+        <p class={`${prose} text-body mt-4 max-w-[600px]`} set:html={tHtml('compare.tonstakers.cost.advice')} />
+      )}
+      {paybackDays !== undefined ? (
+        <p
+          class={`${prose} text-lead mt-4 max-w-[600px]`}
+          set:html={tHtml(paybackKey, { days: formatNumber(locale, paybackDays, { maximumFractionDigits: 0 }) })}
+        />
+      ) : measured || forceNoLead ? (
+        <p class='text-text-muted text-lead mt-4 max-w-[600px] leading-[1.6]'>{t('compare.cost.noPayback')}</p>
+      ) : null}
     </section>
 
     <section class='pb-14'>
       <h2 class={h2}>{t(`compare.${protocol}.guide.heading`)}</h2>
       <h3 class='font-display text-text font-heading mb-3 text-xl'>{t(`compare.${protocol}.guide.part1`)}</h3>
-      {
-        isTelegram ? (
-          <div class='space-y-3'>
-            <p class='border-border bg-surface-deep text-text-muted rounded-card text-body border p-4 leading-[1.6]'>
-              {t('compare.telegram.guide.note')}
-            </p>
-            <p class={`${prose} text-body`}>{t('compare.telegram.guide.body1')}</p>
-            <p class={`${prose} text-body`}>{t('compare.telegram.guide.body2')}</p>
-          </div>
-        ) : (
-          <Steps folder='tonstakers' steps={part1Steps} />
-        )
-      }
+      {isTelegram ? (
+        <div class='space-y-3'>
+          <p class='border-border bg-surface-deep text-text-muted rounded-card text-body border p-4 leading-[1.6]'>
+            {t('compare.telegram.guide.note')}
+          </p>
+          <p class={`${prose} text-body`}>{t('compare.telegram.guide.body1')}</p>
+          <p class={`${prose} text-body`}>{t('compare.telegram.guide.body2')}</p>
+        </div>
+      ) : (
+        <Steps folder='tonstakers' steps={part1Steps} />
+      )}
       <h3 class='font-display text-text font-heading mt-8 mb-3 text-xl'>{t('compare.guide.part2')}</h3>
       <Steps folder='hipo' steps={hipoSteps} />
     </section>
@@ -524,20 +480,16 @@ const h2 = 'font-display text-text text-stat font-heading mb-3 sm:text-[2rem]'
     <section class='pb-14'>
       <h2 class={h2}>{t('compare.faq.heading')}</h2>
       <div class='space-y-3'>
-        {
-          faq.map((item) => (
-            <details class='border-border bg-surface rounded-card border p-5'>
-              <summary class='font-display text-text font-heading cursor-pointer text-lg'>{item.question}</summary>
-              <p class={`${prose} text-body mt-2`} set:html={item.html} />
-            </details>
-          ))
-        }
+        {faq.map((item) => <details class='border-border bg-surface rounded-card border p-5'>
+          <summary class='font-display text-text font-heading cursor-pointer text-lg'>{item.question}</summary>
+          <p class={`${prose} text-body mt-2`} set:html={item.html} />
+        </details>)}
       </div>
     </section>
 
     <section
       class='border-border rounded-card mb-6 border p-8 text-center'
-      style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+      style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
     >
       <h2 class={h2}>{t('compare.cta.heading')}</h2>
       <p class='text-text-muted text-lead mx-auto mb-6 max-w-[460px] leading-[1.6]'>{t('compare.cta.lead')}</p>

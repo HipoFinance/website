@@ -42,16 +42,14 @@ const jsonLd = {
       <p class='text-text-muted text-lg leading-[1.55]'>{t('blog.index.intro')}</p>
     </header>
 
-    {
-      posts.length === 0 ? (
-        <p class='text-text-muted'>{t('blog.index.empty')}</p>
-      ) : (
-        <div class='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-          {posts.map((post, i) => (
-            <PostCard post={post} priority={i === 0} />
-          ))}
-        </div>
-      )
-    }
+    {posts.length === 0 ? (
+      <p class='text-text-muted'>{t('blog.index.empty')}</p>
+    ) : (
+      <div class='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+        {posts.map((post, i) => (
+          <PostCard post={post} priority={i === 0} />
+        ))}
+      </div>
+    )}
   </main>
 </Layout>

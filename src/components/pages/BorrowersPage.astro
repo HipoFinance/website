@@ -56,17 +56,15 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
     </div>
     <div class='prose-borrowers'>
       <ol class='grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5'>
-        {
-          steps.map((step) => (
-            <li class='border-border rounded-tile min-w-0 border p-4 last:col-span-2 sm:last:col-span-1'>
-              <span class='text-accent text-caption block font-semibold' aria-hidden='true'>
-                {step.n}
-              </span>
-              <span class='text-text text-small block font-semibold'>{step.title}</span>
-              <span class='text-text-muted text-label block'>{step.text}</span>
-            </li>
-          ))
-        }
+        {steps.map((step) => <li
+          class='border-border rounded-tile min-w-0 border p-4 last:col-span-2 sm:last:col-span-1'
+        >
+          <span class='text-accent text-caption block font-semibold' aria-hidden='true'>
+            {step.n}
+          </span>
+          <span class='text-text text-small block font-semibold'>{step.title}</span>
+          <span class='text-text-muted text-label block'>{step.text}</span>
+        </li>)}
       </ol>
       <div
         class='bg-surface-raised rounded-input text-small text-text p-3'
@@ -81,17 +79,13 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
       <h2 id='borrowers-who' class='font-display font-heading text-title' set:text={t('borrowers.who.heading')} />
     </div>
     <div class='grid gap-4 md:grid-cols-2'>
-      {
-        who.map((card) => (
-          <article class='border-border bg-surface rounded-card flex min-w-0 flex-col gap-3 border p-6'>
-            <h3 class='font-display font-heading text-title-sm'>{card.title}</h3>
-            <p class='text-text-muted'>{card.text}</p>
-            <a href={card.href} class='text-accent mt-auto font-semibold underline-offset-2 hover:underline'>
-              {card.link}
-            </a>
-          </article>
-        ))
-      }
+      {who.map((card) => <article class='border-border bg-surface rounded-card flex min-w-0 flex-col gap-3 border p-6'>
+        <h3 class='font-display font-heading text-title-sm'>{card.title}</h3>
+        <p class='text-text-muted'>{card.text}</p>
+        <a href={card.href} class='text-accent mt-auto font-semibold underline-offset-2 hover:underline'>
+          {card.link}
+        </a>
+      </article>)}
     </div>
   </section>
 
@@ -101,20 +95,18 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
       <h2 id='borrowers-faq' class='font-display font-heading text-title' set:text={t('borrowers.faq.heading')} />
     </div>
     <div class='border-border bg-surface rounded-card border px-6 py-2'>
-      {
-        questions.map((item) => (
-          <details class='group border-border border-b py-3 last:border-b-0'>
-            <summary class='text-text flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden'>
-              <span class='min-w-0'>{item.q}</span>
-              <span class='text-text-muted shrink-0' aria-hidden='true'>
-                <span class='group-open:hidden'>+</span>
-                <span class='hidden group-open:inline'>−</span>
-              </span>
-            </summary>
-            <p class='text-text-muted pt-2'>{item.a}</p>
-          </details>
-        ))
-      }
+      {questions.map((item) => <details class='group border-border border-b py-3 last:border-b-0'>
+        <summary
+          class='text-text flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden'
+        >
+          <span class='min-w-0'>{item.q}</span>
+          <span class='text-text-muted shrink-0' aria-hidden='true'>
+            <span class='group-open:hidden'>+</span>
+            <span class='hidden group-open:inline'>−</span>
+          </span>
+        </summary>
+        <p class='text-text-muted pt-2'>{item.a}</p>
+      </details>)}
       <details class='group border-border border-b py-3 last:border-b-0'>
         <summary
           class='text-text flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden'
@@ -126,7 +118,9 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
           </span>
         </summary>
         <ul class='prose-borrowers list-disc ps-5 pt-2'>
-          {terms.map((key) => <li set:html={tHtml(key)} />)}
+          {terms.map((key) => (
+            <li set:html={tHtml(key)} />
+          ))}
         </ul>
       </details>
     </div>

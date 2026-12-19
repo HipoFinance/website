@@ -26,18 +26,16 @@ const { id, size = 'size-7', class: extra = '' } = Astro.props
 const name = NAMES[id]
 ---
 
-{
-  id === 'hipo' ? (
-    <span class={`inline-flex shrink-0 align-middle ${extra}`} title={name}>
-      <img src='/images/hipo.svg' alt={name} class={`logo-on-dark ${size}`} />
-      <img src='/images/hipo-light.svg' alt={name} class={`logo-on-light ${size}`} />
-    </span>
-  ) : (
-    <img
-      src={FILES[id]}
-      alt={name}
-      title={name}
-      class={`inline-block shrink-0 rounded-full align-middle ${size} ${extra}`}
-    />
-  )
-}
+{id === 'hipo' ? (
+  <span class={`inline-flex shrink-0 align-middle ${extra}`} title={name}>
+    <img src='/images/hipo.svg' alt={name} class={`logo-on-dark ${size}`} />
+    <img src='/images/hipo-light.svg' alt={name} class={`logo-on-light ${size}`} />
+  </span>
+) : (
+  <img
+    src={FILES[id]}
+    alt={name}
+    title={name}
+    class={`inline-block shrink-0 rounded-full align-middle ${size} ${extra}`}
+  />
+)}

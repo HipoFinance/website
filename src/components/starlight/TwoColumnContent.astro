@@ -8,12 +8,8 @@
 ---
 
 <div class='hipo-two-col'>
-  {
-    Astro.locals.starlightRoute.toc && (
-      <aside class='hipo-toc print:hidden'>
-        <slot name='right-sidebar' />
-      </aside>
-    )
-  }
+  {Astro.locals.starlightRoute.toc && <aside class='hipo-toc print:hidden'>
+    <slot name='right-sidebar' />
+  </aside>}
   <div class='main-pane min-w-0'><slot /></div>
 </div>

@@ -87,14 +87,12 @@ const why = [
       >
         <span class='bg-positive inline-block size-2 shrink-0 rounded-full forced-color-adjust-none'></span>
         <span class='flex min-w-0 flex-col sm:flex-row'>
-          {
-            heroPill.map((part) => (
-              <span
-                class="sm:not-first:before:inline-block sm:not-first:before:w-4 sm:not-first:before:text-center sm:not-first:before:content-['·']"
-                set:html={part}
-              />
-            ))
-          }
+          {heroPill.map((part) => (
+            <span
+              class="sm:not-first:before:inline-block sm:not-first:before:w-4 sm:not-first:before:text-center sm:not-first:before:content-['·']"
+              set:html={part}
+            />
+          ))}
         </span>
       </div>
 
@@ -128,9 +126,8 @@ const why = [
     <div class='relative hidden justify-center lg:flex'>
       <div
         class='absolute inset-[8%_6%] rounded-full'
-        style='background: radial-gradient(closest-side, var(--hero-glow), var(--accent-wash-clear));'
-      >
-      </div>
+        style="background: radial-gradient(closest-side, var(--hero-glow), var(--accent-wash-clear))"
+      ></div>
       <!-- The wrapper above is `hidden lg:flex`, so this art never appears on a phone — but a bare
            <img src> is fetched by the preload scanner before any CSS says so, which spent 107 KB of
            a mobile visitor's bandwidth against the LCP paint. The <source media> is honoured by the
@@ -138,7 +135,7 @@ const why = [
            desktop still gets the webp eagerly, high priority, exactly as before.
            width/height carry the intrinsic 800x800 so the box is reserved before the bytes land. -->
       <picture>
-        <source media='(min-width: 1024px)' srcset='/images/hipo-bank.webp' type='image/webp' />
+        <source media='(min-width: 1024px)' srcset="/images/hipo-bank.webp" type='image/webp' />
         <img
           src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
           alt={t('landing.hero.imageAlt')}
@@ -259,7 +256,7 @@ const why = [
       <!-- Closing CTA, not a fifth step: the carousel ends on the way into the app. -->
       <div
         class='border-border rounded-card flex snap-start flex-col items-start justify-between gap-4 border p-6 sm:col-span-2 sm:flex-row sm:items-center sm:gap-8 sm:p-8 lg:col-span-4'
-        style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+        style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
       >
         <div class='flex flex-col gap-2.5'>
           <div class='font-display text-text sm:text-stat font-heading text-xl'>{t('landing.how.cta.title')}</div>
@@ -281,7 +278,7 @@ const why = [
   <section id='hipo-community' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
     <div
       class='border-border flex flex-col items-center justify-between gap-10 rounded-[28px] border p-8 lg:flex-row lg:p-12'
-      style='background: linear-gradient(240deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+      style="background: linear-gradient(240deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/heart-shine.svg' alt='' class='size-11' />
@@ -310,7 +307,7 @@ const why = [
   <section id='hipo-club' class='mx-auto w-full max-w-[1280px] px-6 py-12 md:px-12'>
     <div
       class='border-border flex flex-col items-center justify-between gap-10 rounded-[28px] border p-8 lg:flex-row lg:p-12'
-      style='background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%);'
+      style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
     >
       <div class='flex max-w-[560px] flex-col items-center gap-2.5 text-center lg:items-start lg:text-start'>
         <img src='/images/star-shine.svg' alt='' class='size-11' />
@@ -323,7 +320,8 @@ const why = [
           {t('landing.club.body')}
           <a
             href={localizedPath('/docs/giveaways-and-prizes/hipo-club/', locale)}
-            class='text-accent hover:text-accent-hover'>{t('landing.club.learnMore')}</a
+            class='text-accent hover:text-accent-hover'
+            >{t('landing.club.learnMore')}</a
           >
         </p>
       </div>
@@ -350,11 +348,9 @@ const why = [
         </h2>
         <p class='text-text-muted text-lead leading-[1.6]'>{t('landing.hpo.body')}</p>
 
-        {
-          /* On a phone the three figures share one row when they fit: each item starts at its narrowest (a label may
+        {/* On a phone the three figures share one row when they fit: each item starts at its narrowest (a label may
             wrap) and grows to its natural width. With the old fixed 28px gap and 24px figures, "Holders" fell to a
-            second row on every phone up to 412px. Figures that cannot fit three across (ru, fa, de) still wrap. */
-        }
+            second row on every phone up to 412px. Figures that cannot fit three across (ru, fa, de) still wrap. */}
         <div class='flex flex-wrap gap-x-5 gap-y-3 py-1.5 sm:gap-7'>
           <div class='max-sm:max-w-max max-sm:min-w-min max-sm:flex-1'>
             <div
@@ -417,25 +413,21 @@ const why = [
     <p class='text-text-muted mb-7 text-lg'>{t('landing.why.subtitle')}</p>
 
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-      {
-        why.map(({ icon, iconClass, key }) => (
-          <div class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'>
-            <img src={icon} alt='' class={iconClass} />
-            <div class='font-display text-text font-heading text-[1.1875rem]'>{t(`landing.why.${key}.title`)}</div>
-            <div class='text-text-muted text-body leading-[1.55]'>
-              {t(`landing.why.${key}.body`)}
-              {key === 'apy' && (
-                <a
-                  href={localizedPath('/borrowing/', locale)}
-                  class='text-accent hover:text-accent-hover underline underline-offset-2'
-                >
-                  {t('landing.why.apy.link')}
-                </a>
-              )}
-            </div>
-          </div>
-        ))
-      }
+      {why.map(({ icon, iconClass, key }) => <div
+        class='border-border bg-surface rounded-card flex flex-col gap-2.5 border p-6'
+      >
+        <img src={icon} alt='' class={iconClass} />
+        <div class='font-display text-text font-heading text-[1.1875rem]'>{t(`landing.why.${key}.title`)}</div>
+        <div class='text-text-muted text-body leading-[1.55]'>
+          {t(`landing.why.${key}.body`)}
+          {key === 'apy' && <a
+            href={localizedPath('/borrowing/', locale)}
+            class='text-accent hover:text-accent-hover underline underline-offset-2'
+          >
+            {t('landing.why.apy.link')}
+          </a>}
+        </div>
+      </div>)}
     </div>
   </section>
   <!-- Security audits -->
@@ -458,33 +450,29 @@ const why = [
     <p class='text-text-muted mb-7 text-lg'>{t('landing.audits.subtitle')}</p>
 
     <div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-      {
-        audits.map((audit) => (
-          <a
-            href={audit.href}
-            target='_blank'
-            rel='noopener noreferrer'
-            class='border-border bg-surface rounded-card flex flex-col gap-2 border p-[22px] transition-transform motion-safe:hover:scale-[1.02]'
-          >
-            <span class='text-text text-lead flex items-center gap-2 font-semibold'>
-              {audit.logo ? (
-                <span class='bg-mark-chip flex size-[26px] items-center justify-center rounded-full'>
-                  <img src={audit.logo} alt='' class='h-4' />
-                </span>
-              ) : (
-                <span
-                  class={`text-on-gradient flex size-[26px] items-center justify-center rounded-full bg-gradient-to-t ${audit.gradient} text-[0.6875rem] font-light`}
-                >
-                  {audit.initials}
-                </span>
-              )}
-              {audit.name}
+      {audits.map((audit) => <a
+        href={audit.href}
+        target='_blank'
+        rel='noopener noreferrer'
+        class='border-border bg-surface rounded-card flex flex-col gap-2 border p-[22px] transition-transform motion-safe:hover:scale-[1.02]'
+      >
+        <span class='text-text text-lead flex items-center gap-2 font-semibold'>
+          {audit.logo ? (
+            <span class='bg-mark-chip flex size-[26px] items-center justify-center rounded-full'>
+              <img src={audit.logo} alt='' class='h-4' />
             </span>
-            <span class='text-text-muted text-body'>{audit.scope}</span>
-            <span class='text-text-faint text-label'>{audit.date}</span>
-          </a>
-        ))
-      }
+          ) : (
+            <span
+              class={`text-on-gradient flex size-[26px] items-center justify-center rounded-full bg-gradient-to-t ${audit.gradient} text-[0.6875rem] font-light`}
+            >
+              {audit.initials}
+            </span>
+          )}
+          {audit.name}
+        </span>
+        <span class='text-text-muted text-body'>{audit.scope}</span>
+        <span class='text-text-faint text-label'>{audit.date}</span>
+      </a>)}
     </div>
   </section>
 </landing>

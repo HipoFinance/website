@@ -51,32 +51,30 @@ const paths: Record<Exclude<Props['name'], 'hpo'>, string[]> = {
 }
 ---
 
-{
-  name === 'hpo' ? (
-    <svg
-      xmlns='http://www.w3.org/2000/svg'
-      viewBox='2.5 0 148 148'
-      fill='currentColor'
-      class={className}
-      aria-hidden='true'
-    >
-      <mask id={maskId} set:html={hpoMask} />
-      <circle cx='76.471' cy='73.901' r='73' mask={`url(#${maskId})`} />
-    </svg>
-  ) : (
-    <svg
-      xmlns='http://www.w3.org/2000/svg'
-      width='24'
-      height='24'
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      stroke-width={strokeWidth}
-      stroke-linecap='round'
-      stroke-linejoin='round'
-      class={['lucide', className].filter(Boolean).join(' ')}
-      aria-hidden='true'
-      set:html={paths[name].join('')}
-    />
-  )
-}
+{name === 'hpo' ? (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    viewBox='2.5 0 148 148'
+    fill='currentColor'
+    class={className}
+    aria-hidden='true'
+  >
+    <mask id={maskId} set:html={hpoMask} />
+    <circle cx='76.471' cy='73.901' r='73' mask={`url(#${maskId})`} />
+  </svg>
+) : (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    stroke-width={strokeWidth}
+    stroke-linecap='round'
+    stroke-linejoin='round'
+    class={['lucide', className].filter(Boolean).join(' ')}
+    aria-hidden='true'
+    set:html={paths[name].join('')}
+  />
+)}

@@ -111,41 +111,37 @@ const statCards: {
       role='group'
       aria-label={t('app.chart.rangeGroup')}
     >
-      {
-        ranges.map(({ key, label }) => (
-          <span
-            aria-current={key === activeRange ? 'true' : undefined}
-            class={
-              'fc-chosen fc-button num cursor-pointer rounded-full px-3.5 py-1.5 ' +
-              (key === activeRange ? 'bg-accent-fill text-on-accent' : 'text-text-muted hover:text-accent')
-            }
-            set:text={label}
-          />
-        ))
-      }
+      {ranges.map(({ key, label }) => (
+        <span
+          aria-current={key === activeRange ? 'true' : undefined}
+          class={
+            'fc-chosen fc-button num cursor-pointer rounded-full px-3.5 py-1.5 ' +
+            (key === activeRange ? 'bg-accent-fill text-on-accent' : 'text-text-muted hover:text-accent')
+          }
+          set:text={label}
+        />
+      ))}
     </div>
   </div>
 
   <div class='grid grid-cols-1 gap-4 pb-6 sm:grid-cols-2 lg:grid-cols-4'>
-    {
-      statCards.map(({ value, label, caption, accent, delta, exact }) => (
-        <div class='border-border bg-surface rounded-card border px-6 py-5'>
-          <div
-            class={'font-display num text-display-sm font-heading ' + (accent === true ? 'text-positive' : 'text-text')}
-            set:text={value ?? '—'}
-          />
-          <div class='text-text-muted text-sm' set:text={label} />
-          {delta != null ? (
-            <div
-              class={'text-label pt-1 font-medium ' + (delta.direction === 'up' ? 'text-positive' : 'text-accent')}
-              set:text={delta.text}
-            />
-          ) : (
-            caption != null && <div class='text-text-faint text-label pt-1 font-medium' set:text={caption} />
-          )}
-          {exact != null && <div class='text-text-faint text-label pt-1' set:text={exact} />}
-        </div>
-      ))
-    }
+    {statCards.map(({ value, label, caption, accent, delta, exact }) => <div
+      class='border-border bg-surface rounded-card border px-6 py-5'
+    >
+      <div
+        class={'font-display num text-display-sm font-heading ' + (accent === true ? 'text-positive' : 'text-text')}
+        set:text={value ?? '—'}
+      />
+      <div class='text-text-muted text-sm' set:text={label} />
+      {delta != null ? (
+        <div
+          class={'text-label pt-1 font-medium ' + (delta.direction === 'up' ? 'text-positive' : 'text-accent')}
+          set:text={delta.text}
+        />
+      ) : (
+        caption != null && <div class='text-text-faint text-label pt-1 font-medium' set:text={caption} />
+      )}
+      {exact != null && <div class='text-text-faint text-label pt-1' set:text={exact} />}
+    </div>)}
   </div>
 </div>

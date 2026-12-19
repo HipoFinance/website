@@ -64,17 +64,13 @@ const secondary = [
       aria-label={t('site.header.mainNav')}
       class='text-text-muted text-body hidden items-center gap-6 font-medium lg:flex'
     >
-      {
-        items.map(({ key, href, label }) => (
-          <a
-            href={href}
-            class={'fc-chosen ' + (key === active ? 'text-accent' : 'hover:text-accent')}
-            aria-current={key === active ? 'page' : undefined}
-          >
-            {label}
-          </a>
-        ))
-      }
+      {items.map(({ key, href, label }) => <a
+        href={href}
+        class={'fc-chosen ' + (key === active ? 'text-accent' : 'hover:text-accent')}
+        aria-current={key === active ? 'page' : undefined}
+      >
+        {label}
+      </a>)}
     </nav>
 
     <div class='flex items-center gap-4'>
@@ -104,18 +100,14 @@ const secondary = [
 
   <div id='mobile-menu' class='hidden px-6 pb-6 lg:hidden'>
     <nav aria-label={t('site.header.menu')} class='text-text-muted text-body flex flex-col gap-1 font-medium'>
-      {
-        secondary.map(({ key, href, label, hreflang }) => (
-          <a
-            href={href}
-            hreflang={hreflang}
-            aria-current={key === active ? 'page' : undefined}
-            class={`fc-chosen hover:bg-surface hover:text-accent rounded-lg px-3 py-2.5 ${key === active ? 'text-accent' : ''}`}
-          >
-            {label}
-          </a>
-        ))
-      }
+      {secondary.map(({ key, href, label, hreflang }) => <a
+        href={href}
+        hreflang={hreflang}
+        aria-current={key === active ? 'page' : undefined}
+        class={`fc-chosen hover:bg-surface hover:text-accent rounded-lg px-3 py-2.5 ${key === active ? 'text-accent' : ''}`}
+      >
+        {label}
+      </a>)}
       <a
         href={localizedPath('/stake/', locale)}
         class='fc-button bg-accent-fill text-on-accent mt-2 rounded-full px-6 py-2.5 text-center font-semibold'
@@ -129,21 +121,17 @@ const secondary = [
     aria-label={t('site.header.mainNav')}
     class='border-border bg-surface-deep fixed start-0 end-0 bottom-0 z-10 flex w-full flex-row border-t select-none lg:hidden'
   >
-    {
-      items.map(({ key, href, label, icon }) => (
-        <a
-          href={href}
-          aria-label={label}
-          aria-current={key === active ? 'page' : undefined}
-          class={
-            'fc-chosen flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
-            (key === active ? 'text-accent' : 'text-text-muted hover:text-accent')
-          }
-        >
-          <ShellIcon name={icon} class='size-[18px]' maskId='hpo-m-site' />
-          <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={label} />
-        </a>
-      ))
-    }
+    {items.map(({ key, href, label, icon }) => <a
+      href={href}
+      aria-label={label}
+      aria-current={key === active ? 'page' : undefined}
+      class={
+        'fc-chosen flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium ' +
+        (key === active ? 'text-accent' : 'text-text-muted hover:text-accent')
+      }
+    >
+      <ShellIcon name={icon} class='size-[18px]' maskId='hpo-m-site' />
+      <span class='max-w-full text-center wrap-anywhere hyphens-auto' set:text={label} />
+    </a>)}
   </nav>
 </header>

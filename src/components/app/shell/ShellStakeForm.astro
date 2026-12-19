@@ -82,61 +82,57 @@ const idle = 'text-text-muted hover:text-accent'
         />
       </div>
 
-      {
-        !stake && (
-          <>
-            <div class='grid grid-cols-2 gap-3'>
-              <div
-                aria-current='true'
-                class='fc-chosen bg-surface-deep border-accent rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none'
+      {!stake && (
+        <>
+          <div class='grid grid-cols-2 gap-3'>
+            <div
+              aria-current='true'
+              class='fc-chosen bg-surface-deep border-accent rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none'
+            >
+              <ShellIcon name='clock' class='text-accent size-4 shrink-0' />
+              <span class='text-body font-semibold' set:text={t('app.stake.optionFull')} />
+              <span
+                aria-hidden='true'
+                class='bg-accent-fill text-on-accent absolute -end-2 -top-2 flex size-5 items-center justify-center rounded-full'
               >
-                <ShellIcon name='clock' class='text-accent size-4 shrink-0' />
-                <span class='text-body font-semibold' set:text={t('app.stake.optionFull')} />
-                <span
-                  aria-hidden='true'
-                  class='bg-accent-fill text-on-accent absolute -end-2 -top-2 flex size-5 items-center justify-center rounded-full'
-                >
-                  <ShellIcon name='check' class='size-3.5' strokeWidth={3} />
-                </span>
-              </div>
-
-              <div class='fc-chosen bg-surface-deep border-border rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none'>
-                <ShellIcon name='zap' class='text-accent size-4 shrink-0' />
-                <span class='text-body font-semibold' set:text={t('app.stake.optionInstant')} />
-              </div>
+                <ShellIcon name='check' class='size-3.5' strokeWidth={3} />
+              </span>
             </div>
 
-            <div class='text-text-muted -mt-2.5 grid text-[0.78125rem] leading-[1.45]'>
-              <p class='[grid-area:1/1]'>{`${t('app.stake.optionFullLine1')} · ${t('app.stake.optionFullLine2')}`}</p>
-              <p class='invisible [grid-area:1/1]'>
-                {`${t('app.stake.optionInstantLine1')} · ${t('app.stake.optionInstantLine2')}`}
-              </p>
+            <div
+              class='fc-chosen bg-surface-deep border-border rounded-control relative flex cursor-pointer flex-row flex-wrap items-center justify-center gap-x-2 gap-y-1 border-2 p-3.5 select-none'
+            >
+              <ShellIcon name='zap' class='text-accent size-4 shrink-0' />
+              <span class='text-body font-semibold' set:text={t('app.stake.optionInstant')} />
             </div>
+          </div>
 
-            <div class='text-text-faint -mt-2.5 text-[0.78125rem]'>&nbsp;</div>
-          </>
-        )
-      }
+          <div class='text-text-muted -mt-2.5 grid text-[0.78125rem] leading-[1.45]'>
+            <p class='[grid-area:1/1]'>{`${t('app.stake.optionFullLine1')} · ${t('app.stake.optionFullLine2')}`}</p>
+            <p class='invisible [grid-area:1/1]'>
+              {`${t('app.stake.optionInstantLine1')} · ${t('app.stake.optionInstantLine2')}`}
+            </p>
+          </div>
+
+          <div class='text-text-faint -mt-2.5 text-[0.78125rem]'>&nbsp;</div>
+        </>
+      )}
 
       <span
         class='fc-button bg-accent-fill text-on-accent flex h-14 w-full items-center justify-center rounded-2xl text-lg font-semibold'
         set:text={t('app.model.buttonConnect')}
       />
 
-      {
-        !stake && (
-          <div class='-mt-2 flex flex-row'>
-            <a
-              href='https://groypfi.io/swap/EQDPdq8xjAhytYqfGSX8KcFWIReCufsB9Wdg0pLlYSO_h76w/ton'
-              target='hipo_swap'
-              class='text-text-faint hover:text-accent ms-auto flex flex-row items-center gap-1 text-sm'
-            >
-              <span set:text={t('app.stake.swapOnExchange')} />
-              <ShellIcon name='arrow-right' class='h-4 w-4 rtl:-scale-x-100' />
-            </a>
-          </div>
-        )
-      }
+      {!stake && <div class='-mt-2 flex flex-row'>
+        <a
+          href='https://groypfi.io/swap/EQDPdq8xjAhytYqfGSX8KcFWIReCufsB9Wdg0pLlYSO_h76w/ton'
+          target='hipo_swap'
+          class='text-text-faint hover:text-accent ms-auto flex flex-row items-center gap-1 text-sm'
+        >
+          <span set:text={t('app.stake.swapOnExchange')} />
+          <ShellIcon name='arrow-right' class='h-4 w-4 rtl:-scale-x-100' />
+        </a>
+      </div>}
 
       <div class='text-text-muted flex flex-col gap-2.5 pt-2.5 text-sm'>
         <div class='flex flex-row flex-wrap'>
