@@ -350,27 +350,32 @@ const why = [
         </h2>
         <p class='text-text-muted text-lead leading-[1.6]'>{t('landing.hpo.body')}</p>
 
-        <div class='flex flex-wrap gap-7 py-1.5'>
-          <div>
+        {
+          /* On a phone the three figures share one row when they fit: each item starts at its narrowest (a label may
+            wrap) and grows to its natural width. With the old fixed 28px gap and 24px figures, "Holders" fell to a
+            second row on every phone up to 412px. Figures that cannot fit three across (ru, fa, de) still wrap. */
+        }
+        <div class='flex flex-wrap gap-x-5 gap-y-3 py-1.5 sm:gap-7'>
+          <div class='max-sm:max-w-max max-sm:min-w-min max-sm:flex-1'>
             <div
               id='hpoMarketCap'
-              class='font-display text-text font-heading text-2xl'
+              class='font-display text-text font-heading text-xl sm:text-2xl'
               set:text={gauge.hpoMarketCap ?? '—'}
             />
             <div class='text-text-muted text-label'>{t('landing.hpo.marketCap')}</div>
           </div>
-          <div>
+          <div class='max-sm:max-w-max max-sm:min-w-min max-sm:flex-1'>
             <div
               id='hpoCirculating'
-              class='font-display text-text font-heading text-2xl'
+              class='font-display text-text font-heading text-xl sm:text-2xl'
               set:text={gauge.hpoCirculating ?? '—'}
             />
             <div class='text-text-muted text-label'>{t('landing.hpo.circulating')}</div>
           </div>
-          <div>
+          <div class='max-sm:max-w-max max-sm:min-w-min max-sm:flex-1'>
             <div
               id='hpoHolders'
-              class='font-display text-text font-heading text-2xl'
+              class='font-display text-text font-heading text-xl sm:text-2xl'
               set:text={gauge.hpoHolders ?? '—'}
             />
             <div class='text-text-muted text-label'>{t('landing.hpo.holders')}</div>

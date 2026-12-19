@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-17 — Home page: the three HPO figures share one row on phones
+
+- On the home page's HPO panel, "Holders" fell to a second row on every phone up to 412 px, because market cap, circulating supply and holders need about 305 px at 24 px with 28 px gaps. Below 640 px the figures are now 20 px with a 20 px gap, and each item starts at its narrowest (a label such as "Circulating supply" may wrap) and grows back to its natural width. In English all three fit on one row from 360 px; at 320 px "Holders" still wraps.
+- Russian, Persian and German figures ("205,3 тыс. $", "205.252,5 $") can't break, so they still take two rows on a phone, now 12 px apart instead of 28 px. Desktop is unchanged. No page scrolls sideways at 320, 360, 375 or 412 px in en, de, ru and fa.
+- Tried and dropped: a fixed three-column grid, which pushed the Russian, Persian and German figures out of the card; and hyphenating the labels, which split German "Marktkapitalisie-rung".
+
 ## 2026-12-17 — Chart hover on /stats/ redraws only the hover layer
 
 - A pointer move over any chart re-rendered the whole stats page, which read the hovered time. Every series array was rebuilt, so all eight charts rebuilt their paths, gridlines and labels on each move. Now a small wrapper is the only reader of the hovered time, and each chart keeps its layout and static drawing until its data, size, fonts or formats change.
