@@ -151,7 +151,7 @@
   "borrowers.terms.collateral": "<strong>Teminat.</strong> Borç alanın kendi GRAM'ı; kredi ile birlikte stake edilir. Kayıplar önce bundan karşılanır.",
   "borrowers.terms.seatRate": "<strong>Koltuk oranı.</strong> Borç alanın kredisi için Hipo'ya ödediği tutar; ödünç alınan her milyon GRAM için GRAM cinsinden, ek tutar dahil. Kapanışta havuzdan ve yakımdan sonra ödenir, stakerların aldığını asla azaltmaz. Teklifler buna göre sıralanır.",
   "borrowers.terms.minSeatRateText": "<strong>Asgari koltuk oranı.</strong> Bunun altındaki teklif reddedilir ve teminatı iade edilir. Yönetici (governor) belirler.",
-  "borrowers.terms.poolFloorText": "<strong>Havuz tabanı.</strong> Ödül ne olursa olsun havuzun bir krediden aldığı en az tutar. Yönetici (governor) tarafından belirlenen havuz tabanı oranından çıkar.",
+  "borrowers.terms.poolFloorText": "<strong>Havuz tabanı.</strong> Ödül ne olursa olsun havuzun bir krediden aldığı en az tutar. Aralık 2026 kurtarma sürümünden itibaren yakın zamandaki kredilerin kazandığı oranlardan çıkar, ve en iyi getiriye yakın kazanan seçilmiş bir kredi bunun en az onda dokuzunu öder. Ondan önce yönetici (governor) belirler.",
   "borrowers.terms.rewardShareText": "<strong>Ödül payı.</strong> Borç alanın ödüldeki sözleşmeli payı. Havuz kalanı alır; bundan fazlaysa havuz tabanını alır. Borç alanlar bunun üzerine teklif vermez: hazine tüm krediler için tek bir değer belirler.",
   "borrowers.terms.borrowerFeeText": "<strong>Borç alan komisyonu.</strong> Borç alanın sözleşmeli ödülünden bir pay; kendi fonlarından HPO alıp yakan bir yakıcıya ödenir. Havuzun aldığını asla azaltmaz.",
   "borrowers.terms.deficitText": "<strong>Açık.</strong> Borç alanın teminatının karşılamadığı ve hazinenin saydığı kredi kayıpları.",

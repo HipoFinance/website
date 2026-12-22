@@ -5,7 +5,7 @@ description: 'Wie Validatoren das gestakte GRAM von Hipo leihen: Validierungsrun
 
 Hipo verleiht das GRAM seiner Staker an Validatoren, jeweils für eine TON-Validierungsrunde. Wer es leiht und wie viel jeder Validator bekommt, entscheidet eine Auktion im Treasury-Contract. Jeder Validator kann bieten, und niemand bei Hipo wählt die Gewinner aus. Die aktuelle Auktion und die laufenden Kredite finden Sie auf der [Kreditseite](/borrowing/).
 
-Die Zahlen auf dieser Seite sind die Einstellungen des Contracts am 19. Dezember 2026. Der Governor kann sie ändern; die Kreditseite zeigt immer die aktuellen.
+Die Zahlen auf dieser Seite sind die Einstellungen des Contracts am 19. Dezember 2026. Der Governor kann die meisten davon ändern; die Kreditseite zeigt immer die aktuellen. Wo die Recovery-Version vom Dezember 2026 eine Regel ändert, sagt die Seite es.
 
 ## Validierungsrunden
 
@@ -53,7 +53,7 @@ Ein Validator bietet, indem er eine Nachricht an die Treasury sendet. Sie enthä
 - die **Sicherheit**: das eigene GRAM des Validators, das der Nachricht beigefügt und zusammen mit dem Kredit gestakt wird;
 - die signierte Stake-Nachricht des Validators für die Wahl.
 
-Jedes Gebot zahlt außerdem eine Anfragegebühr von etwa 0,73 GRAM, die nicht erstattet wird. Der Reward-Anteil des Validators, die Kreditnehmer-Gebühr und der Satz der Pool-Untergrenze gehören nicht zum Gebot: Die Treasury kopiert ihre aktuellen Einstellungen in das Gebot, wenn es eintrifft.
+Jedes Gebot zahlt außerdem eine Anfragegebühr von etwa 0,73 GRAM, die nicht erstattet wird. Der Reward-Anteil des Validators, die Kreditnehmer-Gebühr und die Pool-Untergrenze gehören nicht zum Gebot: Die Treasury trägt sie ein, wenn das Gebot eintrifft, und ein Gebot behält die Werte, mit denen es abgegeben wurde.
 
 Jede Adresse kann pro Runde ein Gebot haben. Ein neues Gebot ersetzt das alte, und die neue Sicherheit wird zur alten addiert. Die Sicherheit kann also nur wachsen, und jede Änderung zahlt die Anfragegebühr erneut. Ein Gebot kann nicht zurückgezogen werden. In den letzten 15 Minuten vor der Auswahl der Kredite darf eine Änderung weder den Kredit noch den Seat-Satz senken. Nach dem Schluss nimmt die Treasury weder Gebote noch Änderungen an.
 
@@ -66,11 +66,11 @@ Die Treasury lehnt ein Gebot ab, wenn:
 - sein Seat-Satz unter dem Mindest-Seat-Satz liegt, jetzt 50 GRAM pro Million verliehener GRAM;
 - sein Seat-Satz bei 3.906,25 GRAM pro Million oder darüber liegt (die Seat-Gebühr eines Kredits muss unter 1/256 des Kredits liegen);
 - der Kredit unter 700.000 GRAM liegt;
-- der Kredit plus die Sicherheit mehr als die Einsatzobergrenze beträgt, das 4,5-Fache des Mindestkredits (jetzt 3.150.000 GRAM), oder weniger als der Mindesteinsatz des Netzwerks (etwa 300.001 GRAM);
+- der Kredit plus die Sicherheit mehr als die Einsatzobergrenze beträgt oder weniger als der Mindesteinsatz des Netzwerks (etwa 300.001 GRAM). Die Obergrenze ist das 4,5-Fache des Mindestkredits (jetzt 3.150.000 GRAM). Ab der Recovery-Version ist sie das Kleinste aus diesem Wert, dem Höchsteinsatz des Netzwerks und einem Höchsteinsatz, den der Governor festlegen kann;
 - die Sicherheit die Pool-Untergrenze, die Burn-Untergrenze von 1 GRAM, die Seat-Gebühr und die größte Strafe, die das Netzwerk verhängen kann (jetzt 101 GRAM), nicht deckt;
 - die Treasury gestoppt ist.
 
-Ein Beispiel: Ein Gebot für einen Kredit von 900.000 GRAM mit einer Seat-Gebühr von 46,8 GRAM braucht mindestens 513 + 1 + 46,8 + 101 = 661,8 GRAM Sicherheit. Die 513 sind die Pool-Untergrenze: 570 GRAM pro Million auf 900.000 GRAM.
+Ein Beispiel: Ein Gebot für einen Kredit von 900.000 GRAM mit einer Seat-Gebühr von 46,8 GRAM braucht mindestens 513 + 1 + 46,8 + 101 = 661,8 GRAM Sicherheit. Die 513 sind in diesem Beispiel die Pool-Untergrenze: 570 GRAM pro Million auf 900.000 GRAM. Ab der Recovery-Version folgt die Untergrenze den Raten, die abgerechnete Kredite erzielt haben, der Wert ändert sich also von Runde zu Runde.
 
 ## Seat-Satz
 
@@ -82,7 +82,7 @@ Der Seat-Satz ist die Seat-Gebühr eines Gebots geteilt durch seinen Kredit, ang
 - **Er zählt nur den Kredit.** Eine Aufstockung, siehe unten, zahlt keine Seat-Gebühr; ein Gewinner mit Aufstockung zahlt seine Seat-Gebühr also auf den Kredit, den er verlangt hat.
 - **Sein Minimum ändert sich während der Gebotsphase nicht.** Der Governor kann den Mindest-Seat-Satz nur zwischen dem Schluss und dem Start einer Runde ändern.
 
-Validatoren bieten nur über den Seat-Satz. Das eigene Einkommen des Pools aus einem Kredit bestimmen der Reward-Anteil und die Pool-Untergrenze, die für jeden Kreditnehmer gleich sind. Wenn sich Validatoren überbieten, ändert das den APY der Staker also nicht.
+Validatoren bieten nur über den Seat-Satz. Das eigene Einkommen des Pools aus einem Kredit bestimmen der Reward-Anteil und die Pool-Untergrenze, die für jeden Kreditnehmer in einer Runde gleich sind. Wenn sich Validatoren überbieten, ändert das den APY der Staker also nicht.
 
 ## Wie Kredite ausgewählt werden
 
@@ -104,14 +104,18 @@ Die Treasury erstellt für den Kreditnehmer einen Kredit-Contract auf der Master
 
 Der Kreditnehmer betreibt den Validator für die Runde. Wenn der Einsatz zurückkommt, rechnet die Treasury den Kredit ab. Der Reward ist das, was zurückkam, minus Kredit, Aufstockung, Sicherheit und eine kleine Rückholgebühr. Er wird in dieser Reihenfolge ausgezahlt:
 
-1. **Der Anteil des Pools**: der Reward minus den Reward-Anteil des Kreditnehmers (jetzt 2,745 %) oder die Pool-Untergrenze, falls diese höher ist. Er ist auf den Reward plus die Sicherheit begrenzt.
+1. **Der Anteil des Pools**: der Reward minus den Reward-Anteil des Kreditnehmers (jetzt 2,745 %) oder die Pool-Untergrenze, falls diese höher ist. Er ist auf den Reward plus die Sicherheit begrenzt. Ab der Recovery-Version berechnet die Treasury die Pool-Untergrenze selbst, der Governor legt sie nicht mehr fest: Sie ist der Anteil des Pools an der höheren der letzten beiden gemessenen Raten und ändert sich, wenn eine Runde abgerechnet wird, um höchstens 25 % nach oben oder 10 % nach unten. Von da an zahlen die meisten gewählten Kredite mindestens neun Zehntel der Untergrenze statt der ganzen (siehe unten).
 2. **Die Kreditnehmer-Gebühr**: jetzt die Hälfte des Reward-Anteils des Kreditnehmers, mindestens 1 GRAM, gesendet an einen Burner, der HPO kauft und verbrennt.
 3. **Die Seat-Gebühr**: an Hipo gezahlt, aus dem, was übrig ist.
 4. **Der Rest**: Was übrig bleibt, auch der Rest der Sicherheit, geht an den Kreditnehmer zurück.
 
-**Wird der Kreditnehmer bestraft**, behält das Netzwerk die Strafe von dem ein, was es zurückgibt; der Reward ist also vor der Aufteilung kleiner, und der Anteil des Pools schrumpft mit. Die Pool-Untergrenze gilt weiterhin: Liegt der Anteil des Pools am Reward nach der Strafe unter der Untergrenze, kommt die Differenz aus der Sicherheit. Ist die Strafe größer als der ganze Reward, kommt der Verlust zuerst aus der Sicherheit, und Pool-Untergrenze, Burn-Untergrenze und Seat-Gebühr werden dann aus dem gezahlt, was davon übrig ist. Jeder Teil des Verlusts, den die Sicherheit nicht deckt, kommt auf den Fehlbetragszähler der Treasury. Der Wechselkurs von hGRAM sinkt dadurch nicht, aber der Verlust ist real: Das Guthaben der Treasury bleibt zu knapp, bis der Governor es auffüllt und den Zähler löscht.
+**Wird der Kreditnehmer bestraft**, behält das Netzwerk die Strafe von dem ein, was es zurückgibt; der Reward ist also vor der Aufteilung kleiner. Bis zur Recovery-Version schrumpft der Anteil des Pools mit, und die Pool-Untergrenze gilt weiterhin: Liegt der Anteil des Pools am Reward nach der Strafe unter der Untergrenze, kommt die Differenz aus der Sicherheit. Ist die Strafe größer als der ganze Reward, kommt der Verlust zuerst aus der Sicherheit, und Pool-Untergrenze, Burn-Untergrenze und Seat-Gebühr werden dann aus dem gezahlt, was davon übrig ist. Jeder Teil des Verlusts, den die Sicherheit nicht deckt, kommt auf den Fehlbetragszähler der Treasury. Der Wechselkurs von hGRAM sinkt dadurch nicht, aber der Verlust ist real: Das Guthaben der Treasury bleibt zu knapp, bis der Governor es auffüllt und den Zähler löscht.
+
+**Ab der Recovery-Version wird ein Kreditnehmer, dessen Reward zu knapp ausfällt, mit der Differenz belastet.** Liegt der Reward des Electors für einen Kredit um mehr als eine Toleranz von 2 GRAM plus 1 GRAM pro Million Einsatz unter der besten Rendite pro GRAM der Runde, belastet die Treasury die Differenz der Sicherheit des Kreditnehmers, bis zu einer Netzwerkstrafe. Die Pool-Untergrenze entfällt für einen gewählten Kredit, dessen Reward innerhalb dieser Toleranz der besten Rendite liegt oder um höchstens eine Strafe darunter, doch ein solcher Kredit zahlt weiterhin mindestens neun Zehntel der Untergrenze. Der Anteil des Pools und der Burn bleiben, was sie ohne die Strafe gewesen wären. Vor dieser Version trugen Pool und Burn den größten Teil einer Strafe.
 
 **Wird der Kreditnehmer nicht gewählt**, gibt der Elector den Einsatz zur üblichen Zeit zusammen mit allen anderen zurück. Der Kreditnehmer zahlt die Pool-Untergrenze, die Burn-Untergrenze von 1 GRAM und die Seat-Gebühr trotzdem aus seiner Sicherheit. Einen Kredit zu halten, der nichts einbringt, kostet ihn also etwas.
+
+**Hat der Elector noch nicht geantwortet**, nimmt ab der Recovery-Version die Treasury den Kredit zurück und wartet, statt einen Verlust zu verbuchen. Halter oder Governor können den Elector dann erneut fragen und zahlen für diese Nachricht. Nur der Governor kann eine Runde aufgeben. Danach wird ein Kredit, den der Elector weiterhin nicht zurückzahlen kann, als Verlust abgerechnet.
 
 ## Wenn ein Gebot verliert
 
@@ -119,7 +123,7 @@ Ein Gebot, das keinen Kredit gewinnt, bekommt seine gesamte Sicherheit zurück, 
 
 ## Wer die Regeln festlegt
 
-Der Governor kann den Mindest-Seat-Satz und den Satz der Pool-Untergrenze nur zwischen dem Schluss und dem Start einer Runde ändern, eine Änderung gilt also ab der nächsten Auktion. Die Adresse, die die Seat-Gebühren erhält, kann jederzeit geändert werden. Den Reward-Anteil und die Kreditnehmer-Gebühr kann der Governor jederzeit ändern; eine Änderung gilt nur für Gebote, die danach abgegeben werden. Den Mindestkredit und damit die Einsatzobergrenze kann der Governor jederzeit senken, und Governor oder Halter können ihn erhöhen, nur nicht zwischen dem Schluss und dem Start einer Runde. Der Halter kann auch die Obergrenze ändern, die die beiden Hälften des Pools ähnlich groß hält.
+Der Governor kann den Mindest-Seat-Satz nur zwischen dem Schluss und dem Start einer Runde ändern, eine Änderung gilt also ab der nächsten Auktion. Die Adresse, die die Seat-Gebühren erhält, kann jederzeit geändert werden. Den Reward-Anteil und die Kreditnehmer-Gebühr kann der Governor jederzeit ändern; eine Änderung gilt nur für Gebote, die danach abgegeben werden. Bis zur Recovery-Version legt der Governor den Satz der Pool-Untergrenze fest, und den Mindestkredit kann er jederzeit senken; Governor oder Halter können ihn erhöhen, nur nicht zwischen dem Schluss und dem Start einer Runde. Ab der Version hat die Pool-Untergrenze keine Einstellung mehr, und allein der Governor legt den Mindestkredit und den Höchsteinsatz gemeinsam fest, nur nicht zwischen dem Schluss und dem Start einer Runde. Der Halter kann auch die Obergrenze ändern, die die beiden Hälften des Pools ähnlich groß hält.
 
 ## Mitmachen
 

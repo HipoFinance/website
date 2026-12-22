@@ -1520,7 +1520,7 @@
     "reviewed": false
   },
   "borrowers.terms.poolFloorText": {
-    "sourceHash": "e6d2b53a359e07f07d3cc465b9a52a627882630c",
+    "sourceHash": "d1f2afeff37fc9e7ba8c62a1ba08b47a4c38c8c0",
     "reviewed": false
   },
   "borrowers.terms.rewardShareText": {
@@ -5092,7 +5092,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/auctions.md": {
-    "sourceHash": "0d70a027809d41f5ac241987f3e5dc65a1794203",
+    "sourceHash": "bf7031116578f6e0f450e2648708b161da614c1d",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/unstaking.md": {

@@ -5,7 +5,7 @@ description: "Como os validadores tomam emprestado o GRAM em staking da Hipo: as
 
 A Hipo empresta o GRAM dos seus stakers aos validadores, uma rodada de validação da TON por vez. Quem toma emprestado, e quanto cada validador recebe, é decidido por um leilão no contrato da tesouraria. Qualquer validador pode dar um lance, e ninguém na Hipo escolhe os vencedores. Você pode acompanhar o leilão atual e os empréstimos em andamento na [página de empréstimos](/borrowing/).
 
-Os números desta página são as configurações do contrato em 19 de dezembro de 2026. O governador pode alterá-las; a página de empréstimos sempre mostra as atuais.
+Os números desta página são as configurações do contrato em 19 de dezembro de 2026. O governador pode alterar a maioria delas; a página de empréstimos sempre mostra as atuais. Onde a versão de recuperação de dezembro de 2026 muda uma regra, a página avisa.
 
 ## Rodadas de validação
 
@@ -53,7 +53,7 @@ Um validador dá um lance enviando uma mensagem à tesouraria. Ela contém:
 - a **garantia**: o GRAM próprio do validador, anexado à mensagem e colocado em staking junto com o empréstimo;
 - a mensagem de stake assinada do validador para a eleição.
 
-Cada lance também paga uma taxa de requisição de cerca de 0,73 GRAM, que não é devolvida. A parcela da recompensa do validador, a taxa do tomador e a taxa do piso do pool não fazem parte do lance: a tesouraria copia suas configurações atuais para o lance quando ele chega.
+Cada lance também paga uma taxa de requisição de cerca de 0,73 GRAM, que não é devolvida. A parcela da recompensa do validador, a taxa do tomador e o piso do pool não fazem parte do lance: a tesouraria os preenche quando o lance chega, e o lance mantém os valores com que foi feito.
 
 Cada endereço pode ter um lance por rodada. Enviar um novo lance substitui o antigo, e a nova garantia é somada à anterior, de modo que a garantia só pode crescer, e cada alteração paga a taxa de requisição de novo. Um lance não pode ser retirado. Nos últimos 15 minutos antes de os empréstimos serem escolhidos, uma alteração não pode reduzir o empréstimo nem a taxa de assento. Depois do encerramento, a tesouraria não aceita nenhum lance nem alteração.
 
@@ -66,11 +66,11 @@ A tesouraria recusa um lance quando:
 - a taxa de assento está abaixo da taxa de assento mínima, hoje 50 GRAM por milhão de GRAM emprestado;
 - a taxa de assento é de 3.906,25 GRAM por milhão ou mais (a taxa de assento de um empréstimo deve ser menor que 1/256 do empréstimo);
 - o empréstimo é menor que 700.000 GRAM;
-- o empréstimo mais a garantia passa do teto de stake, 4,5 vezes o empréstimo mínimo (hoje 3.150.000 GRAM), ou fica abaixo do stake mínimo da rede (cerca de 300.001 GRAM);
+- o empréstimo mais a garantia passa do teto de stake ou fica abaixo do stake mínimo da rede (cerca de 300.001 GRAM). O teto é 4,5 vezes o empréstimo mínimo (hoje 3.150.000 GRAM). A partir da versão de recuperação, é o menor entre esse valor, o stake máximo da rede e um stake máximo que o governador pode definir;
 - a garantia não cobre o piso do pool, o piso de queima de 1 GRAM, a taxa de assento e a maior multa que a rede pode aplicar (hoje 101 GRAM);
 - a tesouraria está parada.
 
-Por exemplo, um lance por um empréstimo de 900.000 GRAM com taxa de assento de 46,8 GRAM precisa de pelo menos 513 + 1 + 46,8 + 101 = 661,8 GRAM de garantia. O 513 é o piso do pool: 570 GRAM por milhão sobre 900.000 GRAM.
+Por exemplo, um lance por um empréstimo de 900.000 GRAM com taxa de assento de 46,8 GRAM precisa de pelo menos 513 + 1 + 46,8 + 101 = 661,8 GRAM de garantia. O 513 é o piso do pool neste exemplo: 570 GRAM por milhão sobre 900.000 GRAM. A partir da versão de recuperação, o piso segue as taxas que os empréstimos liquidados renderam, então o valor muda de rodada para rodada.
 
 ## Taxa de assento
 
@@ -82,7 +82,7 @@ A taxa de assento é a taxa de assento de um lance dividida pelo seu empréstimo
 - **Ela conta só o empréstimo.** Um complemento, descrito abaixo, não paga taxa de assento, então um vencedor com complemento paga a taxa de assento sobre o empréstimo que pediu.
 - **O mínimo não muda durante os lances.** O governador só pode mudar a taxa de assento mínima entre o encerramento e o início de uma rodada.
 
-Os validadores dão lances só pela taxa de assento. A receita do próprio pool com um empréstimo é definida pela parcela da recompensa e pelo piso do pool, que são iguais para todos os tomadores; por isso, quando os validadores cobrem os lances uns dos outros, o APY dos stakers não muda.
+Os validadores dão lances só pela taxa de assento. A receita do próprio pool com um empréstimo é definida pela parcela da recompensa e pelo piso do pool, que são iguais para todos os tomadores de uma rodada; por isso, quando os validadores cobrem os lances uns dos outros, o APY dos stakers não muda.
 
 ## Como os empréstimos são escolhidos
 
@@ -104,14 +104,18 @@ A tesouraria cria um contrato de empréstimo para o tomador na masterchain e env
 
 O tomador opera o validador durante a rodada. Quando o stake volta, a tesouraria liquida o empréstimo. A recompensa é o que voltou menos o empréstimo, o complemento, a garantia e uma pequena taxa de recuperação. Ela é paga nesta ordem:
 
-1. **A parte do pool**: a recompensa menos a parcela da recompensa do tomador (hoje 2,745 %), ou o piso do pool, se este for maior. É limitada à recompensa mais a garantia.
+1. **A parte do pool**: a recompensa menos a parcela da recompensa do tomador (hoje 2,745 %), ou o piso do pool, se este for maior. É limitada à recompensa mais a garantia. A partir da versão de recuperação, o piso do pool é calculado pela tesouraria, não definido pelo governador: é a parte do pool na maior das duas últimas taxas medidas, e muda quando uma rodada é liquidada, no máximo 25% para cima ou 10% para baixo. Daí em diante, a maioria dos empréstimos eleitos paga pelo menos nove décimos do piso, e não todo ele (veja abaixo).
 2. **A taxa do tomador**: hoje metade da parcela da recompensa do tomador, e no mínimo 1 GRAM, enviada a um burner que compra HPO e o queima.
 3. **A taxa de assento**: paga à Hipo, com o que sobrou.
 4. **O restante**: tudo o que sobrar, inclusive o que resta da garantia, volta ao tomador.
 
-**Se o tomador for multado**, a rede retém a multa do que devolve, então a recompensa fica menor antes de ser repartida, e a parcela do pool diminui junto. O piso do pool continua valendo: se a parcela do pool na recompensa que sobra depois da multa for menor que o piso, a diferença sai da garantia. Se a multa for maior que toda a recompensa, a perda sai primeiro da garantia, e o piso do pool, o piso de queima e a taxa de assento são então pagos com o que sobrou dela. A parte da perda que a garantia não cobre é somada ao contador de déficit da tesouraria. A taxa de câmbio do hGRAM não cai por isso, mas a perda é real: o saldo da tesouraria continua curto até o governador recompô-lo e zerar o contador.
+**Se o tomador for multado**, a rede retém a multa do que devolve, então a recompensa fica menor antes de ser repartida. Até a versão de recuperação, a parcela do pool diminui junto, e o piso do pool continua valendo: se a parcela do pool na recompensa que sobra depois da multa for menor que o piso, a diferença sai da garantia. Se a multa for maior que toda a recompensa, a perda sai primeiro da garantia, e o piso do pool, o piso de queima e a taxa de assento são então pagos com o que sobrou dela. A parte da perda que a garantia não cobre é somada ao contador de déficit da tesouraria. A taxa de câmbio do hGRAM não cai por isso, mas a perda é real: o saldo da tesouraria continua curto até o governador recompô-lo e zerar o contador.
+
+**A partir da versão de recuperação, um tomador cuja recompensa fica abaixo é cobrado pela diferença.** Se a recompensa do elector por um empréstimo fica abaixo do melhor rendimento por GRAM da rodada, em mais do que uma tolerância de 2 GRAM mais 1 GRAM por milhão em stake, a tesouraria cobra a diferença da garantia do tomador, até uma multa da rede. O piso do pool é dispensado para um empréstimo eleito cuja recompensa fica dentro dessa tolerância do melhor rendimento, ou abaixo dele por no máximo uma multa, mas um empréstimo assim ainda paga pelo menos nove décimos do piso. A parte do pool e a queima ficam como seriam sem a multa. Antes desta versão, o pool e a queima absorviam a maior parte de uma multa.
 
 **Se o tomador não for eleito**, o elector devolve o stake junto com o de todos os outros, no horário habitual. O tomador ainda paga o piso do pool, o piso de queima de 1 GRAM e a taxa de assento com a sua garantia, então manter um empréstimo que não rende nada custa ao tomador.
+
+**Se o elector ainda não respondeu**, a partir da versão de recuperação a tesouraria devolve o empréstimo à fila e espera, em vez de registrar uma perda. O halter ou o governador pode então perguntar de novo ao elector, e paga por essa mensagem. Só o governador pode desistir de uma rodada. Depois disso, um empréstimo que o elector ainda não consegue devolver é liquidado como perda.
 
 ## Se um lance perde
 
@@ -119,7 +123,7 @@ Um lance que não ganha empréstimo recebe de volta toda a sua garantia, enviada
 
 ## Quem define as regras
 
-O governador pode mudar a taxa de assento mínima e a taxa do piso do pool apenas entre o encerramento e o início de uma rodada, então a mudança vale a partir do próximo leilão. O endereço que recebe as taxas de assento pode ser mudado a qualquer momento. O governador pode mudar a parcela da recompensa e a taxa do tomador a qualquer momento, e a mudança vale apenas para os lances feitos depois dela. O empréstimo mínimo, e com ele o teto de stake, pode ser reduzido pelo governador a qualquer momento, e aumentado pelo governador ou pelo halter, exceto entre o encerramento e o início de uma rodada. O halter também pode mudar o limite que mantém as duas metades do pool próximas em tamanho.
+O governador pode mudar a taxa de assento mínima apenas entre o encerramento e o início de uma rodada, então a mudança vale a partir do próximo leilão. O endereço que recebe as taxas de assento pode ser mudado a qualquer momento. O governador pode mudar a parcela da recompensa e a taxa do tomador a qualquer momento, e a mudança vale apenas para os lances feitos depois dela. Até a versão de recuperação, o governador define a taxa do piso do pool, e o empréstimo mínimo pode ser reduzido a qualquer momento e aumentado pelo governador ou pelo halter, exceto entre o encerramento e o início de uma rodada. A partir da versão, o piso do pool não tem configuração, e só o governador define o empréstimo mínimo e o stake máximo juntos, exceto entre o encerramento e o início de uma rodada. O halter também pode mudar o limite que mantém as duas metades do pool próximas em tamanho.
 
 ## Como participar
 

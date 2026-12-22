@@ -151,7 +151,7 @@
   "borrowers.terms.collateral": "<strong>Collateral.</strong> The borrower's own GRAM, staked together with the loan. Losses come out of it first.",
   "borrowers.terms.seatRate": "<strong>Seat rate.</strong> What a borrower pays Hipo for its loan, in GRAM per million GRAM lent, top-up included. Paid at settlement, after the pool and the burn, it never reduces what stakers receive. Bids are ranked by it.",
   "borrowers.terms.minSeatRateText": "<strong>Minimum seat rate.</strong> A bid below it is refused and its collateral is returned. The governor sets it.",
-  "borrowers.terms.poolFloorText": "<strong>Pool floor.</strong> The least the pool takes from a loan, whatever the reward turns out to be. It follows from the pool floor rate, which the governor sets.",
+  "borrowers.terms.poolFloorText": "<strong>Pool floor.</strong> The least the pool takes from a loan, whatever the reward turns out to be. From the December 2026 recovery release it follows from the rates that recent loans earned, and an elected loan that earned close to the best yield pays at least nine tenths of it. Before it, the governor sets it.",
   "borrowers.terms.rewardShareText": "<strong>Reward share.</strong> The borrower's contractual share of the reward. The pool takes the rest, or the pool floor if that is more. Borrowers do not bid on it: the treasury sets one value for every loan.",
   "borrowers.terms.borrowerFeeText": "<strong>Borrower fee.</strong> A share of the borrower's contractual reward, paid from its own funds to a burner that buys HPO and burns it. It never reduces the pool's take.",
   "borrowers.terms.deficitText": "<strong>Deficit.</strong> Loan losses that a borrower's collateral did not cover, counted by the treasury.",

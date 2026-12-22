@@ -5,7 +5,7 @@ description: 'Cómo los validadores toman prestado el GRAM en staking de Hipo: l
 
 Hipo presta el GRAM de sus stakers a los validadores, una ronda de validación de TON cada vez. Quién lo toma prestado y cuánto recibe cada validador lo decide una subasta en el contrato de la tesorería. Cualquier validador puede pujar y nadie en Hipo elige a los ganadores. Puedes seguir la subasta actual y los préstamos en curso en la [página de préstamos](/borrowing/).
 
-Las cifras de esta página son los ajustes del contrato el 19 de diciembre de 2026. El gobernador puede cambiarlos; la página de préstamos siempre muestra los actuales.
+Las cifras de esta página son los ajustes del contrato el 19 de diciembre de 2026. El gobernador puede cambiar la mayoría; la página de préstamos siempre muestra los actuales. Donde la versión de recuperación de diciembre de 2026 cambia una regla, la página lo indica.
 
 ## Rondas de validación
 
@@ -53,7 +53,7 @@ Un validador puja enviando un mensaje a la tesorería. Contiene:
 - el **colateral**: el GRAM propio del validador, adjunto al mensaje y puesto en staking junto con el préstamo;
 - el mensaje de stake firmado del validador para la elección.
 
-Cada puja paga además una comisión de solicitud de unos 0,73 GRAM, que no se reembolsa. La parte de recompensa del validador, la comisión del prestatario y la tasa del mínimo del pool no forman parte de la puja: la tesorería copia sus ajustes actuales en la puja cuando llega.
+Cada puja paga además una comisión de solicitud de unos 0,73 GRAM, que no se reembolsa. La parte de recompensa del validador, la comisión del prestatario y el mínimo del pool no forman parte de la puja: la tesorería los rellena cuando llega, y una puja conserva los valores con que se hizo.
 
 Cada dirección puede tener una puja por ronda. Enviar una puja nueva sustituye a la anterior y el colateral nuevo se suma al anterior, así que el colateral solo puede crecer y cada cambio vuelve a pagar la comisión de solicitud. Una puja no se puede retirar. En los últimos 15 minutos antes de que se elijan los préstamos, un cambio no puede bajar el préstamo ni la tasa de asiento. Después del cierre, la tesorería no acepta ninguna puja ni ningún cambio.
 
@@ -66,11 +66,11 @@ La tesorería rechaza una puja cuando:
 - su tasa de asiento está por debajo de la tasa de asiento mínima, ahora 50 GRAM por millón de GRAM prestados;
 - su tasa de asiento es de 3.906,25 GRAM por millón o más (la comisión de asiento de un préstamo debe ser inferior a 1/256 del préstamo);
 - el préstamo es inferior a 700.000 GRAM;
-- el préstamo más el colateral supera el techo de stake, 4,5 veces el préstamo mínimo (ahora 3.150.000 GRAM), o es inferior al stake mínimo de la red (unos 300.001 GRAM);
+- el préstamo más el colateral supera el techo de stake o es inferior al stake mínimo de la red (unos 300.001 GRAM). El techo es 4,5 veces el préstamo mínimo (ahora 3.150.000 GRAM). Desde la versión de recuperación es el menor de ese valor, el stake máximo de la red y un stake máximo que el gobernador puede fijar;
 - el colateral no cubre el mínimo del pool, el mínimo de quema de 1 GRAM, la comisión de asiento y la mayor penalización que puede aplicar la red (ahora 101 GRAM);
 - la tesorería está detenida.
 
-Por ejemplo, una puja por un préstamo de 900.000 GRAM con una comisión de asiento de 46,8 GRAM necesita al menos 513 + 1 + 46,8 + 101 = 661,8 GRAM de colateral. Los 513 son el mínimo del pool: 570 GRAM por millón sobre 900.000 GRAM.
+Por ejemplo, una puja por un préstamo de 900.000 GRAM con una comisión de asiento de 46,8 GRAM necesita al menos 513 + 1 + 46,8 + 101 = 661,8 GRAM de colateral. Los 513 son el mínimo del pool en este ejemplo: 570 GRAM por millón sobre 900.000 GRAM. Desde la versión de recuperación el mínimo sigue las tasas que ganaron los préstamos liquidados, así que la cifra cambia de una ronda a otra.
 
 ## Tasa de asiento
 
@@ -82,7 +82,7 @@ La tasa de asiento es la comisión de asiento de una puja dividida entre su pré
 - **Cuenta solo el préstamo.** Un complemento, descrito más abajo, no paga comisión de asiento, así que un ganador con complemento paga su comisión de asiento sobre el préstamo que pidió.
 - **Su mínimo no cambia durante las pujas.** El gobernador solo puede cambiar la tasa de asiento mínima entre el cierre y el inicio de una ronda.
 
-Los validadores pujan solo por la tasa de asiento. Los ingresos propios del pool por un préstamo los fijan la parte de recompensa y el mínimo del pool, que son iguales para todos los prestatarios, así que la competencia entre validadores no cambia el APY de los stakers.
+Los validadores pujan solo por la tasa de asiento. Los ingresos propios del pool por un préstamo los fijan la parte de recompensa y el mínimo del pool, que son iguales para todos los prestatarios de una ronda, así que la competencia entre validadores no cambia el APY de los stakers.
 
 ## Cómo se eligen los préstamos
 
@@ -104,14 +104,18 @@ La tesorería crea un contrato de préstamo para el prestatario en la masterchai
 
 El prestatario opera el validador durante la ronda. Cuando el stake vuelve, la tesorería liquida el préstamo. La recompensa es lo que volvió menos el préstamo, el complemento, el colateral y una pequeña comisión de recuperación. Se paga en este orden:
 
-1. **La parte del pool**: la recompensa menos la parte de recompensa del prestatario (ahora 2,745 %), o el mínimo del pool si es mayor. Está limitada a la recompensa más el colateral.
+1. **La parte del pool**: la recompensa menos la parte de recompensa del prestatario (ahora 2,745 %), o el mínimo del pool si es mayor. Está limitada a la recompensa más el colateral. Desde la versión de recuperación el mínimo del pool lo calcula la tesorería, no lo fija el gobernador: es la parte del pool de la mayor de las dos últimas tasas medidas, y cambia cuando se liquida una ronda, como máximo un 25 % al alza o un 10 % a la baja. A partir de entonces, la mayoría de los préstamos elegidos pagan al menos nueve décimas del mínimo en lugar de todo (véase más abajo).
 2. **La comisión del prestatario**: ahora la mitad de la parte de recompensa del prestatario, y al menos 1 GRAM, enviada a un burner que compra HPO y lo quema.
 3. **La comisión de asiento**: se paga a Hipo, de lo que queda.
 4. **El resto**: lo que quede, incluido lo que sobre del colateral, vuelve al prestatario.
 
-**Si multan al prestatario**, la red se queda con la multa de lo que devuelve, de modo que la recompensa es menor antes de repartirla y la parte del pool se reduce con ella. El mínimo del pool se mantiene: si la parte del pool de la recompensa que queda tras la multa es inferior al mínimo, la diferencia sale del colateral. Si la multa es mayor que toda la recompensa, la pérdida sale primero del colateral, y el mínimo del pool, el mínimo de quema y la comisión de asiento se pagan entonces con lo que quede de él. La parte de la pérdida que el colateral no pueda cubrir se suma al contador de déficit de la tesorería. La tasa de cambio de hGRAM no baja por ello, pero la pérdida es real: el saldo de la tesorería sigue corto hasta que el gobernador lo repone y borra el contador.
+**Si multan al prestatario**, la red se queda con la multa de lo que devuelve, de modo que la recompensa es menor antes de repartirla. Hasta la versión de recuperación, la parte del pool se reduce con ella y el mínimo del pool se mantiene: si la parte del pool de la recompensa que queda tras la multa es inferior al mínimo, la diferencia sale del colateral. Si la multa es mayor que toda la recompensa, la pérdida sale primero del colateral, y el mínimo del pool, el mínimo de quema y la comisión de asiento se pagan entonces con lo que quede de él. La parte de la pérdida que el colateral no pueda cubrir se suma al contador de déficit de la tesorería. La tasa de cambio de hGRAM no baja por ello, pero la pérdida es real: el saldo de la tesorería sigue corto hasta que el gobernador lo repone y borra el contador.
+
+**Desde la versión de recuperación, un prestatario cuya recompensa se queda corta paga la diferencia.** Si la recompensa del elector por un préstamo queda por debajo del mejor rendimiento por GRAM de la ronda en más de una tolerancia de 2 GRAM más 1 GRAM por millón en stake, la tesorería carga la diferencia al colateral del prestatario, hasta una multa de la red. El mínimo del pool se anula para un préstamo elegido cuya recompensa está dentro de esa tolerancia del mejor rendimiento, o por debajo de él en no más de una multa, pero un préstamo así sigue pagando al menos nueve décimas del mínimo. La parte del pool y la quema siguen siendo lo que habrían sido sin la multa. Antes de esta versión, el pool y la quema absorbían la mayor parte de una multa.
 
 **Si el prestatario no resulta elegido**, el elector devuelve el stake junto con el de todos los demás, en el momento habitual. El prestatario paga igualmente de su colateral el mínimo del pool, el mínimo de quema de 1 GRAM y la comisión de asiento, así que mantener un préstamo que no gana nada le cuesta dinero.
+
+**Si el elector aún no ha respondido**, desde la versión de recuperación la tesorería devuelve el préstamo a su estado y espera, en lugar de registrar una pérdida. El halter o el gobernador pueden entonces preguntar de nuevo al elector, y pagan ese mensaje. Solo el gobernador puede dar una ronda por perdida. Después, un préstamo que el elector aún no puede devolver se liquida como pérdida.
 
 ## Si una puja pierde
 
@@ -119,7 +123,7 @@ Una puja que no gana ningún préstamo recupera todo su colateral, que se envía
 
 ## Quién fija las reglas
 
-El gobernador puede cambiar la tasa de asiento mínima y la tasa del mínimo del pool solo entre el cierre y el inicio de una ronda, así que un cambio se aplica desde la siguiente subasta. La dirección que recibe las comisiones de asiento se puede cambiar en cualquier momento. El gobernador puede cambiar la parte de recompensa y la comisión del prestatario en cualquier momento, y un cambio solo se aplica a las pujas hechas después. El préstamo mínimo, y con él el techo de stake, lo puede bajar el gobernador en cualquier momento, y lo pueden subir el gobernador o el halter, salvo entre el cierre y el inicio de una ronda. El halter también puede cambiar el tope que mantiene parecido el tamaño de las dos mitades del pool.
+El gobernador puede cambiar la tasa de asiento mínima solo entre el cierre y el inicio de una ronda, así que un cambio se aplica desde la siguiente subasta. La dirección que recibe las comisiones de asiento se puede cambiar en cualquier momento. El gobernador puede cambiar la parte de recompensa y la comisión del prestatario en cualquier momento, y un cambio solo se aplica a las pujas hechas después. Hasta la versión de recuperación, el gobernador fija la tasa del mínimo del pool, y el préstamo mínimo lo puede bajar en cualquier momento y lo pueden subir el gobernador o el halter, salvo entre el cierre y el inicio de una ronda. Desde la versión, el mínimo del pool no tiene ajuste, y solo el gobernador fija juntos el préstamo mínimo y el stake máximo, salvo entre el cierre y el inicio de una ronda. El halter también puede cambiar el tope que mantiene parecido el tamaño de las dos mitades del pool.
 
 ## Cómo participar
 

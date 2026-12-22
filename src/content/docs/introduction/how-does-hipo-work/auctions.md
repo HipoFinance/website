@@ -5,7 +5,7 @@ description: 'How validators borrow Hipo’s staked GRAM: validation rounds and 
 
 Hipo lends its stakers’ GRAM to validators, one TON validation round at a time. Who borrows it, and how much each validator gets, is decided by an auction in the treasury contract. Any validator can bid, and no one at Hipo picks the winners. You can follow the current auction and the running loans on the [borrowing page](/borrowing/).
 
-The figures on this page are the contract’s settings on December 19, 2026. The governor can change them; the borrowing page always shows the current ones.
+The figures on this page are the contract’s settings on December 19, 2026. The governor can change most of them; the borrowing page always shows the current ones. Where the December 2026 recovery release changes a rule, the page says so.
 
 ## Validation rounds
 
@@ -53,7 +53,7 @@ A validator bids by sending one message to the treasury. It holds:
 - the **collateral**: the validator’s own GRAM, attached to the message and staked together with the loan;
 - the validator’s signed stake message for the election.
 
-Each bid also pays a request fee of about 0.73 GRAM, which is not refunded. The validator’s reward share, the borrower fee and the pool floor rate are not part of the bid: the treasury copies its current settings into the bid when it arrives.
+Each bid also pays a request fee of about 0.73 GRAM, which is not refunded. The validator’s reward share, the borrower fee and the pool floor are not part of the bid: the treasury fills them in when the bid arrives, and a bid keeps the values it was placed with.
 
 Each address can have one bid per round. Sending a new bid replaces the old one, and the new collateral is added to the old, so collateral can only grow, and each change pays the request fee again. A bid cannot be withdrawn. In the last 15 minutes before the loans are chosen, a change may not lower the loan or the seat rate. After the close, the treasury accepts no bid and no change at all.
 
@@ -66,11 +66,11 @@ The treasury refuses a bid when:
 - its seat rate is below the minimum seat rate, now 50 GRAM per million GRAM lent;
 - its seat rate is 3,906.25 GRAM per million or more (a loan’s seat fee must be under 1/256 of the loan);
 - the loan is under 700,000 GRAM;
-- the loan plus the collateral is more than the stake ceiling, 4.5 times the minimum loan (3,150,000 GRAM now), or less than the network’s minimum stake (about 300,001 GRAM);
+- the loan plus the collateral is more than the stake ceiling, or less than the network’s minimum stake (about 300,001 GRAM). The ceiling is 4.5 times the minimum loan (3,150,000 GRAM now). From the recovery release it is the least of that, the network’s maximum stake and a maximum stake that the governor can set;
 - the collateral does not cover the pool floor, the 1 GRAM burn floor, the seat fee and the largest fine the network can take (101 GRAM now);
 - the treasury is stopped.
 
-For example, a bid for a 900,000 GRAM loan with a 46.8 GRAM seat fee needs at least 513 + 1 + 46.8 + 101 = 661.8 GRAM of collateral. The 513 is the pool floor: 570 GRAM per million on 900,000 GRAM.
+For example, a bid for a 900,000 GRAM loan with a 46.8 GRAM seat fee needs at least 513 + 1 + 46.8 + 101 = 661.8 GRAM of collateral. The 513 is the pool floor in this example: 570 GRAM per million on 900,000 GRAM. From the recovery release the floor follows the rates that settled loans earned, so the figure changes from round to round.
 
 ## Seat rate
 
@@ -82,7 +82,7 @@ The seat rate is a bid’s seat fee divided by its loan, written as GRAM per mil
 - **It counts the loan only.** A top-up, described below, pays no seat fee, so a winner with a top-up pays its seat fee on the loan it asked for.
 - **Its minimum does not move during bidding.** The governor can change the minimum seat rate only between the close and the start of a round.
 
-Validators bid only on the seat rate. The pool’s own income from a loan is set by the reward share and the pool floor, which are the same for every borrower, so validators outbidding each other does not change stakers’ APY.
+Validators bid only on the seat rate. The pool’s own income from a loan is set by the reward share and the pool floor, which are the same for every borrower in a round, so validators outbidding each other does not change stakers’ APY.
 
 ## How loans are chosen
 
@@ -104,14 +104,18 @@ The treasury creates a loan contract for the borrower on the masterchain and sen
 
 The borrower runs the validator for the round. When the stake comes back, the treasury settles the loan. The reward is what came back minus the loan, the top-up, the collateral and a small recovery fee. It is paid out in this order:
 
-1. **The pool’s share**: the reward minus the borrower’s reward share (2.745% now), or the pool floor if that is more. It is capped at the reward plus the collateral.
+1. **The pool’s share**: the reward minus the borrower’s reward share (2.745% now), or the pool floor if that is more. It is capped at the reward plus the collateral. From the recovery release the pool floor is worked out by the treasury, not set by the governor: it is the pool’s share of the higher of the last two measured rates, and it moves when a round settles, by at most 25% up or 10% down. From then on most elected loans pay at least nine tenths of the floor rather than all of it (see below).
 2. **The borrower fee**: half of the borrower’s reward share now, and at least 1 GRAM, sent to a burner that buys HPO and burns it.
 3. **The seat fee**: paid to Hipo, from what is left.
 4. **The rest**: whatever is left, including what remains of the collateral, goes back to the borrower.
 
-**If the borrower is fined**, the network keeps the fine out of what it returns, so the reward is smaller before it is split, and the pool’s share shrinks with it. The pool floor still holds: if the pool’s share of the reward left after the fine is below the floor, the difference comes out of the collateral. If the fine is larger than the whole reward, the loss comes out of the collateral first, and the pool floor, the burn floor and the seat fee are then paid from what is left of it. Any part of the loss the collateral cannot cover is added to the treasury’s deficit counter. The exchange rate of hGRAM does not drop for it, but the loss is real: the treasury’s balance stays short until the governor tops it up and clears the counter.
+**If the borrower is fined**, the network keeps the fine out of what it returns, so the reward is smaller before it is split. Until the recovery release the pool’s share shrinks with it, and the pool floor still holds: if the pool’s share of the reward left after the fine is below the floor, the difference comes out of the collateral. If the fine is larger than the whole reward, the loss comes out of the collateral first, and the pool floor, the burn floor and the seat fee are then paid from what is left of it. Any part of the loss the collateral cannot cover is added to the treasury’s deficit counter. The exchange rate of hGRAM does not drop for it, but the loss is real: the treasury’s balance stays short until the governor tops it up and clears the counter.
+
+**From the recovery release, a borrower whose reward falls short is charged the gap.** If the elector’s reward for a loan is below the best yield per GRAM in the round, by more than a tolerance of 2 GRAM plus 1 GRAM per million staked, the treasury charges the gap to the borrower’s collateral, up to one network fine. The pool floor is waived for an elected loan whose reward is within that tolerance of the best yield, or short of it by no more than one fine, but such a loan still pays at least nine tenths of the floor. The pool’s share and the burn stay what they would have been without the fine. Before this release the pool and the burn absorbed most of a fine.
 
 **If the borrower is not elected**, the elector returns the stake together with everyone else’s, at the usual time. The borrower still pays the pool floor, the 1 GRAM burn floor and the seat fee from its collateral, so holding a loan that earns nothing costs the borrower.
+
+**If the elector has not answered yet**, from the recovery release the treasury puts the loan back and waits, instead of booking a loss. The halter or governor can then ask the elector again, and pays for that message. Only the governor can give up on a round; after that, a loan the elector still cannot pay back settles as a loss.
 
 ## If a bid loses
 
@@ -119,7 +123,7 @@ A bid that wins no loan gets its full collateral back, sent right after the loan
 
 ## Who sets the rules
 
-The governor can change the minimum seat rate and the pool floor rate only between the close and the start of a round, so a change applies from the next auction. The address that receives seat fees can be changed at any time. The governor can change the reward share and the borrower fee at any time, and a change applies only to bids made after it. The minimum loan, and with it the stake ceiling, can be lowered by the governor at any time, and raised by the governor or the halter except between the close and the start of a round. The halter can also change the cap that keeps the two halves of the pool close in size.
+The governor can change the minimum seat rate only between the close and the start of a round, so a change applies from the next auction. The address that receives seat fees can be changed at any time. The governor can change the reward share and the borrower fee at any time, and a change applies only to bids made after it. Until the recovery release, the governor sets the pool floor rate, and the minimum loan can be lowered at any time and raised by the governor or the halter except between the close and the start of a round. From the release, the pool floor has no setting, and the governor alone sets the minimum loan and the maximum stake together, except between the close and the start of a round. The halter can also change the cap that keeps the two halves of the pool close in size.
 
 ## Taking part
 
