@@ -146,18 +146,19 @@ test('contract order: sorted wins over cross-multiplication', () => {
   )
 })
 
-test('a top-up lowers the seat rate: F / (L + A), and ranks by it', () => {
-  // L 1,155,088.95, A 4,398.11, F 57.97 is 50.00 per million, not 50.19
+test('a top-up leaves the seat rate alone: F / L, and ranks by it', () => {
+  // since the December 2026 bundle the top-up pays no seat fee: L 1,155,088.95, A 4,398.11, F 57.97 is 50.19
+  // per million, not 50.00 (round 1798000392 showed 54.00 as 49.57 before this)
   const L = 1_155_088_950_000_000n
   const A = 4_398_110_000_000n
   const F = 57_970_000_000n
   const withTopUp = rowOf(1n, { ...request(0n, undefined), loanAmount: L, accrueAmount: A, seatFee: F })
-  assert.equal(withTopUp.rateBase, L + A)
-  assert.equal(seatRateHundredths(withTopUp.seatFee, withTopUp.rateBase), 5000n)
-  assert.equal(seatRateHundredths(F, L), 5019n)
-  // 50.19 per million by loan alone would beat 50.10, but with the top-up it is 50.00 and goes second
+  assert.equal(withTopUp.rateBase, L)
+  assert.equal(withTopUp.lent, L + A)
+  assert.equal(seatRateHundredths(withTopUp.seatFee, withTopUp.rateBase), 5019n)
+  // 50.19 per million beats 50.10, top-up or not
   const other = rowOf(2n, { ...request(1_000_000n, undefined), seatFee: 50_100_000_000n })
-  assert.ok(compareRank(other, withTopUp) < 0)
+  assert.ok(compareRank(withTopUp, other) < 0)
 })
 
 test('a missing seat fee ranks last, and is not read as 0 in totals', () => {
@@ -331,17 +332,18 @@ test('active loans: newest round first, then highest seat rate, then GRAM lent, 
   const items = [
     { round: older, row: rowOf(7n, request(100n, 9n)) },
     { round: newer, row: rowOf(5n, request(100n, 5n)) },
-    // 6 GRAM over 150 lent (100 + 50 top-up) is a lower rate than 5 over 100
+    // 6 GRAM over a 100 loan is 6/100: the 50 top-up does not lower it
     { round: newer, row: rowOf(2n, request(100n, 6n, { accrueAmount: 50n * G })) },
     { round: newer, row: rowOf(1n, request(100n, 8n)) },
     { round: newer, row: rowOf(4n, request(200n, 10n)) },
     { round: newer, row: rowOf(3n, request(100n, 5n)) },
     { round: newer, row: rowOf(9n, request(300n, undefined)) },
   ]
-  // rates in the newer round: 8/100, 5/100 (keys 3, 4 at 10/200, 5), 6/150; no seat fee last; then the older round
+  // rates in the newer round: 8/100, 6/100, 5/100 (key 4 at 10/200 lent most, then keys 3, 5); no seat fee
+  // last; then the older round
   assert.deepEqual(
     sortLoans(items).map((i) => i.row.key),
-    [1n, 4n, 3n, 5n, 2n, 9n, 7n],
+    [1n, 2n, 4n, 3n, 5n, 9n, 7n],
   )
   assert.ok(compareLoans({ since: 200n, row: items[1].row }, { since: 100n, row: items[0].row }) < 0)
   assert.equal(compareLoans({ since: 200n, row: items[1].row }, { since: 200n, row: items[1].row }), 0)

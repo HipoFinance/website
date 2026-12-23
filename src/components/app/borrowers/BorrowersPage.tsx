@@ -1077,7 +1077,7 @@ const BorrowersPage = observer(({ model }: Props) => {
                     { label: t('borrowers.col.borrower'), render: (r) => <AddressLink hash={r.row.key} /> },
                     {
                       label: t('borrowers.col.lent'),
-                      render: (r) => <strong className='font-semibold'>{short(r.row.rateBase)}</strong>,
+                      render: (r) => <strong className='font-semibold'>{short(r.row.lent)}</strong>,
                     },
                     { label: t('borrowers.col.collateral'), render: (r) => gram(r.row.collateral) },
                     {

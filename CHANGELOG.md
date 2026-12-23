@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-23: /borrowing/ shows the seat rate over the loan alone
+
+- The seat rate column read seat fee / (loan + top-up), from before the December bundle, when the treasury scaled a loan's seat fee with its top-up. Since 2026-12-16 the top-up pays no seat fee, so every loan with a top-up showed less than its bid: in round 1798000392, 54.00 showed as 49.57 and 52.60 as 48.28, below the 50 minimum. `rateBase` in `borrowers.ts` is now the loan, and a new `lent` (loan + top-up) feeds the Lent column and the GRAM-lent tie-break.
+- Left open: the page copy still says the seat rate counts the top-up (`borrowers.auction.rateNote`, `borrowers.faq.rank.a`, `borrowers.faq.topUp.a`, `borrowers.terms.seatRate`), and the other items listed under 2026-12-19. A separate change, English first.
+
 ## 2026-12-19 — Docs: a page on the borrowing auctions, linked from /borrowing/
 
 - New page `/docs/introduction/how-does-hipo-work/auctions/` ("Borrowing Auctions", in the Start Here sidebar after Validators): validation rounds and why two of them overlap, the auction timeline from bidding to settlement, what a bid holds and when the treasury refuses one, the seat rate, how loans are chosen (ranking, tail fill, top-up), and what happens to a winning or losing bid. In English and the 10 other locales.

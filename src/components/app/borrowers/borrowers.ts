@@ -38,9 +38,11 @@ export interface LoanRow {
   rewardShare: bigint
   /** loan + top-up + collateral */
   totalStake: bigint
+  /** loan + top-up: the GRAM the pool lent on this loan. */
+  lent: bigint
   /**
-   * loan + top-up: what the seat fee is spread over. A decided request stores its seat fee scaled with the
-   * top-up (F' = F (L + A) / L), so the seat fee per GRAM lent is F / (L + A). A bid has no top-up.
+   * The loan: what the seat rate is read over. Since the treasury's December 2026 bundle the top-up is
+   * share-only and pays no seat fee: a decided request keeps the seat fee of its bid, so the rate is F / L.
    */
   rateBase: bigint
 }
@@ -56,12 +58,13 @@ export function rowOf(key: bigint, request: RequestLike, phase?: LoanPhase): Loa
     poolFloor: request.minPayment,
     rewardShare: request.borrowerRewardShare,
     totalStake: request.loanAmount + request.accrueAmount + request.stakeAmount,
-    rateBase: request.loanAmount + request.accrueAmount,
+    lent: request.loanAmount + request.accrueAmount,
+    rateBase: request.loanAmount,
   }
 }
 
 // An exact comparison, not the contract's order (an open round's bids use `sorted`, see rowsInContractOrder):
-// the higher seat fee per GRAM lent first (F over loan + top-up, by cross-multiplication, so no rounding
+// the higher seat rate first (F over the loan, by cross-multiplication, so no rounding
 // enters), on a tie the smaller loan, then the lower address. A row without a seat fee ranks after every row
 // that has one. Returns a negative number when `a` goes first.
 export function compareRank(a: LoanRow, b: LoanRow): number {
@@ -226,7 +229,7 @@ export function lowestSeatRateHundredths(rows: LoanRow[]): bigint | undefined {
 }
 
 // The active loans' order: the newest round first; inside a round the highest seat rate first, compared
-// exactly as seat fee / (loan + top-up), with a loan that has no seat fee last; then the most GRAM lent
+// exactly as seat fee / loan, with a loan that has no seat fee last; then the most GRAM lent
 // (loan + top-up); on a tie the lower address. Returns a negative number when `a` goes first.
 export function compareLoans(a: { since: bigint; row: LoanRow }, b: { since: bigint; row: LoanRow }): number {
   if (a.since !== b.since) {
@@ -248,8 +251,8 @@ export function compareLoans(a: { since: bigint; row: LoanRow }, b: { since: big
       return left > right ? -1 : 1
     }
   }
-  if (a.row.rateBase !== b.row.rateBase) {
-    return a.row.rateBase > b.row.rateBase ? -1 : 1
+  if (a.row.lent !== b.row.lent) {
+    return a.row.lent > b.row.lent ? -1 : 1
   }
   return a.row.key < b.row.key ? -1 : a.row.key > b.row.key ? 1 : 0
 }
