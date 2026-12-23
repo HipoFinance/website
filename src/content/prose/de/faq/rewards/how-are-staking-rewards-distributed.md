@@ -8,7 +8,7 @@ Sie erhalten keine separaten Reward-Zahlungen. Rewards fließen in den Wert von 
 
 Wenn eine Validierungsrunde abgerechnet wird, werden ihre Rewards in dieser Reihenfolge aufgeteilt:
 
-1. Der kreditnehmende Validator erhält seinen Teil, und zwar zu dem Reward-Anteil, den das Protokoll für jeden Kredit festlegt. Staker erhalten garantiert mindestens die Pool-Untergrenze pro verliehenem GRAM.
+1. Der kreditnehmende Validator erhält seinen Teil, und zwar zu dem Reward-Anteil, den das Protokoll für jeden Kredit festlegt. Staker erhalten normalerweise mindestens die Pool-Untergrenze pro verliehenem GRAM.
 2. Die Governance-Gebühr auf Validierungs-Rewards wird abgezogen — festgelegt von der [Hipo DAO](/docs/dao/) und derzeit 0 %.
 3. Alles Übrige fließt zurück in Hipos Treasury, was den hGRAM-Wechselkurs für alle Inhaber erhöht.
 

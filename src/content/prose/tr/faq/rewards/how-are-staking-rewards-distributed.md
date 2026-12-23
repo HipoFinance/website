@@ -8,7 +8,7 @@ Ayrı ödül ödemeleri almazsınız. Ödüller hGRAM'ın değerine yansır: cü
 
 Bir doğrulama turu sonuçlandığında, ödülleri şu sırayla paylaştırılır:
 
-1. Ödünç alan validatör, protokolün her kredi için belirlediği ödül payı oranında kendi payını alır. Stakerlara ödünç verilen GRAM başına en az havuz tabanı garanti edilir.
+1. Ödünç alan validatör, protokolün her kredi için belirlediği ödül payı oranında kendi payını alır. Stakerlara ödünç verilen GRAM başına normalde en az havuz tabanı ödenir.
 2. Doğrulama ödülleri üzerindeki yönetişim komisyonu kesilir — [Hipo DAO](/docs/dao/) tarafından belirlenir ve şu anda %0'dır.
 3. Kalan her şey Hipo'nun hazinesine döner ve bu, tüm sahipler için hGRAM dönüşüm oranını yükseltir.
 

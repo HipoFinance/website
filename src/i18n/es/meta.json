@@ -1228,7 +1228,7 @@
     "reviewed": false
   },
   "borrowers.faq.fine.a": {
-    "sourceHash": "86c625a10a40197465b553c7914f0c5a0a00eb76",
+    "sourceHash": "5b3cc0c0fd2c1d089bab8ac0ed2ea590147781af",
     "reviewed": false
   },
   "borrowers.faq.fine.q": {
@@ -1380,7 +1380,7 @@
     "reviewed": false
   },
   "borrowers.rewards.intro": {
-    "sourceHash": "5f1f53caab454108089a946f36b65f5d7a426cbd",
+    "sourceHash": "8d71538436da23089d6dc66ff1c7ddcce333b74a",
     "reviewed": false
   },
   "borrowers.rewards.label": {
@@ -1388,7 +1388,7 @@
     "reviewed": false
   },
   "borrowers.rewards.step1.text": {
-    "sourceHash": "52348070a068428e5357b31c47aba98a540ad031",
+    "sourceHash": "08253e0bd71d8ae2578fd6972c3461c8494dff87",
     "reviewed": false
   },
   "borrowers.rewards.step1.title": {
@@ -1396,7 +1396,7 @@
     "reviewed": false
   },
   "borrowers.rewards.step2.text": {
-    "sourceHash": "23fd8d8018645ca5dc8c925c69317382d36862f6",
+    "sourceHash": "f8f2286f332585fe119f4ba723d67f853db22f63",
     "reviewed": false
   },
   "borrowers.rewards.step2.title": {
@@ -1504,7 +1504,7 @@
     "reviewed": false
   },
   "borrowers.terms.collateral": {
-    "sourceHash": "cb9bd54bb310caca31eaca076b08de3c4d4f5322",
+    "sourceHash": "43c1c551d1c3259b65a3bfbb49d23226b498611a",
     "reviewed": false
   },
   "borrowers.terms.deficitText": {
@@ -1520,11 +1520,11 @@
     "reviewed": false
   },
   "borrowers.terms.poolFloorText": {
-    "sourceHash": "d1f2afeff37fc9e7ba8c62a1ba08b47a4c38c8c0",
+    "sourceHash": "c3d6f55c36df6097dfd21f540bfcb735cc04b783",
     "reviewed": false
   },
   "borrowers.terms.rewardShareText": {
-    "sourceHash": "3dc128665e5249b73ea44fac581951600a05b158",
+    "sourceHash": "9a5c9a8eaa342dfc90c40dda01fd09d59fb607d0",
     "reviewed": false
   },
   "borrowers.terms.seatRate": {
@@ -1572,7 +1572,7 @@
     "reviewed": false
   },
   "borrowers.who.stakers.text": {
-    "sourceHash": "6c884637d6bfc48925dff9479a966d9116273576",
+    "sourceHash": "3837ace2338a2f91302aa6d2907f0ec71dc0bd5d",
     "reviewed": false
   },
   "borrowers.who.stakers.title": {
@@ -5016,7 +5016,7 @@
     "reviewed": false
   },
   "docs/glossary.md": {
-    "sourceHash": "66b53a67267ef8742dc001be14b87aaf0a75ecea",
+    "sourceHash": "8f8fd0c0a084b2bc63e797aee06c1d108dbf0da3",
     "reviewed": false
   },
   "docs/hipo-ambassadors-program.md": {
@@ -5072,7 +5072,7 @@
     "reviewed": false
   },
   "docs/introduction/advantages-of-hipo.md": {
-    "sourceHash": "feb37e0adbc09f816e2a89306a3f954feec17630",
+    "sourceHash": "336109f4b0a5639389f24f1210b856afdafe10fb",
     "reviewed": false
   },
   "docs/introduction/hipo-on-dune.md": {
@@ -5092,7 +5092,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/auctions.md": {
-    "sourceHash": "bf7031116578f6e0f450e2648708b161da614c1d",
+    "sourceHash": "0fc46906858fcc73dd23404c6bd4e49be3c52576",
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/unstaking.md": {
@@ -5100,7 +5100,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/validators.md": {
-    "sourceHash": "6caa94e67614302df40bbf44d63b0c9e5d983918",
+    "sourceHash": "ac19c01f682f6e1f6edbf27f7e2f37652349a10b",
     "reviewed": false
   },
   "docs/introduction/liquid-staking.md": {
@@ -5984,7 +5984,7 @@
     "reviewed": false
   },
   "prose/faq/rewards/how-are-staking-rewards-distributed.md": {
-    "sourceHash": "8b9111e63ad043a53417721cc715f00f6b1b21b3",
+    "sourceHash": "4b6aabc8ba7c065d6c1fb7edfdb89ac41b0f23b7",
     "reviewed": false
   },
   "prose/faq/rewards/what-apy-does-hipo-offer.md": {
@@ -6076,7 +6076,7 @@
     "reviewed": false
   },
   "prose/faq/validators-and-staking-marketplace/why-can-hipo-offer-competitive-staking-rewards.md": {
-    "sourceHash": "806c862c43bc98ca4edff265df3b2ff7ec71c1af",
+    "sourceHash": "30da50e738996419116a1ec263820003d0a4ae1c",
     "reviewed": false
   },
   "prose/hpo-faq/01-what-is-hpo.md": {

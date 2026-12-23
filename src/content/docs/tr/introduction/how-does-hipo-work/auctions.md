@@ -5,7 +5,7 @@ description: "Validatörler Hipo'nun stake edilmiş GRAM'ını nasıl ödünç a
 
 Hipo, stakerlarının GRAM'ını validatörlere her seferinde bir TON doğrulama turu için ödünç verir. Kimin ödünç alacağına ve her validatöre ne kadar düşeceğine hazine sözleşmesindeki bir açık artırma karar verir. Her validatör teklif verebilir ve kazananları Hipo'da kimse seçmez. Güncel açık artırmayı ve süren kredileri [borçlanma sayfasından](/borrowing/) izleyebilirsiniz.
 
-Bu sayfadaki rakamlar sözleşmenin 19 Aralık 2026'daki ayarlarıdır. Yönetici (governor) bunların çoğunu değiştirebilir; borçlanma sayfası her zaman güncel olanları gösterir. Aralık 2026 kurtarma sürümü bir kuralı değiştirdiğinde sayfa bunu belirtir.
+Bu sayfadaki rakamlar sözleşmenin 23 Aralık 2026'daki ayarlarıdır. Bir kısmı turdan tura değişir, bir kısmını yönetici (governor) değiştirebilir; borçlanma sayfası her zaman güncel olanları gösterir.
 
 ## Doğrulama turları
 
@@ -20,7 +20,7 @@ Hazine her tur için ayrı bir kayıt tutar ve kayıt şu aşamalardan geçer:
 3. **Staked** (stake edilmiş): stake'ler ağın elector'ündedir, tur henüz başlamamıştır.
 4. **Validating** (doğrulama): tur sürmektedir.
 5. **Held** (tutulan): tur bitmiştir, ağ stake'leri hâlâ tutmaktadır.
-6. **Recovering** (geri alma): her kredi toplanır ve kapatılır.
+6. **Recovering** (geri alma): her kredinin stake'i toplanır. Tüm yanıtlar geldiğinde turun kredileri birlikte kapatılır.
 7. **Burning** (yakım): tur kapanmıştır. Hazine turun sertifikalarını yakar ve kaydını siler.
 
 Bir turu bir aşamadan diğerine geçiren mesajları herkes gönderebilir; bu yüzden açık artırma Hipo'nun kendi sunucularına bağlı değildir.
@@ -38,7 +38,7 @@ Her turun bir açık artırması vardır ve bu açık artırma kendinden önceki
 | Yaklaşık 2,3 saat önce | TON seçimi biter. |
 | Başlangıç | Tur başlar ve sonraki tur için teklif toplama açılır. |
 | Yaklaşık 18,2 saat sonra | Tur biter ve ağ stake'leri tutar. |
-| Yaklaşık 27,3 saat sonra | Stake'ler geri gelir ve her kredi kapatılır. |
+| Yaklaşık 27,3 saat sonra | Stake'ler geri gelir ve turun kredileri birlikte kapatılır. |
 
 **Yumuşak kapanış.** Kapanıştan önceki son 15 dakikada gelen bir teklif kapanışı, o teklifi izleyen 15. dakikaya erteler; ancak kapanış hiçbir zaman kredilerin seçildiği andan öteye gitmez. Bir turda henüz teklif yoksa ilk teklif, bu ana kadar kabul edilir.
 
@@ -66,11 +66,11 @@ Hazine bir teklifi şu durumlarda reddeder:
 - koltuk oranı asgari koltuk oranının altındaysa, şu an ödünç verilen her milyon GRAM için 50 GRAM;
 - koltuk oranı milyon başına 3.906,25 GRAM ya da daha fazlaysa (bir kredinin koltuk ücreti kredinin 1/256'sından az olmalıdır);
 - kredi 700.000 GRAM'dan azsa;
-- kredi artı teminat stake tavanından fazlaysa ya da ağın asgari stake'inden (yaklaşık 300.001 GRAM) azsa. Tavan, asgari kredinin 4,5 katıdır (3.150.000 GRAM, şu an). Kurtarma sürümünden itibaren bu değerin, ağın azami stake'inin ve yöneticinin belirleyebildiği azami stake'in en küçüğüdür;
+- kredi artı teminat stake tavanından fazlaysa ya da ağın asgari stake'inden (yaklaşık 300.001 GRAM) azsa. Tavan, asgari kredinin 4,5 katının, ağın azami stake'inin ve yöneticinin belirlediği azami stake'in en küçüğüdür: şu an 3.000.000 GRAM;
 - teminat havuz tabanını, 1 GRAM'lık yakım tabanını, koltuk ücretini ve ağın kesebileceği en büyük cezayı (şu an 101 GRAM) karşılamıyorsa;
 - hazine durdurulmuşsa.
 
-Örneğin 46,8 GRAM koltuk ücretli, 900.000 GRAM'lık bir kredi teklifi için en az 513 + 1 + 46,8 + 101 = 661,8 GRAM teminat gerekir. 513, bu örnekte havuz tabanıdır: 900.000 GRAM için milyon başına 570 GRAM. Kurtarma sürümünden itibaren taban, tasfiye edilen kredilerin kazandığı oranları izler; bu yüzden turdan tura değişir.
+Örneğin 46,8 GRAM koltuk ücretli, 900.000 GRAM'lık bir kredi teklifi için en az 555,4521 + 1 + 46,8 + 101 = 704,2521 GRAM teminat gerekir. 555,4521 havuz tabanıdır: 900.000 GRAM için milyon başına 617,169 GRAM, yukarı yuvarlanmış. Taban, yakın zamandaki kredilerin kazandığı oranları izler; bu yüzden turdan tura değişir.
 
 ## Koltuk oranı
 
@@ -82,7 +82,7 @@ Koltuk oranı, bir teklifin koltuk ücretinin kredisine bölünmesiyle bulunur v
 - **Yalnızca krediyi sayar.** Aşağıda anlatılan ek tutar koltuk ücreti ödemez; ek tutar alan bir kazanan, koltuk ücretini istediği kredi üzerinden öder.
 - **Asgarisi teklif sırasında değişmez.** Yönetici asgari koltuk oranını yalnızca bir turun kapanışı ile başlangıcı arasında değiştirebilir.
 
-Validatörler yalnızca koltuk oranı üzerinden teklif verir. Havuzun bir krediden kendi geliri, bir turdaki tüm borç alanlar için aynı olan ödül payı ve havuz tabanı tarafından belirlenir; dolayısıyla validatörlerin birbirini geçmesi stakerların APY'sini değiştirmez.
+Validatörler yalnızca koltuk oranı üzerinden teklif verir. Havuzun bir krediden kendi geliri, hiçbir teklifin değiştiremeyeceği ödül payı ve havuz tabanı tarafından belirlenir; dolayısıyla validatörlerin birbirini geçmesi stakerların APY'sini değiştirmez.
 
 ## Kredilerin seçilmesi
 
@@ -102,20 +102,22 @@ Validatörler yalnızca koltuk oranı üzerinden teklif verir. Havuzun bir kredi
 
 Hazine, borç alan için masterchain üzerinde bir kredi sözleşmesi oluşturur ve ona krediyi, ek tutarı ve teminatı gönderir. Bu sözleşme yalnızca stake'i ağın elector'üne iletebilir, geri isteyebilir ve sonucu hazineye döndürebilir. Borç alan krediyi hiç elinde tutmaz, bu yüzden onu başka bir yere taşıyamaz.
 
-Borç alan, tur için validatörü çalıştırır. Stake geri geldiğinde hazine krediyi kapatır. Ödül, geri gelenden kredi, ek tutar, teminat ve küçük bir geri alma ücretinin çıkarılmasıyla kalandır. Şu sırayla dağıtılır:
+Borç alan, tur için validatörü çalıştırır. Stake'ler geri geldiğinde hazine turun kredilerini birlikte kapatır; böylece borç alan, kendi stake'i döndükten dakikalar sonra ödenir. Elector turun bir kredisini henüz geri ödeyemiyorsa o turun tüm kredileri bekler (aşağıya bakın). Ödül, geri gelenden kredi, ek tutar, teminat ve küçük bir geri alma ücretinin çıkarılmasıyla kalandır. Şu sırayla dağıtılır:
 
-1. **Havuzun payı**: ödülden borç alanın ödül payının (şu an %2,745) çıkarılmasıyla kalan miktar ya da havuz tabanı, hangisi büyükse. Ödül artı teminatı aşamaz. Kurtarma sürümünden itibaren havuz tabanını yönetici belirlemez, hazine hesaplar: son iki ölçülen oranın yüksek olanındaki havuz payıdır ve bir tur tasfiye edildiğinde, en çok %25 yukarı ya da %10 aşağı olmak üzere değişir. Bundan sonra seçilen kredilerin çoğu tabanın tamamını değil, en az onda dokuzunu öder (aşağıya bakın).
+1. **Havuzun payı**: ödülden borç alanın ödül payının (şu an %2,745) çıkarılmasıyla kalan miktar ya da havuz tabanı, hangisi büyükse. Ödül artı teminatı aşamaz. Havuz tabanını yönetici belirlemez, hazine hesaplar: tasfiye edilen kredilerin kazandığı son iki oranın yüksek olanındaki havuz payıdır, ödünç verilen GRAM başınadır. Bir tur tasfiye edildiğinde, en çok %25 yukarı ya da %10 aşağı olmak üzere değişir ve yönetici onu sıfırlayabilir. Bir teklif, verildiği andaki tabanı korur. Ödülü turun en iyi getirisinin bir ceza kadar yakınında olan seçilmiş bir kredi tabanın tamamını değil, en az onda dokuzunu öder (aşağıya bakın).
 2. **Borç alan komisyonu**: şu an borç alanın ödül payının yarısı ve en az 1 GRAM; HPO alıp yakan bir burner'a gönderilir.
 3. **Koltuk ücreti**: kalandan Hipo'ya ödenir.
 4. **Kalan**: geriye ne kaldıysa, teminattan arta kalan dahil, borç alana geri gider.
 
-**Borç alana ceza kesilirse**, ağ cezayı geri verdiğinden keser; böylece ödül paylaşılmadan önce küçülür. Kurtarma sürümüne kadar havuzun payı da onunla birlikte azalır ve havuz tabanı yine de geçerlidir: cezadan sonra kalan ödülün havuza düşen payı tabanın altındaysa fark teminattan karşılanır. Ceza ödülün tamamından büyükse zarar önce teminattan karşılanır, havuz tabanı, yakım tabanı ve koltuk ücreti sonra teminattan kalandan ödenir. Zararın teminatın karşılayamadığı kısmı hazinenin açık sayacına eklenir. hGRAM'ın döviz kuru bunun yüzünden düşmez, ama zarar gerçektir: hazinenin bakiyesi, yönetici onu tamamlayıp sayacı sıfırlayana kadar eksik kalır.
+**Borç alana ceza kesilirse**, ağ cezayı geri verdiğinden keser; böylece ödül paylaşılmadan önce küçülür. Hazine, seçilen her kredinin ödülünü turdaki seçilmiş kredilerin stake edilen GRAM başına en iyi ödülüyle karşılaştırır. Bir kredinin ödülü bunun 2 GRAM artı stake edilen milyon başına 1 GRAM toleransından fazla altında kalırsa hazine farkı borç alanın teminatından tahsil eder, en çok bir ağ cezası kadar. Havuzun payı ve yakım, ceza olmasaydı ne olacaksa o kalır. Seçilmiş bir kredi en iyi ödülün tolerans kadar ya da bir ceza kadar altındaysa havuz tabanı kaldırılır, ancak böyle bir kredi yine de tabanın en az onda dokuzunu öder.
 
-**Kurtarma sürümünden itibaren, ödülü yetersiz kalan borç alan farkı öder.** Bir kredi için elector ödülü, turdaki GRAM başına en iyi getirinin, 2 GRAM artı stake edilen milyon başına 1 GRAM toleransından fazla altındaysa hazine farkı borç alanın teminatından tahsil eder, en çok bir ağ cezası kadar. Ödülü en iyi getiriye bu tolerans içinde yakın olan ya da ondan en çok bir ceza kadar geride kalan seçilmiş bir kredi için havuz tabanı kaldırılır, ancak böyle bir kredi yine de tabanın en az onda dokuzunu öder. Havuzun payı ve yakım, ceza olmasaydı ne olacaksa o kalır. Bu sürümden önce havuz ve yakım cezanın büyük kısmını üstleniyordu.
+Ceza ödülün tamamından büyükse zarar önce teminattan karşılanır, havuz tabanı, yakım tabanı ve koltuk ücreti sonra teminattan kalandan ödenir. Zararın teminatın karşılayamadığı kısmı hazinenin açık sayacına eklenir. hGRAM'ın döviz kuru bunun yüzünden düşmez, ama zarar gerçektir: hazinenin bakiyesi, yönetici onu tamamlayıp sayacı sıfırlayana kadar eksik kalır.
+
+23 Aralık 2026'ya kadar başlayan turların kredileri bu kuraldan önce verildi ve ceza tahsilatı olmadan kapatılır: havuzun payı cezayla birlikte azalır, havuz tabanının tamamı geçerli kalır ve fark teminattan karşılanır. Bunların sonuncusu 25 Aralık 2026'da kapatılır.
 
 **Borç alan seçilmezse**, elector stake'i herkesinkiyle birlikte olağan zamanda iade eder. Borç alan yine de havuz tabanını, 1 GRAM'lık yakım tabanını ve koltuk ücretini teminatından öder; bu yüzden hiçbir şey kazandırmayan bir kredi tutmak borç alana maliyet çıkarır.
 
-**Elector henüz yanıt vermediyse**, kurtarma sürümünden itibaren hazine zarar kaydetmek yerine krediyi geri koyar ve bekler. Halter ya da yönetici elector'a yeniden sorabilir ve bu mesajın ücretini öder. Yalnızca yönetici bir turdan vazgeçebilir. Bundan sonra, elector'ın hâlâ geri ödeyemediği kredi zarar olarak kapatılır.
+**Elector bir stake'i henüz geri ödeyemiyorsa**, hazine zarar kaydetmek yerine krediyi geri koyar ve bekler. Tur geri alınırken halter ya da yönetici elector'a yeniden sorabilir ve bu mesajın ücretini öder. Turun diğer kredileri, sonuncusu yanıt verene kadar ödemelerini bekler. Yalnızca yönetici bir turdan vazgeçebilir. Bundan sonra, elector'ın hâlâ geri ödeyemediği kredi zarar olarak kapatılır.
 
 ## Teklif kaybederse
 
@@ -123,7 +125,7 @@ Hiç kredi kazanmayan bir teklif, teminatının tamamını geri alır; teminat, 
 
 ## Kuralları kim belirler
 
-Yönetici (governor), asgari koltuk oranını yalnızca bir turun kapanışı ile başlangıcı arasında değiştirebilir; böylece değişiklik bir sonraki müzayededen itibaren geçerli olur. Koltuk ücretlerini alan adres her zaman değiştirilebilir. Ödül payını ve borç alan komisyonunu her zaman değiştirebilir, değişiklik yalnızca sonrasında verilen tekliflere uygulanır. Kurtarma sürümüne kadar havuz tabanı oranını yönetici belirler; asgari kredi her zaman düşürülebilir, yönetici ya da halter tarafından ise bir turun kapanışı ile başlangıcı arasında dışında yükseltilebilir. Sürümden itibaren havuz tabanının ayarı yoktur; asgari krediyi ve azami stake'i birlikte yalnızca yönetici belirler, bir turun kapanışı ile başlangıcı arasında dışında. Halter ayrıca havuzun iki yarısını boyut olarak birbirine yakın tutan sınırı da değiştirebilir.
+Yönetici (governor), asgari koltuk oranını yalnızca bir turun kapanışı ile başlangıcı arasında değiştirebilir; böylece değişiklik bir sonraki müzayededen itibaren geçerli olur. Koltuk ücretlerini alan adres her zaman değiştirilebilir. Ödül payını ve borç alan komisyonunu her zaman değiştirebilir, değişiklik yalnızca sonrasında verilen tekliflere uygulanır. Asgari krediyi ve azami stake'i birlikte yalnızca yönetici belirler, bir turun kapanışı ile başlangıcı arasında dışında. Havuz tabanının ayarı yoktur: krediler için kazanılan oranları izler ve yönetici bu oranları sıfırlayabilir. Halter havuzun iki yarısını boyut olarak birbirine yakın tutan sınırı değiştirebilir ve takılan bir geri almayı ya da kapatmayı yeniden başlatabilir.
 
 ## Katılım
 

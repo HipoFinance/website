@@ -5,7 +5,7 @@ description: "Cara validator meminjam GRAM yang di-stake di Hipo: putaran valida
 
 Hipo meminjamkan GRAM milik staker-nya kepada validator, satu putaran validasi TON dalam satu waktu. Siapa yang meminjam, dan berapa yang didapat tiap validator, ditentukan oleh lelang di kontrak treasury. Validator mana pun bisa menawar, dan tidak ada orang di Hipo yang memilih pemenangnya. Anda bisa mengikuti lelang saat ini dan pinjaman yang sedang berjalan di [halaman peminjaman](/borrowing/).
 
-Angka di halaman ini adalah pengaturan kontrak per 19 Desember 2026. Governor bisa mengubah sebagian besar darinya; halaman peminjaman selalu menampilkan angka terkini. Jika rilis pemulihan Desember 2026 mengubah suatu aturan, halaman ini menyebutkannya.
+Angka di halaman ini adalah pengaturan kontrak per 23 Desember 2026. Sebagian berubah dari putaran ke putaran, dan sebagian lain bisa diubah governor; halaman peminjaman selalu menampilkan angka terkini.
 
 ## Putaran validasi
 
@@ -20,7 +20,7 @@ Treasury menyimpan catatan terpisah untuk setiap putaran, yang melewati tahap-ta
 3. **Staked** (di-stake): stake berada di elector jaringan, dan putaran belum dimulai.
 4. **Validating** (validasi): putaran berjalan.
 5. **Held** (ditahan): putaran sudah selesai, dan jaringan masih menahan stake.
-6. **Recovering** (pemulihan): setiap pinjaman ditagih dan diselesaikan.
+6. **Recovering** (pemulihan): stake setiap pinjaman ditagih. Setelah semua jawaban masuk, pinjaman putaran itu diselesaikan bersama-sama.
 7. **Burning** (burn): putaran sudah diselesaikan. Treasury mem-burn sertifikat putaran itu dan menghapus catatannya.
 
 Pesan yang memindahkan putaran dari satu tahap ke tahap berikutnya bisa dikirim siapa saja, sehingga lelang tidak bergantung pada server milik Hipo.
@@ -38,7 +38,7 @@ Setiap putaran punya satu lelang, yang berlangsung selama putaran sebelumnya. Wa
 | Sekitar 2,3 jam sebelum | Pemilihan TON berakhir. |
 | Mulai | Putaran dimulai, dan penawaran untuk putaran berikutnya dibuka. |
 | Sekitar 18,2 jam sesudah | Putaran berakhir, dan jaringan menahan stake. |
-| Sekitar 27,3 jam sesudah | Stake kembali, dan setiap pinjaman diselesaikan. |
+| Sekitar 27,3 jam sesudah | Stake kembali, dan pinjaman putaran itu diselesaikan bersama-sama. |
 
 **Penutupan lunak.** Penawaran yang masuk dalam 15 menit terakhir sebelum penutupan memundurkan penutupan menjadi 15 menit setelah penawaran itu, tetapi tidak pernah melewati waktu pinjaman dipilih. Jika sebuah putaran belum punya penawaran, penawaran pertama diterima sampai waktu itu.
 
@@ -66,11 +66,11 @@ Treasury menolak penawaran jika:
 - tarif kursinya di bawah tarif kursi minimum, saat ini 50 GRAM per sejuta GRAM yang dipinjamkan;
 - tarif kursinya 3.906,25 GRAM per sejuta atau lebih (biaya kursi sebuah pinjaman harus kurang dari 1/256 pinjaman);
 - pinjamannya kurang dari 700.000 GRAM;
-- pinjaman ditambah jaminan lebih dari batas atas stake, atau kurang dari stake minimum jaringan (sekitar 300.001 GRAM). Batas atasnya adalah 4,5 kali pinjaman minimum (saat ini 3.150.000 GRAM). Mulai rilis pemulihan, batas atas adalah yang terkecil dari angka itu, stake maksimum jaringan, dan stake maksimum yang dapat ditetapkan governor;
+- pinjaman ditambah jaminan lebih dari batas atas stake, atau kurang dari stake minimum jaringan (sekitar 300.001 GRAM). Batas atasnya adalah yang terkecil dari 4,5 kali pinjaman minimum, stake maksimum jaringan, dan stake maksimum yang ditetapkan governor: saat ini 3.000.000 GRAM;
 - jaminannya tidak menutup batas bawah pool, batas bawah burn sebesar 1 GRAM, biaya kursi, dan denda terbesar yang bisa dikenakan jaringan (saat ini 101 GRAM);
 - treasury sedang dihentikan.
 
-Misalnya, penawaran untuk pinjaman 900.000 GRAM dengan biaya kursi 46,8 GRAM memerlukan jaminan minimal 513 + 1 + 46,8 + 101 = 661,8 GRAM. Angka 513 adalah batas bawah pool dalam contoh ini: 570 GRAM per sejuta pada 900.000 GRAM. Mulai rilis pemulihan, batas bawah mengikuti tingkat imbalan pinjaman yang sudah diselesaikan, sehingga angkanya berubah dari putaran ke putaran.
+Misalnya, penawaran untuk pinjaman 900.000 GRAM dengan biaya kursi 46,8 GRAM memerlukan jaminan minimal 555,4521 + 1 + 46,8 + 101 = 704,2521 GRAM. Angka 555,4521 adalah batas bawah pool: 617,169 GRAM per sejuta pada 900.000 GRAM, dibulatkan ke atas. Batas bawah mengikuti tingkat imbalan pinjaman terbaru, sehingga angkanya berubah dari putaran ke putaran.
 
 ## Tarif kursi
 
@@ -82,7 +82,7 @@ Tarif kursi adalah biaya kursi sebuah penawaran dibagi pinjamannya, ditulis dala
 - **Hanya menghitung pinjaman.** Top-up, yang dijelaskan di bawah, tidak membayar biaya kursi, jadi pemenang yang mendapat top-up membayar biaya kursinya atas pinjaman yang ia minta.
 - **Minimumnya tidak berubah selama penawaran.** Governor hanya bisa mengubah tarif kursi minimum di antara penutupan dan awal sebuah putaran.
 
-Validator hanya menawar pada tarif kursi. Pendapatan pool sendiri dari sebuah pinjaman ditentukan oleh porsi imbalan dan batas bawah pool, yang sama untuk semua peminjam dalam satu putaran, jadi ketika validator saling mengungguli, APY staker tidak berubah.
+Validator hanya menawar pada tarif kursi. Pendapatan pool sendiri dari sebuah pinjaman ditentukan oleh porsi imbalan dan batas bawah pool, yang tidak bisa diubah oleh tawaran mana pun, jadi ketika validator saling mengungguli, APY staker tidak berubah.
 
 ## Cara pinjaman dipilih
 
@@ -102,20 +102,22 @@ Validator hanya menawar pada tarif kursi. Pendapatan pool sendiri dari sebuah pi
 
 Treasury membuat kontrak pinjaman untuk peminjam di masterchain dan mengirimkan pinjaman, top-up, dan jaminan ke sana. Kontrak itu hanya bisa meneruskan stake ke elector jaringan, memintanya kembali, dan mengembalikan hasilnya ke treasury. Peminjam tidak pernah memegang pinjaman itu, sehingga tidak bisa memindahkannya ke tempat lain.
 
-Peminjam menjalankan validator untuk putaran itu. Ketika stake kembali, treasury menyelesaikan pinjaman. Imbalannya adalah yang kembali dikurangi pinjaman, top-up, jaminan, dan biaya pemulihan yang kecil. Imbalan dibayarkan dengan urutan ini:
+Peminjam menjalankan validator untuk putaran itu. Ketika stake kembali, treasury menyelesaikan pinjaman putaran itu bersama-sama, sehingga peminjam dibayar beberapa menit setelah stake-nya sendiri kembali. Jika elector belum bisa membayar kembali satu pinjaman dalam putaran itu, setiap pinjaman putaran itu menunggu (lihat di bawah). Imbalannya adalah yang kembali dikurangi pinjaman, top-up, jaminan, dan biaya pemulihan yang kecil. Imbalan dibayarkan dengan urutan ini:
 
-1. **Bagian pool**: imbalan dikurangi porsi imbalan peminjam (saat ini 2,745%), atau batas bawah pool jika lebih besar. Dibatasi sebesar imbalan ditambah jaminan. Mulai rilis pemulihan, batas bawah pool dihitung oleh treasury, tidak ditetapkan governor: yaitu bagian pool dari yang lebih tinggi di antara dua tingkat terukur terakhir, dan bergerak saat putaran diselesaikan, paling banyak naik 25% atau turun 10%. Sejak itu, sebagian besar pinjaman terpilih membayar paling sedikit sembilan persepuluh dari batas bawah, bukan seluruhnya (lihat di bawah).
+1. **Bagian pool**: imbalan dikurangi porsi imbalan peminjam (saat ini 2,745%), atau batas bawah pool jika lebih besar. Dibatasi sebesar imbalan ditambah jaminan. Batas bawah pool dihitung oleh treasury, tidak ditetapkan governor: yaitu bagian pool dari yang lebih tinggi di antara dua tingkat imbalan terakhir yang diperoleh pinjaman yang sudah diselesaikan, per GRAM yang dipinjamkan. Nilainya bergerak saat putaran diselesaikan, paling banyak naik 25% atau turun 10%, dan governor dapat mengaturnya ulang. Penawaran mempertahankan batas bawah saat penawaran itu dibuat. Pinjaman terpilih yang imbalannya dalam jarak satu denda dari hasil terbaik putaran itu membayar paling sedikit sembilan persepuluh dari batas bawah, bukan seluruhnya (lihat di bawah).
 2. **Biaya peminjam**: saat ini setengah dari porsi imbalan peminjam, dan paling sedikit 1 GRAM, dikirim ke burner yang membeli HPO lalu mem-burn-nya.
 3. **Biaya kursi**: dibayarkan kepada Hipo, dari sisanya.
 4. **Sisanya**: apa pun yang tersisa, termasuk sisa jaminan, kembali kepada peminjam.
 
-**Jika peminjam didenda**, jaringan menahan denda dari yang dikembalikannya, sehingga imbalan menjadi lebih kecil sebelum dibagi. Sampai rilis pemulihan, porsi pool ikut menyusut, dan batas bawah pool tetap berlaku: jika porsi pool dari imbalan yang tersisa setelah denda di bawah batas bawah itu, selisihnya diambil dari jaminan. Jika denda lebih besar dari seluruh imbalan, kerugian diambil dari jaminan lebih dulu, lalu batas bawah pool, batas bawah burn, dan biaya kursi dibayar dari sisa jaminan itu. Bagian kerugian yang tidak bisa ditutup jaminan ditambahkan ke penghitung defisit treasury. Nilai tukar hGRAM tidak turun karenanya, tetapi kerugiannya nyata: saldo treasury tetap kurang sampai governor mengisinya kembali dan mengosongkan penghitung.
+**Jika peminjam didenda**, jaringan menahan denda dari yang dikembalikannya, sehingga imbalan menjadi lebih kecil sebelum dibagi. Treasury membandingkan imbalan setiap pinjaman terpilih dengan imbalan terbaik per GRAM yang di-stake di antara pinjaman terpilih putaran itu. Jika imbalan sebuah pinjaman kurang dari itu melebihi toleransi 2 GRAM ditambah 1 GRAM per sejuta yang di-stake, treasury membebankan selisihnya ke jaminan peminjam, paling banyak sebesar satu denda jaringan. Bagian pool dan burn lalu tetap seperti tanpa denda. Batas bawah pool dibebaskan untuk pinjaman terpilih yang kekurangannya tidak lebih dari toleransi atau satu denda, tetapi pinjaman seperti itu tetap membayar paling sedikit sembilan persepuluh dari batas bawah.
 
-**Mulai rilis pemulihan, peminjam yang imbalannya kurang membayar selisihnya.** Jika imbalan elector untuk sebuah pinjaman lebih rendah dari hasil terbaik per GRAM dalam putaran itu, melebihi toleransi 2 GRAM ditambah 1 GRAM per sejuta yang di-stake, treasury membebankan selisihnya ke jaminan peminjam, paling banyak sebesar satu denda jaringan. Batas bawah pool dibebaskan untuk pinjaman terpilih yang imbalannya masih dalam toleransi itu dari hasil terbaik, atau kurang darinya tidak lebih dari satu denda, tetapi pinjaman seperti itu tetap membayar paling sedikit sembilan persepuluh dari batas bawah. Bagian pool dan burn tetap seperti tanpa denda. Sebelum rilis ini, pool dan burn menanggung sebagian besar denda.
+Jika denda lebih besar dari seluruh imbalan, kerugian diambil dari jaminan lebih dulu, lalu batas bawah pool, batas bawah burn, dan biaya kursi dibayar dari sisa jaminan itu. Bagian kerugian yang tidak bisa ditutup jaminan ditambahkan ke penghitung defisit treasury. Nilai tukar hGRAM tidak turun karenanya, tetapi kerugiannya nyata: saldo treasury tetap kurang sampai governor mengisinya kembali dan mengosongkan penghitung.
+
+Pinjaman dari putaran yang dimulai hingga 23 Desember 2026 dibuat sebelum aturan ini dan diselesaikan tanpa biaya denda: porsi pool menyusut bersama denda, dan batas bawah pool penuh tetap berlaku, dengan selisih apa pun diambil dari jaminan. Yang terakhir di antaranya diselesaikan pada 25 Desember 2026.
 
 **Jika peminjam tidak terpilih**, elector mengembalikan stake bersama stake yang lain, pada waktu yang biasa. Peminjam tetap membayar batas bawah pool, batas bawah burn 1 GRAM, dan biaya kursi dari jaminannya, sehingga menahan pinjaman yang tidak menghasilkan apa pun merugikan peminjam.
 
-**Jika elector belum menjawab**, mulai rilis pemulihan treasury mengembalikan pinjaman ke antrean dan menunggu, alih-alih mencatat kerugian. Halter atau governor kemudian dapat meminta elector lagi, dan membayar pesan itu. Hanya governor yang dapat menyerah pada sebuah putaran. Setelah itu, pinjaman yang masih tak dapat dibayar kembali oleh elector diselesaikan sebagai kerugian.
+**Jika elector belum bisa membayar kembali sebuah stake**, treasury mengembalikan pinjaman ke antrean dan menunggu, alih-alih mencatat kerugian. Selama putaran dalam pemulihan, halter atau governor dapat meminta elector lagi, dan membayar pesan itu. Pinjaman lain dalam putaran itu menunggu pembayarannya sampai yang terakhir menjawab. Hanya governor yang dapat menyerah pada sebuah putaran. Setelah itu, pinjaman yang masih tak dapat dibayar kembali oleh elector diselesaikan sebagai kerugian.
 
 ## Jika penawaran kalah
 
@@ -123,7 +125,7 @@ Penawaran yang tidak mendapat pinjaman menerima seluruh jaminannya kembali, diki
 
 ## Siapa yang menetapkan aturan
 
-Governor dapat mengubah tarif kursi minimum hanya di antara penutupan dan awal sebuah putaran, sehingga perubahan berlaku mulai lelang berikutnya. Alamat yang menerima biaya kursi dapat diubah kapan saja. Governor dapat mengubah porsi imbalan dan biaya peminjam kapan saja, dan perubahan hanya berlaku untuk penawaran yang dibuat sesudahnya. Sampai rilis pemulihan, governor menetapkan tingkat batas bawah pool, dan pinjaman minimum dapat diturunkan kapan saja serta dinaikkan oleh governor atau halter kecuali di antara penutupan dan awal sebuah putaran. Mulai rilis itu, batas bawah pool tidak punya pengaturan, dan hanya governor yang menetapkan pinjaman minimum dan stake maksimum bersama-sama, kecuali di antara penutupan dan awal sebuah putaran. Halter juga dapat mengubah batas yang menjaga kedua bagian pool tetap berukuran dekat.
+Governor dapat mengubah tarif kursi minimum hanya di antara penutupan dan awal sebuah putaran, sehingga perubahan berlaku mulai lelang berikutnya. Alamat yang menerima biaya kursi dapat diubah kapan saja. Governor dapat mengubah porsi imbalan dan biaya peminjam kapan saja, dan perubahan hanya berlaku untuk penawaran yang dibuat sesudahnya. Hanya governor yang menetapkan pinjaman minimum dan stake maksimum, bersama-sama dan kecuali di antara penutupan dan awal sebuah putaran. Batas bawah pool tidak punya pengaturan: nilainya mengikuti tingkat imbalan pinjaman, dan governor dapat mengatur ulang tingkat itu. Halter dapat mengubah batas yang menjaga kedua bagian pool tetap berukuran dekat, dan dapat memulai ulang pemulihan atau penyelesaian yang macet.
 
 ## Ikut serta
 
