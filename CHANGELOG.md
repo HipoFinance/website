@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-23: The app switches to the backup read endpoint after one failed read
+
+- Users, some on a VPN, reported "Unable to access blockchain" in the Mini App. The v4 gateway's log had no 429 in about 40 hours and Cloudflare showed about a dozen blocks a day, so the rate limit was not raised: the failing requests did not reach the gateway. What made the failure visible was the app: it showed the error after one failed read cycle (30 tries a second apart) and moved to mainnet-v4.tonhubapi.com only after three.
+- `Model.ts`: on the primary, the first call of a cycle (`/block/latest`) gets 3 tries, a failed cycle fails over at once, and the error shows only when the fallback fails too or an endpoint is forced. The failure counter and its threshold are gone. Measured locally with the primary refused: fallback data at 6.9 s with no error and 3 failed requests, against the error at 35.5 s, data at 55.1 s and 171 failed requests before; with both endpoints blocked the error still shows at 35.4 s.
+- A single blip on the primary now moves a visitor to the fallback until the 60 s probe brings them back. Accepted: the fallback was always the answer to a failing primary, only later.
+- A read whose client was replaced while it ran (a failover, or the probe's switch back) now drops its result and its failure, so it can no longer swap a healthy endpoint away or flash the error; found by the code review. `retry()` no longer logs a warning on a first try that succeeds.
+- Comments corrected: the gateway allows 90 r/m per IP (burst 60), not 120. `specs/ton-v4-read-endpoint.md` carries a note that its threshold is gone.
+- Money-audited twice (one run to prove it correct, one to make it lose money): no confirmed failing case. Left open, older behaviour that failover now reaches sooner: `watchForSent` and `waitForCompletion` keep the client they started with while `readHeadSeqno` follows the current endpoint, so a swap during a send can end in a timeout for a transaction that landed; and after a swap the fallback's first block is accepted even when older, so figures can step back a few blocks (worst case a refused burn or a rolled-back instant unstake, gas only).
+
 ## 2026-12-23: Borrowing docs and /borrowing/ after the recovery release went live
 
 - The treasury's recovery release (code `4a3e7b3b…`) went live at 08:50 UTC, and the governor set the loan limits at 09:32. The auctions page, the validators page, the glossary's "Slashing penalty" entry, the /borrowing/ copy and `public/llms.txt` described its rules as "from the recovery release" beside the old ones; they now state the live rules in the present tense, in all 11 languages (llms.txt is English only).

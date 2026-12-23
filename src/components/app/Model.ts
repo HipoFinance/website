@@ -220,8 +220,8 @@ const retryHipoGaugeDelay = 5 * 1000
 const retryWalletRewardsDelay = 5 * 1000
 // 10s, not the 30s this was until 2026-09-03: balances and the rate felt stale, and a multisig
 // order in particular lands whenever its last signature does, with no waitForCompletion watching
-// for it. Not lower, for two reasons. The gateway allows 120 r/m per IP (rate=120r/m in the nginx
-// repo's nginx.conf) and each tick fans out ~5-6 reads, which limit_req counts before the cache —
+// for it. Not lower, for two reasons. The gateway allows 90 r/m per IP (rate=90r/m in the nginx
+// repo's nginx.conf, burst 60) and each tick fans out ~5-6 reads, which limit_req counts before the cache —
 // so 10s is ~36 r/m and survives a second tab, where 5s would put two tabs over the limit and fail
 // them over to the public endpoint. Block time is not the constraint — TON produces blocks in about
 // 400ms, far below any poll we would run (hence waitForCompletionDelay below) — but /block/latest
@@ -255,7 +255,7 @@ const retryAttempts = 30
 const waitForCompletionDelay = 1000
 // How often send() looks for its own transaction on chain while the wallet has not answered yet.
 // Slower than waitForCompletionDelay: this runs for every request, mostly in parallel with a
-// wallet reply that arrives first anyway, and the gateway allows 120 reads a minute per IP.
+// wallet reply that arrives first anyway, and the gateway allows 90 reads a minute per IP.
 const watchForSentDelay = 5 * 1000
 const txValidUntil = 5 * 60
 // What guardSession resolves with when send()'s chain watch finds the transaction before the wallet answers.
@@ -280,7 +280,11 @@ const fallbackEndpoint = 'https://mainnet-v4.tonhubapi.com'
 const forcedEndpoint = import.meta.env.PUBLIC_TON_V4_ENDPOINT as string | undefined
 
 const tonClientTimeout = 5 * 1000
-const endpointFailureThreshold = 3
+// How many tries the first read of a cycle, GET /block/latest, gets on the primary before the app fails over.
+// Few, so that a visitor whose network cannot reach v4.hipo.finance (a VPN, a carrier, Cloudflare's checks)
+// moves to the fallback within about 20 seconds, not after the 30 tries every other read gets. Until 2026-12-23
+// the swap waited for three whole failed cycles, 1.5 minutes at best, with the error shown from the first.
+const primaryLastBlockAttempts = 3
 const endpointProbeDelay = 60 * 1000
 
 // A desynced liteserver keeps answering 200 with an old block, which no amount of retrying fixes,
@@ -821,7 +825,6 @@ export class Model {
   // Endpoint state is deliberately not observable — nothing renders it — and in-memory only, so a
   // fresh page load always starts on the primary.
   tonEndpoint = ''
-  tonEndpointFailures = 0
   timeoutEndpointProbe?: ReturnType<typeof setTimeout>
   timeoutReadLastBlock?: ReturnType<typeof setTimeout>
   timeoutErrorMessage?: ReturnType<typeof setTimeout>
@@ -2923,18 +2926,8 @@ export class Model {
       return
     }
     this.tonEndpoint = endpoint
-    this.tonEndpointFailures = 0
     this.lastBlock = 0
     this.setTonClient(endpoint)
-  }
-
-  // Called after retry() has already exhausted its attempts, so only whole failed read cycles
-  // count, and only consecutive ones — every successful read zeroes the counter.
-  countTonEndpointFailure = () => {
-    this.tonEndpointFailures += 1
-    if (this.tonEndpointFailures >= endpointFailureThreshold) {
-      this.failOverTonEndpoint()
-    }
   }
 
   // Returns whether it swapped, so a caller mid-read can abandon its cycle: the swap has already
@@ -3021,14 +3014,22 @@ export class Model {
 
     try {
       this.beginRequest()
-      const lastBlockInfo = await retry(() => tonClient.getLastBlock())
+      const canFailOver = forcedEndpoint == null && this.tonEndpoint === primaryEndpoint
+      const lastBlockInfo = await retry(
+        () => tonClient.getLastBlock(),
+        canFailOver ? primaryLastBlockAttempts : retryAttempts,
+      )
+      // The endpoint was swapped while this read was in flight: the read the swap started owns the cycle and
+      // the timer. Going on would let this read's block, or its failure, speak for the other endpoint.
+      if (tonClient !== this.tonClient) {
+        return
+      }
       // Up but stale is the failure an HTTP status can't show, and retrying never clears it, so it
-      // swaps at once instead of waiting out the threshold. Nothing to do if the swap is refused
+      // swaps at once. Nothing to do if the swap is refused
       // (already on the fallback, or overridden): a stale block still reads correctly.
       if (isStaleBlock(lastBlockInfo.now) && this.failOverTonEndpoint()) {
         return
       }
-      this.tonEndpointFailures = 0
       const lastBlock = lastBlockInfo.last.seqno
       if (lastBlock < this.lastBlock) {
         throw new Error('older block')
@@ -3105,7 +3106,7 @@ export class Model {
 
       // The wallet changed while this read was in flight. Its wallet fields belong to the old address,
       // and walletAddress would stick (later reads reuse it); the read setAddress started replaces it.
-      if (!sameAddress(address, this.address)) {
+      if (!sameAddress(address, this.address) || tonClient !== this.tonClient) {
         return
       }
       runInAction(() => {
@@ -3126,7 +3127,15 @@ export class Model {
       })
       signalAppReady()
     } catch {
-      if (!sameAddress(address, this.address)) {
+      // A read of a replaced client, or of the old address: the read that replaced it owns the timer, and this
+      // failure says nothing about the endpoint now in use.
+      if (!sameAddress(address, this.address) || tonClient !== this.tonClient) {
+        return
+      }
+      // On the primary, the first failed cycle fails over, and the swap has already restarted the read on the
+      // fallback, which owns the timer. The visitor is told only when the fallback fails too, or when failover
+      // is off (a forced endpoint).
+      if (this.failOverTonEndpoint()) {
         return
       }
       // /hpo/ and /defi/ show nothing read from the chain, so a read that fails there (one already in
@@ -3137,8 +3146,6 @@ export class Model {
       }
       clearTimeout(this.timeoutReadLastBlock)
       this.timeoutReadLastBlock = setTimeout(() => void this.readLastBlock(), retryDelay)
-      // Last, so that a failover's restarted read owns the timer, not this retry.
-      this.countTonEndpointFailure()
     } finally {
       this.endRequest()
     }
@@ -4056,10 +4063,11 @@ function sleep(ms: number) {
 }
 
 function retry<T>(fn: () => Promise<T>, retries = retryAttempts): Promise<T> {
+  const attempts = retries
   return new Promise(function (resolve, reject) {
     let err: Error | undefined
     const attempt = () => {
-      if (retries < retryAttempts) {
+      if (retries < attempts) {
         console.warn('retry', retries)
       }
       if (retries <= 0) {

@@ -1,5 +1,11 @@
 # Self-hosted TON v4 read endpoint with public fallback
 
+> **Changed 2026-12-23.** The failure threshold below (3 consecutive failed read cycles) is gone: on the
+> primary, `/block/latest` gets 3 tries and the first failed cycle fails over, and "Unable to access
+> blockchain" shows only when the fallback fails too. A read whose client was replaced mid-flight is
+> dropped. See CHANGELOG.md, 2026-12-23, "The app switches to the backup read endpoint after one failed
+> read". The rest of this spec stands as written.
+
 ## Summary
 
 Every read the dApp makes (last block, treasury state, wallet balances, fee estimates, unstake
