@@ -19,7 +19,7 @@ Istilah-istilah yang dipakai di seluruh dokumen, aplikasi, dan FAQ Hipo, masing-
 - **HPO** — token tata kelola dan bagi hasil milik Hipo — lihat [HPO](/docs/hipo-tokens/hipo-governance-token-hpo/).
 - **Jetton** — standar token fungible milik TON (TEP-74); hGRAM dan HPO keduanya adalah jetton.
 - **Liquid staking** — staking yang menerbitkan token yang dapat dipindahtangankan sebagai wakil posisi yang di-stake, sehingga tetap dapat dipakai selagi menghasilkan — lihat [Liquid staking](/docs/introduction/liquid-staking/).
-- **Penalti slashing** — penalti yang bisa dikenakan pada validator karena gagal menjalankan putarannya; penalti diambil dari jaminan validator, bukan dari GRAM yang di-stake; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+- **Penalti slashing** — penalti yang bisa dikenakan pada validator karena gagal menjalankan putarannya; jaringan menahan penalti dari stake yang dikembalikannya, jaminan validator menutup batas bawah pool, dan mulai rilis pemulihan Desember 2026 jaminan juga dikenai bila imbalan pinjaman kurang dari hasil terbaik putaran itu, hingga satu penalti jaringan; lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
 - **TGE / ILO** — token generation event HPO, yang digelar pada 25 November 2024 sebagai Initial Liquidity Offering: peluncuran langsung di sebuah DEX, tanpa private round.
 - **Treasury** — smart contract utama Hipo: menyimpan GRAM yang disetor dan meminjamkannya kepada peminjam — lihat [Kontrak & Audit](/docs/contracts-and-audits/).
 - **TVL** — total value locked: GRAM yang di-stake melalui Hipo — lihat angka terkini di [halaman Statistik](/stats/).

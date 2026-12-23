@@ -582,7 +582,7 @@ const BorrowersPage = observer(({ model }: Props) => {
     // One auction at a time, and where it is in its cycle. Each round has one auction, held during the round
     // before it:
     //   bidding  - from the previous round's start, new bids until the close; the countdown runs to the close
-    //   frozen   - from the close until the loans are chosen, a borrower may only shrink its bid
+    //   frozen   - from the close until the loans are chosen, the treasury takes no bid and no change
     //   choosing - the treasury is choosing the loans (the round is distributing)
     //   decided  - the loans are chosen and the round has not started; when it starts, the next auction opens
     //   started  - a decided round that has started with no next auction yet (not expected; shown plainly)

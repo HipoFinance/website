@@ -992,7 +992,7 @@
     "reviewed": false
   },
   "borrowers.auction.closed": {
-    "sourceHash": "4693c9cd22fcfcd2b7e8a1c65999e01d6829bdd5",
+    "sourceHash": "a33692ffa3551e491bab992efa91be0047d12990",
     "reviewed": false
   },
   "borrowers.auction.closesIn": {
@@ -1064,7 +1064,7 @@
     "reviewed": false
   },
   "borrowers.auction.rateNote": {
-    "sourceHash": "bb29132bb605543d4cc52692cfd1fa852c8336f0",
+    "sourceHash": "35988ce45f3336b05edc986889acb228cef7fb52",
     "reviewed": false
   },
   "borrowers.auction.requestedOf": {
@@ -1216,7 +1216,7 @@
     "reviewed": false
   },
   "borrowers.faq.close.a": {
-    "sourceHash": "625ca655ee983fb086297e4a6ecac9899e853227",
+    "sourceHash": "f5d3e6518745b562727b413ac90ec877d02a7a5e",
     "reviewed": false
   },
   "borrowers.faq.close.q": {
@@ -1228,7 +1228,7 @@
     "reviewed": false
   },
   "borrowers.faq.fine.a": {
-    "sourceHash": "9ac9b38f81c58113b921bebdd3e4893e34770bc0",
+    "sourceHash": "86c625a10a40197465b553c7914f0c5a0a00eb76",
     "reviewed": false
   },
   "borrowers.faq.fine.q": {
@@ -1240,7 +1240,7 @@
     "reviewed": false
   },
   "borrowers.faq.rank.a": {
-    "sourceHash": "352e141ecf8a957c96775c35b2d202a0608b0fae",
+    "sourceHash": "a5c663fe3451ea31db0863a2b113548da1ea7ce1",
     "reviewed": false
   },
   "borrowers.faq.rank.q": {
@@ -1268,7 +1268,7 @@
     "reviewed": false
   },
   "borrowers.faq.topUp.a": {
-    "sourceHash": "e83cbf6692feee9c937df197e6abb2be039b27dd",
+    "sourceHash": "82f61546e232bddc3cb364b08defc73eb67e9f3a",
     "reviewed": false
   },
   "borrowers.faq.topUp.q": {
@@ -1388,7 +1388,7 @@
     "reviewed": false
   },
   "borrowers.rewards.step1.text": {
-    "sourceHash": "9218a0acd534d430f878b1ff4c0cd63fb2d0622e",
+    "sourceHash": "52348070a068428e5357b31c47aba98a540ad031",
     "reviewed": false
   },
   "borrowers.rewards.step1.title": {
@@ -1500,11 +1500,11 @@
     "reviewed": false
   },
   "borrowers.terms.close": {
-    "sourceHash": "6e20d3fa8b0fec306623d97e55d288706e71b695",
+    "sourceHash": "7575ca106e0c679c15fa264584865d03a3424837",
     "reviewed": false
   },
   "borrowers.terms.collateral": {
-    "sourceHash": "8cf9f31be07baaa565befbf9d53c6614ecfaf88e",
+    "sourceHash": "cb9bd54bb310caca31eaca076b08de3c4d4f5322",
     "reviewed": false
   },
   "borrowers.terms.deficitText": {
@@ -1512,7 +1512,7 @@
     "reviewed": false
   },
   "borrowers.terms.loan": {
-    "sourceHash": "9ef205581a2893f542e8ec0f3840ec0912cb8d7b",
+    "sourceHash": "f359f9a5c056731254de74d00b29d8778eefbfa7",
     "reviewed": false
   },
   "borrowers.terms.minSeatRateText": {
@@ -1528,11 +1528,11 @@
     "reviewed": false
   },
   "borrowers.terms.seatRate": {
-    "sourceHash": "bc644b2c59948a8268013e08210a9e5c3425fc01",
+    "sourceHash": "fe4b82451ec718acda827b425182b8f16618f0e9",
     "reviewed": false
   },
   "borrowers.terms.topUp": {
-    "sourceHash": "2a76b21b5cbeebb93c6bfed5ffb66029477b48a2",
+    "sourceHash": "fd427235fe0d5de6693369bcda049533a7a5092f",
     "reviewed": false
   },
   "borrowers.title": {
@@ -5016,7 +5016,7 @@
     "reviewed": false
   },
   "docs/glossary.md": {
-    "sourceHash": "bebaddd62f754d493c09a4357142f3c5acbdd6b1",
+    "sourceHash": "66b53a67267ef8742dc001be14b87aaf0a75ecea",
     "reviewed": false
   },
   "docs/hipo-ambassadors-program.md": {
@@ -5100,7 +5100,7 @@
     "reviewed": false
   },
   "docs/introduction/how-does-hipo-work/validators.md": {
-    "sourceHash": "bce0f29a3fdfb73152c13f5b501c109f4b628721",
+    "sourceHash": "6caa94e67614302df40bbf44d63b0c9e5d983918",
     "reviewed": false
   },
   "docs/introduction/liquid-staking.md": {

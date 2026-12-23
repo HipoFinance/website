@@ -19,7 +19,7 @@ Die Begriffe, die in den Hipo Docs, in der App und im FAQ vorkommen — jeweils 
 - **HPO** — der Governance- und Gewinnbeteiligungs-Token von Hipo — siehe [HPO](/docs/hipo-tokens/hipo-governance-token-hpo/).
 - **Jetton** — der Standard für fungible Token auf TON (TEP-74); hGRAM und HPO sind beide Jettons.
 - **Liquid Staking** — Staking, bei dem ein übertragbarer Token für die gestakte Position ausgegeben wird, sodass sie nutzbar bleibt, während sie Rewards erwirtschaftet — siehe [Liquid Staking](/docs/introduction/liquid-staking/).
-- **Slashing-Strafe** — die Strafe, die ein Validator erhalten kann, wenn er seine Runde nicht erfüllt; sie wird aus den Sicherheiten des Validators genommen, nicht aus dem gestakten GRAM; siehe [Validatoren & Marktplatz](/docs/introduction/how-does-hipo-work/validators/).
+- **Slashing-Strafe** — die Strafe, die ein Validator erhalten kann, wenn er seine Runde nicht erfüllt; das Netzwerk behält sie von dem ein, was es zurückgibt, die Sicherheiten des Validators decken die Pool-Untergrenze, und ab der Recovery-Version vom Dezember 2026 werden sie auch belastet, wenn der Reward des Kredits hinter der besten Rendite der Runde zurückbleibt, bis zu einer Netzwerkstrafe; siehe [Validatoren & Marktplatz](/docs/introduction/how-does-hipo-work/validators/).
 - **TGE / ILO** — das Token Generation Event von HPO am 25. November 2024, durchgeführt als Initial Liquidity Offering: ein Start direkt auf einer DEX, ohne Privatrunde.
 - **Treasury** — der wichtigste Smart Contract von Hipo: Er hält das eingezahlte GRAM und verleiht es an Kreditnehmer — siehe [Smart Contracts & Audits](/docs/contracts-and-audits/).
 - **TVL** — Total Value Locked: das über Hipo gestakte GRAM — den aktuellen Wert finden Sie auf der [Stats-Seite](/stats/).

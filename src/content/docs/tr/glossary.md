@@ -19,7 +19,7 @@ Hipo dokümanlarında, uygulamasında ve SSS'de kullanılan terimler; her biri, 
 - **HPO** — Hipo'nun yönetişim ve kâr paylaşımı tokeni — bkz. [HPO](/docs/hipo-tokens/hipo-governance-token-hpo/).
 - **Jetton** — TON'un değiştirilebilir token standardı (TEP-74); hGRAM ve HPO'nun ikisi de birer jettondur.
 - **Likit staking** — stake edilen pozisyonu temsil eden, devredilebilir bir token veren staking türü; böylece kazanç sağlarken de kullanılabilir kalır — bkz. [Likit Staking](/docs/introduction/liquid-staking/).
-- **Slashing cezası** — bir validatörün turunu başaramadığında maruz kalabileceği ceza; stake edilmiş GRAM'dan değil, validatörün teminatından kesilir — bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
+- **Slashing cezası** — bir validatörün turunu başaramadığında maruz kalabileceği ceza; ağ onu geri verdiği stake'ten alıkoyar, validatörün teminatı havuz tabanını karşılar ve Aralık 2026 kurtarma sürümünden itibaren kredinin ödülü turun en iyi getirisinin altında kalırsa teminattan da tahsil edilir, en fazla bir ağ cezası kadar — bkz. [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/).
 - **TGE / ILO** — HPO'nun token oluşturma etkinliği; 25 Kasım 2024'te bir İlk Likidite Arzı (ILO) olarak gerçekleşti: özel bir tur olmadan doğrudan bir DEX'te lansman.
 - **Treasury** — Hipo'nun ana akıllı sözleşmesi (hazine): yatırılan GRAM'ı tutar ve borç alanlara ödünç verir — bkz. [Sözleşmeler ve Denetimler](/docs/contracts-and-audits/).
 - **TVL** — toplam kilitli değer: Hipo aracılığıyla stake edilmiş GRAM — canlı rakamı [İstatistikler sayfasında](/stats/) görün.

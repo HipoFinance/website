@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-23: /borrowing/ and the validator docs follow the live auction rules
+
+- /borrowing/ copy, in all 11 languages: the seat rate is read over the loan alone and the top-up pays no seat fee (auction note, ranking and top-up answers, seat rate and top-up terms); after the close the treasury takes no bid and no change, except a first bid while the round has none (it used to say a borrower may shrink its bid); the first bid that does not fit gets what is left if that is at least the minimum loan, and the bids below it are refunded (it used to say such a bid is skipped and a loan is lent whole); a fine is kept out of the returned stake, so the reward shrinks before the split, with the pool floor covered by the collateral until the December 2026 recovery release and, from it, the gap to the round's best yield charged to the collateral, up to one network fine, when an elected loan falls short by more than a small tolerance (it used to say the fine comes out of the collateral first). The collateral term now says it covers the pool floor, the fees and any loss the reward cannot, not that losses come out of it first.
+- The validators page and the glossary's "Slashing penalty" entry say the same about fines, and the validators page says the governor sets the pool floor only until the recovery release.
+- Facts taken from the auctions page, which was checked against the contract on 12-19 and 12-22, and this copy was checked again against the live code (e216cc1) and the release (HEAD); that check tightened four sentences before the push. The treasury still runs bd1bec3c; the recovery release is planned for today, so the text gives both rules where they differ. Closes the items left open on 12-19.
+
 ## 2026-12-23: /borrowing/ shows the seat rate over the loan alone
 
 - The seat rate column read seat fee / (loan + top-up), from before the December bundle, when the treasury scaled a loan's seat fee with its top-up. Since 2026-12-16 the top-up pays no seat fee, so every loan with a top-up showed less than its bid: in round 1798000392, 54.00 showed as 49.57 and 52.60 as 48.28, below the 50 minimum. `rateBase` in `borrowers.ts` is now the loan, and a new `lent` (loan + top-up) feeds the Lent column and the GRAM-lent tie-break.
