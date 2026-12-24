@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-24: The quick switch to the backup read endpoint is undone
+
+- `Model.ts` and `specs/ton-v4-read-endpoint.md` are back to their state before 9c4ae80 (byte-identical to f26377b): the app again stays on v4.hipo.finance until three read cycles in a row have failed.
+- Why: mainnet-v4.tonhubapi.com now answers only its block routes. Account reads, get-methods and config get 403 `{"error":"forbidden"}`, from the dev machine, from hf-back and from a browser. A switch to it gives the app no figures, so the quick switch turned one short failure on the primary into about a minute of no figures and then the error, and gave the users who cannot reach the primary nothing either.
+- Correction to the entry below: its "fallback data at 6.9 s" and the 6.3 s figure counted any 200 from tonhub, which were only `/block/latest`. The runs ended before the error would have shown. The code review and both money audits took that measurement as given.
+- Left open: the "Unable to access blockchain" reports, most likely Cloudflare's checks on v4.hipo.finance, which a fetch from the app cannot pass; a backup endpoint that actually serves data; and the change that makes `watchForSent` and `waitForCompletion` follow the current endpoint each turn. That change is written but not committed, and waits for a working backup; its "audit twice" has not run.
+
 ## 2026-12-23: The app switches to the backup read endpoint after one failed read
 
 - Users, some on a VPN, reported "Unable to access blockchain" in the Mini App. The v4 gateway's log had no 429 in about 40 hours and Cloudflare showed about a dozen blocks a day, so the rate limit was not raised: the failing requests did not reach the gateway. What made the failure visible was the app: it showed the error after one failed read cycle (30 tries a second apart) and moved to mainnet-v4.tonhubapi.com only after three.
