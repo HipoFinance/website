@@ -6,7 +6,7 @@
 //
 // One ClubModel per Model, created the first time a Club page renders (clubModelFor). It lives in the
 // lazy Club chunk, so the eager island carries none of it.
-import { action, computed, makeObservable, observable, reaction, runInAction } from 'mobx'
+import { action, computed, makeObservable, observable, observableRef, reaction, runInAction } from 'mobx'
 import type { Address } from '@ton/core'
 import type { Model } from '../Model'
 import { makeT, type Catalog, type Translator } from '../../../i18n/make-t.ts'
@@ -321,35 +321,35 @@ export class ClubModel {
     this.storage = hasStorage() ?? refusingStore
     transport.setAuth(() => this.authBody())
     makeObservable<ClubModel, 'setFriends'>(this, {
-      session: observable.ref,
-      status: observable.ref,
-      overview: observable.ref,
-      rewards: observable.ref,
-      community: observable.ref,
-      walletRewards: observable.ref,
-      friendsRows: observable.ref,
-      friendsMeta: observable.ref,
+      session: observableRef,
+      status: observableRef,
+      overview: observableRef,
+      rewards: observableRef,
+      community: observableRef,
+      walletRewards: observableRef,
+      friendsRows: observableRef,
+      friendsMeta: observableRef,
       friendsFilter: observable,
       friendsDone: observable,
       friendsLoading: observable,
-      board: observable.ref,
+      board: observableRef,
       boardLevel: observable,
       boardBy: observable,
-      levels: observable.ref,
+      levels: observableRef,
       phase: observable,
       loadError: observable,
       serverOffset: observable,
       tick: observable,
-      modal: observable.ref,
-      notice: observable.ref,
-      actionError: observable.ref,
+      modal: observableRef,
+      notice: observableRef,
+      actionError: observableRef,
       busy: observable,
       tgLogin: observable,
       decidedLater: observable,
       claimOnItsWay: observable,
       withdrawing: observable,
       withdrawResult: observable,
-      seasonOnly: observable.ref,
+      seasonOnly: observableRef,
       connected: computed,
       translator: computed,
       view: computed,

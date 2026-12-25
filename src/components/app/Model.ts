@@ -11,7 +11,7 @@ import type {
   SendTransactionResponse,
   TonConnectUiOptions,
 } from '@tonconnect/ui'
-import { action, autorun, computed, makeObservable, observable, runInAction, when } from 'mobx'
+import { action, autorun, computed, makeObservable, observable, observableRef, runInAction, when } from 'mobx'
 // Types only, like @tonconnect/ui above. Every value from these packages comes through
 // ./chain.ts, which loadChain() fetches on demand — they are roughly two thirds of what the
 // island used to ship eagerly. See the changelog entry for 2026-08-29.
@@ -902,7 +902,7 @@ export class Model {
       statsRange: observable,
       isTelegram: observable,
       locale: observable,
-      catalog: observable.ref,
+      catalog: observableRef,
 
       translator: computed({ keepAlive: true }),
       isWalletConnected: computed,

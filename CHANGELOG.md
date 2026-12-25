@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-25: MobX 7 and mobx-react-lite 5
+
+- mobx 6.16.1 → 7.1.8 and mobx-react-lite 4.1.1 → 5.1.4; the lock also drops `use-sync-external-store`, which only mobx-react-lite 4 used. The one code change MobX 7 needs: `observable.ref` is now the named export `observableRef`, in `Model.ts` (the catalog) and 14 fields of `ClubModel.ts`. The app used no other removed API (no decorators, `configure`, `trace`, `comparer.*`, `action.bound` or old React binding helpers).
+- Checked: full build; `tsc` has only its 7 older errors; on every app page (/stake/, /unstake/, /rewards/, /stats/, /defi/, /hpo/, /borrowing/, /club/ and the Mini App's stake screen, at 1280 and 390 px) the local build's text matches live hipo.finance with numbers masked, with no console errors or warnings and no horizontal scroll; typing 10 GRAM quotes ~8.19 hGRAM on both, and the Stake/Unstake tab switch works through the client router. Not tested: anything with a wallet connected.
+- Code review in two runs (money paths; rendering and what a push publishes): no confirmed failing case.
+- Money-audited once (Behrang's choice; the tier-3 rule recommends twice): no confirmed failing case. The audit read the send paths (`send`, `connectAndStake`, the Club `pay` and `withdraw` guards) against MobX 7's source and a Node test with exact bigints. Notes, not blocking: mobx-react-lite 5.1 disposes the reaction of a render that never committed after 10 s, which costs one extra render, not stale data; MobX 7.1 frees the subscription to a missing key once nothing observes it, and a later read subscribes again. Not checked against MobX 6 side by side.
+
 ## 2026-12-25: TonConnect UI 5.0.4 and lucide-react 1.96
 
 - `@tonconnect/ui` 5.0.1 → 5.0.4, which brings `@tonconnect/sdk` 5.0.0 → 5.0.2: connection and bridge fixes only. The one users may notice: a Mini App session restored after reopening was moved to Gram Wallet's bridge, so `sendTransaction` never reached Telegram's wallet (sessions already moved need a disconnect and reconnect). Others: the event stream reopens after a bridge drops it, restore no longer waits 12 s for unreachable bridges, and the Get a Wallet and About W5 links point at pages that still exist. Nothing changes in what a transaction holds, so it is not a money-audit candidate.

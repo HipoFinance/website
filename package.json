@@ -38,8 +38,8 @@
     "astro": "^7.5.2",
     "buffer": "^6.0.3",
     "lucide-react": "^1.96.0",
-    "mobx": "^6.16.1",
-    "mobx-react-lite": "^4.1.1",
+    "mobx": "^7.1.8",
+    "mobx-react-lite": "^5.1.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "tailwindcss": "^4.3.1"
