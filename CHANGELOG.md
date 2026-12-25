@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-25: TonConnect UI 5.0.4 and lucide-react 1.96
+
+- `@tonconnect/ui` 5.0.1 → 5.0.4, which brings `@tonconnect/sdk` 5.0.0 → 5.0.2: connection and bridge fixes only. The one users may notice: a Mini App session restored after reopening was moved to Gram Wallet's bridge, so `sendTransaction` never reached Telegram's wallet (sessions already moved need a disconnect and reconnect). Others: the event stream reopens after a bridge drops it, restore no longer waits 12 s for unreachable bridges, and the Get a Wallet and About W5 links point at pages that still exist. Nothing changes in what a transaction holds, so it is not a money-audit candidate.
+- `lucide-react` 1.93 → 1.96: the 17 icons the app uses are byte-identical, so nothing on screen changes.
+- Checked: full build; `tsc` has only its 7 older errors; /stake/ and the TonConnect modal on the local build match live hipo.finance at 1280 and 390 px, with no console errors. The confirm-modal close that `Model.ts` relies on (`closeTonConnectActionModal`, browser-tested against 5.0.1 on 2026-11-28) was not re-run: the UI bundle differs from 5.0.1 only in the two links and its version string, and the sdk diff does not touch `sendTransaction`.
+- Left open: `@tonconnect/ui` 6.x, part of the wallet-library majors, which need a spec and the money audit.
+
 ## 2026-12-25: Auctions page: the old-loans note is gone
 
 - The last round with old-code loans (1798065928, six loans, 5.66M GRAM) settled after its stake was released at 02:04 UTC on 12-25; at 02:37 the treasury no longer lists it and its participation getter exits with code 7. So the auctions page's paragraph saying that loans of rounds started up to 12-23 settle without the fine charge is removed, in all 11 languages; the locale meta hashes follow.
