@@ -113,8 +113,6 @@ Peminjam menjalankan validator untuk putaran itu. Ketika stake kembali, treasury
 
 Jika denda lebih besar dari seluruh imbalan, kerugian diambil dari jaminan lebih dulu, lalu batas bawah pool, batas bawah burn, dan biaya kursi dibayar dari sisa jaminan itu. Bagian kerugian yang tidak bisa ditutup jaminan ditambahkan ke penghitung defisit treasury. Nilai tukar hGRAM tidak turun karenanya, tetapi kerugiannya nyata: saldo treasury tetap kurang sampai governor mengisinya kembali dan mengosongkan penghitung.
 
-Pinjaman dari putaran yang dimulai hingga 23 Desember 2026 dibuat sebelum aturan ini dan diselesaikan tanpa biaya denda: porsi pool menyusut bersama denda, dan batas bawah pool penuh tetap berlaku, dengan selisih apa pun diambil dari jaminan. Yang terakhir di antaranya diselesaikan pada 25 Desember 2026.
-
 **Jika peminjam tidak terpilih**, elector mengembalikan stake bersama stake yang lain, pada waktu yang biasa. Peminjam tetap membayar batas bawah pool, batas bawah burn 1 GRAM, dan biaya kursi dari jaminannya, sehingga menahan pinjaman yang tidak menghasilkan apa pun merugikan peminjam.
 
 **Jika elector belum bisa membayar kembali sebuah stake**, treasury mengembalikan pinjaman ke antrean dan menunggu, alih-alih mencatat kerugian. Selama putaran dalam pemulihan, halter atau governor dapat meminta elector lagi, dan membayar pesan itu. Pinjaman lain dalam putaran itu menunggu pembayarannya sampai yang terakhir menjawab. Hanya governor yang dapat menyerah pada sebuah putaran. Setelah itu, pinjaman yang masih tak dapat dibayar kembali oleh elector diselesaikan sebagai kerugian.

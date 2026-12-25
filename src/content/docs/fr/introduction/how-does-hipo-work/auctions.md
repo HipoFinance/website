@@ -113,8 +113,6 @@ L’emprunteur fait tourner le validateur pendant le cycle. Quand les mises revi
 
 Si la pénalité dépasse toute la récompense, la perte est prélevée d’abord sur la garantie, puis le plancher du pool, le plancher de burn et les frais de seat sont payés sur ce qu’il en reste. La part de la perte que la garantie ne peut pas couvrir est ajoutée au compteur de déficit de la trésorerie. Le taux de conversion de l’hGRAM ne baisse pas pour autant, mais la perte est réelle : le solde de la trésorerie reste insuffisant tant que le gouverneur ne l’a pas renfloué et remis le compteur à zéro.
 
-Les prêts des cycles commencés jusqu’au 23 décembre 2026 ont été faits avant cette règle et sont réglés sans imputation de la pénalité : la part du pool diminue avec une pénalité, et le plancher du pool complet tient, la différence éventuelle étant prélevée sur la garantie. Le dernier d’entre eux est réglé le 25 décembre 2026.
-
 **Si l’emprunteur n’est pas élu**, l’elector rend la mise avec celle de tous les autres, à l’heure habituelle. L’emprunteur paie quand même, sur sa garantie, le plancher du pool, le plancher de burn de 1 GRAM et les frais de seat : détenir un prêt qui ne rapporte rien lui coûte donc de l’argent.
 
 **Si l’elector ne peut pas encore rembourser une mise**, la trésorerie remet le prêt en attente et patiente, au lieu d’enregistrer une perte. Tant que le cycle est en récupération, le halter ou le gouverneur peut interroger de nouveau l’elector, et paie ce message. Les autres prêts du cycle attendent leur versement jusqu’à ce que le dernier ait répondu. Seul le gouverneur peut abandonner un cycle. Ensuite, un prêt que l’elector ne peut toujours pas rembourser est réglé comme une perte.

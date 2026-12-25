@@ -113,8 +113,6 @@ The borrower runs the validator for the round. When the stakes come back, the tr
 
 If the fine is larger than the whole reward, the loss comes out of the collateral first, and the pool floor, the burn floor and the seat fee are then paid from what is left of it. Any part of the loss the collateral cannot cover is added to the treasury’s deficit counter. The exchange rate of hGRAM does not drop for it, but the loss is real: the treasury’s balance stays short until the governor tops it up and clears the counter.
 
-Loans of rounds that started up to December 23, 2026 were made before this rule and settle without the fine charge: the pool’s share shrinks with a fine, and the full pool floor holds, with any difference taken from the collateral. The last of them settles on December 25, 2026.
-
 **If the borrower is not elected**, the elector returns the stake together with everyone else’s, at the usual time. The borrower still pays the pool floor, the 1 GRAM burn floor and the seat fee from its collateral, so holding a loan that earns nothing costs the borrower.
 
 **If the elector cannot pay a stake back yet**, the treasury puts the loan back and waits, instead of booking a loss. While the round is recovering, the halter or governor can ask the elector again, and pays for that message. The round’s other loans wait for their payouts until the last one answers. Only the governor can give up on a round; after that, a loan the elector still cannot pay back settles as a loss.

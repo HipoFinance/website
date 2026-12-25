@@ -113,8 +113,6 @@ Borç alan, tur için validatörü çalıştırır. Stake'ler geri geldiğinde h
 
 Ceza ödülün tamamından büyükse zarar önce teminattan karşılanır, havuz tabanı, yakım tabanı ve koltuk ücreti sonra teminattan kalandan ödenir. Zararın teminatın karşılayamadığı kısmı hazinenin açık sayacına eklenir. hGRAM'ın döviz kuru bunun yüzünden düşmez, ama zarar gerçektir: hazinenin bakiyesi, yönetici onu tamamlayıp sayacı sıfırlayana kadar eksik kalır.
 
-23 Aralık 2026'ya kadar başlayan turların kredileri bu kuraldan önce verildi ve ceza tahsilatı olmadan kapatılır: havuzun payı cezayla birlikte azalır, havuz tabanının tamamı geçerli kalır ve fark teminattan karşılanır. Bunların sonuncusu 25 Aralık 2026'da kapatılır.
-
 **Borç alan seçilmezse**, elector stake'i herkesinkiyle birlikte olağan zamanda iade eder. Borç alan yine de havuz tabanını, 1 GRAM'lık yakım tabanını ve koltuk ücretini teminatından öder; bu yüzden hiçbir şey kazandırmayan bir kredi tutmak borç alana maliyet çıkarır.
 
 **Elector bir stake'i henüz geri ödeyemiyorsa**, hazine zarar kaydetmek yerine krediyi geri koyar ve bekler. Tur geri alınırken halter ya da yönetici elector'a yeniden sorabilir ve bu mesajın ücretini öder. Turun diğer kredileri, sonuncusu yanıt verene kadar ödemelerini bekler. Yalnızca yönetici bir turdan vazgeçebilir. Bundan sonra, elector'ın hâlâ geri ödeyemediği kredi zarar olarak kapatılır.

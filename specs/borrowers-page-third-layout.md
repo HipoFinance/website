@@ -119,10 +119,12 @@ with one deposit, and Behrang asked for nothing that misleads.
 - [x] Every figure is `text-text`: no `text-positive`, `text-accent` or warn colour on a figure.
 - [x] Cards: label, figure, caption, in that order, with an icon; the available card shows ≈ and its
       condition.
-- [ ] The auction box shows the live state while a round takes bids or waits to be decided, and the
+- [x] The auction box shows the live state while a round takes bids or waits to be decided, and the
       results state between the decision and the next auction; both tabs can be opened. Results state
-      seen in a browser on 2026-12-14; the live state was not seen (bidding opens at 20:18 UTC) and is
-      checked by the review and the self-tests of `auctionViewOf` only.
+      seen in a browser on 2026-12-14. The waiting state was seen live on 2026-12-24 (round 1798131464,
+      bidding closed, loans chosen at 14:26 UTC): 7 bids, 6.46M GRAM requested, rates 50.00 to 54.00,
+      matching a separate SDK read. The state while bids are still taken was not seen; the self-tests of
+      `auctionViewOf` cover it.
 - [x] The figures match an independent SDK read at the same time (staked, lent, active loans, bids,
       requested, highest rate, winners): 4 winners, 6,062,583.77 GRAM, rates 50.00 to 52.00, 8 loans.
 - [x] The loans table is sorted by GRAM lent and its chips filter it (sort seen; filter by review and

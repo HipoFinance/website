@@ -113,8 +113,6 @@ O tomador opera o validador durante a rodada. Quando os stakes voltam, a tesoura
 
 Se a multa for maior que toda a recompensa, a perda sai primeiro da garantia, e o piso do pool, o piso de queima e a taxa de assento são então pagos com o que sobrou dela. A parte da perda que a garantia não cobre é somada ao contador de déficit da tesouraria. A taxa de câmbio do hGRAM não cai por isso, mas a perda é real: o saldo da tesouraria continua curto até o governador recompô-lo e zerar o contador.
 
-Os empréstimos de rodadas iniciadas até 23 de dezembro de 2026 foram feitos antes desta regra e são liquidados sem a cobrança da multa: a parcela do pool diminui junto com a multa, e o piso do pool inteiro continua valendo, com qualquer diferença saindo da garantia. O último deles é liquidado em 25 de dezembro de 2026.
-
 **Se o tomador não for eleito**, o elector devolve o stake junto com o de todos os outros, no horário habitual. O tomador ainda paga o piso do pool, o piso de queima de 1 GRAM e a taxa de assento com a sua garantia, então manter um empréstimo que não rende nada custa ao tomador.
 
 **Se o elector ainda não puder devolver um stake**, a tesouraria devolve o empréstimo à fila e espera, em vez de registrar uma perda. Enquanto a rodada está em recuperação, o halter ou o governador pode perguntar de novo ao elector, e paga por essa mensagem. Os outros empréstimos da rodada esperam seus pagamentos até o último responder. Só o governador pode desistir de uma rodada. Depois disso, um empréstimo que o elector ainda não consegue devolver é liquidado como perda.

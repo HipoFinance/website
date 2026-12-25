@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-25: Auctions page: the old-loans note is gone
+
+- The last round with old-code loans (1798065928, six loans, 5.66M GRAM) settled after its stake was released at 02:04 UTC on 12-25; at 02:37 the treasury no longer lists it and its participation getter exits with code 7. So the auctions page's paragraph saying that loans of rounds started up to 12-23 settle without the fine charge is removed, in all 11 languages; the locale meta hashes follow.
+- `specs/borrowers-page-third-layout.md`: the criterion that the auction box shows the live state is ticked, from the 12-24 check in round 1798131464 (7 bids, 6.46M GRAM requested, rates 50.00 to 54.00, matching an SDK read). The state while bids are still taken was not seen live.
+- Declined: a history of past rounds on /borrowing/, not needed for now (Behrang, 12-24).
+
 ## 2026-12-24: The quick switch to the backup read endpoint is undone
 
 - `Model.ts` and `specs/ton-v4-read-endpoint.md` are back to their state before 9c4ae80 (byte-identical to f26377b): the app again stays on v4.hipo.finance until three read cycles in a row have failed.

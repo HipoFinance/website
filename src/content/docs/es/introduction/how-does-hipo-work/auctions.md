@@ -113,8 +113,6 @@ El prestatario opera el validador durante la ronda. Cuando vuelven los stakes, l
 
 Si la multa es mayor que toda la recompensa, la pérdida sale primero del colateral, y el mínimo del pool, el mínimo de quema y la comisión de asiento se pagan entonces con lo que quede de él. La parte de la pérdida que el colateral no pueda cubrir se suma al contador de déficit de la tesorería. La tasa de cambio de hGRAM no baja por ello, pero la pérdida es real: el saldo de la tesorería sigue corto hasta que el gobernador lo repone y borra el contador.
 
-Los préstamos de las rondas que empezaron hasta el 23 de diciembre de 2026 se hicieron antes de esta regla y se liquidan sin el cargo de la multa: la parte del pool se reduce con una multa, y se mantiene el mínimo del pool completo, con cualquier diferencia tomada del colateral. El último de ellos se liquida el 25 de diciembre de 2026.
-
 **Si el prestatario no resulta elegido**, el elector devuelve el stake junto con el de todos los demás, en el momento habitual. El prestatario paga igualmente de su colateral el mínimo del pool, el mínimo de quema de 1 GRAM y la comisión de asiento, así que mantener un préstamo que no gana nada le cuesta dinero.
 
 **Si el elector aún no puede devolver un stake**, la tesorería devuelve el préstamo a su estado y espera, en lugar de registrar una pérdida. Mientras la ronda se está recuperando, el halter o el gobernador pueden preguntar de nuevo al elector, y pagan ese mensaje. Los demás préstamos de la ronda esperan su pago hasta que responda el último. Solo el gobernador puede dar una ronda por perdida. Después, un préstamo que el elector aún no puede devolver se liquida como pérdida.

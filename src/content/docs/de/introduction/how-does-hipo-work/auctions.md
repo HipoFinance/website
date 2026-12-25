@@ -113,8 +113,6 @@ Der Kreditnehmer betreibt den Validator für die Runde. Wenn die Einsätze zurü
 
 Ist die Strafe größer als der ganze Reward, kommt der Verlust zuerst aus der Sicherheit, und Pool-Untergrenze, Burn-Untergrenze und Seat-Gebühr werden dann aus dem gezahlt, was davon übrig ist. Jeder Teil des Verlusts, den die Sicherheit nicht deckt, kommt auf den Fehlbetragszähler der Treasury. Der Wechselkurs von hGRAM sinkt dadurch nicht, aber der Verlust ist real: Das Guthaben der Treasury bleibt zu knapp, bis der Governor es auffüllt und den Zähler löscht.
 
-Kredite von Runden, die bis zum 23. Dezember 2026 gestartet sind, wurden vor dieser Regel vergeben und werden ohne die Strafbelastung abgerechnet: Der Anteil des Pools schrumpft mit einer Strafe, und die volle Pool-Untergrenze gilt weiterhin, wobei eine Differenz aus der Sicherheit kommt. Der letzte davon wird am 25. Dezember 2026 abgerechnet.
-
 **Wird der Kreditnehmer nicht gewählt**, gibt der Elector den Einsatz zur üblichen Zeit zusammen mit allen anderen zurück. Der Kreditnehmer zahlt die Pool-Untergrenze, die Burn-Untergrenze von 1 GRAM und die Seat-Gebühr trotzdem aus seiner Sicherheit. Einen Kredit zu halten, der nichts einbringt, kostet ihn also etwas.
 
 **Kann der Elector einen Einsatz noch nicht zurückzahlen**, nimmt die Treasury den Kredit zurück und wartet, statt einen Verlust zu verbuchen. Solange die Runde in der Rückholung ist, können Halter oder Governor den Elector erneut fragen und zahlen für diese Nachricht. Die anderen Kredite der Runde warten auf ihre Auszahlung, bis der letzte geantwortet hat. Nur der Governor kann eine Runde aufgeben. Danach wird ein Kredit, den der Elector weiterhin nicht zurückzahlen kann, als Verlust abgerechnet.
