@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-26: The stake form's in-progress rows get unique keys
+
+- The rows under the GRAM balance that list stakes still in progress were keyed by their estimated time plus amount, so two pending stakes of the same amount with no estimated time shared a React key and React warned in the console. They are now keyed by position: the rows are plain text with no state, and the list comes in round order.
+- The old key also changed whenever the remaining time ticked, which remounted the row each time; the position key does not.
+- Code review (one run, both lenses): no confirmed failing case; the send checks in the same file are untouched. Not run in a browser with a pending stake.
+- Not money-audited (no-go by Behrang).
+
 ## 2026-12-26: Brand-kit ZIP rebuilt with sharp 0.35
 
 - `npm run brand-kit` with sharp 0.35.6 re-encoded three of the 61 files: the 32 and 64 px app icons and `favicon.ico`. Each is the same size as before, and every image, including the three inside the `.ico`, decodes to the same pixels. The other 58 files are byte-identical, so partners get the same kit.

@@ -142,8 +142,8 @@ const StakeUnstake = observer(({ model }: Props) => {
               <p className='text-text num ms-auto font-medium'>{model.tonBalanceFormatted}</p>
             </div>
 
-            {model.stakingInProgressDetails.map((value) => (
-              <div key={(value.estimated ?? '') + value.amount} className='flex flex-row flex-wrap opacity-70'>
+            {model.stakingInProgressDetails.map((value, index) => (
+              <div key={index} className='flex flex-row flex-wrap opacity-70'>
                 <p className='font-light'>
                   {value.estimated == null
                     ? t('app.stake.staking')
