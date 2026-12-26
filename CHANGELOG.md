@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-26: Brand-kit ZIP rebuilt with sharp 0.35
+
+- `npm run brand-kit` with sharp 0.35.6 re-encoded three of the 61 files: the 32 and 64 px app icons and `favicon.ico`. Each is the same size as before, and every image, including the three inside the `.ico`, decodes to the same pixels. The other 58 files are byte-identical, so partners get the same kit.
+- Why now: from here a rebuild with unchanged inputs gives the same bytes (two rebuilds in a row matched), so a later diff on the ZIP means a real change of a mark. `AGENTS.md` now says the ZIP is built with 0.35.6.
+
 ## 2026-12-26: The 7 TypeScript errors are fixed; staying on TypeScript 6
 
 - `tsc --noEmit` now exits 0 on TypeScript 6.0.3. The fixes are type annotations only: in `Model.ts`, an element type for the empty array in `stakingInProgressDetails` and `Model['walletState']` where TypeScript rejected `typeof this.walletState`; in `content.config.ts`, parameter types on the blog schema's TODO check. The built JS is byte-identical: all 48 content-hashed `/_astro/*.js` names are unchanged.
