@@ -1545,7 +1545,7 @@ export class Model {
   }
 
   get stakingInProgressDetails() {
-    const result = []
+    const result: { amount: string; estimated: string | undefined }[] = []
     if (!this.isChainReady) {
       return result
     }
@@ -3050,7 +3050,7 @@ export class Model {
             }))
 
       const lastParent = this.treasuryState?.parent
-      const readWallet: Promise<[Address, OpenedContract<Wallet>, typeof this.walletState] | undefined> =
+      const readWallet: Promise<[Address, OpenedContract<Wallet>, Model['walletState']] | undefined> =
         address == null || lastParent == null
           ? Promise.resolve(undefined)
           : // setAddress clears walletAddress, so one present while the address is still this read's
@@ -3076,7 +3076,7 @@ export class Model {
         Promise<TreasuryConfig>,
         Promise<bigint>,
         Promise<{ tonBalance: bigint; codeHash: string | undefined } | undefined>,
-        Promise<[Address, OpenedContract<Wallet>, typeof this.walletState] | undefined>,
+        Promise<[Address, OpenedContract<Wallet>, Model['walletState']] | undefined>,
         Promise<bigint>,
       ] = [readTreasuryState, readMaxBurnableTokens, readAccountInfo, readWallet, readPendingTake]
       const [treasuryState, maxBurnableTokens, accountInfo, hton, pendingTake] = await Promise.all(parallel)

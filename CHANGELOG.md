@@ -9,10 +9,17 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-26: The 7 TypeScript errors are fixed; staying on TypeScript 6
+
+- `tsc --noEmit` now exits 0 on TypeScript 6.0.3. The fixes are type annotations only: in `Model.ts`, an element type for the empty array in `stakingInProgressDetails` and `Model['walletState']` where TypeScript rejected `typeof this.walletState`; in `content.config.ts`, parameter types on the blog schema's TODO check. The built JS is byte-identical: all 48 content-hashed `/_astro/*.js` names are unchanged.
+- Declined for now: TypeScript 7. Version 7.1.2 also reports no errors, in 4.8 s, but `@astrojs/check` accepts only TypeScript 5 or 6, so moving now means giving up `astro check`. Nothing in the build or CI runs it. Revisit when `@astrojs/check` supports 7.
+- Code review in two runs (amounts and transactions in the staking app; the build, the blog schema and what a push publishes): no confirmed failing case. Both stripped the old and new files with the TypeScript compiler and found the output identical; one checked with exact type-equality probes that each new annotation matches the type the code already had, and the other ran the TODO check against astro's zod, which still rejects a placeholder in each field.
+- Not money-audited (no-go by Behrang).
+
 ## 2026-12-25: MobX 7 and mobx-react-lite 5
 
 - mobx 6.16.1 → 7.1.8 and mobx-react-lite 4.1.1 → 5.1.4; the lock also drops `use-sync-external-store`, which only mobx-react-lite 4 used. The one code change MobX 7 needs: `observable.ref` is now the named export `observableRef`, in `Model.ts` (the catalog) and 14 fields of `ClubModel.ts`. The app used no other removed API (no decorators, `configure`, `trace`, `comparer.*`, `action.bound` or old React binding helpers).
-- Checked: full build; `tsc` has only its 7 older errors; on every app page (/stake/, /unstake/, /rewards/, /stats/, /defi/, /hpo/, /borrowing/, /club/ and the Mini App's stake screen, at 1280 and 390 px) the local build's text matches live hipo.finance with numbers masked, with no console errors or warnings and no horizontal scroll; typing 10 GRAM quotes ~8.19 hGRAM on both, and the Stake/Unstake tab switch works through the client router. Not tested: anything with a wallet connected.
+- Checked: full build; `tsc` has only its 7 older errors; on every app page (/stake/, /unstake/, /rewards/, /stats/, /defi/, /hpo/, /borrowing/, /club/ and the Mini App's stake screen, at 1280 and 390 px) the local build's text matches live hipo.finance with numbers masked, with no console errors or warnings and no horizontal scroll; typing 10 GRAM quotes ~8.19 hGRAM on both, and the Stake/Unstake tab switch works through the client router. With a wallet, after the deploy: Behrang paid a Club season claim and staked GRAM on hipo.finance on 12-25, and both worked.
 - Code review in two runs (money paths; rendering and what a push publishes): no confirmed failing case.
 - Money-audited once (Behrang's choice; the tier-3 rule recommends twice): no confirmed failing case. The audit read the send paths (`send`, `connectAndStake`, the Club `pay` and `withdraw` guards) against MobX 7's source and a Node test with exact bigints. Notes, not blocking: mobx-react-lite 5.1 disposes the reaction of a render that never committed after 10 s, which costs one extra render, not stale data; MobX 7.1 frees the subscription to a missing key once nothing observes it, and a later read subscribes again. Not checked against MobX 6 side by side.
 

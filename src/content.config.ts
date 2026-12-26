@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content'
+import type { RefinementCtx } from 'astro/zod'
 import { glob } from 'astro/loaders'
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders'
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema'
@@ -104,7 +105,7 @@ export const collections = {
       // these fields when the blog owner hasn't supplied a real value yet — reject it so an
       // unfinished post can't ship. `hero` is deliberately not listed here: it's an image() field,
       // and its TODO placeholder is never a real path, so it already fails to resolve.
-      const noTodo = (field) => (value, ctx) => {
+      const noTodo = (field: string) => (value: string, ctx: RefinementCtx<string>) => {
         if (value.includes('TODO')) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${field} still has a TODO placeholder` })
         }
