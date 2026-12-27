@@ -9,9 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: Mini App HPO tab no longer slides up half a screen
+
+- The actual cause of the HPO-tab report: the HPO page's screen-reader-only `#hpoBurnedText` (`sr-only`, so `position: absolute`) had no positioned ancestor, so the Mini App's scroller did not clip it, and the document grew to 3,451 px on an 844 px screen. On Android, switching to the HPO tab then scrolled the document (smoothly, since `<html>` has smooth scrolling), sliding the whole shell up and leaving the page background below. Behrang saw it toggle: half on HPO after a tab switch, full on every other tab and on a fresh load.
+- The scroller in `TmaApp` is now `relative`, so it contains and clips any absolutely positioned content, this span and any future one. Measured in a simulated Mini App: the document is one screen tall on every tab, fresh or switched; live it was 3,451 px on HPO.
+- The previous entry's change (carrying Telegram's `--tg-*` variables across swaps) was not the cause; it stays, since the swap did drop those variables.
+
 ## 2026-12-27: Mini App keeps Telegram's height across tab switches
 
-- A Russian-speaking user's Android Mini App showed the tab row halfway up the screen on the HPO tab, with the lower half empty. Astro's ClientRouter copies the incoming page's `<html>` attributes on every in-app page change, which dropped the inline style where `telegram-web-app.js` keeps its `--tg-*` variables; `.tma-shell` then fell back to `100dvh`, which that webview most likely reports as about half the screen (not reproducible here; the dropped variables were confirmed in a browser).
+- A Russian-speaking user's Android Mini App showed the tab row halfway up the screen on the HPO tab, with the lower half empty. Astro's ClientRouter copies the incoming page's `<html>` attributes on every in-app page change, which dropped the inline style where `telegram-web-app.js` keeps its `--tg-*` variables; `.tma-shell` then fell back to `100dvh`, first thought to explain the report; it did not (see the entry above).
 - `keepRuntimeStyles` now copies every `--tg-*` variable onto the incoming `<html>` (the viewport, theme and safe-area ones), and an after-swap handler in `tma/telegram.ts` re-sets the two viewport variables from the SDK if they are still missing. On the website `.tma-shell` is not rendered, so nothing changes there. Left open: on webviews without native view transitions (Android before Chrome 111, iOS before 18), a viewport event landing during the swap's fallback animation could be overwritten by the older copy until Telegram's next viewport event; rare and brief, so not handled.
 
 ## 2026-12-27: "Connect & Stake" removed; wallet-library spec closed

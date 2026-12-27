@@ -149,7 +149,14 @@ const TmaApp = observer(({ model }: Props) => {
 
   return (
     <div className='tma-shell font-body text-text flex flex-col overflow-hidden' onClickCapture={onLinkClick}>
-      <div ref={bodyRef} className='flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain'>
+      {/* relative: an absolutely positioned element with no positioned ancestor (the HPO page's sr-only
+          #hpoBurnedText) is placed against the page, escapes this scroller's clipping and makes the
+          document 3,451px tall; on Android a tab switch then scrolled the document and slid the shell up
+          half a screen (2026-12-27). Positioned, the scroller contains and clips them. */}
+      <div
+        ref={bodyRef}
+        className='relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain'
+      >
         <TmaHeader model={model} />
         {/* The HPO tab brings its own <main> (adopted above), so it gets a plain wrapper. */}
         {activePage === 'hpo' ? (
