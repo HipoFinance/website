@@ -9,6 +9,13 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-26: @ton/crypto 4
+
+- `@ton/crypto` 3.3.0 → 4.0.2, step 1 of `specs/wallet-library-majors.md`. The app doesn't import it; `@ton/core` and `@ton/ton` use it for cell hashing and signatures. 4.x removes and renames nothing; it adds post-quantum reserve keys (`tep911`) and three optional `@noble/*` packages, which the browser build doesn't include. The release notes don't say why it is a major.
+- Checked: a side-by-side script on the real tree before and after the install gave the same 155 outputs (sha256/512 at 15 lengths, hmac, pbkdf2, ed25519, cell, BOC and pruned-cell hashes, `contractAddress`, wallet V4/V5R1 addresses, the SDK's deposit and unstake messages with their hashes). Of the built JS only the chain chunk changed (+2.6 KB raw, +628 B gzip); five chunks that import it differ only in its name. On every app page at 1280 and 390 px the local build's text matches live with numbers masked, a 10 GRAM quote gives 8.19 hGRAM on both, and nothing scrolls sideways. Read-retry warnings appeared on live and local alike while two tabs loaded v4.hipo.finance at once; a solo re-run was clean after its first page.
+- Code review in two runs (amounts and destinations in the staking app; what CI installs and publishes): no confirmed failing case. The `@ton/crypto` files that hold every function `@ton/core`, `@ton/ton` and the SDK call (`primitives/*`) are byte-identical to 3.3.0, and `@ton/crypto-primitives`, the browser-specific part, did not move. `npm ci` accepts the lock with and without the optional packages; it was not run on Node 22, which CI uses.
+- Not money-audited (no-go by Behrang). The explicit `package.json` entry stays: without it the version would follow the peers' open `>=3.2.0`, so a later major could arrive unchosen.
+
 ## 2026-12-26: The stake form's in-progress rows get unique keys
 
 - The rows under the GRAM balance that list stakes still in progress were keyed by their estimated time plus amount, so two pending stakes of the same amount with no estimated time shared a React key and React warned in the console. They are now keyed by position: the rows are plain text with no state, and the list comes in round order.
