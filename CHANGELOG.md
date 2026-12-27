@@ -9,6 +9,17 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: TonConnect UI 6
+
+- `@tonconnect/ui` 5.0.4 → 6.2.2, which brings `@tonconnect/sdk` 5.0.2 → 5.1.2; step 2 of `specs/wallet-library-majors.md`. What a stake, unstake or Club payment hands to the wallet is unchanged: `sendTransaction`, the embedded request, the ton_proof request and the sdk's message handling are the same code. `eventsource` stays at 2.0.2: npm wanted 2.0.3, published 2026-12-26 after four years without a release, and nothing here needs it.
+- The connect window is redesigned (TonConnect's own font, a floating card on phones, a white surface in the light scheme). The separate Gram Wallet button under "Connect Telegram" is gone (Behrang's choice), so on phones Gram Wallet moves into the row of apps and Keeper moves to "View all wallets". Behrang approved the look from before/after screenshots.
+- `keepRuntimeStyles` now also carries TonConnect 6's `style[data-tc-fonts]` across in-app page changes; without it the window lost its font after the first one. The `closeTonConnectActionModal` comment names the versions tested.
+- Fixes users may have hit: a second Enter could press the wrong wallet, and a reload could lose a connect request in progress. A request to a session the wallet no longer answers still ends after our five-minute limit with "Wallet connection expired".
+- Checked: build; `tsc` has no errors; the lazy TonConnect chunk grows from 145 KB to 200 KB gzip, about 69 KB of it TonConnect's font, and still loads only when a wallet is needed. A page with the real 6.2.2 and a fake wallet that never replies: our close helper closed the confirm window and the send rejected with "Transaction was not sent", and the session restored after a reload. Before/after screenshots at 1280 and 390 px, dark and light and the Mini App, with no console errors; after one page change the window keeps its font.
+- Code review in two runs (what reaches the wallet and how a send settles; head styles, locales, the wallet list and the lazy chunk): no confirmed failing case. One wording fix to the spec, whose first draft said a request to a lost session now fails at once. Telemetry to analytics.ton.org and the diamond model from s.ton-connect.io were checked and are not new in 6.x.
+- Left for Behrang on the live site with his own wallet: a stake, an unstake, connect-and-stake in the Mini App, a Club link with ton_proof, a Club payment and a rejected send. Session restore was seen in the test page, not yet in the site's header.
+- Not money-audited (no-go by Behrang).
+
 ## 2026-12-26: @ton/crypto 4
 
 - `@ton/crypto` 3.3.0 → 4.0.2, step 1 of `specs/wallet-library-majors.md`. The app doesn't import it; `@ton/core` and `@ton/ton` use it for cell hashing and signatures. 4.x removes and renames nothing; it adds post-quantum reserve keys (`tep911`) and three optional `@noble/*` packages, which the browser build doesn't include. The release notes don't say why it is a major.

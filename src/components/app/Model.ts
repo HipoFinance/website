@@ -498,13 +498,13 @@ function waitForElement(id: string): Promise<void> {
   })
 }
 
-// TonConnect UI 5.0.1 has no public way to close its "Confirm the transaction" modal. Its close
+// TonConnect UI has no public way to close its "Confirm the transaction" modal. Its close
 // button calls setAction(null), which aborts the pending request (sendTransaction rejects with
 // "Transaction was not sent") and raises TonConnect's "error" action, but its toasts render only
 // inside TonConnect's own connect button, which this site does not mount, so nothing shows.
-// Re-verify when bumping @tonconnect/ui. Tested in a browser against 5.0.1 on 2026-11-28 with a
-// wallet that never replies: the modal closed and sendTransaction rejected with "Transaction was
-// not sent".
+// Re-verify when bumping @tonconnect/ui. Tested in a browser with a wallet that never replies,
+// against 5.0.1 on 2026-11-28 and 6.2.2 on 2026-12-27: the modal closed and sendTransaction
+// rejected with "Transaction was not sent".
 function closeTonConnectActionModal(): boolean {
   const button = document.querySelector<HTMLElement>('[data-tc-actions-modal-container] [data-tc-icon-button]')
   button?.click()
@@ -515,8 +515,9 @@ function closeTonConnectActionModal(): boolean {
 // keepRuntimeStyles below).
 const localeOverrideAttribute = 'data-locale-override'
 
-// Same problem one level up: TonConnect injects its stylesheet into <head> at runtime (goober),
-// and the ClientRouter drops every head element the incoming document does not also carry.
+// Same problem one level up: TonConnect injects its stylesheet into <head> at runtime (goober), and
+// since 6.0 also a data-tc-fonts stylesheet with its font faces, which it adds only once. The
+// ClientRouter drops every head element the incoming document does not also carry.
 // Handing those styles to the incoming document keeps them, node identity included, so goober
 // keeps writing to a live stylesheet.
 function keepRuntimeStyles(event: Event) {
@@ -524,7 +525,7 @@ function keepRuntimeStyles(event: Event) {
   if (newDocument == null) {
     return
   }
-  document.head.querySelectorAll('style#_goober').forEach((style) => {
+  document.head.querySelectorAll('style#_goober, style[data-tc-fonts]').forEach((style) => {
     newDocument.head.appendChild(style)
   })
 

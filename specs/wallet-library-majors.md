@@ -29,9 +29,10 @@ sends a transaction is the same in both versions. What changes:
   on every main button instead of one. Visitors will notice.
 - The separate Gram Wallet button under "Connect Telegram" and the "What is a wallet" screen are
   gone. One setting would keep the button; we don't use it (Behrang, 2026-12-26).
-- Fixes users may have hit: a request to a lost session used to hang for five minutes and then say
-  "session expired" (it now fails at once and shows the usual hint); a second Enter could press the
-  wrong wallet; a reload could lose a connect request in progress.
+- Fixes users may have hit: a second Enter could press the wrong wallet, and a reload could lose a
+  connect request in progress. A request to a session the wallet no longer answers still ends
+  after our own five-minute limit with "Wallet connection expired", as before; only a request with
+  no session at all now fails at once instead of never settling (code review, 2026-12-27).
 - The wallet window's code gets about 55 KB bigger (compressed), mostly the font. It loads only
   when a wallet is needed, as now.
 
@@ -141,15 +142,15 @@ Step 1:
 
 Step 2:
 
-- [ ] `npm ls @tonconnect/ui @tonconnect/sdk` shows 6.2.2 and 5.1.2; no other package moves in
+- [x] `npm ls @tonconnect/ui @tonconnect/sdk` shows 6.2.2 and 5.1.2; no other package moves in
       the lock.
-- [ ] `npm run build` passes; `tsc --noEmit` has no errors; the lazy TonConnect chunk size before
+- [x] `npm run build` passes; `tsc --noEmit` has no errors; the lazy TonConnect chunk size before
       and after is in the changelog.
-- [ ] Before/after screenshots of the connect window (dark and light, 1280 and 390 px, the Mini
+- [x] Before/after screenshots of the connect window (dark and light, 1280 and 390 px, the Mini
       App's stake screen), approved by Behrang before the commit.
-- [ ] After one ClientRouter page change, the connect window still has its font
+- [x] After one ClientRouter page change, the connect window still has its font
       (`style[data-tc-fonts]` is present in `<head>`) and its styles.
-- [ ] With a wallet that never replies, `closeTonConnectActionModal` closes the confirm window and
+- [x] With a wallet that never replies, `closeTonConnectActionModal` closes the confirm window and
       `sendTransaction` rejects with "Transaction was not sent" (browser, test wallet, no send).
 - [ ] A stored session restores on reload, with the address shown in the header.
 - [ ] A person, with their own wallet on mainnet: one stake and one unstake (the wallet shows the
