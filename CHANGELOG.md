@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: Mini App keeps Telegram's height across tab switches
+
+- A Russian-speaking user's Android Mini App showed the tab row halfway up the screen on the HPO tab, with the lower half empty. Astro's ClientRouter copies the incoming page's `<html>` attributes on every in-app page change, which dropped the inline style where `telegram-web-app.js` keeps its `--tg-*` variables; `.tma-shell` then fell back to `100dvh`, which that webview most likely reports as about half the screen (not reproducible here; the dropped variables were confirmed in a browser).
+- `keepRuntimeStyles` now copies every `--tg-*` variable onto the incoming `<html>` (the viewport, theme and safe-area ones), and an after-swap handler in `tma/telegram.ts` re-sets the two viewport variables from the SDK if they are still missing. On the website `.tma-shell` is not rendered, so nothing changes there. Left open: on webviews without native view transitions (Android before Chrome 111, iOS before 18), a viewport event landing during the swap's fallback animation could be overwritten by the older copy until Telegram's next viewport event; rare and brief, so not handled.
+
 ## 2026-12-27: "Connect & Stake" removed; wallet-library spec closed
 
 - The stake button no longer turns into "Connect & Stake" when an amount is typed and no wallet is connected; it stays "Connect Wallet" and opens the wallet picker. The deposit was meant to ride inside the connect request, but no wallet in the TonConnect list advertises the `EmbeddedRequest` feature it needs, so the button only ever connected and its label misled visitors. Removed with it: `connectAndStake` and its helpers in `Model.ts`, and the string in all 11 languages. It can come back from git history once a wallet supports the feature.

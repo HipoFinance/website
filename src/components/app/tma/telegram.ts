@@ -206,6 +206,20 @@ export async function initTelegramChrome(mode: TmaMode): Promise<boolean> {
   remember('telegram')
 
   let WebApp: TelegramWebApp
+  // Second line of defence behind Model.keepRuntimeStyles: if a swap still drops the viewport
+  // variables from <html>, set them again from the SDK's own values.
+  const restoreViewportVars = () => {
+    const style = document.documentElement.style
+    const vars: [string, number | undefined][] = [
+      ['--tg-viewport-height', WebApp.viewportHeight],
+      ['--tg-viewport-stable-height', WebApp.viewportStableHeight],
+    ]
+    for (const [name, value] of vars) {
+      if (style.getPropertyValue(name) === '' && typeof value === 'number' && value > 0) {
+        style.setProperty(name, `${value}px`)
+      }
+    }
+  }
   try {
     WebApp = await loadWebApp()
   } catch (e) {
@@ -215,8 +229,11 @@ export async function initTelegramChrome(mode: TmaMode): Promise<boolean> {
     return true
   }
 
+  document.addEventListener('astro:after-swap', restoreViewportVars)
+
   if (WebApp.initData === '' && WebApp.platform === 'unknown') {
     document.removeEventListener('astro:after-swap', applyTmaClass)
+    document.removeEventListener('astro:after-swap', restoreViewportVars)
     document.documentElement.classList.remove(tmaClass)
     forget()
     return false
@@ -300,8 +317,7 @@ export async function initTelegramChrome(mode: TmaMode): Promise<boolean> {
   // popup for nothing. The field is real (Telegram sends it in initData) but missing from
   // @twa-dev/types, hence the cast.
   const user = WebApp.initDataUnsafe.user as
-    | (typeof WebApp.initDataUnsafe.user & { allow_write_to_pm?: boolean })
-    | undefined
+    (typeof WebApp.initDataUnsafe.user & { allow_write_to_pm?: boolean }) | undefined
   if (atLeast('6.9') && user?.allow_write_to_pm !== true) {
     guard('requestWriteAccess', () => {
       WebApp.requestWriteAccess()

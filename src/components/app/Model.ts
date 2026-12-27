@@ -550,6 +550,22 @@ function keepRuntimeStyles(event: Event) {
     newDocument.documentElement.classList.add(tmaClass)
   }
 
+  // The swap replaces <html>'s attributes, its inline style included, and telegram-web-app.js writes its
+  // --tg-* custom properties there (viewport, theme, safe area) and only re-writes them on its next event.
+  // .tma-shell's height reads the viewport ones; without them it fell back to 100dvh, which on an Android
+  // webview was about half the screen (a user report, 2026-12-27). Outside Telegram nothing matches.
+  const liveStyle = document.documentElement.style
+  for (let i = 0; i < liveStyle.length; i++) {
+    const name = liveStyle[i]
+    if (name.startsWith('--tg-')) {
+      newDocument.documentElement.style.setProperty(
+        name,
+        liveStyle.getPropertyValue(name),
+        liveStyle.getPropertyPriority(name),
+      )
+    }
+  }
+
   // And for the Telegram locale override (Model.syncLocale): while it is active the live <html lang dir>
   // differ from what the (English) static page declares, and the swap would reset them to the incoming
   // document's — one frame of the wrong face and LTR before syncLocale re-applies them. Copy them across first,
