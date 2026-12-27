@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: "Connect & Stake" removed; wallet-library spec closed
+
+- The stake button no longer turns into "Connect & Stake" when an amount is typed and no wallet is connected; it stays "Connect Wallet" and opens the wallet picker. The deposit was meant to ride inside the connect request, but no wallet in the TonConnect list advertises the `EmbeddedRequest` feature it needs, so the button only ever connected and its label misled visitors. Removed with it: `connectAndStake` and its helpers in `Model.ts`, and the string in all 11 languages. It can come back from git history once a wallet supports the feature.
+- Behrang's mainnet checks for TonConnect UI 6 all passed: stake, unstake, the Mini App, the Club's ton_proof link and a Club payment, a rejected send, and the session restoring in the header after a reload. One-step connect-and-stake could not be tried, for the reason above. `specs/wallet-library-majors.md` is now implemented.
+
 ## 2026-12-27: The no-answer hint suggests restarting the wallet app
 
 - The hint now reads "No answer from your wallet? Restart the wallet app, or reconnect.", in all 11 languages. Behrang's Keeper desktop case was not cured by Reconnect, while quitting and restarting Keeper fixed it at once; most likely Keeper's own link to the bridge had gone stale.

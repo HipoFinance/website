@@ -1,6 +1,6 @@
 # Wallet libraries: @ton/crypto 4 and TonConnect UI 6
 
-**Status:** approved
+**Status:** implemented
 
 ## Goal
 
@@ -152,10 +152,14 @@ Step 2:
       (`style[data-tc-fonts]` is present in `<head>`) and its styles.
 - [x] With a wallet that never replies, `closeTonConnectActionModal` closes the confirm window and
       `sendTransaction` rejects with "Transaction was not sent" (browser, test wallet, no send).
-- [ ] A stored session restores on reload, with the address shown in the header.
-- [ ] A person, with their own wallet on mainnet: one stake and one unstake (the wallet shows the
+- [x] A stored session restores on reload, with the address shown in the header (Behrang,
+      2026-12-27).
+- [x] A person, with their own wallet on mainnet: one stake and one unstake (the wallet shows the
       same destination, amount and payload as on 5.x); connect-and-stake in the Mini App with
       Telegram Wallet; linking a Club wallet with ton_proof; one Club payment; one rejected send.
+      Behrang, 2026-12-27: all passed except connect-and-stake, which no wallet can take: none in
+      the TonConnect list advertises `EmbeddedRequest`, so the button only ever connected. The
+      feature was then removed from the site.
 
 ## Risks & rollback
 

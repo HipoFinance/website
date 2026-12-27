@@ -49,7 +49,6 @@
   "app.header.walletMenu": "Гаманець {address}",
   "app.model.approxGram": "≈ {amount} GRAM",
   "app.model.buttonConnect": "Підключити гаманець",
-  "app.model.buttonConnectAndStake": "Підключити й застейкати",
   "app.model.buttonStake": "Застейкати",
   "app.model.buttonUnstake": "Анстейк",
   "app.model.errorSessionExpired": "Сеанс гаманця завершився, підключи гаманець ще раз",

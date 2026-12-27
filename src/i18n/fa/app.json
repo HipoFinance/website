@@ -49,7 +49,6 @@
   "app.header.walletMenu": "کیف پول {address}",
   "app.model.approxGram": "≈ {amount} GRAM",
   "app.model.buttonConnect": "اتصال کیف پول",
-  "app.model.buttonConnectAndStake": "اتصال و استیک",
   "app.model.buttonStake": "استیک",
   "app.model.buttonUnstake": "آن‌استیک",
   "app.model.errorSessionExpired": "اتصال کیف پول منقضی شده است، لطفاً دوباره کیف پول خود را متصل کنید",

@@ -49,7 +49,6 @@
   "app.header.walletMenu": "Portefeuille {address}",
   "app.model.approxGram": "≈ {amount} GRAM",
   "app.model.buttonConnect": "Connecter le portefeuille",
-  "app.model.buttonConnectAndStake": "Connecter et staker",
   "app.model.buttonStake": "Staker",
   "app.model.buttonUnstake": "Unstaker",
   "app.model.errorSessionExpired": "La connexion au portefeuille a expiré, reconnecte ton portefeuille",
