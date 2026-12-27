@@ -216,6 +216,8 @@
   "app.tma.connect": "اتصال",
   "app.tma.subline": "پاداش {apy} · کارمزد {fee}",
   "app.wallet.pickerStuck": "دسترسی به سرویس کیف پول ممکن نشد. اتصال خود را بررسی کنید یا VPN را روشن کنید، سپس دوباره تلاش کنید.",
+  "app.wallet.noAnswer": "کیف پول پاسخی نمی‌دهد؟ شاید این اتصال را قطع کرده باشد.",
+  "app.wallet.reconnect": "اتصال دوباره",
   "app.wait.bouncedStakeMessage": "قرارداد تراکنش شما را بازگرداند، بنابراین چیزی استیک نشد. GRAM شما بازگشت، منهای کارمزد شبکه.",
   "app.wait.bouncedStakeTitle": "استیک پذیرفته نشد",
   "app.wait.bouncedUnstakeMessage": "قرارداد تراکنش شما را بازگرداند، بنابراین چیزی آن‌استیک نشد. hGRAM شما بدون تغییر است.",

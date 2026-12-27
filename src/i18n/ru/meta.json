@@ -935,8 +935,16 @@
     "sourceHash": "ca073b8a2659a6117fbf7f0b1b03ff5579ec001c",
     "reviewed": false
   },
+  "app.wallet.noAnswer": {
+    "sourceHash": "90bcc93c10d24d7ad10bbd37af54c56263cf7787",
+    "reviewed": false
+  },
   "app.wallet.pickerStuck": {
     "sourceHash": "806088adb3789f9dd356ff4cd9ed3f3b46776b1e",
+    "reviewed": false
+  },
+  "app.wallet.reconnect": {
+    "sourceHash": "6988b16a8fd21194b9d1d8d8c49312194ff46ae3",
     "reviewed": false
   },
   "borrowers.addressLabel": {

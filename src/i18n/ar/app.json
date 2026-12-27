@@ -216,6 +216,8 @@
   "app.tma.connect": "ربط",
   "app.tma.subline": "المكافآت {apy} · الرسوم {fee}",
   "app.wallet.pickerStuck": "تعذّر الوصول إلى خدمة المحفظة. تحقق من اتصالك أو شغّل VPN، ثم حاول مرة أخرى.",
+  "app.wallet.noAnswer": "لا يوجد رد من محفظتك؟ ربما أنهت هذا الاتصال.",
+  "app.wallet.reconnect": "إعادة الربط",
   "app.wait.bouncedStakeMessage": "أعاد العقد معاملتك، لذلك لم يتم أي ستاكينغ. عاد GRAM الخاص بك، بعد خصم رسوم الشبكة.",
   "app.wait.bouncedStakeTitle": "لم يُقبل الستاكينغ",
   "app.wait.bouncedUnstakeMessage": "أعاد العقد معاملتك، لذلك لم يتم إلغاء أي ستاكينغ. رصيدك من hGRAM لم يتغيّر.",

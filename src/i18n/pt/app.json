@@ -216,6 +216,8 @@
   "app.tma.connect": "Conectar",
   "app.tma.subline": "Recompensas {apy} · taxa {fee}",
   "app.wallet.pickerStuck": "Não foi possível acessar o serviço da carteira. Verifique sua conexão ou ative uma VPN e tente novamente.",
+  "app.wallet.noAnswer": "Sua carteira não responde? Ela pode ter encerrado esta conexão.",
+  "app.wallet.reconnect": "Reconectar",
   "app.wait.bouncedStakeMessage": "O contrato devolveu sua transação, então nenhum staking foi feito. Seu GRAM voltou, menos a taxa de rede.",
   "app.wait.bouncedStakeTitle": "Staking não aceito",
   "app.wait.bouncedUnstakeMessage": "O contrato devolveu sua transação, então nenhum unstake foi feito. Seu hGRAM não mudou.",

@@ -258,6 +258,9 @@ const waitForCompletionDelay = 1000
 // wallet reply that arrives first anyway, and the gateway allows 120 reads a minute per IP.
 const watchForSentDelay = 5 * 1000
 const txValidUntil = 5 * 60
+// How long a send waits for the wallet before offering a reconnect: a wallet that dropped the
+// session never answers, and txValidUntil would otherwise keep the visitor waiting five minutes.
+const walletNoAnswerDelay = 45
 // What guardSession resolves with when send()'s chain watch finds the transaction before the wallet answers.
 const LANDED: unique symbol = Symbol('landed')
 // How long connectAndStake waits for onStatusChange to publish the freshly connected account
@@ -794,6 +797,11 @@ export class Model {
   // The window did not open within walletPickerTimeout; WalletPickerNotice shows why.
   walletPickerStuck = false
   private pickerTimer: ReturnType<typeof setTimeout> | undefined
+  // A send got no answer from the wallet within walletNoAnswerDelay; WalletNoAnswer offers a reconnect.
+  walletNoAnswer = false
+  private noAnswerTimer: ReturnType<typeof setTimeout> | undefined
+  // The visitor pressed Reconnect, so the send that rejects because of it is not a multisig case.
+  private reconnectRequested = false
   // Flips once ./chain.ts has landed. Observable because the amount field, the fee lines and the
   // staking-in-progress rows are all computed and must recompute when it does; until then they
   // report "not ready" rather than a wrong number, and StakeUnstake disables the form.
@@ -897,6 +905,7 @@ export class Model {
       isWalletLoading: observable,
       connectPending: observable,
       walletPickerStuck: observable,
+      walletNoAnswer: observable,
       isChainReady: observable,
       walletRewardsFetchState: observable,
       walletRewards: observable,
@@ -3305,8 +3314,12 @@ export class Model {
       // 2026-11-28), so the chain is watched too; see watchForSent.
       const watch = new AbortController()
       const landed = this.watchForSent(queryId, watch.signal)
+      const sender = this.address
+      this.reconnectRequested = false
+      this.startNoAnswerTimer()
       void this.guardedSendTransactionWatched(tx, landed).then(
         (response) => {
+          this.clearNoAnswer()
           watch.abort()
           if (response === LANDED) {
             closeTonConnectActionModal()
@@ -3316,6 +3329,26 @@ export class Model {
           })
         },
         (e: unknown) => {
+          this.clearNoAnswer()
+          if (this.reconnectRequested) {
+            // The visitor gave up on this request, but the wallet may have signed it anyway (its
+            // reply lost, as with Keeper on 2026-11-28). Keep watching the chain until validUntil
+            // passes, so a deposit that lands is shown and not made twice.
+            void landed.then((found) => {
+              if (!found) {
+                return
+              }
+              // waitForCompletion reads the connected address. Back on the same wallet, show the
+              // progress; otherwise just empty the field, so the same amount is not sent again.
+              if (this.address?.equals(sender) === true) {
+                return this.waitForCompletion(queryId, pending).then(() => {
+                  this.clearAmount()
+                })
+              }
+              this.clearAmount()
+            })
+            return
+          }
           watch.abort()
           if (!(e instanceof StaleSessionError) && !isNotConnectedError(e)) {
             this.showMultisigHint()
@@ -3824,6 +3857,41 @@ export class Model {
       // was reached, so the "picker stuck" message has nothing left to say.
       void this.tonConnectUI?.openModal().then(this.endConnect)
     })
+  }
+
+  // Arms the "no answer from your wallet" hint for the send that is going out.
+  startNoAnswerTimer = () => {
+    clearTimeout(this.noAnswerTimer)
+    runInAction(() => {
+      this.walletNoAnswer = false
+    })
+    this.noAnswerTimer = setTimeout(() => {
+      runInAction(() => {
+        this.walletNoAnswer = true
+      })
+    }, walletNoAnswerDelay * 1000)
+  }
+
+  // Also called from send()'s promise handlers, which run outside any action.
+  clearNoAnswer = () => {
+    clearTimeout(this.noAnswerTimer)
+    runInAction(() => {
+      this.walletNoAnswer = false
+    })
+  }
+
+  // Drops the session the wallet no longer answers on and opens the picker again.
+  reconnectAfterNoAnswer = async () => {
+    this.clearNoAnswer()
+    this.reconnectRequested = true
+    // Aborts the pending request inside TonConnect; it rejects with "Transaction was not sent".
+    closeTonConnectActionModal()
+    if (this.tonConnectUI?.connected) {
+      await this.tonConnectUI.disconnect().catch(() => undefined)
+      // connect() returns early while an address is set; don't rely on onStatusChange having run.
+      await when(() => !this.isWalletConnected, { timeout: 3000 }).catch(() => undefined)
+    }
+    this.connect()
   }
 
   // Drives the header's custom wallet pill. TonConnect's own button widget (which used to own

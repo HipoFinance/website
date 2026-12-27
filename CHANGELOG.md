@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: "No answer from your wallet?" hint with a Reconnect button
+
+- A stake or unstake that gets no wallet answer within 45 seconds now shows "No answer from your wallet? It may have dropped this connection", with Reconnect and a close button. Before, the visitor waited the full five minutes for "Wallet connection expired". Found on Behrang's desktop Keeper: Keeper keeps one connection per site, so connecting it anywhere else silently drops the older one, and every send there goes out and gets no answer. TonConnect UI 6 was ruled out: a session shaped like his sent correctly under 6.2.2.
+- Reconnect closes TonConnect's confirm window, which cancels the request, then disconnects and opens the wallet picker. The chain watch keeps running until the request's five-minute window ends. If the wallet signed after all and the same wallet is connected again, the progress screen shows; with any other wallet, or none, the amount field is emptied so the same amount is not sent twice.
+- Clicks on the hint stop there: TonConnect cancels its request on any click that reaches the page body from outside its window, so closing the hint used to cancel the send (found in code review). The hint sits above TonConnect's window, at the bottom on desktop and at the top on phones, where that window is a sheet along the bottom.
+- Unchanged: the transaction itself, the five-minute limit, connect-and-stake and the Club payments. Left open: a visitor who reconnects and presses Stake again in the 5 to 15 seconds before the chain watch spots the first transaction can still send twice, the same gap that closing the confirm window by hand already had.
+- Strings in all 11 languages, with no native review.
+
 ## 2026-12-27: TonConnect UI 6
 
 - `@tonconnect/ui` 5.0.4 → 6.2.2, which brings `@tonconnect/sdk` 5.0.2 → 5.1.2; step 2 of `specs/wallet-library-majors.md`. What a stake, unstake or Club payment hands to the wallet is unchanged: `sendTransaction`, the embedded request, the ton_proof request and the sdk's message handling are the same code. `eventsource` stays at 2.0.2: npm wanted 2.0.3, published 2026-12-26 after four years without a release, and nothing here needs it.

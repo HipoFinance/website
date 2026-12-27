@@ -10,6 +10,7 @@ import Wait from './Wait.tsx'
 import Stats from './Stats.tsx'
 import LoadingIndicator from './LoadingIndicator.tsx'
 import ErrorDisplay from './ErrorDisplay.tsx'
+import WalletNoAnswer from './WalletNoAnswer.tsx'
 import WalletPickerNotice from './WalletPickerNotice.tsx'
 import { Model } from './Model'
 import { useRef, useEffect, useLayoutEffect } from 'react'
@@ -118,6 +119,7 @@ const App = observer(() => {
       <LoadingIndicator model={model} />
       <ErrorDisplay model={model} />
       <WalletPickerNotice model={model} />
+      <WalletNoAnswer model={model} />
       {/* TonConnect renders its modals here (see tonConnectWidgetRootId in Model.ts). It has to
           be inside the island: its default root is appended to document.body, which the
           ClientRouter replaces on every navigation. */}

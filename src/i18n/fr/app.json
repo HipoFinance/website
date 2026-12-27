@@ -216,6 +216,8 @@
   "app.tma.connect": "Connecter",
   "app.tma.subline": "Récompenses {apy} · frais {fee}",
   "app.wallet.pickerStuck": "Impossible de joindre le service du portefeuille. Vérifie ta connexion ou active un VPN, puis réessaie.",
+  "app.wallet.noAnswer": "Pas de réponse de ton portefeuille ? Il a peut-être fermé cette connexion.",
+  "app.wallet.reconnect": "Reconnecter",
   "app.wait.bouncedStakeMessage": "Le contrat a renvoyé ta transaction : rien n’a été staké. Tes GRAM sont revenus, moins les frais de réseau.",
   "app.wait.bouncedStakeTitle": "Stake refusé",
   "app.wait.bouncedUnstakeMessage": "Le contrat a renvoyé ta transaction : rien n’a été unstaké. Tes hGRAM sont inchangés.",
