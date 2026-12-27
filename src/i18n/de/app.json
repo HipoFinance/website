@@ -216,7 +216,7 @@
   "app.tma.connect": "Verbinden",
   "app.tma.subline": "Rewards {apy} · Gebühr {fee}",
   "app.wallet.pickerStuck": "Der Wallet-Dienst ist nicht erreichbar. Prüfen Sie Ihre Verbindung oder aktivieren Sie ein VPN und versuchen Sie es dann erneut.",
-  "app.wallet.noAnswer": "Keine Antwort von Ihrer Wallet? Sie hat diese Verbindung möglicherweise beendet.",
+  "app.wallet.noAnswer": "Keine Antwort von Ihrer Wallet? Starten Sie die Wallet-App neu oder verbinden Sie sich neu.",
   "app.wallet.reconnect": "Neu verbinden",
   "app.wait.bouncedStakeMessage": "Der Contract hat Ihre Transaktion abgelehnt, daher wurde nichts gestakt. Ihr GRAM kam zurück, abzüglich der Netzwerkgebühr.",
   "app.wait.bouncedStakeTitle": "Staking nicht akzeptiert",

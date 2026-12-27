@@ -216,7 +216,7 @@
   "app.tma.connect": "Connect",
   "app.tma.subline": "Rewards {apy} · fee {fee}",
   "app.wallet.pickerStuck": "Couldn't reach the wallet service. Check your connection or turn on a VPN, then try again.",
-  "app.wallet.noAnswer": "No answer from your wallet? It may have dropped this connection.",
+  "app.wallet.noAnswer": "No answer from your wallet? Restart the wallet app, or reconnect.",
   "app.wallet.reconnect": "Reconnect",
   "app.wait.bouncedStakeMessage": "The contract returned your transaction, so nothing was staked. Your GRAM came back, less the network fee.",
   "app.wait.bouncedStakeTitle": "Stake not accepted",

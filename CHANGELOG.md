@@ -9,6 +9,11 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-27: The no-answer hint suggests restarting the wallet app
+
+- The hint now reads "No answer from your wallet? Restart the wallet app, or reconnect.", in all 11 languages. Behrang's Keeper desktop case was not cured by Reconnect, while quitting and restarting Keeper fixed it at once; most likely Keeper's own link to the bridge had gone stale.
+- Checked while there, no change needed: one-step connect-and-stake reaches no wallet today, since none in the TonConnect wallet list (Keeper, Telegram Wallet, My Wallet, Tonhub and the rest) advertises the `EmbeddedRequest` feature, so the button falls back to a plain connect. The Club still links a wallet only with a `ton_proof` signed at connect, which club-server checks (challenge, domain, signature, wallet contract) before the link.
+
 ## 2026-12-27: "No answer from your wallet?" hint with a Reconnect button
 
 - A stake or unstake that gets no wallet answer within 45 seconds now shows "No answer from your wallet? It may have dropped this connection", with Reconnect and a close button. Before, the visitor waited the full five minutes for "Wallet connection expired". Found on Behrang's desktop Keeper: Keeper keeps one connection per site, so connecting it anywhere else silently drops the older one, and every send there goes out and gets no answer. TonConnect UI 6 was ruled out: a session shaped like his sent correctly under 6.2.2.

@@ -216,7 +216,7 @@
   "app.tma.connect": "Hubungkan",
   "app.tma.subline": "Imbalan {apy} · biaya {fee}",
   "app.wallet.pickerStuck": "Tidak dapat menjangkau layanan dompet. Periksa koneksi Anda atau aktifkan VPN, lalu coba lagi.",
-  "app.wallet.noAnswer": "Dompet Anda tidak merespons? Mungkin dompet telah memutus koneksi ini.",
+  "app.wallet.noAnswer": "Dompet Anda tidak merespons? Mulai ulang aplikasi dompet, atau hubungkan ulang.",
   "app.wallet.reconnect": "Hubungkan ulang",
   "app.wait.bouncedStakeMessage": "Kontrak mengembalikan transaksi Anda, jadi tidak ada yang di-stake. GRAM Anda kembali, dikurangi biaya jaringan.",
   "app.wait.bouncedStakeTitle": "Stake tidak diterima",
