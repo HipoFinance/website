@@ -128,3 +128,5 @@ El gobernador puede cambiar la tasa de asiento mínima solo entre el cierre y el
 ## Cómo participar
 
 El [programa borrower](https://github.com/HipoFinance/borrower) de código abierto de Hipo puja por un validador en cada ronda. No envía nada hasta que el validador fija lo máximo que acepta pagar por millón de GRAM prestados. Su README explica cómo se ordenan las pujas y cómo fijar el precio de una. Para las salvaguardas del préstamo, consulta [Validadores y Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+
+Las versiones nuevas, las actualizaciones de la tesorería y los cambios de reglas se publican en el canal de Telegram para prestatarios, [@HipoBorrowers](https://t.me/HipoBorrowers). Haz tus preguntas en el grupo de prestatarios, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat), donde cada mensaje cuesta 1 estrella de Telegram para evitar el spam.

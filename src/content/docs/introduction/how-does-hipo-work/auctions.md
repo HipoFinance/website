@@ -128,3 +128,5 @@ The governor can change the minimum seat rate only between the close and the sta
 ## Taking part
 
 Hipo’s open-source [borrower program](https://github.com/HipoFinance/borrower) bids for a validator each round. It sends nothing until the validator sets the most it agrees to pay per million GRAM lent. Its README explains how bids are ranked and how to price one. For the safeguards around lending, see [Validators & the Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+
+New releases, treasury upgrades and rule changes are posted in the borrowers’ Telegram channel, [@HipoBorrowers](https://t.me/HipoBorrowers). Ask your questions in the borrowers’ group, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat), where each message costs 1 Telegram Star to keep out spam.

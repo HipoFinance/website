@@ -128,3 +128,5 @@ Le gouverneur ne peut modifier le taux de seat minimal qu’entre la clôture et
 ## Participer
 
 Le [programme borrower](https://github.com/HipoFinance/borrower) open source de Hipo fait une offre pour un validateur à chaque cycle. Il n’envoie rien tant que le validateur n’a pas fixé le maximum qu’il accepte de payer par million de GRAM prêtés. Son README explique comment les offres sont classées et comment en fixer le prix. Pour les garde-fous du prêt, voir [Validateurs et place de marché](/docs/introduction/how-does-hipo-work/validators/).
+
+Les nouvelles versions, les mises à niveau de la trésorerie et les changements de règles sont publiés sur le canal Telegram des emprunteurs, [@HipoBorrowers](https://t.me/HipoBorrowers). Pose tes questions dans le groupe des emprunteurs, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat), où chaque message coûte 1 étoile Telegram pour éviter le spam.

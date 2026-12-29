@@ -128,3 +128,5 @@ Yönetici (governor), asgari koltuk oranını yalnızca bir turun kapanışı il
 ## Katılım
 
 Hipo'nun açık kaynaklı [borç alan programı](https://github.com/HipoFinance/borrower) her turda bir validatör adına teklif verir. Validatör, ödünç alınan her milyon GRAM için ödemeyi kabul ettiği üst tutarı belirleyene kadar hiçbir şey göndermez. README dosyası tekliflerin nasıl sıralandığını ve bir teklifin nasıl fiyatlandırılacağını anlatır. Borç verme etrafındaki güvenceler için [Validatörler ve Pazar Yeri](/docs/introduction/how-does-hipo-work/validators/) sayfasına bakın.
+
+Yeni sürümler, hazine yükseltmeleri ve kural değişiklikleri borç alanların Telegram kanalında, [@HipoBorrowers](https://t.me/HipoBorrowers), duyurulur. Sorularınızı borç alanlar grubunda, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat), sorun. Spam'i önlemek için orada her mesaj 1 Telegram Yıldızı tutar.

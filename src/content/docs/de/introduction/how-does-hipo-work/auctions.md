@@ -128,3 +128,5 @@ Der Governor kann den Mindest-Seat-Satz nur zwischen dem Schluss und dem Start e
 ## Mitmachen
 
 Das quelloffene [Borrower-Programm](https://github.com/HipoFinance/borrower) von Hipo bietet in jeder Runde für einen Validator. Es sendet nichts, bis der Validator festlegt, wie viel er höchstens pro Million verliehener GRAM zahlt. Seine README erklärt, wie Gebote gereiht werden und wie man eines bepreist. Zu den Schutzmaßnahmen beim Verleihen siehe [Validators & Marktplatz](/docs/introduction/how-does-hipo-work/validators/).
+
+Neue Releases, Treasury-Upgrades und Regeländerungen stehen im Telegram-Kanal für Kreditnehmer, [@HipoBorrowers](https://t.me/HipoBorrowers). Stellen Sie Ihre Fragen in der Kreditnehmer-Gruppe [@HipoBorrowersChat](https://t.me/HipoBorrowersChat). Jede Nachricht kostet dort 1 Telegram-Stern, um Spam fernzuhalten.

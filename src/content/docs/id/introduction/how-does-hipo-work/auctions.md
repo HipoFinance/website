@@ -128,3 +128,5 @@ Governor dapat mengubah tarif kursi minimum hanya di antara penutupan dan awal s
 ## Ikut serta
 
 [Program peminjam](https://github.com/HipoFinance/borrower) open-source Hipo menawar untuk validator di setiap putaran. Program ini tidak mengirim apa pun sampai validator menetapkan jumlah tertinggi yang ia setujui untuk dibayar per sejuta GRAM yang dipinjamkan. README-nya menjelaskan cara penawaran diberi peringkat dan cara menentukan harga sebuah penawaran. Untuk pengaman seputar peminjaman, lihat [Validator & Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+
+Rilis baru, peningkatan treasury, dan perubahan aturan diumumkan di channel Telegram untuk peminjam, [@HipoBorrowers](https://t.me/HipoBorrowers). Ajukan pertanyaan Anda di grup peminjam, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat). Setiap pesan di sana berbiaya 1 Telegram Star untuk mencegah spam.

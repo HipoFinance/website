@@ -13,6 +13,7 @@ here — `git log` remains the complete record.
 
 - `/borrowing/` ends with a new box that links to the Telegram channel (@HipoBorrowers) and the group (@HipoBorrowersChat). It says that each message in the group costs 1 Telegram Star, so nobody is surprised by the price.
 - `/verify/` lists both, so that a borrower can check there that the accounts are ours.
+- The docs page Borrowing Auctions names both in its last section, "Taking part".
 - Strings in all 11 languages, with no native review.
 
 ## 2026-12-27: Mini App HPO tab no longer slides up half a screen

@@ -128,3 +128,5 @@ O governador pode mudar a taxa de assento mínima apenas entre o encerramento e 
 ## Como participar
 
 O [programa de tomadores](https://github.com/HipoFinance/borrower) de código aberto da Hipo dá lances por um validador a cada rodada. Ele não envia nada até o validador definir o máximo que aceita pagar por milhão de GRAM emprestado. O README explica como os lances são ordenados e como precificar um. Para as salvaguardas em torno dos empréstimos, veja [Validadores e o Marketplace](/docs/introduction/how-does-hipo-work/validators/).
+
+Novas versões, atualizações da tesouraria e mudanças de regras são publicadas no canal do Telegram para tomadores, [@HipoBorrowers](https://t.me/HipoBorrowers). Tire suas dúvidas no grupo de tomadores, [@HipoBorrowersChat](https://t.me/HipoBorrowersChat), onde cada mensagem custa 1 estrela do Telegram para evitar spam.
