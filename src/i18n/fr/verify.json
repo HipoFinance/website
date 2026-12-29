@@ -25,6 +25,8 @@
   "verify.telegram.botNote": "Le même bot répond aussi à <a href=\"https://t.me/HipoFinanceBot\" dir=\"ltr\">@HipoFinanceBot</a>, le nom que la plupart des liens de ce site utilisent. Tout autre bot qui se fait appeler Hipo est un faux.",
   "verify.telegram.announcements": "Annonces",
   "verify.telegram.chat": "Chat communautaire",
+  "verify.telegram.borrowersChannel": "Canal des emprunteurs",
+  "verify.telegram.borrowersChat": "Groupe des emprunteurs",
   "verify.telegram.teamHeading": "Comptes de l’équipe",
   "verify.telegram.teamBody": "Ce sont de vrais membres de l’équipe. <strong>Ils ne t’écriront jamais en premier</strong>, et ils ne proposent jamais d’assistance en message privé. Si l’un de ces noms te contacte sans raison, c’est un usurpateur qui en copie le nom et la photo.",
   "verify.web.heading": "Site web et comptes sociaux",

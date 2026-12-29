@@ -160,6 +160,10 @@
   "borrowers.run.text": "يقدّم برنامج المقترض من Hipo العروض نيابةً عنك في كل جولة. ولا يرسل شيئًا حتى تضبط <code>borrow.max_seat_rate</code>، وهو أقصى ما توافق على دفعه عن كل مليون GRAM مُقرَض. يشرح ملف README كيف تُرتَّب العروض وكيف تُسعَّر.",
   "borrowers.run.program": "برنامج المقترض",
   "borrowers.run.docs": "وثائق الفاليديتور",
+  "borrowers.community.heading": "أخبار ومحادثة للمقترضين",
+  "borrowers.community.text": "تُنشر الإصدارات الجديدة وترقيات الخزينة وتغييرات القواعد في قناة Telegram. اطرح أسئلتك في المجموعة، حيث تكلّف كل رسالة نجمة Telegram واحدة للحدّ من الرسائل المزعجة.",
+  "borrowers.community.channel": "قناة Telegram",
+  "borrowers.community.chat": "مجموعة المقترضين",
   "borrowers.footer": "تُقرأ الأرقام في متصفحك من عقد الخزينة على سلسلة TON، وتتحدث كل ١٠ ثوانٍ تقريبًا.",
   "borrowers.tma.website": "الصفحة الكاملة على الموقع"
 }

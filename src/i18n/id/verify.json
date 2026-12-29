@@ -25,6 +25,8 @@
   "verify.telegram.botNote": "Bot yang sama juga menjawab di <a href=\"https://t.me/HipoFinanceBot\" dir=\"ltr\">@HipoFinanceBot</a>, nama yang dipakai sebagian besar tautan di situs ini. Bot lain mana pun yang menyebut dirinya Hipo itu palsu.",
   "verify.telegram.announcements": "Pengumuman",
   "verify.telegram.chat": "Chat komunitas",
+  "verify.telegram.borrowersChannel": "Channel peminjam",
+  "verify.telegram.borrowersChat": "Grup peminjam",
   "verify.telegram.teamHeading": "Akun tim",
   "verify.telegram.teamBody": "Ini adalah anggota tim yang asli. <strong>Mereka tidak akan pernah menghubungi Anda lebih dulu</strong>, dan mereka tidak pernah menawarkan dukungan lewat pesan langsung. Jika salah satu nama ini menghubungi Anda tiba-tiba, itu adalah peniru yang meniru nama dan foto tersebut.",
   "verify.web.heading": "Situs web dan akun media sosial",

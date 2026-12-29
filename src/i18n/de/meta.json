@@ -1207,6 +1207,22 @@
     "sourceHash": "bae7d5be70820ed56467bd9a63744e23b47bd711",
     "reviewed": false
   },
+  "borrowers.community.channel": {
+    "sourceHash": "d426b8d0fb9fe80fb28c81d15903653fb58fd8fd",
+    "reviewed": false
+  },
+  "borrowers.community.chat": {
+    "sourceHash": "3dfddb5fd554f94019834436ac1a50eff39caa1c",
+    "reviewed": false
+  },
+  "borrowers.community.heading": {
+    "sourceHash": "0847eccac77eb470520eff7626ccf29361d99902",
+    "reviewed": false
+  },
+  "borrowers.community.text": {
+    "sourceHash": "dd4011fa31e42b0146bd20800d426abcac1ddf79",
+    "reviewed": false
+  },
   "borrowers.countdown": {
     "sourceHash": "50c166fcb0971129be07322b3a3c91e04512681f",
     "reviewed": false
@@ -6641,6 +6657,14 @@
   },
   "verify.telegram.announcements": {
     "sourceHash": "06b01c44a6f7b2519075dcccf01d9ba0cca20e87",
+    "reviewed": false
+  },
+  "verify.telegram.borrowersChannel": {
+    "sourceHash": "8f57384129897c9f94de6094eb776cdba6120069",
+    "reviewed": false
+  },
+  "verify.telegram.borrowersChat": {
+    "sourceHash": "3dfddb5fd554f94019834436ac1a50eff39caa1c",
     "reviewed": false
   },
   "verify.telegram.bot": {

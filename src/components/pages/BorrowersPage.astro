@@ -1,7 +1,8 @@
 ---
 // The static copy of /borrowing/, below the live sections the island draws: how each loan is settled, the two
-// sides of the marketplace, the questions and the validator box. It is in the page without JavaScript. Its
-// strings come from the borrowers catalog of the page's locale (specs/borrowers-page-third-layout.md).
+// sides of the marketplace, the questions, the validator box and the borrowers' Telegram channel and group. It is
+// in the page without JavaScript. Its strings come from the borrowers catalog of the page's locale
+// (specs/borrowers-page-third-layout.md).
 import { localeOf, localizedPath } from '../../i18n/locale.ts'
 import { getT } from '../../i18n/t.ts'
 
@@ -38,6 +39,10 @@ const questions = ['rank', 'close', 'topUp', 'small', 'runOff', 'fine', 'unelect
   q: t(`borrowers.faq.${key}.q`),
   a: t(`borrowers.faq.${key}.a`),
 }))
+const community = [
+  { href: 'https://t.me/HipoBorrowers', label: t('borrowers.community.channel') },
+  { href: 'https://t.me/HipoBorrowersChat', label: t('borrowers.community.chat') },
+]
 const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
 ---
 
@@ -150,6 +155,29 @@ const eyebrow = 'text-caption text-accent font-semibold tracking-wide uppercase'
         class='border-border-strong text-text max-w-full rounded-full border px-5 py-2.5 text-center font-semibold'
         set:text={t('borrowers.run.docs')}
       />
+    </div>
+  </section>
+
+  <section
+    class='border-border bg-surface rounded-card flex flex-col gap-4 border p-6 lg:flex-row lg:items-center lg:justify-between'
+    aria-labelledby='borrowers-community'
+  >
+    <div class='prose-borrowers min-w-0'>
+      <h2
+        id='borrowers-community'
+        class='font-display font-heading text-text text-xl'
+        set:text={t('borrowers.community.heading')}
+      />
+      <p set:text={t('borrowers.community.text')} />
+    </div>
+    <div class='flex flex-wrap gap-3 lg:shrink-0'>
+      {community.map((item) => <a
+        href={item.href}
+        target='_blank'
+        rel='noopener noreferrer'
+        class='border-border-strong text-text max-w-full rounded-full border px-5 py-2.5 text-center font-semibold'
+        >{item.label}</a
+      >)}
     </div>
   </section>
 </div>

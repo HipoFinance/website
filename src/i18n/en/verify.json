@@ -25,6 +25,8 @@
   "verify.telegram.botNote": "The same bot also answers to <a href=\"https://t.me/HipoFinanceBot\" dir=\"ltr\">@HipoFinanceBot</a>, the name most links on this site use. Any other bot that calls itself Hipo is fake.",
   "verify.telegram.announcements": "Announcements",
   "verify.telegram.chat": "Community chat",
+  "verify.telegram.borrowersChannel": "Borrowers channel",
+  "verify.telegram.borrowersChat": "Borrowers group",
   "verify.telegram.teamHeading": "Team accounts",
   "verify.telegram.teamBody": "These are real team members. <strong>They will never message you first</strong>, and they never offer support in direct messages. If one of these names contacts you out of nowhere, it is an impersonator copying the name and the photo.",
   "verify.web.heading": "Website and social accounts",

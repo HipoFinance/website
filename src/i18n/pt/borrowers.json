@@ -160,6 +160,10 @@
   "borrowers.run.text": "O programa de tomadores do Hipo dá os lances por você a cada rodada. Ele não envia nada até você definir <code>borrow.max_seat_rate</code>, o máximo que você aceita pagar por milhão de GRAM emprestado. O README explica como os lances são ordenados e como precificar um.",
   "borrowers.run.program": "Programa de tomadores",
   "borrowers.run.docs": "Documentação para validadores",
+  "borrowers.community.heading": "Novidades e chat para tomadores",
+  "borrowers.community.text": "Novas versões, atualizações da tesouraria e mudanças de regras são publicadas no canal do Telegram. Tire suas dúvidas no grupo, onde cada mensagem custa 1 estrela do Telegram para evitar spam.",
+  "borrowers.community.channel": "Canal do Telegram",
+  "borrowers.community.chat": "Grupo de tomadores",
   "borrowers.footer": "Os números são lidos no seu navegador, direto do contrato da tesouraria na rede TON. Eles são atualizados a cada 10 segundos, mais ou menos.",
   "borrowers.tma.website": "A página completa no site"
 }

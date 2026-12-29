@@ -160,6 +160,10 @@
   "borrowers.run.text": "Hipo's borrower program bids for you each round. It sends nothing until you set <code>borrow.max_seat_rate</code>, the most you agree to pay per million GRAM lent. Its README explains how bids are ranked and how to price one.",
   "borrowers.run.program": "Borrower program",
   "borrowers.run.docs": "Validator docs",
+  "borrowers.community.heading": "News and chat for borrowers",
+  "borrowers.community.text": "New releases, treasury upgrades and rule changes are posted in the Telegram channel. Ask your questions in the group, where each message costs 1 Telegram Star to keep out spam.",
+  "borrowers.community.channel": "Telegram channel",
+  "borrowers.community.chat": "Borrowers group",
   "borrowers.footer": "Figures are read in your browser from the treasury contract on the TON chain. They update about every 10 seconds.",
   "borrowers.tma.website": "The full page on the website"
 }

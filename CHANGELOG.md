@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-29: The borrowers' Telegram channel and group
+
+- `/borrowing/` ends with a new box that links to the Telegram channel (@HipoBorrowers) and the group (@HipoBorrowersChat). It says that each message in the group costs 1 Telegram Star, so nobody is surprised by the price.
+- `/verify/` lists both, so that a borrower can check there that the accounts are ours.
+- Strings in all 11 languages, with no native review.
+
 ## 2026-12-27: Mini App HPO tab no longer slides up half a screen
 
 - The actual cause of the HPO-tab report: the HPO page's screen-reader-only `#hpoBurnedText` (`sr-only`, so `position: absolute`) had no positioned ancestor, so the Mini App's scroller did not clip it, and the document grew to 3,451 px on an 844 px screen. On Android, switching to the HPO tab then scrolled the document (smoothly, since `<html>` has smooth scrolling), sliding the whole shell up and leaving the page background below. Behrang saw it toggle: half on HPO after a tab switch, full on every other tab and on a fresh load.
