@@ -82,7 +82,7 @@
   "borrowers.col.status": "Status",
   "borrowers.outlook.full": "Masuk",
   "borrowers.outlook.full.tip": "Menurut perkiraan saat ini, penawaran ini mendapat pinjaman penuh.",
-  "borrowers.outlook.partial": "Sebagian · {amount}",
+  "borrowers.outlook.partial": "Sebagian {amount}",
   "borrowers.outlook.partial.tip": "Menurut perkiraan saat ini, penawaran ini hanya mendapat sisanya: {amount} GRAM.",
   "borrowers.outlook.none": "Kalah",
   "borrowers.outlook.none.tip": "Menurut perkiraan saat ini, penawaran ini tidak mendapat pinjaman.",

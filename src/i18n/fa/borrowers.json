@@ -82,7 +82,7 @@
   "borrowers.col.status": "وضعیت",
   "borrowers.outlook.full": "در محدوده",
   "borrowers.outlook.full.tip": "طبق تخمین فعلی، این پیشنهاد وامش را کامل می‌گیرد.",
-  "borrowers.outlook.partial": "بخشی · {amount}",
+  "borrowers.outlook.partial": "بخشی {amount}",
   "borrowers.outlook.partial.tip": "طبق تخمین فعلی، این پیشنهاد فقط باقی‌مانده را می‌گیرد: {amount} GRAM.",
   "borrowers.outlook.none": "خارج از محدوده",
   "borrowers.outlook.none.tip": "طبق تخمین فعلی، این پیشنهاد وامی نمی‌گیرد.",

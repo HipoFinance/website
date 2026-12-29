@@ -82,7 +82,7 @@
   "borrowers.col.status": "Status",
   "borrowers.outlook.full": "In line",
   "borrowers.outlook.full.tip": "At the current estimate, this bid gets its whole loan.",
-  "borrowers.outlook.partial": "Partial · {amount}",
+  "borrowers.outlook.partial": "Partial {amount}",
   "borrowers.outlook.partial.tip": "At the current estimate, this bid gets only what is left: {amount} GRAM.",
   "borrowers.outlook.none": "Outbid",
   "borrowers.outlook.none.tip": "At the current estimate, this bid gets no loan.",

@@ -82,7 +82,7 @@
   "borrowers.col.status": "Estado",
   "borrowers.outlook.full": "Dentro",
   "borrowers.outlook.full.tip": "Según la estimación actual, esta puja recibe su préstamo completo.",
-  "borrowers.outlook.partial": "Parcial · {amount}",
+  "borrowers.outlook.partial": "Parcial {amount}",
   "borrowers.outlook.partial.tip": "Según la estimación actual, esta puja recibe solo lo que queda: {amount} GRAM.",
   "borrowers.outlook.none": "Superada",
   "borrowers.outlook.none.tip": "Según la estimación actual, esta puja no recibe préstamo.",

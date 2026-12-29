@@ -82,7 +82,7 @@
   "borrowers.col.status": "Status",
   "borrowers.outlook.full": "Im Rahmen",
   "borrowers.outlook.full.tip": "Nach der aktuellen Schätzung erhält dieses Gebot den ganzen Kredit.",
-  "borrowers.outlook.partial": "Teilweise · {amount}",
+  "borrowers.outlook.partial": "Teilweise {amount}",
   "borrowers.outlook.partial.tip": "Nach der aktuellen Schätzung erhält dieses Gebot nur den Rest: {amount} GRAM.",
   "borrowers.outlook.none": "Überboten",
   "borrowers.outlook.none.tip": "Nach der aktuellen Schätzung erhält dieses Gebot keinen Kredit.",

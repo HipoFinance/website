@@ -82,7 +82,7 @@
   "borrowers.col.status": "Статус",
   "borrowers.outlook.full": "Проходит",
   "borrowers.outlook.full.tip": "По текущей оценке эта ставка получает весь заём.",
-  "borrowers.outlook.partial": "Частично · {amount}",
+  "borrowers.outlook.partial": "Частично {amount}",
   "borrowers.outlook.partial.tip": "По текущей оценке эта ставка получает только остаток: {amount} GRAM.",
   "borrowers.outlook.none": "Перебита",
   "borrowers.outlook.none.tip": "По текущей оценке эта ставка не получает займа.",

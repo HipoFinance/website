@@ -82,7 +82,7 @@
   "borrowers.col.status": "الحالة",
   "borrowers.outlook.full": "ضمن المتاح",
   "borrowers.outlook.full.tip": "وفق التقدير الحالي، يحصل هذا العرض على قرضه كاملًا.",
-  "borrowers.outlook.partial": "جزئي · {amount}",
+  "borrowers.outlook.partial": "جزئي {amount}",
   "borrowers.outlook.partial.tip": "وفق التقدير الحالي، يحصل هذا العرض على ما تبقى فقط: {amount} GRAM.",
   "borrowers.outlook.none": "خارج المتاح",
   "borrowers.outlook.none.tip": "وفق التقدير الحالي، لا يحصل هذا العرض على قرض.",

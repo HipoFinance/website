@@ -82,7 +82,7 @@
   "borrowers.col.status": "Statut",
   "borrowers.outlook.full": "Retenue",
   "borrowers.outlook.full.tip": "Selon l’estimation actuelle, cette offre obtient son prêt en entier.",
-  "borrowers.outlook.partial": "Partielle · {amount}",
+  "borrowers.outlook.partial": "Partielle {amount}",
   "borrowers.outlook.partial.tip": "Selon l’estimation actuelle, cette offre n’obtient que ce qui reste : {amount} GRAM.",
   "borrowers.outlook.none": "Dépassée",
   "borrowers.outlook.none.tip": "Selon l’estimation actuelle, cette offre n’obtient aucun prêt.",

@@ -82,7 +82,7 @@
   "borrowers.col.status": "Durum",
   "borrowers.outlook.full": "Sınır içinde",
   "borrowers.outlook.full.tip": "Güncel tahmine göre bu teklif kredisinin tamamını alır.",
-  "borrowers.outlook.partial": "Kısmi · {amount}",
+  "borrowers.outlook.partial": "Kısmi {amount}",
   "borrowers.outlook.partial.tip": "Güncel tahmine göre bu teklif yalnızca kalanı alır: {amount} GRAM.",
   "borrowers.outlook.none": "Geçildi",
   "borrowers.outlook.none.tip": "Güncel tahmine göre bu teklif kredi almaz.",

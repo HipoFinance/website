@@ -82,7 +82,7 @@
   "borrowers.col.status": "Status",
   "borrowers.outlook.full": "Dentro",
   "borrowers.outlook.full.tip": "Pela estimativa atual, este lance recebe o empréstimo inteiro.",
-  "borrowers.outlook.partial": "Parcial · {amount}",
+  "borrowers.outlook.partial": "Parcial {amount}",
   "borrowers.outlook.partial.tip": "Pela estimativa atual, este lance recebe só o que sobrou: {amount} GRAM.",
   "borrowers.outlook.none": "Superado",
   "borrowers.outlook.none.tip": "Pela estimativa atual, este lance não recebe empréstimo.",
