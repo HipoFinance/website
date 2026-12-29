@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { Activity, Clock, HandCoins, Layers } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AuctionClose, Participation, TreasuryConfig } from '@hipo-finance/sdk'
 import type { Model } from '../Model'
 import { makeT, type Catalog } from '../../../i18n/make-t.ts'
@@ -10,10 +10,12 @@ import enBorrowers from '../../../i18n/en/borrowers.json'
 import {
   auctionViewOf,
   countdownParts,
+  cutoffIndex,
   highestSeatRateHundredths,
   loanStatusOf,
   lowestSeatRateHundredths,
   nextRoundCapacity,
+  outlooksOf,
   returningOf,
   type ParticipationLike,
   friendlyAddress,
@@ -118,6 +120,13 @@ const STATUS_CLASS: Record<string, string> = {
   returning: 'border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg',
 }
 
+// The outlook badge of a bid.
+const OUTLOOK_CLASS = {
+  full: 'border-tone-success-border bg-tone-success-bg text-tone-success-fg',
+  partial: 'border-tone-warn-border bg-tone-warn-bg text-tone-warn-fg',
+  none: 'border-border-strong bg-tone-neutral-bg text-text-muted',
+}
+
 // The chips of the loans table, in this order; one is shown when a loan has that status.
 const STATUS_ORDER: LoanStatus[] = ['won', 'validating', 'held', 'returning', 'deciding']
 
@@ -208,11 +217,30 @@ interface Column<R> {
 }
 
 // A table from md up, a stack of cards below it, so no column ever pushes the page sideways. The first
-// column is the card's title.
-function DataTable<R>({ columns, rows, rowKey }: { columns: Column<R>[]; rows: R[]; rowKey: (row: R) => string }) {
+// column is the card's title. `dim` mutes a row's text; `divider` draws a labelled line under one row.
+function DataTable<R>({
+  columns,
+  rows,
+  rowKey,
+  dim,
+  divider,
+}: {
+  columns: Column<R>[]
+  rows: R[]
+  rowKey: (row: R) => string
+  dim?: (index: number) => boolean
+  divider?: { after: number; label: string }
+}) {
   const [first, ...others] = columns
   const top = others.filter((c) => c.cardTop === true)
   const rest = others.filter((c) => c.cardTop !== true)
+  const line = divider != null && (
+    <div className='flex flex-row items-center gap-3'>
+      <span className='border-tone-warn-border flex-1 border-t border-dashed' aria-hidden='true'></span>
+      <span className='text-tone-warn-fg text-label num text-center font-semibold'>{divider.label}</span>
+      <span className='border-tone-warn-border flex-1 border-t border-dashed' aria-hidden='true'></span>
+    </div>
+  )
   return (
     <>
       <table className='hidden w-full text-sm md:table'>
@@ -231,32 +259,51 @@ function DataTable<R>({ columns, rows, rowKey }: { columns: Column<R>[]; rows: R
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={rowKey(row)} className='border-border border-b last:border-b-0'>
-              {columns.map((c, i) => (
-                <td key={c.label} className={'px-2 py-2.5 ' + (i === 0 ? 'text-start' : 'num text-end')}>
-                  {c.render(row, index)}
-                </td>
-              ))}
-            </tr>
+            <Fragment key={rowKey(row)}>
+              <tr
+                className={
+                  (divider?.after === index ? '' : 'border-border border-b last:border-b-0 ') +
+                  (dim?.(index) ? 'text-text-muted' : '')
+                }
+              >
+                {columns.map((c, i) => (
+                  <td key={c.label} className={'px-2 py-2.5 ' + (i === 0 ? 'text-start' : 'num text-end')}>
+                    {c.render(row, index)}
+                  </td>
+                ))}
+              </tr>
+              {divider?.after === index && (
+                <tr>
+                  <td colSpan={columns.length} className='px-2 py-1'>
+                    {line}
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>
       <ul className='flex flex-col gap-3 md:hidden'>
         {rows.map((row, index) => (
-          <li key={rowKey(row)} className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1.5 p-4 text-sm'>
-            <div className='flex flex-row flex-wrap items-center justify-between gap-2 pb-1'>
-              <div className='min-w-0'>{first.render(row, index)}</div>
-              {top.map((c) => (
-                <div key={c.label}>{c.render(row, index)}</div>
-              ))}
-            </div>
-            {rest.map((c) => (
-              <div key={c.label} className='flex flex-row flex-wrap justify-between gap-x-3'>
-                <span className='text-text-muted'>{c.label}</span>
-                <span className='num text-text'>{c.render(row, index)}</span>
+          <Fragment key={rowKey(row)}>
+            <li className='bg-surface-raised rounded-tile flex min-w-0 flex-col gap-1.5 p-4 text-sm'>
+              <div className='flex flex-row flex-wrap items-center justify-between gap-2 pb-1'>
+                <div className='min-w-0'>{first.render(row, index)}</div>
+                {top.map((c) => (
+                  <div key={c.label}>{c.render(row, index)}</div>
+                ))}
               </div>
-            ))}
-          </li>
+              {rest.map((c) => (
+                <div key={c.label} className='flex flex-row flex-wrap justify-between gap-x-3'>
+                  <span className='text-text-muted'>{c.label}</span>
+                  <span className={'num ' + (dim?.(index) ? 'text-text-muted' : 'text-text')}>
+                    {c.render(row, index)}
+                  </span>
+                </div>
+              ))}
+            </li>
+            {divider?.after === index && <li className='py-1'>{line}</li>}
+          </Fragment>
         ))}
       </ul>
     </>
@@ -531,6 +578,26 @@ const BorrowersPage = observer(({ model }: Props) => {
     )
     const requested = open == null ? 0n : open.bids.reduce((sum, row) => sum + row.loan, 0n)
     const highest = open == null ? undefined : highestSeatRateHundredths(open.bids)
+    // What each bid would get at that estimate, shown only when some bid would not get its whole loan.
+    const bidOutlooks =
+      open == null || capacity == null || capacityPending ? [] : outlooksOf(open.bids, capacity, state.minLoan)
+    const outlooks = bidOutlooks.some((o) => o.kind !== 'full') ? bidOutlooks : undefined
+    const cutoff = outlooks == null ? undefined : cutoffIndex(outlooks)
+    const outlookBadge = (index: number) => {
+      const outlook = outlooks?.[index]
+      if (outlook == null || outlook.kind === 'unknown') {
+        return NONE
+      }
+      const amount = outlook.kind === 'partial' ? '≈\u00a0' + compact(outlook.lent) : ''
+      return (
+        <span
+          className={pillClass + ' ' + OUTLOOK_CLASS[outlook.kind]}
+          title={t('borrowers.outlook.' + outlook.kind + '.tip', { amount })}
+        >
+          {t('borrowers.outlook.' + outlook.kind, { amount })}
+        </span>
+      )
+    }
     const demand =
       capacity != null && capacity > 0n && bidSince != null ? Number(requested) / Number(capacity) : undefined
 
@@ -809,6 +876,15 @@ const BorrowersPage = observer(({ model }: Props) => {
               <DataTable
                 rows={open.bids}
                 rowKey={(row) => String(row.key)}
+                dim={(index) => outlooks?.[index]?.kind === 'none'}
+                divider={
+                  cutoff != null && capacity != null
+                    ? {
+                        after: cutoff,
+                        label: t('borrowers.outlook.cutoff', { amount: '≈\u00a0' + compactGram(capacity) }),
+                      }
+                    : undefined
+                }
                 columns={[
                   {
                     label: t('borrowers.col.rank'),
@@ -820,7 +896,8 @@ const BorrowersPage = observer(({ model }: Props) => {
                   },
                   {
                     label: t('borrowers.col.borrower'),
-                    cardTop: true,
+                    // With an outlook, the badge takes the card's top corner and the address its own row.
+                    cardTop: outlooks == null,
                     render: (row) => <AddressLink hash={row.key} />,
                   },
                   { label: t('borrowers.col.requested'), render: (row) => short(row.loan) },
@@ -828,9 +905,19 @@ const BorrowersPage = observer(({ model }: Props) => {
                     label: t('borrowers.col.seatRate'),
                     render: (row) => rateCell(rateOf(row.seatFee, row.rateBase)),
                   },
+                  ...(outlooks == null
+                    ? []
+                    : [
+                        {
+                          label: t('borrowers.col.outlook'),
+                          cardTop: true,
+                          render: (_row: LoanRow, index: number) => outlookBadge(index),
+                        },
+                      ]),
                 ]}
               />
             )}
+            {outlooks != null && <p className='text-text-muted text-label'>{t('borrowers.outlook.note')}</p>}
             <p className='text-text-faint text-label'>{t('borrowers.auction.rateNote')}</p>
           </div>
           {decided != null && (

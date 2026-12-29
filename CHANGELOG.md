@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-29: /borrowing/ shows which bids would get a loan
+
+- When the bids ask for more than the next round can lend, each bid in "Current bids" gets an outlook badge: In line (whole loan), Partial (what is left, with the amount) or Outbid (no loan, with the row muted). A cut-off line goes under the last bid that gets a loan. Borrowers can see where they stand while they can still raise their rate.
+- It walks the bids as the treasury's `decide_loan_requests` does, over the page's own estimate of available GRAM, so a note says it can change until the loans are chosen. When every bid fits, or the estimate is not in, the table looks as before.
+- The line is left out when a smaller bid fits below a refunded one, since no single line would be true. If the minimum loan can't be read, the uncertain bids show a dash.
+- `@hipo-finance/sdk` 8.5.0, released for this, returns the treasury's minimum loan and eight more fields.
+- Not checked: that a partial loan with its collateral reaches the network's minimum stake; it holds while the minimum loan (700,000 GRAM) is above that (300,000).
+- Declined: a "rate to beat" tile, a demand bar split by bid, and two separate lists. Strings in all 11 languages, with no native review.
+
 ## 2026-12-29: The borrowers' Telegram channel and group
 
 - `/borrowing/` ends with a new box that links to the Telegram channel (@HipoBorrowers) and the group (@HipoBorrowersChat). It says that each message in the group costs 1 Telegram Star, so nobody is surprised by the price.

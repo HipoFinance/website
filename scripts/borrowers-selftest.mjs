@@ -27,6 +27,8 @@ import {
   countdownParts,
   returningOf,
   nextRoundCapacity,
+  outlooksOf,
+  cutoffIndex,
 } from '../src/components/app/borrowers/borrowers.ts'
 
 let count = 0
@@ -369,6 +371,37 @@ test('countdown format', () => {
   assert.deepEqual(countdownParts(-5), { h: 0, m: 0, s: 0 })
   assert.deepEqual(countdownParts(59.9), { h: 0, m: 0, s: 59 })
   assert.deepEqual(countdownParts(26 * 3600 + 5), { h: 26, m: 0, s: 5 })
+})
+
+// bids in rank order, loans in thousands of GRAM; capacity and minimum loan in the same unit
+const walk = (loans, capacity, minLoan) => {
+  const K = 1000n * G
+  const rows = loans.map((loan, i) => rowOf(BigInt(i + 1), request(BigInt(loan) * 1000n, 100n)))
+  const outlooks = outlooksOf(rows, BigInt(capacity) * K, minLoan == null ? undefined : BigInt(minLoan) * K)
+  return [
+    outlooks.map((o) => (o.kind === 'partial' ? 'partial ' + o.lent / K : o.kind)).join(', '),
+    cutoffIndex(outlooks),
+  ]
+}
+
+test('bid outlook: the contract order walk and the cut-off line', () => {
+  assert.deepEqual(walk([], 5000, 700), ['', undefined])
+  // all fit, the last one exactly
+  assert.deepEqual(walk([2000, 3000], 5000, 700), ['full, full', undefined])
+  // the first that does not fit gets what is left, then nothing is left
+  assert.deepEqual(walk([2000, 2000, 2000, 700], 5000, 700), ['full, full, partial 1000, none', 2])
+  // exactly the minimum loan left is still lent
+  assert.deepEqual(walk([2000, 2000, 700], 2700, 700), ['full, partial 700, none', 1])
+  // less than the minimum loan left: refunded
+  assert.deepEqual(walk([2000, 2000, 700], 2699, 700), ['full, none, none', 0])
+  // a partial loan for the last bid: nobody is below it, so no line
+  assert.deepEqual(walk([2000, 2000], 3000, 700), ['full, partial 1000', undefined])
+  // nothing to lend: no line above the first bid
+  assert.deepEqual(walk([2000, 700], 0, 700), ['none, none', undefined])
+  // a smaller bid (from before a rise of the minimum) fits below a refunded one: badges, no line
+  assert.deepEqual(walk([2000, 2000, 500, 700], 2600, 700), ['full, none, full, none', undefined])
+  // the minimum loan was not read: certain above the first bid that does not fit, unknown from it on
+  assert.deepEqual(walk([2000, 2000, 700], 3000, undefined), ['full, unknown, unknown', undefined])
 })
 
 console.log(`\n${count} groups passed`)

@@ -343,8 +343,8 @@ export interface CapacityInput {
 // What the next round can lend, if nothing is staked or unstaked before it is decided: the treasury's free
 // GRAM now (balance plus what returns, minus the 10 GRAM kept, the borrowers' stake, the prepaid fee of each
 // bid and the GRAM reserved for unstaking), capped by the imbalance rule against the previous round's stake.
-// bidCount * requestLoanFee stands in for the contract's prepaid request-fee counter, which SDK 8.4 does not
-// expose; it is within a few GRAM.
+// bidCount * requestLoanFee stands in for the contract's prepaid request-fee counter (the SDK's
+// totalRequestFees since 8.5); it is within a few GRAM.
 export function nextRoundCapacity(i: CapacityInput): bigint {
   const reserved = i.totalTokens > 0n ? (i.totalUnstaking * i.totalCoins) / i.totalTokens : 0n
   const free =
@@ -352,6 +352,52 @@ export function nextRoundCapacity(i: CapacityInput): bigint {
   const availableNow = free > 0n ? free : 0n
   const availableMax = ((availableNow + i.previousTotalStaked) * (i.roundsImbalance + 257n)) / 512n
   return availableNow < availableMax ? availableNow : availableMax
+}
+
+// ------------------------------------------------------------------------------------------- bid outlook
+
+// What a bid would get if the loans were chosen now: `full` its whole loan, `partial` what is left, `none`
+// a refund. `unknown` when the minimum loan was not read, so a partial loan and a refund can't be told apart.
+export type Outlook = { kind: 'full' } | { kind: 'partial'; lent: bigint } | { kind: 'none' } | { kind: 'unknown' }
+
+// decide_loan_requests' walk over the bids, given in the contract's order (rowsInContractOrder). A bid that
+// fits is lent whole. The first that does not gets what is left, if that is at least the minimum loan, and
+// then nothing is left. If less is left, the bid is refunded and the walk goes on. The contract also asks
+// that a partial loan with its collateral makes a stake the elector takes. That is not checked here: it holds
+// while the minimum loan (700,000 GRAM in December 2026) is above the network's minimum stake (300,000).
+export function outlooksOf(bids: LoanRow[], capacity: bigint, minLoan: bigint | undefined): Outlook[] {
+  let available = capacity
+  let unknown = false
+  return bids.map((bid): Outlook => {
+    if (unknown) {
+      return { kind: 'unknown' }
+    }
+    if (available >= bid.loan) {
+      available -= bid.loan
+      return { kind: 'full' }
+    }
+    if (minLoan == null) {
+      unknown = true
+      return { kind: 'unknown' }
+    }
+    if (available > 0n && available >= minLoan) {
+      const lent = available
+      available = 0n
+      return { kind: 'partial', lent }
+    }
+    return { kind: 'none' }
+  })
+}
+
+// The index of the bid the cut-off line goes under: the last one that gets a loan, when every bid above it
+// gets one too and every bid below gets none. Undefined when no single line parts them: all of them or none
+// of them get a loan, a smaller bid fits below a refunded one, or an outlook is unknown.
+export function cutoffIndex(outlooks: Outlook[]): number | undefined {
+  const first = outlooks.findIndex((o) => o.kind === 'none')
+  if (first <= 0 || outlooks.some((o, i) => o.kind === 'unknown' || (i > first && o.kind !== 'none'))) {
+    return undefined
+  }
+  return first - 1
 }
 
 // ---------------------------------------------------------------------------------------------- addresses

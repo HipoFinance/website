@@ -1187,6 +1187,10 @@
     "sourceHash": "a124d1c7741386043f59d0c77ecb8e0ba24f03b5",
     "reviewed": false
   },
+  "borrowers.col.outlook": {
+    "sourceHash": "f4d6b594b3227f956b689581b1cea64e916ea346",
+    "reviewed": false
+  },
   "borrowers.col.rank": {
     "sourceHash": "dd48a1149548f0b07ddec97e040571c91978fbab",
     "reviewed": false
@@ -1357,6 +1361,38 @@
   },
   "borrowers.loans.title": {
     "sourceHash": "6fd501b0d5b9e24263cfe9768ced56a218889b99",
+    "reviewed": false
+  },
+  "borrowers.outlook.cutoff": {
+    "sourceHash": "90fa85d61d8c07b5824e8bb3fc0fe0336a03285c",
+    "reviewed": false
+  },
+  "borrowers.outlook.full": {
+    "sourceHash": "6ab7d8349df9509b8c7dd8869bd727142bc37fdf",
+    "reviewed": false
+  },
+  "borrowers.outlook.full.tip": {
+    "sourceHash": "747fc1407819f912dd55dfbad842937cfa6df588",
+    "reviewed": false
+  },
+  "borrowers.outlook.none": {
+    "sourceHash": "677b823e0c6fd2f16ac891fb1dee7558daabb523",
+    "reviewed": false
+  },
+  "borrowers.outlook.none.tip": {
+    "sourceHash": "c8db84e442faac41c3cf0be57c588c59d84186ae",
+    "reviewed": false
+  },
+  "borrowers.outlook.note": {
+    "sourceHash": "4716db707e96901caee4c365a336ecac7688bfd2",
+    "reviewed": false
+  },
+  "borrowers.outlook.partial": {
+    "sourceHash": "9a121f76870a36b6c6fb568ff655f71d20e92072",
+    "reviewed": false
+  },
+  "borrowers.outlook.partial.tip": {
+    "sourceHash": "62fd3fc9a6371485cffb3638338eddf5a281f79b",
     "reviewed": false
   },
   "borrowers.protect.collateral.text": {
