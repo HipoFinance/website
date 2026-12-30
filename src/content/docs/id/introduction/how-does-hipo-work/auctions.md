@@ -55,7 +55,15 @@ Validator menawar dengan mengirim satu pesan ke treasury. Isinya:
 
 Setiap penawaran juga membayar biaya permintaan sekitar 0,73 GRAM yang tidak dikembalikan. Porsi imbalan validator, biaya peminjam, dan batas bawah pool bukan bagian dari penawaran: treasury mengisinya ketika penawaran tiba, dan penawaran menyimpan nilai saat ia dibuat.
 
-Setiap alamat hanya bisa punya satu penawaran per putaran. Mengirim penawaran baru menggantikan yang lama, dan jaminan baru ditambahkan ke jaminan lama, sehingga jaminan hanya bisa bertambah, dan setiap perubahan membayar biaya permintaan lagi. Penawaran tidak bisa ditarik. Dalam 15 menit terakhir sebelum pinjaman dipilih, perubahan tidak boleh menurunkan pinjaman atau tarif kursi. Setelah penutupan, treasury tidak menerima penawaran maupun perubahan apa pun.
+Setiap alamat hanya bisa punya satu penawaran per putaran. Mengirim penawaran baru menggantikan yang lama, dan penawaran tidak bisa ditarik. Perubahan mengikuti aturan ini:
+
+- **Jaminan hanya bisa bertambah.** Yang dilampirkan pada perubahan ditambahkan ke jaminan, dikurangi biaya perubahan itu.
+- **Satu perubahan berbiaya sekitar 0,02 GRAM**, bukan biaya permintaan lagi. Jika perubahan itu memundurkan penutupan, ia juga membayar sebagian biaya permintaan untuk waktu yang ditambahkannya, paling banyak satu biaya permintaan penuh secara keseluruhan.
+- **Tarif kursi tidak pernah bisa turun.** Tawarkan hanya yang bersedia Anda bayar.
+- **Dalam 15 menit terakhir sebelum penawaran ditutup**, setiap perubahan harus menaikkan tarif kursi sedikitnya 1 GRAM per sejuta GRAM yang dipinjamkan. Setiap penawaran yang terlambat memundurkan penutupan, jadi ini bisa berlangsung sampai pinjaman dipilih.
+- **Pinjaman boleh diperkecil**, kecuali dalam 15 menit terakhir sebelum pinjaman dipilih.
+
+Treasury menolak perubahan yang melanggar aturan ini. GRAM yang dilampirkan kembali dikurangi sedikit gas, dan penawaran sebelumnya tetap seperti semula. Setelah penutupan, treasury tidak menerima penawaran maupun perubahan apa pun.
 
 Treasury menyimpan paling banyak 100 penawaran per putaran. Ketika penawaran baru membuatnya menjadi 101, penawaran berperingkat terendah langsung dibuang, bahkan jika itu penawaran baru tersebut: penawaran itu mendapat jaminannya kembali, dan biaya permintaannya tetap ditahan.
 

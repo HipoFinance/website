@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-30: Borrowing Auctions: the new rules for changing a bid
+
+- The treasury upgrade of 16:56 UTC changed what a change of a bid costs and what it may do, and the page still gave the old rules. It now says that a change costs about 0.02 GRAM instead of another request fee, that the seat rate can never go down, and that in the last 15 minutes before the close every change must raise it by at least 1 GRAM per million GRAM lent.
+- The rules are a list now, because one paragraph no longer held them.
+- Translated into all 10 locales, with no native review.
+
 ## 2026-12-30: Bug bounty draft: smaller rewards, a yearly HPO limit, HPO holders decide
 
 - `/bug-bounty/` now offers $3,000 to $15,000 for Critical (was $10,000 to $100,000), up to $1,500 for High (was $5,000) and up to $300 for Medium (was $500), to match the size of the project and of the HPO pools.

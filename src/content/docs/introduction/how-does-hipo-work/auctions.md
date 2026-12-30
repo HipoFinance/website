@@ -55,7 +55,15 @@ A validator bids by sending one message to the treasury. It holds:
 
 Each bid also pays a request fee of about 0.73 GRAM, which is not refunded. The validator’s reward share, the borrower fee and the pool floor are not part of the bid: the treasury fills them in when the bid arrives, and a bid keeps the values it was placed with.
 
-Each address can have one bid per round. Sending a new bid replaces the old one, and the new collateral is added to the old, so collateral can only grow, and each change pays the request fee again. A bid cannot be withdrawn. In the last 15 minutes before the loans are chosen, a change may not lower the loan or the seat rate. After the close, the treasury accepts no bid and no change at all.
+Each address can have one bid per round. Sending a new bid replaces the old one, and a bid cannot be withdrawn. A change follows these rules:
+
+- **The collateral can only grow.** What the change attaches is added to it, less the cost of the change.
+- **A change costs about 0.02 GRAM**, not another request fee. If it moves the close, it also pays a part of the request fee for the time it adds, up to one full request fee in total.
+- **The seat rate can never go down.** Bid only what you are willing to pay.
+- **In the last 15 minutes before bidding closes**, every change must raise the seat rate by at least 1 GRAM per million GRAM lent. Each late bid moves the close, so this can last until the loans are chosen.
+- **The loan can be made smaller**, except in the last 15 minutes before the loans are chosen.
+
+The treasury refuses a change that breaks these rules. The attached GRAM comes back less a little gas, and the earlier bid stays as it was. After the close, the treasury accepts no bid and no change at all.
 
 The treasury keeps at most 100 bids per round. When a new bid makes it 101, the lowest-ranked bid is dropped at once, even if that is the new one: it gets its collateral back, and its request fee is kept.
 

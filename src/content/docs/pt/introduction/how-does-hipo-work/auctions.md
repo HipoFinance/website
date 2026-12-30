@@ -55,7 +55,15 @@ Um validador dá um lance enviando uma mensagem à tesouraria. Ela contém:
 
 Cada lance também paga uma taxa de requisição de cerca de 0,73 GRAM, que não é devolvida. A parcela da recompensa do validador, a taxa do tomador e o piso do pool não fazem parte do lance: a tesouraria os preenche quando o lance chega, e o lance mantém os valores com que foi feito.
 
-Cada endereço pode ter um lance por rodada. Enviar um novo lance substitui o antigo, e a nova garantia é somada à anterior, de modo que a garantia só pode crescer, e cada alteração paga a taxa de requisição de novo. Um lance não pode ser retirado. Nos últimos 15 minutos antes de os empréstimos serem escolhidos, uma alteração não pode reduzir o empréstimo nem a taxa de assento. Depois do encerramento, a tesouraria não aceita nenhum lance nem alteração.
+Cada endereço pode ter um lance por rodada. Enviar um novo lance substitui o antigo, e um lance não pode ser retirado. Uma alteração segue estas regras:
+
+- **A garantia só pode crescer.** O que a alteração anexa é somado a ela, menos o custo da alteração.
+- **Uma alteração custa cerca de 0,02 GRAM**, e não outra taxa de requisição. Se ela adiar o encerramento, paga também uma parte da taxa de requisição pelo tempo que acrescenta, até uma taxa de requisição inteira no total.
+- **O valor da taxa de assento por milhão nunca pode baixar.** Ofereça apenas o que você está disposto a pagar.
+- **Nos últimos 15 minutos antes do encerramento dos lances**, cada alteração deve aumentar a taxa de assento em pelo menos 1 GRAM por milhão de GRAM emprestado. Cada lance tardio adia o encerramento, então isso pode durar até os empréstimos serem escolhidos.
+- **O empréstimo pode ser reduzido**, exceto nos últimos 15 minutos antes de os empréstimos serem escolhidos.
+
+A tesouraria recusa uma alteração que viole essas regras. O GRAM anexado volta, menos um pouco de gás, e o lance anterior fica como estava. Depois do encerramento, a tesouraria não aceita nenhum lance nem alteração.
 
 A tesouraria guarda no máximo 100 lances por rodada. Quando um novo lance faz o total chegar a 101, o lance de menor posição é descartado na hora, mesmo que seja o novo: ele recebe a garantia de volta, e a taxa de requisição fica retida.
 

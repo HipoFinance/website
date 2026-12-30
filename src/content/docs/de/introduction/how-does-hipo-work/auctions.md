@@ -55,7 +55,15 @@ Ein Validator bietet, indem er eine Nachricht an die Treasury sendet. Sie enthä
 
 Jedes Gebot zahlt außerdem eine Anfragegebühr von etwa 0,73 GRAM, die nicht erstattet wird. Der Reward-Anteil des Validators, die Kreditnehmer-Gebühr und die Pool-Untergrenze gehören nicht zum Gebot: Die Treasury trägt sie ein, wenn das Gebot eintrifft, und ein Gebot behält die Werte, mit denen es abgegeben wurde.
 
-Jede Adresse kann pro Runde ein Gebot haben. Ein neues Gebot ersetzt das alte, und die neue Sicherheit wird zur alten addiert. Die Sicherheit kann also nur wachsen, und jede Änderung zahlt die Anfragegebühr erneut. Ein Gebot kann nicht zurückgezogen werden. In den letzten 15 Minuten vor der Auswahl der Kredite darf eine Änderung weder den Kredit noch den Seat-Satz senken. Nach dem Schluss nimmt die Treasury weder Gebote noch Änderungen an.
+Jede Adresse kann pro Runde ein Gebot haben. Ein neues Gebot ersetzt das alte, und ein Gebot kann nicht zurückgezogen werden. Für eine Änderung gelten diese Regeln:
+
+- **Die Sicherheit kann nur wachsen.** Was der Änderung beigefügt ist, wird zu ihr addiert, abzüglich der Kosten der Änderung.
+- **Eine Änderung kostet etwa 0,02 GRAM** und keine weitere Anfragegebühr. Verschiebt sie den Schluss, zahlt sie für die hinzugefügte Zeit außerdem einen Teil der Anfragegebühr, insgesamt höchstens eine volle Anfragegebühr.
+- **Der Seat-Satz kann nie sinken.** Bieten Sie nur, was Sie zu zahlen bereit sind.
+- **In den letzten 15 Minuten vor dem Schluss der Gebotsphase** muss jede Änderung den Seat-Satz um mindestens 1 GRAM pro Million verliehener GRAM erhöhen. Jedes späte Gebot verschiebt den Schluss, das kann also dauern, bis die Kredite ausgewählt werden.
+- **Der Kredit darf verkleinert werden**, außer in den letzten 15 Minuten vor der Auswahl der Kredite.
+
+Die Treasury lehnt eine Änderung ab, die gegen diese Regeln verstößt. Das beigefügte GRAM kommt abzüglich etwas Gas zurück, und das frühere Gebot bleibt, wie es war. Nach dem Schluss nimmt die Treasury weder Gebote noch Änderungen an.
 
 Die Treasury hält höchstens 100 Gebote pro Runde. Macht ein neues Gebot daraus 101, fällt das am niedrigsten gereihte Gebot sofort heraus, auch wenn es das neue ist: Es bekommt seine Sicherheit zurück, und seine Anfragegebühr bleibt einbehalten.
 

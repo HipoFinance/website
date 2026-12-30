@@ -55,7 +55,15 @@ Un validateur fait une offre en envoyant un message à la trésorerie. Il contie
 
 Chaque offre paie aussi des frais de demande d’environ 0,73 GRAM, qui ne sont pas remboursés. La part de récompense du validateur, les frais de l’emprunteur et le plancher du pool ne font pas partie de l’offre : la trésorerie les renseigne à l’arrivée de l’offre, et une offre garde les valeurs avec lesquelles elle a été placée.
 
-Chaque adresse peut avoir une offre par cycle. Envoyer une nouvelle offre remplace l’ancienne, et la nouvelle garantie s’ajoute à l’ancienne : la garantie ne peut donc que croître, et chaque modification repaie les frais de demande. Une offre ne peut pas être retirée. Dans les 15 dernières minutes avant le choix des prêts, une modification ne peut baisser ni le prêt ni le taux de seat. Après la clôture, la trésorerie n’accepte plus aucune offre ni aucune modification.
+Chaque adresse peut avoir une offre par cycle. Envoyer une nouvelle offre remplace l’ancienne, et une offre ne peut pas être retirée. Une modification suit ces règles :
+
+- **La garantie ne peut que croître.** Ce que la modification joint s’y ajoute, moins le coût de la modification.
+- **Une modification coûte environ 0,02 GRAM**, et non de nouveaux frais de demande. Si elle repousse la clôture, elle paie aussi une partie des frais de demande pour le temps qu’elle ajoute, dans la limite d’une fois les frais de demande complets au total.
+- **Le taux de seat ne peut jamais baisser.** N’offrez que ce que vous êtes prêt à payer.
+- **Dans les 15 dernières minutes avant la clôture des enchères**, chaque modification doit relever le taux de seat d’au moins 1 GRAM par million de GRAM prêtés. Chaque offre tardive repousse la clôture, donc cela peut durer jusqu’au choix des prêts.
+- **Le prêt peut être réduit**, sauf dans les 15 dernières minutes avant le choix des prêts.
+
+La trésorerie refuse une modification qui enfreint ces règles. Les GRAM joints reviennent, moins un peu de gas, et l’offre précédente reste telle qu’elle était. Après la clôture, la trésorerie n’accepte plus aucune offre ni aucune modification.
 
 La trésorerie garde au plus 100 offres par cycle. Quand une nouvelle offre porte le total à 101, l’offre la moins bien classée est écartée aussitôt, même si c’est la nouvelle : elle récupère sa garantie, et ses frais de demande sont conservés.
 

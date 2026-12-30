@@ -55,7 +55,15 @@ Bir validatör, hazineye tek bir mesaj göndererek teklif verir. Mesajda şunlar
 
 Her teklif ayrıca yaklaşık 0,73 GRAM'lık, iade edilmeyen bir istek ücreti öder. Validatörün ödül payı, borç alan komisyonu ve havuz tabanı teklifin parçası değildir: hazine bunları teklif geldiğinde doldurur ve teklif, verildiği değerleri korur.
 
-Her adres, tur başına bir teklif verebilir. Yeni bir teklif eskisinin yerine geçer ve yeni teminat eskisine eklenir; yani teminat yalnızca artabilir ve her değişiklikte istek ücreti yeniden ödenir. Bir teklif geri çekilemez. Kredilerin seçilmesinden önceki son 15 dakikada yapılan bir değişiklik krediyi ya da koltuk oranını düşüremez. Kapanıştan sonra hazine hiçbir teklifi ve hiçbir değişikliği kabul etmez.
+Her adres, tur başına bir teklif verebilir. Yeni bir teklif eskisinin yerine geçer ve bir teklif geri çekilemez. Değişiklikler şu kurallara uyar:
+
+- **Teminat yalnızca artabilir.** Değişikliğe eklenen tutar, değişikliğin maliyeti düşüldükten sonra teminata eklenir.
+- **Bir değişiklik yaklaşık 0,02 GRAM tutar**, yeniden istek ücreti ödenmez. Kapanışı ertelerse, eklediği süre için istek ücretinin bir kısmını da öder; toplamı en çok bir tam istek ücreti kadardır.
+- **Koltuk oranı hiçbir zaman düşemez.** Yalnızca ödemeye razı olduğunuz kadar teklif verin.
+- **Tekliflerin kapanışından önceki son 15 dakikada** her değişiklik koltuk oranını, ödünç verilen her milyon GRAM için en az 1 GRAM artırmalıdır. Her geç teklif kapanışı erteler; bu yüzden bu durum krediler seçilene kadar sürebilir.
+- **Kredi küçültülebilir**, ancak kredilerin seçilmesinden önceki son 15 dakikada küçültülemez.
+
+Hazine bu kurallara uymayan bir değişikliği reddeder. Eklenen GRAM, biraz gas düşülerek geri gelir ve önceki teklif olduğu gibi kalır. Kapanıştan sonra hazine hiçbir teklifi ve hiçbir değişikliği kabul etmez.
 
 Hazine tur başına en çok 100 teklif tutar. Yeni bir teklif sayıyı 101'e çıkardığında, en düşük sıradaki teklif hemen düşürülür, yeni teklif bile olsa: o teklif teminatını geri alır, istek ücreti ise alıkonur.
 

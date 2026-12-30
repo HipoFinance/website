@@ -55,7 +55,15 @@ Un validador puja enviando un mensaje a la tesorería. Contiene:
 
 Cada puja paga además una comisión de solicitud de unos 0,73 GRAM, que no se reembolsa. La parte de recompensa del validador, la comisión del prestatario y el mínimo del pool no forman parte de la puja: la tesorería los rellena cuando llega, y una puja conserva los valores con que se hizo.
 
-Cada dirección puede tener una puja por ronda. Enviar una puja nueva sustituye a la anterior y el colateral nuevo se suma al anterior, así que el colateral solo puede crecer y cada cambio vuelve a pagar la comisión de solicitud. Una puja no se puede retirar. En los últimos 15 minutos antes de que se elijan los préstamos, un cambio no puede bajar el préstamo ni la tasa de asiento. Después del cierre, la tesorería no acepta ninguna puja ni ningún cambio.
+Cada dirección puede tener una puja por ronda. Enviar una puja nueva sustituye a la anterior, y una puja no se puede retirar. Un cambio sigue estas reglas:
+
+- **El colateral solo puede crecer.** Lo que se adjunta al cambio se suma al colateral, menos el coste del cambio.
+- **Un cambio cuesta unos 0,02 GRAM**, no otra comisión de solicitud. Si mueve el cierre, paga además una parte de la comisión de solicitud por el tiempo que añade, hasta una comisión de solicitud completa en total.
+- **La tasa de asiento nunca puede bajar.** Puja solo lo que estés dispuesto a pagar.
+- **En los últimos 15 minutos antes de que cierren las pujas**, cada cambio debe subir la tasa de asiento al menos 1 GRAM por millón de GRAM prestados. Cada puja tardía mueve el cierre, así que esto puede durar hasta que se elijan los préstamos.
+- **El préstamo se puede reducir**, salvo en los últimos 15 minutos antes de que se elijan los préstamos.
+
+La tesorería rechaza un cambio que incumpla estas reglas. El GRAM adjunto vuelve menos un poco de gas, y la puja anterior queda como estaba. Después del cierre, la tesorería no acepta ninguna puja ni ningún cambio.
 
 La tesorería guarda como máximo 100 pujas por ronda. Cuando una puja nueva hace la número 101, la de menor rango se descarta de inmediato, incluso si es la nueva: recupera su colateral y pierde su comisión de solicitud.
 
