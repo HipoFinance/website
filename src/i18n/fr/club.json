@@ -205,6 +205,7 @@
   "club.gate.belowMin": "Réclamation dès {min} HPO",
   "club.gate.frozen": "Les réclamations sont en pause pour une vérification de sécurité.",
   "club.gate.inProgress": "Ta dernière réclamation est encore en cours de paiement.",
+  "club.gate.inProgressUntil": "En attente. Retente à {time}.",
   "club.gate.launching": "Les réclamations ouvrent une fois la bascule vers le nouveau Club terminée.",
   "club.gate.noLink": "Les réclamations vers ce portefeuille ne sont pas payées. Contacte le support.",
   "club.gate.noWallet": "Associe un portefeuille Club pour réclamer.",

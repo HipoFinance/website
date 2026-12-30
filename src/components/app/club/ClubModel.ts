@@ -85,6 +85,8 @@ export type ClubTab = 'overview' | 'rewards' | 'friends' | 'community'
 
 const SESSION_KEY = 'hipo.club.session'
 const OVERVIEW_POLL = 30_000
+// The latest unix time the claim button names (year 2286); a larger one would make Intl throw.
+const MAX_CLOCK_TIME = 1e10
 const NOT_OPEN_POLL = 60_000
 // A rate_limited read (a fixed one-minute window per account) or a busy one is not a failure: keep
 // what is shown, and load again when the window is over.
@@ -506,6 +508,10 @@ export class ClubModel {
     return utc ? this.t('club.common.utc', { time: text }) : text
   }
 
+  // A time of day in the reader's local time, "08:50" (the claim button's "try again at").
+  clock = (unix: number): string =>
+    fmt.formatDate(this.model.locale, unix * 1000, { hour: '2-digit', minute: '2-digit', hour12: false })
+
   // A date and time in the reader's local time with its zone, "31 Dec 2026, 12:30 GMT+3:30" (the season break).
   dateZone = (unix: number | undefined): string => {
     if (unix === undefined || unix <= 0) {
@@ -783,14 +789,27 @@ export class ClubModel {
     if (heldClaim !== undefined) {
       return heldClaim
     }
-    if (o.claimInProgress !== undefined || this.claimOnItsWay !== undefined) {
+    if (o.claimInProgress !== undefined) {
       return { key: 'club.gate.inProgress' }
     }
-    // The server's "payment in progress" record, opened on any device of the account (or here).
+    // The server's "payment in progress" record, opened on any device of the account (or here). A
+    // claim's record says when it stops blocking (a claim left unsigned blocks ~26 minutes), so the
+    // button names that time, rounded up to the minute after one overview poll ("Try at": it
+    // fits one line down to a 320px phone). Not while this device holds a claim lock:
+    // that claim may have been signed, and "try again" would invite a second one.
+    const claimIntent =
+      o.payInProgress !== undefined && intentCovers(o.payInProgress, 'claim') ? o.payInProgress : undefined
+    if (claimIntent !== undefined || this.claimOnItsWay !== undefined) {
+      const until = claimIntent?.expiresAt
+      return this.claimOnItsWay === undefined && until !== undefined && until > 0 && until < MAX_CLOCK_TIME
+        ? {
+            key: 'club.gate.inProgressUntil',
+            params: { time: this.clock(Math.ceil((until + OVERVIEW_POLL / 1000) / 60) * 60) },
+          }
+        : { key: 'club.gate.inProgress' }
+    }
     if (o.payInProgress !== undefined) {
-      return intentCovers(o.payInProgress, 'claim')
-        ? { key: 'club.gate.inProgress' }
-        : { key: 'club.pay.otherOnItsWay' }
+      return { key: 'club.pay.otherOnItsWay' }
     }
     const b = this.unclaimedNano
     if (b === undefined) {

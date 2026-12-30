@@ -205,6 +205,7 @@
   "club.gate.belowMin": "تفتح المطالبة عند {min} HPO",
   "club.gate.frozen": "المطالبات متوقفة لإجراء فحص أمني.",
   "club.gate.inProgress": "ما زالت مطالبتك الأخيرة قيد الدفع.",
+  "club.gate.inProgressUntil": "مطالبة معلّقة. عُد عند {time}.",
   "club.gate.launching": "تفتح المطالبات بعد انتهاء الانتقال إلى النادي الجديد.",
   "club.gate.noLink": "لا تُدفع المطالبات إلى هذه المحفظة. تواصل مع الدعم.",
   "club.gate.noWallet": "اربط محفظة نادٍ للمطالبة.",

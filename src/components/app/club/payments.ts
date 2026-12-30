@@ -161,6 +161,9 @@ export interface ServerPayIntent {
   validUntil?: number
   // Server time when the record was opened.
   created?: number
+  // Server time from which the record no longer blocks (club-server `expires_at`: valid_until + 1260
+  // for a claim). The claim button names it as the time to try again.
+  expiresAt?: number
 }
 
 /** Whether an open record is this very payment (then "on its way"), not another one. */

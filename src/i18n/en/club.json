@@ -205,6 +205,7 @@
   "club.gate.belowMin": "Claim opens at {min} HPO",
   "club.gate.frozen": "Claims are paused for a security check.",
   "club.gate.inProgress": "Your last claim is still being paid.",
+  "club.gate.inProgressUntil": "Pending claim. Try at {time}.",
   "club.gate.launching": "Claims open once the switch-over to the new Club is finished.",
   "club.gate.noLink": "Claims to this wallet aren’t paid. Contact support.",
   "club.gate.noWallet": "Link a Club wallet to claim.",

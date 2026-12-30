@@ -205,6 +205,7 @@
   "club.gate.belowMin": "Reclamar desde {min} HPO",
   "club.gate.frozen": "Las reclamaciones están en pausa por una comprobación de seguridad.",
   "club.gate.inProgress": "Tu última reclamación aún se está pagando.",
+  "club.gate.inProgressUntil": "En curso. Prueba a las {time}.",
   "club.gate.launching": "Las reclamaciones se abren cuando termine el traspaso al nuevo Club.",
   "club.gate.noLink": "No se pagan reclamaciones a esta billetera. Contacta con soporte.",
   "club.gate.noWallet": "Vincula una billetera del Club para reclamar.",

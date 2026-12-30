@@ -205,6 +205,7 @@
   "club.gate.belowMin": "Talep {min} HPO'da açılır",
   "club.gate.frozen": "Talepler bir güvenlik kontrolü için duraklatıldı.",
   "club.gate.inProgress": "Son talebiniz hâlâ ödeniyor.",
+  "club.gate.inProgressUntil": "Beklemede. {time} sonrası.",
   "club.gate.launching": "Talepler, yeni Club'a geçiş tamamlandığında açılır.",
   "club.gate.noLink": "Bu cüzdana talepler ödenmez. Destekle iletişime geçin.",
   "club.gate.noWallet": "Talep etmek için bir Club cüzdanı bağlayın.",

@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-30: Club claim button says when to try again
+
+- When an unsigned claim is still blocking (the server's `pay_in_progress` record, ~26 minutes), the Claim button reads "Pending claim. Try at HH:MM." in local time, from the record's `expires_at`; a user who left a claim unconfirmed saw only "Your last claim is still being paid." and no end to it.
+- The time is rounded up to the minute after one 30 s overview poll, so the button is on by then; "Try at" keeps it on one line at every width down to a 320px phone ("Try again after" wrapped at 360px, "Try again at" at 340px).
+- Not shown while this device holds a claim lock (the claim may have been signed), so on the device that tried, the old text stays until the lock settles (6–11 minutes in); a lock that records "wallet closed, not signed" would fix that and was left open.
+- Which payments block the button is unchanged.
+- Strings in all 11 languages, with no native review; each was measured to fit one line at 320px.
+- Left open: the status strip still says "Your claim is on its way" for an unsigned claim's record.
+
 ## 2026-12-29: /borrowing/ shows which bids would get a loan
 
 - When the bids ask for more than the next round can lend, each bid in "Current bids" gets an outlook badge: In line (whole loan), Partial (what is left, with the amount) or Outbid (no loan, with the row muted). A cut-off line goes under the last bid that gets a loan. Borrowers can see where they stand while they can still raise their rate.

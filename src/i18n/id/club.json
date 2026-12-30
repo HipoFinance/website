@@ -205,6 +205,7 @@
   "club.gate.belowMin": "Klaim dibuka pada {min} HPO",
   "club.gate.frozen": "Klaim dijeda untuk pemeriksaan keamanan.",
   "club.gate.inProgress": "Klaim terakhir Anda masih dibayarkan.",
+  "club.gate.inProgressUntil": "Tertunda. Coba pukul {time}.",
   "club.gate.launching": "Klaim dibuka setelah peralihan ke Club baru selesai.",
   "club.gate.noLink": "Klaim ke dompet ini tidak dibayarkan. Hubungi dukungan.",
   "club.gate.noWallet": "Tautkan dompet Club untuk mengklaim.",

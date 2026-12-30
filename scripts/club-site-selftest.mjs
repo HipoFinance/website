@@ -56,8 +56,8 @@ check('every claim gate sentence is shown with its date, never a literal {date}'
 // ------------------------------------------------------- the server's "payment in progress" record
 
 check('pay_in_progress is read from cluboverview, clubstatus and a clubpayintent refusal', () => {
-  const wire = { target: 'upgrade', level: 6, valid_until: 1793500300, created: 1793500000 }
-  const mapped = { target: 'upgrade', level: 6, validUntil: 1793500300, created: 1793500000 }
+  const wire = { target: 'upgrade', level: 6, valid_until: 1793500300, created: 1793500000, expires_at: 1793586400 }
+  const mapped = { target: 'upgrade', level: 6, validUntil: 1793500300, created: 1793500000, expiresAt: 1793586400 }
   assert.deepEqual(toOverview({ ok: true, pay_in_progress: wire }).payInProgress, mapped)
   assert.deepEqual(toStatus({ ok: true, pay_in_progress: wire }).payInProgress, mapped)
   assert.equal(toOverview({ ok: true }).payInProgress, undefined)

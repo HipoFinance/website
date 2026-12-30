@@ -205,6 +205,7 @@
   "club.gate.belowMin": "O resgate abre com {min} HPO",
   "club.gate.frozen": "Os resgates estão pausados para uma verificação de segurança.",
   "club.gate.inProgress": "Seu último resgate ainda está sendo pago.",
+  "club.gate.inProgressUntil": "Pendente. Tente às {time}.",
   "club.gate.launching": "Os resgates abrem quando a migração para o novo Club terminar.",
   "club.gate.noLink": "Os resgates para esta carteira não são pagos. Fale com o suporte.",
   "club.gate.noWallet": "Vincule uma carteira do Club para resgatar.",

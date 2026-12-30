@@ -205,6 +205,7 @@
   "club.gate.belowMin": "دریافت از {min} HPO باز می‌شود",
   "club.gate.frozen": "دریافت برای بررسی امنیتی متوقف است.",
   "club.gate.inProgress": "آخرین دریافت شما هنوز در حال پرداخت است.",
+  "club.gate.inProgressUntil": "در انتظار. ساعت {time} دوباره.",
   "club.gate.launching": "دریافت پس از پایان انتقال به Club جدید باز می‌شود.",
   "club.gate.noLink": "دریافت به این کیف پول پرداخت نمی‌شود. با پشتیبانی تماس بگیرید.",
   "club.gate.noWallet": "برای دریافت، یک کیف پول Club متصل کنید.",

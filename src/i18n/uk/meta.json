@@ -2907,6 +2907,10 @@
     "sourceHash": "9ae93dc618ce33d53f604e16668dd49d51198186",
     "reviewed": false
   },
+  "club.gate.inProgressUntil": {
+    "sourceHash": "cfb33ac318d6c67e0adcb5042cbfc830deb3d39b",
+    "reviewed": false
+  },
   "club.gate.launching": {
     "sourceHash": "c8c27cf9c94e06d39269334290609467125d01bc",
     "reviewed": false

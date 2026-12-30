@@ -84,7 +84,7 @@ export function toAuth(body: unknown): AuthReply {
   return { ...headOf(b), token: str(b.token), expiresAt: int(b.expires_at), account: account?.toString() }
 }
 
-// `pay_in_progress` {target, level, valid_until, created}: the server's open "payment in progress"
+// `pay_in_progress` {target, level, valid_until, created, expires_at}: the server's open "payment in progress"
 // record (decided 2026-10-27). Present with an unreadable target it still blocks (target 'unknown').
 export function toPayInProgress(value: unknown): ServerPayIntent | undefined {
   if (value == null) {
@@ -96,6 +96,7 @@ export function toPayInProgress(value: unknown): ServerPayIntent | undefined {
     level: int(b.level),
     validUntil: int(b.valid_until),
     created: int(b.created),
+    expiresAt: int(b.expires_at),
   }
 }
 
