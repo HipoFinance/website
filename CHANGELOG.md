@@ -9,6 +9,14 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-30: Bug bounty draft: smaller rewards, a yearly HPO limit, HPO holders decide
+
+- `/bug-bounty/` now offers $3,000 to $15,000 for Critical (was $10,000 to $100,000), up to $1,500 for High (was $5,000) and up to $300 for Medium (was $500), to match the size of the project and of the HPO pools.
+- Rewards stay in HPO, with a limit of 10,000,000 HPO for 2027 paid from the Treasury allocation. It replaces the planned 26,000,000 HPO bounty wallet. Rewards are priced in dollars, so without a limit a lower HPO price would cost more tokens.
+- A reward above $1,500 is paid at $1,500 a month (was 12 parts above $5,000). A new section states the pool depth and what a sale does to the price.
+- The notice at the top says the draft is not yet approved by HPO holders. The page stays noindex, out of the sitemap and unlinked.
+- Declined: paying in USDT or hGRAM. Left open: the DAO vote, after the holidays.
+
 ## 2026-12-30: Club claim button says when to try again
 
 - When an unsigned claim is still blocking (the server's `pay_in_progress` record, ~26 minutes), the Claim button reads "Pending claim. Try at HH:MM." in local time, from the record's `expires_at`; a user who left a claim unconfirmed saw only "Your last claim is still being paid." and no end to it.

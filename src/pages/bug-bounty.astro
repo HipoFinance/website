@@ -1,6 +1,6 @@
 ---
 // /bug-bounty/: Hipo's bug bounty program. English-only, like the blog, so it uses BlogLayout, which marks
-// the page as having no translated twin. While the team reviews the draft the page is noindex, kept out
+// the page as having no translated twin. Until HPO holders approve the program the page is noindex, kept out
 // of the sitemap (astro.config.mjs) and linked from nowhere on the site.
 import Layout from '../layouts/BlogLayout.astro'
 import Prose from '../components/blog/Prose.astro'
@@ -9,7 +9,7 @@ import { Content } from '../components/bug-bounty/program.md'
 
 const title = 'Hipo Bug Bounty'
 const description =
-  'Hipo pays up to $100,000 in HPO for critical bugs in its liquid staking contracts on TON. Scope, severity, rewards and how to report.'
+  'Hipo pays up to $15,000 in HPO for critical bugs in its liquid staking contracts on TON. Scope, severity, rewards and how to report.'
 const url = `${SITE}/bug-bounty/`
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -32,8 +32,9 @@ const jsonLd = {
           {title}
         </h1>
         <p class='border-border bg-surface text-text rounded-2xl border px-[22px] py-[18px] text-base'>
-          <strong>Draft for review.</strong> This program is not active yet. Nothing on this page is an offer until Hipo
-          announces it.
+          <strong>Draft, not yet approved by HPO holders.</strong> The rewards and rules below are a proposal that HPO
+          holders will vote on in the <a href='/docs/dao/' class='underline'>Hipo DAO</a>. The program is not active,
+          and nothing on this page is an offer until they approve it and Hipo announces it.
         </p>
       </header>
 

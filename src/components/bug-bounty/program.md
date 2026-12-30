@@ -1,15 +1,14 @@
 Hipo pays security researchers who find and privately report bugs in its liquid staking contracts on
-TON. A critical bug can earn up to **$100,000**, paid in HPO.
+TON. A critical bug can earn up to **$15,000**, paid in HPO.
 
-| Severity | Reward                                                        |
-| -------- | ------------------------------------------------------------- |
-| Critical | 10% of the funds at risk, at least $10,000 and up to $100,000 |
-| High     | up to $5,000                                                  |
-| Medium   | up to $500                                                    |
-| Low      | no reward, credit by name                                     |
+| Severity | Reward                                                      |
+| -------- | ----------------------------------------------------------- |
+| Critical | 10% of the funds at risk, at least $3,000 and up to $15,000 |
+| High     | up to $1,500                                                |
+| Medium   | up to $300                                                  |
+| Low      | no reward, credit by name                                   |
 
-Rewards are set in US dollars and paid in HPO. The HPO for the rewards of 2027 is set aside in a public
-wallet, so anyone can check that the program is funded.
+Rewards are set in US dollars and paid in HPO, up to 10,000,000 HPO in total for 2027.
 
 ## Scope
 
@@ -90,14 +89,26 @@ needs, not the whole pool by default. An exceptional critical report may be rewa
   [hipo.finance/hpo](https://hipo.finance/hpo/) also shows. We send the price used with the payment.
 - **When the amount is fixed.** On the day the fix is live on mainnet, or on the day of the verdict when
   no contract change is needed.
-- **Up to $5,000 at once.** A reward above $5,000 is paid in 12 equal monthly parts, starting within 14
-  days of the day the amount is fixed. The HPO amount is fixed once, on that day, and the parts are not
-  priced again. HPO trades in small pools, and a large amount cannot be sold quickly at the listed
-  price. Paying in parts keeps each part closer to what the pools can absorb.
+- **Up to $1,500 at once.** A larger reward is paid at $1,500 a month, starting within 14 days of the day
+  the amount is fixed, so the maximum of $15,000 takes ten months. The HPO amount is fixed once, on that
+  day, and the parts are not priced again.
 - **To a TON address** that the researcher gives in the report.
-- **From the bounty wallet**, `address to be added`. It holds 26,000,000 HPO for the rewards of 2027,
-  about $111,000 at the price when this page was written: one maximum critical reward and about $11,000
-  for other reports.
+- **From the Treasury allocation of HPO**, a
+  [public multisig wallet](/docs/hipo-tokens/hipo-governance-token-hpo/hpo-tokens-distribution/), so
+  anyone can see the payments on chain.
+
+### Yearly limit
+
+All rewards of 2027 together are limited to 10,000,000 HPO, about $63,000 at the price of late December 2026. If the limit runs out, the program pauses, this page says so, and HPO holders vote on a new limit.
+What the program does not use stays in the Treasury allocation.
+
+### Selling HPO
+
+HPO trades in small pools, so a large sale moves the price. In late December 2026 the pools together held
+about $10,500 on the side that pays a seller. Selling $1,500 of HPO in one go would have lowered the price
+by about 23%, and selling $5,000 by about 54%. Paying in parts keeps each part closer to what the pools can
+absorb. Please consider this before you report: when and how to sell is up to you, and Hipo does not make up
+the difference.
 
 ## Rules
 
@@ -129,6 +140,6 @@ needs, not the whole pool by default. An exceptional critical report may be rewa
 
 ## Yearly review
 
-This program runs for 2027 and is reviewed each December: the amounts, the scope and the size of the
-bounty wallet. Hipo may also change or end it at any other time. A report keeps the terms that were on
+This program runs until the end of 2027 and is reviewed each December: the amounts, the scope and the
+yearly limit. Hipo may also change or end it at any other time. A report keeps the terms that were on
 this page on the day it arrived.
