@@ -294,6 +294,10 @@ export class ClubModel {
   private pausedReadAt = 0
   tma: boolean
   private initDataUsed = false
+  // The initData was refused with rate_limited: a stored token goes first from then on (auth.ts).
+  private initDataLimited = false
+  // Set by such a refusal while a session is stored: the next load, at once, uses its token (loadFailed).
+  private resumeWithToken = false
   // One immediate retry with the stored token after a refused widget or initData (loadFailed).
   private retriedBadAuth = false
   private pendingWidget?: Record<string, unknown>
@@ -1028,7 +1032,8 @@ export class ClubModel {
       if (this.model.activePage === 'club' && !document.hidden) {
         void this.load(true)
       } else {
-        this.schedule(delay)
+        // Away from the Club or hidden: look again later, never in a zero-delay loop.
+        this.schedule(Math.max(delay, 1000))
       }
     }, delay)
   }
@@ -1041,6 +1046,7 @@ export class ClubModel {
       widget: this.pendingWidget,
       initData: this.initData,
       initDataUsed: this.initDataUsed,
+      initDataLimited: this.initDataLimited,
       token: this.session?.token,
     }
   }
@@ -1079,6 +1085,10 @@ export class ClubModel {
     }
     if (outcome.spendInitData) {
       this.initDataUsed = true
+    }
+    if (outcome.limitInitData) {
+      this.initDataLimited = true
+      this.resumeWithToken = this.session !== undefined
     }
     if (outcome.session === 'set') {
       this.setSession({
@@ -1145,6 +1155,7 @@ export class ClubModel {
         return
       }
       this.retriedBadAuth = false
+      this.resumeWithToken = false
       this.busyRetries = 0
       runInAction(() => {
         if (this.phase !== 'launching') {
@@ -1273,6 +1284,12 @@ export class ClubModel {
   }
 
   private async loadFailed(e: unknown) {
+    if (this.resumeWithToken) {
+      // Once per refusal: with a token stored, a limited initData is not sent again (auth.ts).
+      this.resumeWithToken = false
+      this.schedule(0)
+      return
+    }
     if (
       e instanceof ClubSocketError &&
       e.kind === 'auth' &&
@@ -1289,6 +1306,11 @@ export class ClubModel {
     if (e instanceof ClubSocketError && e.kind === 'auth' && (e.reason === 'bad_session' || e.reason === 'bad_auth')) {
       if (e.reason === 'bad_session') {
         this.dropSession()
+        if (this.initDataLimited && this.hasCredentials()) {
+          // The token that stood in for a limited initData has ended: the initData is tried again.
+          this.schedule(0)
+          return
+        }
       }
       try {
         await this.loadWalletOnly()
@@ -1326,7 +1348,9 @@ export class ClubModel {
       }
     }
     // Not the error phase: a first load stays in the loading phase until the retry. busy is a login
-    // in flight; one that lasts past BUSY_RETRIES tries is shown as the error after all.
+    // in flight; one that lasts past BUSY_RETRIES tries is shown as the error after all. A login over
+    // the server's limit, with no session to fall back on, can last an hour: a first load shows the
+    // error at once, and the retry goes on.
     const transient =
       e instanceof ClubSocketError &&
       e.kind === 'auth' &&
@@ -1337,6 +1361,11 @@ export class ClubModel {
       }
       runInAction(() => {
         this.loadError = e.message
+        // The view too: a session that ended on a ready page can leave nothing to show.
+        const blank = this.phase === 'loading' || this.view === 'loading'
+        if (e.reason === 'rate_limited' && this.session === undefined && blank) {
+          this.phase = 'error'
+        }
       })
       this.schedule(e.reason === 'busy' ? BUSY_RETRY : RATE_LIMITED_RETRY)
       return

@@ -225,6 +225,9 @@ function holder(over = {}) {
       if (result.spendInitData) {
         c.initDataUsed = true
       }
+      if (result.limitInitData) {
+        c.initDataLimited = true
+      }
       if (result.session === 'set') {
         c.token = reply.token
       } else if (result.session === 'drop') {
@@ -280,6 +283,30 @@ await check('the Mini App sends its initData on every open, before a stored toke
   assert.deepEqual(holder({ token: 'stored', widget }).body(), { widget })
 })
 
+await check('a rate-limited initData gives way to the stored token, and is tried again without one', () => {
+  const h = holder({ token: 'stored' })
+  const sent = h.body()
+  assert.deepEqual(sent, { init_data: h.c.initData })
+  // busy says nothing about a limit: the initData goes first again.
+  h.onAuthReply({ ok: false, reason: 'busy' }, sent)
+  assert.deepEqual(h.body(), sent)
+  h.onAuthReply({ ok: false, reason: 'rate_limited' }, sent)
+  assert.equal(h.c.initDataUsed, false)
+  assert.deepEqual(h.body(), { token: 'stored' })
+  // The stored session has ended: the initData is all there is.
+  h.onAuthReply({ ok: false, reason: 'bad_session' }, { token: 'stored' })
+  assert.deepEqual(h.body(), sent)
+  // Accepted after the limit's hour: spent as ever.
+  h.onAuthReply({ ok: true, token: 'T', account: '42' }, sent)
+  assert.equal(h.c.initDataUsed, true)
+  assert.deepEqual(h.body(), { token: 'T' })
+  // A rate-limited login popup does not mark the initData.
+  const widget = { hash: 'w' }
+  const w = holder({ token: 'stored', widget })
+  w.onAuthReply({ ok: false, reason: 'rate_limited' }, { widget })
+  assert.notEqual(w.c.initDataLimited, true)
+})
+
 await check('bad_auth leaves the stored session; bad_session clears it', () => {
   const sent = { init_data: 'user=%7B%22id%22%3A42%7D&hash=x' }
   const refused = authOutcome({ ok: false, reason: 'bad_auth' }, sent, {
@@ -288,7 +315,7 @@ await check('bad_auth leaves the stored session; bad_session clears it', () => {
     initDataUsed: false,
     token: 'stored',
   })
-  assert.deepEqual(refused, { spendWidget: false, spendInitData: true, session: 'keep' })
+  assert.deepEqual(refused, { spendWidget: false, spendInitData: true, limitInitData: false, session: 'keep' })
   assert.equal(
     authOutcome({ ok: false, reason: 'bad_session' }, { token: 't' }, { tma: false, initDataUsed: false }).session,
     'drop',

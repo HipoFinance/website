@@ -270,6 +270,8 @@ errors; `?clubState=` picks one); a production build contains no mock code.
   matches the site in both schemes. The callback's fields go unchanged to `clubauth {widget}`.
   Rejected: the iframe widget button — fixed Telegram styling, awkward inside a React modal.
 - **Mini App:** `clubauth {init_data: WebApp.initData}` on every open; no login button.
+  Answered `rate_limited`, the stored session's token is used instead (2026-12-30); with none, the
+  page shows the load error and keeps retrying.
 - **Session:** the token, its expiry, the account and the display name in `localStorage`
   (`hipo.club.session`); cleared on `clublogout`, `bad_session` or expiry. A `reauth` answer reopens
   the Telegram login and repeats the step. "Log out" sits in the Club's Telegram pill.

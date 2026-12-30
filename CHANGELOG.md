@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-30: Club: the Mini App no longer hangs after several opens in an hour
+
+- A member reported the Club stuck on its grey loading boxes about once a day. Every open of the Mini App logs in with Telegram's launch data, which makes a new session, and the server allowed 5 per account per clock hour; past that it answers `rate_limited`, and the page repeated the same login every minute until the hour ended. Now the page goes on at once with the session stored on the phone, which costs no new login.
+- With no stored session, or an ended one, a first load shows the existing "Couldn't load the Club" message with Retry instead of the boxes, and keeps retrying.
+- The server's limit goes from 5 to 20 an hour in club-server, live only once that is deployed.
+
 ## 2026-12-30: Borrowing Auctions: the new rules for changing a bid
 
 - The treasury upgrade of 16:56 UTC changed what a change of a bid costs and what it may do, and the page still gave the old rules. It now says that a change costs about 0.02 GRAM instead of another request fee, that the seat rate can never go down, and that in the last 15 minutes before the close every change must raise it by at least 1 GRAM per million GRAM lent.

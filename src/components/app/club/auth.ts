@@ -7,6 +7,9 @@
 // - A one-time credential (the widget, the initData) is spent only on the server's answer to it:
 //   accepted, or refused for good. A busy or rate-limited server, a failed connect or a timeout keeps
 //   it for the next try.
+// - A rate-limited initData waits behind the stored token: every initData login makes a new session,
+//   which the server limits per hour, while a token resume makes none. It is sent again only when
+//   there is no token.
 // - Only clublogout, `bad_session` or expiry clear the stored session; a refused widget or initData
 //   (`bad_auth`) leaves it. In the Mini App a stored session of another Telegram user than the one
 //   opening it is dropped.
@@ -19,6 +22,8 @@ export interface Credentials {
   // The Mini App's launch data, and whether the server has answered it.
   initData?: string
   initDataUsed: boolean
+  // The server answered the initData with rate_limited: a stored token goes before it.
+  initDataLimited?: boolean
   token?: string
 }
 
@@ -30,7 +35,8 @@ export function authBody(c: Credentials): Record<string, unknown> | undefined {
   if (c.widget !== undefined) {
     return { widget: c.widget }
   }
-  if (c.tma && !c.initDataUsed && c.initData !== undefined) {
+  const tokenFirst = c.initDataLimited === true && c.token !== undefined
+  if (c.tma && !c.initDataUsed && c.initData !== undefined && !tokenFirst) {
     return { init_data: c.initData }
   }
   if (c.token !== undefined) {
@@ -43,6 +49,8 @@ export interface AuthOutcome {
   // The credential `sent` carried is spent.
   spendWidget: boolean
   spendInitData: boolean
+  // The initData stays, but was refused with rate_limited (Credentials.initDataLimited).
+  limitInitData: boolean
   // What happens to the stored session.
   session: 'set' | 'drop' | 'keep'
 }
@@ -57,6 +65,7 @@ export function authOutcome(
   return {
     spendWidget: answered && sent?.widget !== undefined && sent.widget === c.widget,
     spendInitData: answered && sent?.init_data !== undefined && sent.init_data === c.initData,
+    limitInitData: reply.ok !== true && reply.reason === 'rate_limited' && sent?.init_data !== undefined,
     session:
       reply.ok === true && reply.token !== undefined && reply.account !== undefined
         ? 'set'
