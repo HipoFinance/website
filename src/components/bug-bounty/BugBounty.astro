@@ -1,0 +1,412 @@
+---
+// The body of /bug-bounty/: opening, rewards, scope, severity, how to report, payment, rules, what happens
+// after a report, yearly review (specs/bug-bounty-page-redesign.md). Static, no client JavaScript. The
+// amounts and deadlines come from terms.ts. The Rules section is the complete text; the "How to report"
+// steps only summarise it, so change both together.
+import {
+  ACK_DAYS,
+  AUDITS_URL,
+  EMAIL,
+  FIRST_PART_DAYS,
+  HIGH_REWARD,
+  INSTALMENT,
+  INSTALMENT_MONTHS,
+  MAX_REWARD,
+  MEDIUM_REWARD,
+  MIN_CRITICAL,
+  PARENT,
+  PROGRAM_YEAR,
+  REPO_URL,
+  TREASURY,
+  VERDICT_DAYS,
+  YEARLY_LIMIT,
+  YEARLY_LIMIT_USD,
+} from './terms.ts'
+
+const h2 = 'font-display text-text font-heading text-section leading-[1.2]'
+const h3 = 'font-display text-text font-heading text-title-sm'
+const card = 'rounded-card border-border bg-surface border p-5 sm:p-6'
+const prose = 'text-text-muted text-body max-w-[70ch] leading-[1.6]'
+// One line of the out-of-scope list, kept whole when the list breaks into two columns.
+const item = 'ms-5 mb-3 break-inside-avoid ps-1'
+const link = 'text-accent hover:text-accent-hover underline'
+const addr = 'text-text-muted text-small mt-1 block min-w-0 break-all'
+const section = 'mt-16 scroll-mt-6'
+// On wide screens a text section has its heading in a side column, so the lines stay short.
+const split = `${section} lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-x-12`
+const mail = `mailto:${EMAIL}`
+
+const rewards = [
+  {
+    name: 'Critical',
+    figure: `${MIN_CRITICAL} to ${MAX_REWARD}`,
+    text: `10% of the funds at risk, at least ${MIN_CRITICAL} and up to ${MAX_REWARD}`,
+  },
+  { name: 'High', figure: `Up to ${HIGH_REWARD}` },
+  { name: 'Medium', figure: `Up to ${MEDIUM_REWARD}` },
+  { name: 'Low', figure: 'No reward', text: 'Credit by name' },
+]
+const timeline = [
+  { when: 'Receipt', text: `We confirm that the report arrived within ${ACK_DAYS} days.` },
+  {
+    when: 'Verdict',
+    text: `We send a verdict, with the severity, within ${VERDICT_DAYS} days, or tell you why we need longer.`,
+  },
+  {
+    when: 'Fix',
+    text: "We fix a confirmed bug as fast as its severity needs. A contract change on mainnet goes through Hipo's governance, so it can take a few weeks.",
+  },
+  {
+    when: 'Disclosure',
+    text: 'You may publish your write-up once the fix is live and we have agreed on the date. Hipo credits you by the name you choose.',
+  },
+]
+const facts = [
+  'TON mainnet contracts',
+  'Paid in HPO',
+  `Receipt within ${ACK_DAYS} days`,
+  `Verdict within ${VERDICT_DAYS} days`,
+]
+---
+
+<div>
+  <div
+    class='border-border rounded-card border p-6 sm:p-10'
+    style="background: linear-gradient(120deg, var(--accent-wash), var(--accent-wash-clear) 60%)"
+  >
+    <div class='grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14'>
+      <div>
+        <h1
+          class='font-display text-text sm:text-display font-heading text-[2.125rem] leading-[1.15] tracking-[-0.5px]'
+        >
+          Hipo Bug Bounty
+        </h1>
+        <p class='text-text text-lead mt-4 max-w-[60ch] leading-[1.5]'>
+          Hipo pays security researchers who find and privately report bugs in its liquid staking contracts on TON. A
+          critical bug can earn up to <strong class='text-text'>{MAX_REWARD}</strong>, paid in HPO.
+        </p>
+      </div>
+      <p class='border-border bg-surface rounded-card border px-8 py-6 lg:text-center'>
+        <span class='text-text-muted text-small block'>Critical bug, up to</span>
+        <span class='font-display font-heading text-accent text-display sm:text-display-lg block leading-[1.15]'>
+          {MAX_REWARD}
+        </span>
+        <span class='text-text-muted text-small block'>paid in HPO</span>
+      </p>
+    </div>
+    <div class='mt-8 flex flex-wrap items-center gap-x-6 gap-y-4'>
+      <a
+        href='#report'
+        class='bg-accent-fill text-on-accent hover:bg-accent-fill-hover rounded-full px-[30px] py-3.5 text-base font-semibold shadow-[0_6px_0_var(--color-accent-shadow)] transition-colors'
+      >
+        How to report
+      </a>
+      <a href={REPO_URL} class={`${link} py-2.5`}>Contract repository</a>
+    </div>
+    <ul class='border-border mt-9 grid grid-cols-2 gap-x-6 gap-y-3 border-t pt-6 lg:grid-cols-4'>
+      {facts.map((fact) => <li class='text-text text-small font-semibold'>{fact}</li>)}
+    </ul>
+  </div>
+
+  <section id='rewards' aria-labelledby='rewards-h' class={section}>
+    <h2 id='rewards-h' class={h2}>Rewards</h2>
+    <ul class='mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+      {rewards.map((r) => <li class={card}>
+        <h3 class='text-text-muted text-body font-semibold'>{r.name}</h3>
+        <p class='font-display font-heading text-text text-title mt-1 leading-[1.25]'>{r.figure}</p>
+        {r.text !== undefined && <p class='text-text-muted text-small mt-2 leading-[1.5]'>{r.text}</p>}
+      </li>)}
+    </ul>
+    <p class={`${prose} mt-6`}>
+      Rewards are set in US dollars and paid in HPO, up to {YEARLY_LIMIT} in total for {PROGRAM_YEAR}.
+    </p>
+  </section>
+
+  <section id='scope' aria-labelledby='scope-h' class={section}>
+    <h2 id='scope-h' class={h2}>Scope</h2>
+    <h3 class={`${h3} mt-6`}>In scope</h3>
+    <p class={`${prose} mt-2`}>
+      In scope are the Hipo contracts deployed on TON mainnet, with the code published in
+      <a href={REPO_URL} class={link}>HipoFinance/contract</a>:
+    </p>
+    <ul class='mt-4 grid gap-4 lg:grid-cols-2'>
+      <li class={`${card} min-w-0`}>
+        <span class='text-text font-semibold'>The treasury</span>
+        <code class={addr}>{TREASURY}</code>
+      </li>
+      <li class={`${card} min-w-0`}>
+        <span class='text-text font-semibold'>The parent, which is the hGRAM jetton master</span>
+        <code class={addr}>{PARENT}</code>
+      </li>
+      <li class={`${card} text-text-muted text-body min-w-0 lg:col-span-2`}>
+        The wallet, loan, bill and collection contracts, which are deployed per user or per round from the treasury and
+        the parent
+      </li>
+    </ul>
+    <p class={`${prose} mt-4`}>
+      A bug counts only in the code that runs on mainnet when it is reported: the version whose code hash the contract
+      has on chain. Code in the repository that is not deployed yet, and older versions, are out of scope.
+    </p>
+
+    <h3 class={`${h3} mt-8`}>Out of scope</h3>
+    <ul class={`${card} text-text-muted text-body mt-4 list-disc leading-[1.6] lg:columns-2 lg:gap-x-12`}>
+      <li class={item}>
+        The website, the staking app, Hipo's servers, bots and data services, and our email and DNS settings. We do not
+        reply to reports about missing headers, email records or similar settings.
+      </li>
+      <li class={item}>The HPO jetton and the burner contract</li>
+      <li class={item}>Contracts Hipo does not run, such as DEX pools, the TON elector and TON itself</li>
+      <li class={item}>
+        Attacks that need control of the TON network: its configuration, its validators' consensus, or a faked response
+        from a node
+      </li>
+      <li class={item}>Validator software, including the borrowers' own programs</li>
+      <li class={item}>
+        The governor's and the halter's documented powers, such as upgrading code or setting fees. Trusting these roles
+        is a design choice. An attack that needs one of their keys is out of scope, unless the key can do more harm than
+        its documented role allows. Such a report is rated at most Medium.
+      </li>
+      <li class={item}>A user losing only their own funds by sending a message that no Hipo app sends</li>
+      <li class={item}>
+        Findings in the published audits in <a href={AUDITS_URL} class={link}>HipoFinance/audits</a>, issues already
+        reported to Hipo, and issues Hipo's team already knew of, as our records dated before your report show. We tell
+        you when a report is a duplicate, and of which report.
+      </li>
+      <li class={item}>Best-practice advice with no concrete attack, and gas optimisations</li>
+    </ul>
+  </section>
+
+  <section id='severity' aria-labelledby='severity-h' class={section}>
+    <h2 id='severity-h' class={h2}>Severity</h2>
+    <div class='mt-6 grid gap-4 sm:grid-cols-2'>
+      <div class={card}>
+        <h3 class={h3}>Critical</h3>
+        <p class='text-text-muted text-body mt-2 leading-[1.6]'>
+          Stakers or the protocol can lose principal, or funds can be frozen for good. Examples: GRAM taken from the
+          treasury, hGRAM minted without a deposit, an exchange-rate change that lets an attacker take other stakers'
+          coins.
+        </p>
+      </div>
+      <div class={card}>
+        <h3 class={h3}>High</h3>
+        <p class='text-text-muted text-body mt-2 leading-[1.6]'>
+          Rewards can be stolen, funds can be frozen for longer than one validation round, or a borrower's collateral
+          can be taken without cause.
+        </p>
+      </div>
+      <div class={card}>
+        <h3 class={h3}>Medium</h3>
+        <p class='text-text-muted text-body mt-2 leading-[1.6]'>
+          A bounded leak of value, a rare case where a staker or a borrower loses funds, or griefing that costs stakers
+          a round's rewards.
+        </p>
+      </div>
+      <div class={card}>
+        <h3 class={h3}>Low</h3>
+        <p class='text-text-muted text-body mt-2 leading-[1.6]'>
+          A valid issue below Medium, and every costly attack as described below. A Low report earns no reward. It is
+          credited by name in the list of known findings in <a href={AUDITS_URL} class={link}>HipoFinance/audits</a>,
+          once it is fixed.
+        </p>
+      </div>
+    </div>
+
+    <div class='mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2'>
+      <div>
+        <h3 class={h3}>Costly attacks</h3>
+        <p class={`${prose} mt-2`}>
+          An attack is Low when the loss it causes others is less than twice what it costs the attacker.
+        </p>
+        <ul class={`${prose} mt-3 list-disc space-y-2 ps-6`}>
+          <li>
+            <strong class='text-text'>The attacker's cost</strong> is everything spent and not recovered: fees, lost
+            collateral, and rewards the attacker's own coins give up.
+          </li>
+          <li>
+            <strong class='text-text'>The loss to others</strong> is what stakers, borrowers or the protocol lose,
+            including rewards they would have earned.
+          </li>
+        </ul>
+        <p class={`${prose} mt-4`}>
+          For example, an attack that costs the attacker 1,000 GRAM and costs stakers 1,500 GRAM is Low. If it costs
+          stakers 2,000 GRAM or more, it is rated by the rules above.
+        </p>
+        <p class={`${prose} mt-4`}>
+          We have received several reports where an attacker pays to lower other people's rewards for a round. The
+          effect is real, but the attacker loses more than the stakers do and gains nothing from it, so such a report is
+          Low. Cheap griefing is rated higher: an attack that costs a few GRAM in fees and makes stakers miss a round's
+          rewards is Medium.
+        </p>
+      </div>
+      <div>
+        <h3 class={h3}>How the team decides</h3>
+        <p class={`${prose} mt-2`}>
+          Hipo's team sets the severity and the amount, and explains the decision in its reply. The critical reward is
+          10% of the funds directly at risk when the report arrives, within the limits under Rewards. Funds at risk are
+          what the attack can really take or freeze, given the capital, the timing and the conditions it needs, not the
+          whole pool by default. An exceptional critical report may be rewarded above the maximum, at the team's
+          discretion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id='report' aria-labelledby='report-h' class={section}>
+    <h2 id='report-h' class={h2}>How to report</h2>
+    <p class={`${prose} mt-2`}>A short summary. The Rules below are the complete text.</p>
+    <ol class='mt-6 grid gap-4 sm:grid-cols-2'>
+      <li class={`${card} flex gap-4`}>
+        <span
+          class='bg-accent-fill text-on-accent num font-heading flex size-9 shrink-0 items-center justify-center rounded-full text-lg'
+          >1</span
+        >
+        <div class='min-w-0'>
+          <h3 class={h3}>Find a bug</h3>
+          <p class='text-text-muted text-body mt-1 leading-[1.6]'>
+            Look in the deployed contracts in scope. Never test on mainnet, never touch other people's funds, and never
+            try to trick Hipo's team or users.
+          </p>
+        </div>
+      </li>
+      <li class={`${card} flex gap-4`}>
+        <span
+          class='bg-accent-fill text-on-accent num font-heading flex size-9 shrink-0 items-center justify-center rounded-full text-lg'
+          >2</span
+        >
+        <div class='min-w-0'>
+          <h3 class={h3}>Write the proof of concept</h3>
+          <p class='text-text-muted text-body mt-1 leading-[1.6]'>
+            A test file that runs with <code>npx jest &lt;your file&gt;</code> in a clone of
+            <a href={REPO_URL} class={link}>HipoFinance/contract</a> on <code>@ton/sandbox</code>, against the deployed
+            version, and checks the loss with numbers.
+          </p>
+        </div>
+      </li>
+      <li class={`${card} flex gap-4`}>
+        <span
+          class='bg-accent-fill text-on-accent num font-heading flex size-9 shrink-0 items-center justify-center rounded-full text-lg'
+          >3</span
+        >
+        <div class='min-w-0'>
+          <h3 class={h3}>Email it</h3>
+          <p class='text-text-muted text-body mt-1 leading-[1.6]'>
+            Send it privately, in English, to <a href={mail} class={link}>{EMAIL}</a>. Give a TON address for the
+            payment. Reports sent through Telegram, X, GitHub or any other channel are not eligible.
+          </p>
+        </div>
+      </li>
+      <li class={`${card} flex gap-4`}>
+        <span
+          class='bg-accent-fill text-on-accent num font-heading flex size-9 shrink-0 items-center justify-center rounded-full text-lg'
+          >4</span
+        >
+        <div class='min-w-0'>
+          <h3 class={h3}>Review and payment</h3>
+          <p class='text-text-muted text-body mt-1 leading-[1.6]'>
+            We confirm receipt within {ACK_DAYS} days and send a verdict within {VERDICT_DAYS} days, or tell you why we
+            need longer. You may ask once for a review of the verdict, with new evidence. A reward is paid in HPO.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id='payment' aria-labelledby='payment-h' class={split}>
+    <h2 id='payment-h' class={h2}>How rewards are paid</h2>
+    <div class='mt-5 lg:mt-1'>
+      <ul class={`${prose}  list-disc space-y-3 ps-6`}>
+        <li>
+          <strong class='text-text'>In HPO only.</strong> The dollar reward is divided by the average HPO price over the
+          30 days before the reward is fixed. The price comes from Hipo's own price data, computed from the chain, which
+          <a href='https://hipo.finance/hpo/' class={link}>hipo.finance/hpo</a> also shows. We send the price used with
+          the payment.
+        </li>
+        <li>
+          <strong class='text-text'>When the amount is fixed.</strong> On the day the fix is live on mainnet, or on the
+          day of the verdict when no contract change is needed.
+        </li>
+        <li>
+          <strong class='text-text'>Up to {INSTALMENT} at once.</strong> A larger reward is paid at {INSTALMENT} a
+          month, starting within {FIRST_PART_DAYS} days of the day the amount is fixed, so the maximum of {MAX_REWARD}
+          takes {INSTALMENT_MONTHS} months. The HPO amount is fixed once, on that day, and the parts are not priced
+          again.
+        </li>
+        <li><strong class='text-text'>To a TON address</strong> that the researcher gives in the report.</li>
+        <li>
+          <strong class='text-text'>From the Treasury allocation of HPO</strong>, a
+          <a href='/docs/hipo-tokens/hipo-governance-token-hpo/hpo-tokens-distribution/' class={link}
+            >public multisig wallet</a
+          >, so anyone can see the payments on chain.
+        </li>
+      </ul>
+
+      <h3 class={`${h3} mt-8`}>Yearly limit</h3>
+      <p class={`${prose} mt-2`}>
+        All rewards of {PROGRAM_YEAR} together are limited to {YEARLY_LIMIT}, about {YEARLY_LIMIT_USD} at the price of
+        late December 2026. If the limit runs out, the program pauses, this page says so, and HPO holders vote on a new
+        limit. What the program does not use stays in the Treasury allocation.
+      </p>
+
+      <h3 class={`${h3} mt-8`}>Selling HPO</h3>
+      <p class={`${prose} mt-2`}>
+        HPO trades in small pools, so a large sale moves the price. In late December 2026, selling $1,500 of HPO in one
+        go would have lowered it by about 23%. When and how to sell is up to you, and Hipo does not make up the
+        difference.
+      </p>
+    </div>
+  </section>
+
+  <section id='rules' aria-labelledby='rules-h' class={split}>
+    <h2 id='rules-h' class={h2}>Rules</h2>
+    <div class='mt-5 lg:mt-1'>
+      <ol class={`${prose}  list-decimal space-y-3 ps-6`}>
+        <li>
+          Report privately by email to <a href={mail} class={link}>{EMAIL}</a>, in English. Reports sent through
+          Telegram, X, GitHub or any other channel are not eligible. Do not open a public issue, post about the bug or
+          tell anyone else until it is fixed and Hipo agrees to the disclosure.
+        </li>
+        <li>
+          Include a proof of concept: a test file that runs with <code>npx jest &lt;your file&gt;</code> in a clone of
+          <a href={REPO_URL} class={link}>HipoFinance/contract</a> on <code>@ton/sandbox</code>, against the deployed
+          version, and checks the loss with numbers. A report without one that runs is closed with a short reply.
+        </li>
+        <li>
+          AI tools are fine, but check every claim against the code yourself. A report whose claims do not match the
+          code is closed with a short reply.
+        </li>
+        <li>Never test on mainnet, never touch other people's funds, and never try to trick Hipo's team or users.</li>
+        <li>
+          One root cause earns one reward, and several effects of one cause are one report. When several people report
+          the same bug, the first complete report by the time its email reached us is rewarded.
+        </li>
+        <li>A demand for payment, a deadline, or a threat to publish ends the right to a reward.</li>
+        <li>You may ask once for a review of the verdict, with new evidence. After that the decision is final.</li>
+        <li>Hipo's team members, its contractors and the auditors of the reported code are not eligible.</li>
+        <li>Hipo may refuse a reward when a rule above was broken, or when the law does not allow the payment.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id='after-a-report' aria-labelledby='after-h' class={section}>
+    <h2 id='after-h' class={h2}>What happens after a report</h2>
+    <ol class='mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4'>
+      {timeline.map((step) => <li
+        class='border-accent-fill relative border-s-2 ps-5 pb-7 sm:border-s-0 sm:border-t-2 sm:ps-0 sm:pt-5'
+      >
+        <h3 class={h3}>{step.when}</h3>
+        <p class='text-text-muted text-body mt-1 leading-[1.6]'>{step.text}</p>
+      </li>)}
+    </ol>
+  </section>
+
+  <section id='review' aria-labelledby='review-h' class={split}>
+    <h2 id='review-h' class={h2}>Yearly review</h2>
+    <div class='mt-5 lg:mt-1'>
+      <p class={prose}>
+        This program runs until the end of {PROGRAM_YEAR} and is reviewed each December: the amounts, the scope and the
+        yearly limit. Hipo may also change or end it at any other time. A report keeps the terms that were on this page
+        on the day it arrived.
+      </p>
+    </div>
+  </section>
+</div>

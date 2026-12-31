@@ -9,6 +9,15 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-31: Bug bounty draft: a designed page
+
+- `/bug-bounty/` was one long column of text. It now opens with the top reward and has reward cards, the scope in two parts, four reporting steps and a timeline, so a researcher finds the main facts quickly. The layout ideas are Milad's; the terms are those of 2026-12-30, because Milad's file was made from an older draft.
+- Every rule is carried over. Only "Selling HPO" lost content: it is three sentences now, without the size of the pools and the $5,000 example.
+- `security@hipo.finance` is an email link now. The mailbox works and forwards to Behrang and Milad.
+- The text moved from `program.md` to `src/components/bug-bounty/BugBounty.astro`, with the shared amounts in `terms.ts`. The page is still a draft: noindex, out of the sitemap and unlinked.
+- Declined: the prototype's colours, header, footer and old amounts. Left open: a "Bug bounty history" section, to be added when the first reward is paid, and the DAO vote.
+- Spec: [`specs/bug-bounty-page-redesign.md`](specs/bug-bounty-page-redesign.md).
+
 ## 2026-12-30: Club: the Mini App no longer hangs after several opens in an hour
 
 - A member reported the Club stuck on its grey loading boxes about once a day. Every open of the Mini App logs in with Telegram's launch data, which makes a new session, and the server allowed 5 per account per clock hour; past that it answers `rate_limited`, and the page repeated the same login every minute until the hour ended. Now the page goes on at once with the session stored on the phone, which costs no new login.

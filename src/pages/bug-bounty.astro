@@ -1,15 +1,15 @@
 ---
 // /bug-bounty/: Hipo's bug bounty program. English-only, like the blog, so it uses BlogLayout, which marks
-// the page as having no translated twin. Until HPO holders approve the program the page is noindex, kept out
-// of the sitemap (astro.config.mjs) and linked from nowhere on the site.
+// the page as having no translated twin. The body is BugBounty.astro, its amounts are in terms.ts. Until HPO
+// holders approve the program the page is noindex, kept out of the sitemap (astro.config.mjs) and linked from
+// nowhere on the site.
 import Layout from '../layouts/BlogLayout.astro'
-import Prose from '../components/blog/Prose.astro'
 import { SITE } from '../components/pages/jsonLd.ts'
-import { Content } from '../components/bug-bounty/program.md'
+import BugBounty from '../components/bug-bounty/BugBounty.astro'
+import { MAX_REWARD } from '../components/bug-bounty/terms.ts'
 
 const title = 'Hipo Bug Bounty'
-const description =
-  'Hipo pays up to $15,000 in HPO for critical bugs in its liquid staking contracts on TON. Scope, severity, rewards and how to report.'
+const description = `Hipo pays up to ${MAX_REWARD} in HPO for critical bugs in its liquid staking contracts on TON. Scope, severity, rewards and how to report.`
 const url = `${SITE}/bug-bounty/`
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -23,24 +23,12 @@ const jsonLd = {
 ---
 
 <Layout title={title} description={description} jsonLd={jsonLd} noindex={true} cta={false}>
-  <main id='main' class='mx-auto w-full max-w-[760px] px-6 pt-6 pb-16 md:px-12'>
-    <article class='min-w-0'>
-      <header class='mb-8 flex flex-col gap-4'>
-        <h1
-          class='font-display text-text sm:text-display font-heading text-[2.125rem] leading-[1.15] tracking-[-0.5px]'
-        >
-          {title}
-        </h1>
-        <p class='border-border bg-surface text-text rounded-2xl border px-[22px] py-[18px] text-base'>
-          <strong>Draft, not yet approved by HPO holders.</strong> The rewards and rules below are a proposal that HPO
-          holders will vote on in the <a href='/docs/dao/' class='underline'>Hipo DAO</a>. The program is not active,
-          and nothing on this page is an offer until they approve it and Hipo announces it.
-        </p>
-      </header>
-
-      <Prose>
-        <Content />
-      </Prose>
-    </article>
+  <main id='main' class='mx-auto w-full max-w-[1120px] px-6 pt-6 pb-16 md:px-12'>
+    <p class='border-border bg-surface text-text mb-6 rounded-2xl border px-[22px] py-[18px] text-base'>
+      <strong>Draft, not yet approved by HPO holders.</strong> The rewards and rules below are a proposal that HPO
+      holders will vote on in the <a href='/docs/dao/' class='underline'>Hipo DAO</a>. The program is not active, and
+      nothing on this page is an offer until they approve it and Hipo announces it.
+    </p>
+    <BugBounty />
   </main>
 </Layout>
