@@ -1032,7 +1032,7 @@ await check(
     )
     assert.ok(
       url.startsWith('https://toncenter.com/api/v2/getTransactions?address=') &&
-        url.endsWith('&limit=20&archival=true'),
+        url.endsWith('&limit=100&archival=true'),
     )
     assert.deepEqual(page, [
       { lt: 2000n, now: T0 - 2 * LOOKBACK, matches: [{ op: 'claim' }] },

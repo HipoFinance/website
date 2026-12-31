@@ -409,7 +409,7 @@ export interface ChainDeps {
 
 // toncenter's getTransactions: a liteserver proxy with full history, open to any origin.
 export const ARCHIVE_URL = 'https://toncenter.com/api/v2/getTransactions'
-export const ARCHIVE_PAGE = 20
+export const ARCHIVE_PAGE = 100
 // A hung archive request would hold every payment press of the tab: it gives up after this.
 export const ARCHIVE_TIMEOUT_MS = 8000
 

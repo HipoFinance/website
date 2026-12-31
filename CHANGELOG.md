@@ -9,6 +9,12 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2026-12-31: Club double-pay check reads 100 archive transactions
+
+- The archive fallback of the Club page's 24 h chain read (toncenter, used when the v4 node cannot serve older pages) now asks for the newest 100 transactions instead of 20; a member with 20 or more transactions in 24 h could not claim or upgrade, because that page never reached past the lookback. All acceptance checks are unchanged.
+- `scripts/club-tx-selftest.mjs` now expects `limit=100` in the archive URL; its archive checks (lookback, unbroken links, lock paging) cover the fallback as before.
+- Left open: a wallet with 100 or more transactions in 24 h is still refused while the v4 node cannot serve them. The lasting fix, reading back only to what the server has already judged, is a draft spec, `specs/club-pay-checked-through.md`, not yet committed.
+
 ## 2026-12-31: Bug bounty draft: a designed page
 
 - `/bug-bounty/` was one long column of text. It now opens with the top reward and has reward cards, the scope in two parts, four reporting steps and a timeline, so a researcher finds the main facts quickly. The layout ideas are Milad's; the terms are those of 2026-12-30, because Milad's file was made from an older draft.
