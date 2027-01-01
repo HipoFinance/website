@@ -45,7 +45,7 @@ Selling HPO is not penalised by itself. What matters is only whether your Club w
 There are two ways to move up, and they stack, up to Level 10:
 
 - **Seasonal upgrade (free).** Claim at least once during a season and be above your Level minimum when it ends, and you move up one level when the next season starts.
-- **Instant upgrade.** Pay a fee in GRAM from your Club wallet to hipo.ton and move up one level straight away. The new boost applies from the next round. You can upgrade while suspended.
+- **Instant upgrade.** Pay a fee in GRAM from your Club wallet to hipo.ton and move up one level straight away. The new boost applies from the next round. You can upgrade while suspended, except in the last hour before your level would move to Level 1.
 
 | Upgrade to level | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | ---------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

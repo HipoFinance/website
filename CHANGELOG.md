@@ -9,6 +9,16 @@ Covers Claude-assisted sessions on this repo, starting with the first one
 (2026-07-22). Ordinary commits before and between those sessions are not listed
 here — `git log` remains the complete record.
 
+## 2027-01-01: Club docs match production on two rules
+
+- `profit-sharing.md`: the revenue withdrawal minimum is 1 GRAM, not 10. The team lowered it on
+  2026-11-21 (club-server `/mingram`) and the doc was never updated.
+- `hipo-club.md`: upgrading while suspended is off in the last hour before a reset, as the Club
+  page already does. Alireza chose to keep that cutoff and document it.
+- The 1 GRAM is translated into all ten locales (Alireza asked for it). The `hipo-club.md` sentence
+  is English only and shows as stale in the other locales until it is translated. Spec: club-server
+  `specs/docs-rules-in-production.md`.
+
 ## 2026-12-31: Club double-pay check reads 100 archive transactions
 
 - The archive fallback of the Club page's 24 h chain read (toncenter, used when the v4 node cannot serve older pages) now asks for the newest 100 transactions instead of 20; a member with 20 or more transactions in 24 h could not claim or upgrade, because that page never reached past the lookback. All acceptance checks are unchanged.
