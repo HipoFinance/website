@@ -15,6 +15,13 @@ here — `git log` remains the complete record.
 - `scripts/club-tx-selftest.mjs` now expects `limit=100` in the archive URL; its archive checks (lookback, unbroken links, lock paging) cover the fallback as before.
 - Left open: a wallet with 100 or more transactions in 24 h is still refused while the v4 node cannot serve them. The lasting fix, reading back only to what the server has already judged, is a draft spec, `specs/club-pay-checked-through.md`, not yet committed.
 
+## 2027-01-01: Bug bounty draft: a safe harbour clause and faster payment
+
+- `/bug-bounty/` now promises not to take legal action against researchers who work in good faith and follow the rules, whether or not the report earns a reward. A researcher pointed out that serious ones look for this clause, and the draft had none.
+- It leaves out using a bug on mainnet and moving other people's funds, even to protect them. Left open: a lawyer has not read the text.
+- Shorter times: receipt within 3 days (was 7), verdict within 14 (was 30), payment within 3 days of the fix going live (was 14). The researcher learns the dollar reward with the verdict and hears from us every two weeks while a fix is pending.
+- Declined: paying before the fix is live. Payments are public on chain, so an early one would show that a bug is still open.
+
 ## 2026-12-31: Bug bounty draft: a designed page
 
 - `/bug-bounty/` was one long column of text. It now opens with the top reward and has reward cards, the scope in two parts, four reporting steps and a timeline, so a researcher finds the main facts quickly. The layout ideas are Milad's; the terms are those of 2026-12-30, because Milad's file was made from an older draft.

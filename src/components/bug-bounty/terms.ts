@@ -11,9 +11,11 @@ export const YEARLY_LIMIT = '10,000,000 HPO'
 export const YEARLY_LIMIT_USD = '$63,000'
 export const PROGRAM_YEAR = '2027'
 
-export const ACK_DAYS = 7
-export const VERDICT_DAYS = 30
-export const FIRST_PART_DAYS = 14
+export const ACK_DAYS = 3
+export const VERDICT_DAYS = 14
+export const FIRST_PART_DAYS = 3
+// How often a researcher hears from us while a fix is pending.
+export const UPDATE_WEEKS = 'two'
 
 export const EMAIL = 'security@hipo.finance'
 export const REPO_URL = 'https://github.com/HipoFinance/contract'

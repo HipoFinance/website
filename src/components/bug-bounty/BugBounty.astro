@@ -1,5 +1,5 @@
 ---
-// The body of /bug-bounty/: opening, rewards, scope, severity, how to report, payment, rules, what happens
+// The body of /bug-bounty/: opening, rewards, scope, severity, how to report, payment, rules, safe harbour, what happens
 // after a report, yearly review (specs/bug-bounty-page-redesign.md). Static, no client JavaScript. The
 // amounts and deadlines come from terms.ts. The Rules section is the complete text; the "How to report"
 // steps only summarise it, so change both together.
@@ -18,6 +18,7 @@ import {
   PROGRAM_YEAR,
   REPO_URL,
   TREASURY,
+  UPDATE_WEEKS,
   VERDICT_DAYS,
   YEARLY_LIMIT,
   YEARLY_LIMIT_USD,
@@ -50,11 +51,11 @@ const timeline = [
   { when: 'Receipt', text: `We confirm that the report arrived within ${ACK_DAYS} days.` },
   {
     when: 'Verdict',
-    text: `We send a verdict, with the severity, within ${VERDICT_DAYS} days, or tell you why we need longer.`,
+    text: `We send a verdict, with the severity and the reward in dollars, within ${VERDICT_DAYS} days, or tell you why we need longer.`,
   },
   {
-    when: 'Fix',
-    text: "We fix a confirmed bug as fast as its severity needs. A contract change on mainnet goes through Hipo's governance, so it can take a few weeks.",
+    when: 'Fix and payment',
+    text: `We fix a confirmed bug as fast as its severity needs. A contract change on mainnet goes through Hipo's governance, so it can take a few weeks. We update you every ${UPDATE_WEEKS} weeks, and pay within ${FIRST_PART_DAYS} days of the fix going live.`,
   },
   {
     when: 'Disclosure',
@@ -304,7 +305,8 @@ const facts = [
           <h3 class={h3}>Review and payment</h3>
           <p class='text-text-muted text-body mt-1 leading-[1.6]'>
             We confirm receipt within {ACK_DAYS} days and send a verdict within {VERDICT_DAYS} days, or tell you why we
-            need longer. You may ask once for a review of the verdict, with new evidence. A reward is paid in HPO.
+            need longer. You may ask once for a review of the verdict, with new evidence. A reward is paid in HPO,
+            within {FIRST_PART_DAYS} days of the fix going live.
           </p>
         </div>
       </li>
@@ -317,19 +319,25 @@ const facts = [
       <ul class={`${prose}  list-disc space-y-3 ps-6`}>
         <li>
           <strong class='text-text'>In HPO only.</strong> The dollar reward is divided by the average HPO price over the
-          30 days before the reward is fixed. The price comes from Hipo's own price data, computed from the chain, which
-          <a href='https://hipo.finance/hpo/' class={link}>hipo.finance/hpo</a> also shows. We send the price used with
-          the payment.
+          30 days before the HPO amount is fixed. The price comes from Hipo's own price data, computed from the chain,
+          which <a href='https://hipo.finance/hpo/' class={link}>hipo.finance/hpo</a> also shows. We send the price used
+          with the payment.
         </li>
         <li>
-          <strong class='text-text'>When the amount is fixed.</strong> On the day the fix is live on mainnet, or on the
-          day of the verdict when no contract change is needed.
+          <strong class='text-text'>When you know the amount.</strong> We tell you the dollar reward privately, with the
+          verdict. The HPO amount is fixed on the day the fix is live on mainnet, or on the day of the verdict when no
+          contract change is needed.
+        </li>
+        <li>
+          <strong class='text-text'>When we pay.</strong> The whole reward, or its first part, within {FIRST_PART_DAYS}
+          days of the day the HPO amount is fixed. We never pay before the fix is live, because our payments are public
+          on chain and an early one would show that a bug is still open. If a fix takes long, we update you every
+          {UPDATE_WEEKS} weeks.
         </li>
         <li>
           <strong class='text-text'>Up to {INSTALMENT} at once.</strong> A larger reward is paid at {INSTALMENT} a
-          month, starting within {FIRST_PART_DAYS} days of the day the amount is fixed, so the maximum of {MAX_REWARD}
-          takes {INSTALMENT_MONTHS} months. The HPO amount is fixed once, on that day, and the parts are not priced
-          again.
+          month, so the maximum of {MAX_REWARD} takes {INSTALMENT_MONTHS} months. The HPO amount is fixed once for all
+          parts and is not priced again.
         </li>
         <li><strong class='text-text'>To a TON address</strong> that the researcher gives in the report.</li>
         <li>
@@ -384,6 +392,35 @@ const facts = [
         <li>Hipo's team members, its contractors and the auditors of the reported code are not eligible.</li>
         <li>Hipo may refuse a reward when a rule above was broken, or when the law does not allow the payment.</li>
       </ol>
+    </div>
+  </section>
+
+  <section id='safe-harbour' aria-labelledby='safe-harbour-h' class={split}>
+    <h2 id='safe-harbour-h' class={h2}>Safe harbour</h2>
+    <div class='mt-5 lg:mt-1'>
+      <p class={prose}>
+        If you research and report in good faith and follow the Rules above, we treat your work as authorised by Hipo:
+      </p>
+      <ul class={`${prose} mt-4 list-disc space-y-3 ps-6`}>
+        <li>We will not take legal action against you or report you to the authorities for that work.</li>
+        <li>
+          This holds whether or not your report earns a reward, so it also covers a duplicate, a Low or an out-of-scope
+          report.
+        </li>
+        <li>
+          If you break a rule by accident, stop and tell us at once. We will not act against you for an honest mistake
+          that you report and help us to put right.
+        </li>
+        <li>
+          If someone else takes legal action against you for work that followed the Rules, we will confirm that Hipo
+          authorised it.
+        </li>
+      </ul>
+      <p class={`${prose} mt-4`}>
+        This does not cover using a bug on mainnet, taking or moving other people's funds, even to protect them, or
+        asking for payment under threat. We can speak only for Hipo, not for other projects or the authorities. If you
+        are not sure that something is allowed, ask us first at <a href={mail} class={link}>{EMAIL}</a>.
+      </p>
     </div>
   </section>
 

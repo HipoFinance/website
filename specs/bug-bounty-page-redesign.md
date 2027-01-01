@@ -60,7 +60,7 @@ Sections, in order:
 1. Draft notice, unchanged.
 2. Opening: title, one sentence, the top reward "up to $15,000, paid in HPO", a button to the contract repository,
    and a link to "How to report".
-3. Key facts: TON mainnet contracts, paid in HPO, receipt within 7 days, verdict within 30 days.
+3. Key facts: TON mainnet contracts, paid in HPO, receipt within 3 days, verdict within 14 days (7 and 30 until 2027-01-01).
 4. Rewards: four cards (Critical, High, Medium, Low), then the 2027 limit.
 5. Scope: "In scope" with the two addresses, and "Out of scope" with all of today's items, never collapsed.
 6. Severity: the four definitions, costly attacks with the example, and how the team decides.
