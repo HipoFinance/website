@@ -15,9 +15,8 @@ here — `git log` remains the complete record.
   2026-11-21 (club-server `/mingram`) and the doc was never updated.
 - `hipo-club.md`: upgrading while suspended is off in the last hour before a reset, as the Club
   page already does. Alireza chose to keep that cutoff and document it.
-- The 1 GRAM is translated into all ten locales (Alireza asked for it). The `hipo-club.md` sentence
-  is English only and shows as stale in the other locales until it is translated. Spec: club-server
-  `specs/docs-rules-in-production.md`.
+- The 1 GRAM and the upgrade-cutoff sentence are translated into all ten locales (Alireza asked for
+  both). Spec: club-server `specs/docs-rules-in-production.md`.
 
 ## 2026-12-31: Club double-pay check reads 100 archive transactions
 

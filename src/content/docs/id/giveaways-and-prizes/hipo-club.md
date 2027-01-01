@@ -45,7 +45,7 @@ Menjual HPO tidak dihukum dengan sendirinya. Yang penting hanyalah apakah dompet
 Ada dua cara naik level, dan keduanya bisa digabung, hingga Level 10:
 
 - **Upgrade musiman (gratis).** Klaim setidaknya sekali selama satu musim dan berada di atas minimal Level Anda saat musim berakhir, maka Anda naik satu level ketika musim berikutnya dimulai.
-- **Upgrade instan.** Bayar biaya dalam GRAM dari dompet Club Anda ke hipo.ton dan naik satu level saat itu juga. Boost baru berlaku mulai putaran berikutnya. Anda bisa upgrade saat ditangguhkan.
+- **Upgrade instan.** Bayar biaya dalam GRAM dari dompet Club Anda ke hipo.ton dan naik satu level saat itu juga. Boost baru berlaku mulai putaran berikutnya. Anda bisa upgrade saat ditangguhkan, kecuali dalam satu jam terakhir sebelum Anda turun ke Level 1.
 
 | Upgrade ke level | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | ---------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

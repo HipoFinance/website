@@ -45,7 +45,7 @@ Der Verkauf von HPO wird nicht für sich bestraft. Entscheidend ist nur, ob Ihre
 Es gibt zwei Wege aufzusteigen, und sie lassen sich kombinieren, bis Level 10:
 
 - **Saisonales Upgrade (kostenlos).** Claimen Sie mindestens einmal während einer Season und liegen Sie bei deren Ende über Ihrem Level-Minimum, dann steigen Sie zum Start der nächsten Season ein Level auf.
-- **Sofort-Upgrade.** Zahlen Sie eine Gebühr in GRAM von Ihrer Club-Wallet an hipo.ton und steigen Sie sofort ein Level auf. Der neue Boost gilt ab der nächsten Runde. Sie können auch im ausgesetzten Zustand upgraden.
+- **Sofort-Upgrade.** Zahlen Sie eine Gebühr in GRAM von Ihrer Club-Wallet an hipo.ton und steigen Sie sofort ein Level auf. Der neue Boost gilt ab der nächsten Runde. Sie können auch im ausgesetzten Zustand upgraden, außer in der letzten Stunde, bevor Sie auf Level 1 fallen würden.
 
 | Upgrade auf Level | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | ----------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

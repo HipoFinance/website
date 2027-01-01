@@ -45,7 +45,7 @@ Vendre des HPO n’est pas pénalisé en soi. Ce qui compte, c’est seulement q
 Il y a deux façons de monter, qui se cumulent, jusqu’au niveau 10 :
 
 - **Montée saisonnière (gratuite).** Réclame au moins une fois pendant une saison et sois au-dessus de ton minimum de niveau à sa fin, et tu montes d’un niveau au début de la saison suivante.
-- **Montée instantanée.** Paie des frais en GRAM depuis ton portefeuille Club à hipo.ton et monte d’un niveau tout de suite. Le nouveau boost s’applique dès le cycle suivant. Tu peux monter même en étant suspendu.
+- **Montée instantanée.** Paie des frais en GRAM depuis ton portefeuille Club à hipo.ton et monte d’un niveau tout de suite. Le nouveau boost s’applique dès le cycle suivant. Tu peux monter même en étant suspendu, sauf pendant la dernière heure avant de retomber au niveau 1.
 
 | Passer au niveau | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | ---------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

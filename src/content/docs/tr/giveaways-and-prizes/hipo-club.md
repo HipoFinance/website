@@ -45,7 +45,7 @@ HPO satmak tek başına cezalandırılmaz. Önemli olan yalnızca Club cüzdanı
 Seviye atlamanın iki yolu vardır ve Seviye 10'a kadar birleşirler:
 
 - **Sezonluk yükseltme (ücretsiz).** Bir sezon boyunca en az bir kez talep edin ve sezon bittiğinde Seviye minimumunuzun üzerinde olun; sonraki sezon başladığında bir seviye atlarsınız.
-- **Anında yükseltme.** Club cüzdanınızdan hipo.ton adresine GRAM cinsinden bir ücret ödeyin ve hemen bir seviye atlayın. Yeni güçlendirme sonraki turdan itibaren geçerlidir. Askıdayken de yükseltebilirsiniz.
+- **Anında yükseltme.** Club cüzdanınızdan hipo.ton adresine GRAM cinsinden bir ücret ödeyin ve hemen bir seviye atlayın. Yeni güçlendirme sonraki turdan itibaren geçerlidir. Askıdayken de yükseltebilirsiniz; yalnızca Seviye 1'e inmeden önceki son saatte yükseltemezsiniz.
 
 | Yükseltilecek seviye | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | -------------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

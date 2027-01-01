@@ -45,7 +45,7 @@ Vender HPO no se penaliza por sí mismo. Lo único que importa es si tu billeter
 Hay dos formas de subir, y se acumulan, hasta el Nivel 10:
 
 - **Subida de temporada (gratis).** Reclama al menos una vez durante una temporada y estate por encima de tu mínimo de nivel cuando termine, y subes un nivel cuando empiece la siguiente temporada.
-- **Subida instantánea.** Paga una comisión en GRAM desde tu billetera del Club a hipo.ton y subes un nivel de inmediato. El nuevo multiplicador se aplica desde la siguiente ronda. Puedes mejorar estando suspendido.
+- **Subida instantánea.** Paga una comisión en GRAM desde tu billetera del Club a hipo.ton y subes un nivel de inmediato. El nuevo multiplicador se aplica desde la siguiente ronda. Puedes mejorar estando suspendido, salvo en la última hora antes de volver al Nivel 1.
 
 | Subir al nivel  | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | --------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |

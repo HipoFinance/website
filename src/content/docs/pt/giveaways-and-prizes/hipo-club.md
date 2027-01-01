@@ -45,7 +45,7 @@ Vender HPO não é penalizado por si só. O que importa é apenas se a sua carte
 Há duas formas de subir, e elas se somam, até o Nível 10:
 
 - **Upgrade sazonal (grátis).** Resgate pelo menos uma vez durante uma temporada e esteja acima do mínimo do nível quando ela terminar, e você sobe um nível quando a próxima temporada começar.
-- **Upgrade instantâneo.** Pague uma taxa em GRAM da sua carteira do Club para hipo.ton e suba um nível na hora. O novo boost vale a partir da próxima rodada. Você pode fazer upgrade mesmo suspenso.
+- **Upgrade instantâneo.** Pague uma taxa em GRAM da sua carteira do Club para hipo.ton e suba um nível na hora. O novo boost vale a partir da próxima rodada. Você pode fazer upgrade mesmo suspenso, exceto na última hora antes de ir para o Nível 1.
 
 | Upgrade para o nível | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10    |
 | -------------------- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |
